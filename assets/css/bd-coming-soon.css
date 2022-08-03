@@ -1,6 +1,6 @@
 body {
   font-family: 'Karla', sans-serif;
-  background-color: #0b141b;
+  background-color: #4c0459;
   color: #ffffff;
   padding-bottom: 75px; }
   @media (max-width: 767px) {
@@ -62,13 +62,7 @@ body {
     font-size: 14px;
     height: 48px;
     color: #ffffff; }
-    .form-subscribe .form-control::-webkit-input-placeholder {
-      color: rgba(255, 255, 255, 0.6); }
     .form-subscribe .form-control::-moz-placeholder {
-      color: rgba(255, 255, 255, 0.6); }
-    .form-subscribe .form-control:-ms-input-placeholder {
-      color: rgba(255, 255, 255, 0.6); }
-    .form-subscribe .form-control::-ms-input-placeholder {
       color: rgba(255, 255, 255, 0.6); }
     .form-subscribe .form-control::placeholder {
       color: rgba(255, 255, 255, 0.6); }

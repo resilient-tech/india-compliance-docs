@@ -1,6 +1,7 @@
 //Import
 
 const gulp = require('gulp');
+const fileinclude = require('gulp-file-include');
 const sass = require('gulp-sass');
 const sourceMaps = require('gulp-sourcemaps');
 const autoprefixer = require('gulp-autoprefixer');
@@ -16,6 +17,20 @@ function style() {
     .pipe(sourceMaps.write('./'))
     .pipe(gulp.dest('./assets/css'))
     .pipe(browserSync.stream());
+}
+
+// Include HTML files
+async function includeHTML(){
+  return gulp.src([
+    '*.html',
+    '!header.html', // ignore
+    '!footer.html' // ignore
+    ])
+    .pipe(fileinclude({
+      prefix: '@@',
+      basepath: '@file'
+    }))
+    .pipe(gulp.dest('./'));
 }
 
 //Serve and watch
@@ -35,5 +50,6 @@ function watch() {
 
 }
 
+exports.default = includeHTML;
 exports.style = style;
 exports.watch = watch;
