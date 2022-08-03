@@ -1,8 +1,11 @@
+/*
 html,
 body {
-  scroll-snap-type: y mandatory; 
-   scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
 }
+*/
+
 /*--------------------------------------------------------------
 # parent-section Section
 --------------------------------------------------------------*/
@@ -57,7 +60,7 @@ body {
   .parent-section h2 {
     font-size: 20px;
   }
-  
+
 
 }
 
@@ -90,7 +93,7 @@ body {
 
 @media only screen and (max-width: 768px) {
   body {
-    scroll-snap-type: unset !important; 
+    scroll-snap-type: unset !important;
      scroll-behavior: smooth;
   }
   .parent-section {
@@ -176,7 +179,7 @@ section {
 }
 .info-grid h1 {
   font-size: 30px;
-} 
+}
 .info-grid h2 {
   font-size: 20px;
 }
@@ -190,7 +193,7 @@ section {
   }
   .info-grid h1 {
     font-size: 25px;
-  } 
+  }
   .info-grid h2 {
     font-size: 18px;
   }
@@ -202,7 +205,7 @@ section {
   }
   .info-grid h1 {
     font-size: 20px;
-  } 
+  }
   .info-grid h2 {
     font-size: 15px;
   }
