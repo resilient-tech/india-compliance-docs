@@ -16,27 +16,7 @@
 </head>
 
 <body>
-    <header id="header" class="fixed-top d-flex align-items-center">
-    <!-- ======= Header ======= -->
-	<div class="container d-flex align-items-center">
-		<div class="logo me-auto">
-			<h1><a href="index.html">India Compliance</a></h1>
-		</div>
-		<!-- .navbar -->
-		<nav id="navbar" class="navbar order-last order-lg-0">
-			<ul>
-				<!-- <li><a class="nav-link scrollto" href="#">API</a></li> -->
-				<li><a class="nav-link scrollto" href="https://docs.erpnext.com/docs/v14/user/manual/en/regional/india" target="_blank">Docs</a></li>
-				<li>
-					<a href="https://github.com/resilient-tech/india-compliance" target="_blank" class="github header-social-links d-flex align-items-center">
-					<i class="bi bi-github"></i>
-					</a>
-				</li>
-			</ul>
-		</nav>
-	</div>
-	<!-- End Header -->
-</header>
+    <header id="header"></header>
     <main>
         <section class="parent-section">
             <div class="container">
@@ -312,70 +292,18 @@
                 </div>
             </div>
         </section>
-        <!-- Footer-->
-        <footer id="footer" class="text-center text-lg-start text-muted">
-    <section>
-    <div class="container">
-        <div class="row">
-            <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3 mx-auto mb-4">
-                <img src="assets/images/resilient-logo.svg" class="img-fluid" style="width: 10em;" alt="">
-            </div>
-            <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3 mx-auto mb-4">
-                <div class="justify-content-md-center">
-                    <div class="">
-                        <span><i class="bi bi-geo-alt-fill"></i></span>
-                        &emsp;<a href="https://www.google.com/maps/place/Resilient+Tech/@22.3188605,73.1621581,15z/data=!4m5!3m4!1s0x0:0x128df9aef856fb3b!8m2!3d22.3188605!4d73.1621581" target="_blank">8/A, Saimee Soc - 2 </br> &emsp;&emsp;Subhanpura, Vadodara </br>&emsp;&emsp; Gujarat - 390023</a>
-                    </div>
-                    <div>
-                        <span><i class="bi bi-envelope-fill"></i></span>
-                        &emsp;<a href = "mailto: hello@indiacompliance.app">hello@indiacompliance.app</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3 mx-auto mb-4">
-                <ul>
-                    <li><a href="faq.html">FAQs</a></li>
-                    <li><a href="termsandconditions.html">Terms & Conditions</a></li>
-                </ul>
-            </div>
-            <div class="col-sm-3 col-md-3 col-lg-3 col-xl-3 mx-auto mb-4">
-                <div>
-                    <ul>
-                        <li><a href="https://docs.erpnext.com/docs/v13/user/manual/en/regional/india" target="_blank">Documentation</a></li>
-                        <li><a href="privacy.html">Privacy Policy</a></li>
-                        <li>
-                          <a href="#"><i class="bi bi-telegram"></i>&nbsp;</a>
-                          <a href="https://github.com/resilient-tech/india-compliance" target="_blank">
-                            <i class="bi bi-github"></i>&nbsp;
-                          </a>
-                          <a href="#"><i class="bi bi-twitter"></i></a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <hr style="color: #707070;">
-        <div class="row copyright-section">
-            <div class="col-md-6 col-lg-6 col-xl-6 mx-auto mb-4">
-                &#169;	2022 Resilient Tech. All Rights Reserved
-            </div>
-            <div class="col-md-6 col-lg-6 col-xl-6 mx-auto mb-4">
-                <a href="https://frappeframework.com?source=website_footer" target="_blank" style="float: right;">
-                    Built on Frappe and ERPNext
-                </a>
-            </div>
-        </div>
-    </div>
-    </section>
-</footer>
     </main>
+    <!-- Footer-->
+    <footer id="footer"></footer>
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <!-- Template Main JS File -->
     <script src="assets/js/main.js"></script>
     <script>
-        <!-- $("header").load('assets/templates/header.html') -->
-        <!-- $("footer").load('assets/templates/footer.html') -->
+        $(function(){
+          $("#header").load("assets/templates/header.html");
+          $("#footer").load("assets/templates/footer.html")
+        })
     </script>
 </body>
 
