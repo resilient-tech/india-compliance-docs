@@ -27,17 +27,25 @@
                     <div class="col-5" data-aos="fade-right">
                         <img src="assets/images/faq.svg" class="img-fluid" width="250em" style="float: right;">
                     </div>
-                    <div class="col-7 mt-10" style="margin-top:4.6em;">
+                    <div class="col-7 mt-faq-title">
                         Frequently asked questions
                     </div>
                 </div>
                 <div class="accordion" id="content">
                 </div>
-                <div class="mt-5 d-flex flex-column align-items-center">
-                    <h3>Still got questions?</h3>
-                    <h6>
-                        <a href="mailto: hello@indiacompliance.app" style="color: #444444;">Contact Us</a>
-                    </h6>
+            </div>
+        </section>
+
+        <!-- Contact Us -->
+        <section class="parent-section section-bg">
+            <div class="container">
+                <div class="section-title">
+                    <div class="mt-5 d-flex flex-column align-items-center">
+                        <h2>Still got questions?</h2>
+                        <h6>
+                            <a href="mailto: hello@indiacompliance.app" class="scrollto">Contact Us ➡</a>
+                        </h6>
+                    </div>
                 </div>
             </div>
         </section>
@@ -59,15 +67,13 @@
         for(faq in faq_list){
             let faq_html = `
             <div class="accordion-item">
-                <h2 class="accordion-header" id="faq${faq}">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse${faq}" \
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse${faq}" \
                     aria-expanded="false" aria-controls="faqCollapse${faq}">
-                        ${faq_list[faq][0]}
-                    </button>
-                </h2>
+                    <h5 class="accordion-header" id="faq${faq}"> ${faq_list[faq][0]}</h5>
+                </button>
                 <div id="faqCollapse${faq}" class="accordion-collapse collapse" aria-labelledby="faq${faq}" data-bs-parent="#content">
                     <div class="accordion-body">
-                        ${faq_list[faq][1]}
+                        <p>${faq_list[faq][1]}</p>
                     </div>
                 </div>
             </div>`

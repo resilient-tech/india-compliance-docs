@@ -129,6 +129,13 @@ a:hover {
 /*--------------------------------------------------------------
 # Sections General
 --------------------------------------------------------------*/
+section {
+  padding: 60px 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  scroll-snap-align: start;
+}
 
 .section-bg {
   background-color: #f7f8f9;
@@ -289,7 +296,7 @@ table td:last-child {
   padding-right: 0;
 }
 footer i {
-  font-size: 1.4em;
+  font-size: 1.6em;
 }
 footer ul {
   list-style-type: none;
