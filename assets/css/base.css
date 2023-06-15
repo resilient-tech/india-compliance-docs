@@ -34,12 +34,13 @@ a:hover {
   z-index: 997;
   transition: all 0.5s;
   background: #fff;
+  border-bottom: 1px solid #ebeff5;
 }
 #header.header-scrolled {
   box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
 }
 #header .logo h1 {
-  font-size: 28px;
+  font-size: 26px;
   margin: 0;
   line-height: 0;
   font-weight: 600;
@@ -121,7 +122,10 @@ a:hover {
 .navbar li:hover > a {
   color: #009cea;
 }
-
+.navbar .nav-link {
+  font-weight: 600;
+  color: #475569;
+}
 /*--------------------------------------------------------------
 # Sections General
 --------------------------------------------------------------*/
@@ -131,7 +135,6 @@ a:hover {
 }
 
 .section-title {
-  text-align: center;
   padding-bottom: 30px;
 }
 .section-title h2 {
@@ -257,11 +260,31 @@ footer table {
   color: #a0a0a0;
 }
 footer a {
-  color: #a0a0a0;
+  color: #74808b;
 }
 footer a:hover {
-  color: #a0a0a0;
-}   
+  color: #74808b;
+}
+footer .footer-links {
+  padding-top: 0.8rem;
+  padding-bottom: 1rem;
+  line-height: 2;
+}
+footer .footer-links a{
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #4c5a67;
+  margin-right: 1rem;
+  display: inline-block;
+  transition: 0.3s;
+
+}
+footer .footer-links a:hover {
+  color: #009cea;
+}
+footer .footer-logo-div {
+  margin-bottom: 2rem;
+}
 table td:last-child {
   padding-right: 0;
 }
@@ -292,5 +315,37 @@ footer ul {
     
   }
 }
-
-
+/*--------------------------------------------------------------
+# Footer Social Links
+--------------------------------------------------------------*/
+footer .footer-social-links {
+  margin: 0 0 0 30px;
+}
+@media (max-width: 768px) {
+  footer .footer-social-links {
+    margin: 0 15px 0 0;
+  }
+}
+footer .footer-social-links a {
+  color: #7b909a;
+  display: inline-block;
+  line-height: 0px;
+  transition: 0.3s;
+  padding-left: 10px;
+}
+footer .footer-social-links a:hover {
+  color: #009cea;
+}
+/*--------------------------------------------------------------
+# Copyright Section
+--------------------------------------------------------------*/
+.copyright-section {
+  font-size: 0.875rem;
+  line-height: 2;
+  color: #74808b !important;
+}
+@media (min-width: 992px) {
+  footer .footer-col-right {
+    text-align: right;
+  }
+}

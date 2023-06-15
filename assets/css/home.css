@@ -15,12 +15,19 @@ body {
   margin-top: 2.1em;
   padding: 2em 0;
 }
-
+.parent-section p {
+  color: #64748b;
+  margin-bottom: 0.5rem;
+  max-width: 42rem;
+  font-weight: normal;
+  font-size: 20px;
+  line-height: 1.7;
+}
 .parent-section h1 {
   margin: 1em 0 0.5em 0;
-  font-size: 48px;
-  font-weight: 700;
-  color: #000000;
+  font-size: 56px;
+  font-weight: 800;
+  color: #1e293b;
 }
 .parent-section h2 {
   color: #707070;
@@ -28,6 +35,14 @@ body {
   max-width: 25em;
   font-weight: 500;
   font-size: 22px;
+}
+.parent-section h3 {
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+  max-width: 25em;
+  font-weight: bold;
+  font-size: 24px;
+  line-height: 1.3;
 }
 .parent-section .btn-get-started {
   font-family: "Inter", sans-serif;
@@ -51,6 +66,10 @@ body {
 }
 .parent-section .parent-section-img img {
   width: 100%;
+}
+
+.feature-images {
+  filter: drop-shadow(4px 4px 10px #9c9ca0);
 }
 @media only screen and (max-width: 1200px) {
   .parent-section h1 {
@@ -125,19 +144,23 @@ section {
 }
 
 .section-title {
-  text-align: center;
-  padding-bottom: 30px;
+  padding-bottom: 0.5rem;
 }
 .section-title h2 {
-  font-size: 32px;
-  font-weight: 400;
-  margin-bottom: 20px;
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
   padding-bottom: 0;
   font-family: "Inter", sans-serif;
-  color: #627680;
+  color: black;
 }
 .section-title p {
+  margin-top: 0.5rem;
   margin-bottom: 0;
+  color: #64748b;
+  font-size: 1.25rem;
+  font-weight: 400;
 }
 
 /*--------------------------------------------------------------
@@ -174,8 +197,8 @@ section {
 }
 
 .info-grid {
-  padding-right: 10em;
-  padding-left: 10em;
+  padding-right: 0em;
+  padding-left: 2em;
 }
 .info-grid h1 {
   font-size: 30px;
