@@ -144,19 +144,23 @@ section {
 }
 
 .section-title {
-  text-align: center;
-  padding-bottom: 30px;
+  padding-bottom: 0.5rem;
 }
 .section-title h2 {
-  font-size: 32px;
-  font-weight: 400;
-  margin-bottom: 20px;
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
   padding-bottom: 0;
   font-family: "Inter", sans-serif;
-  color: #627680;
+  color: black;
 }
 .section-title p {
+  margin-top: 0.5rem;
   margin-bottom: 0;
+  color: #64748b;
+  font-size: 1.25rem;
+  font-weight: 400;
 }
 
 /*--------------------------------------------------------------
@@ -193,8 +197,8 @@ section {
 }
 
 .info-grid {
-  padding-right: 10em;
-  padding-left: 10em;
+  padding-right: 0em;
+  padding-left: 2em;
 }
 .info-grid h1 {
   font-size: 30px;
