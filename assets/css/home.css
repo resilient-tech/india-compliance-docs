@@ -6,6 +6,11 @@ body {
 }
 */
 
+video {
+  max-width: 100%;
+  max-height: auto;
+}
+
 /*--------------------------------------------------------------
 # parent-section Section
 --------------------------------------------------------------*/
@@ -70,7 +75,14 @@ body {
 
 .feature-images {
   filter: drop-shadow(4px 4px 10px #9c9ca0);
+  /* box-shadow: 0px 4px 20px 0px hsl(216deg 33% 94%); */
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
 }
+.hero-img {
+  margin-bottom: 3.5rem;
+}
+
 @media only screen and (max-width: 1200px) {
   .parent-section h1 {
     font-size: 38px;
@@ -107,7 +119,6 @@ body {
     margin: 0 auto;
     width: 25em;
   }
-
 }
 
 @media only screen and (max-width: 768px) {
@@ -157,7 +168,7 @@ section {
 }
 .section-title p {
   margin-top: 0.5rem;
-  margin-bottom: 0;
+  margin-bottom: 1rem;
   color: #64748b;
   font-size: 1.25rem;
   font-weight: 400;

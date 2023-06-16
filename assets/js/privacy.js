@@ -111,9 +111,11 @@ var privacy_contents = [
     [
         "10. How can you contact us about this notice?",
         `<p>If you have questions or comments about this policy, you may email us at hello@indiacompliance.app or by post to:</p>
-         <p>Resilient Tech<br>
-            Subhanpura<br>
-            Vadodara , Gujarat<br>
+         <p>Resilient Tech<br/>
+            319, K10 Grand,<br/>
+            Sarabhai Campus, <br/>
+            Subhanpura<br/>
+            Vadodara , Gujarat<br/>
             India - 390023</p>`
     ],
     [
