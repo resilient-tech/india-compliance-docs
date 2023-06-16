@@ -21,14 +21,22 @@ section {
 	font-weight: 600;
 	font-size: 32px;
   }
-  
+  .mt-faq-title {
+	margin-top: 3.5em;
+  }
   #content {
-	max-width: 850px;
+	max-width: 50rem;
 	margin: 0 auto;
-	color: #595959 !important;
-	font-size: 14px !important;
+	color: #4c5a67 !important;
+	font-size: 16px !important;
 	text-align: justify;
-	line-height: 2em;
+	line-height: 1.7;
+  }
+
+  #content p {
+	margin-bottom: 1rem;
+	font-size: 1.05rem;
+	font-weight: 400;
   }
   
   .sub-title > h4,
@@ -63,3 +71,28 @@ section {
 	}
   }
   
+/*--------------------------------------------------------------
+# Sections General
+--------------------------------------------------------------*/
+  .section-title h2 {
+	font-size: 1.5rem !important;
+	font-weight: 800;
+	margin-bottom: 0.5rem;
+	line-height: 1.2;
+	padding-bottom: 0;
+	font-family: "Inter", sans-serif;
+	color: black;
+  }
+
+  .section-title h2 {
+	font-size: 1.25rem !important;
+  }
+/*--------------------------------------------------------------
+# Accordian
+--------------------------------------------------------------*/
+  .accordion {
+	width: auto !important;
+	margin-top: 2em;
+	margin-left: auto;
+	margin-right: auto;
+  }
