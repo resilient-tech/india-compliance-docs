@@ -218,9 +218,6 @@ section {
 }
 
 @media screen and (max-width: 992px) {
-  .parent-section {
-    text-align: center;
-  }
   .parent-section a {
     align-self: center;
   }

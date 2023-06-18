@@ -72,9 +72,6 @@ section {
 	.sub-title > h6 {
 	  font-size: medium;
 	}
-  }
-
-  @media screen and (min-width: 360px) and (max-width: 768px) {
 	#content h5{
 		font-size: 1.5rem !important;
 	}

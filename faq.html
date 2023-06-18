@@ -31,7 +31,9 @@
                         Frequently asked questions
                     </div>
                 </div>
-                <div class="accordion" id="content">
+                <div class="content" class="w-auto">
+                    <div class="accordion" id="accordian-content">
+                    </div>
                 </div>
             </div>
         </section>
@@ -62,24 +64,6 @@
             $("#header").load("assets/templates/header.html");
             $("#footer").load("assets/templates/footer.html");
         });
-
-        // Embeded accordian
-        for(faq in faq_list){
-            let faq_html = `
-            <div class="accordion-item">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse${faq}" \
-                    aria-expanded="false" aria-controls="faqCollapse${faq}">
-                    <h5 class="accordion-header" id="faq${faq}"> ${faq_list[faq][0]}</h5>
-                </button>
-                <div id="faqCollapse${faq}" class="accordion-collapse collapse" aria-labelledby="faq${faq}" data-bs-parent="#content">
-                    <div class="accordion-body">
-                        <p>${faq_list[faq][1]}</p>
-                    </div>
-                </div>
-            </div>`
-
-            document.getElementById("content").innerHTML = document.getElementById("content").innerHTML + faq_html
-        }
     </script>
 </body>
 </html>

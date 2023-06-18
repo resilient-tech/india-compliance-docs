@@ -51,3 +51,21 @@ var faq_list = [
     "We are hosted on AWS serverless platform to give you a 99.99% uptime for the API requests from our end. \n However, GSTN and NIC carry out planned maintenance of the servers at regular intervals. We shall e-mail you in advance for the same.",
   ]
 ];
+
+// Embeded accordian
+for(faq in faq_list){
+  let faq_html = `
+  <div class="accordion-item">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse${faq}" \
+          aria-expanded="false" aria-controls="faqCollapse${faq}">
+          <h5 class="accordion-header" id="faq${faq}"> ${faq_list[faq][0]}</h5>
+      </button>
+      <div id="faqCollapse${faq}" class="accordion-collapse collapse" aria-labelledby="faq${faq}" data-bs-parent="#accordian-content">
+          <div class="accordion-body">
+              <p>${faq_list[faq][1]}</p>
+          </div>
+      </div>
+  </div>`
+
+  document.getElementById("accordian-content").innerHTML = document.getElementById("accordian-content").innerHTML + faq_html
+}
