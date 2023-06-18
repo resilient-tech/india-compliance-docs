@@ -205,7 +205,7 @@ section {
 .parent-section .parent-section-img img {
   width: 100%;
 }
-@media (max-width: 1200px) {
+@media screen and (max-width: 1200px) {
   .parent-section h1 {
     font-size: 38px;
     line-height: 40px;
@@ -217,7 +217,7 @@ section {
 
 }
 
-@media (max-width: 992px) {
+@media screen and (max-width: 992px) {
   .parent-section {
     text-align: center;
   }
@@ -243,7 +243,7 @@ section {
 
 }
 
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
   .parent-section h1 {
     font-size: 30px;
     line-height: 40px;
@@ -310,7 +310,7 @@ footer ul {
   list-style-type: none;
   line-height: 2.5em;
 }
-@media (max-width: 992px) {
+@media screen and (max-width: 992px) {
   footer {
     font-size: small;
   }
@@ -320,7 +320,7 @@ footer ul {
   }
 }
 
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
   footer {
     font-size: x-small;
   }
@@ -336,7 +336,7 @@ footer ul {
 footer .footer-social-links {
   margin: 0 0 0 30px;
 }
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
   footer .footer-social-links {
     margin: 0 15px 0 0;
   }
@@ -359,7 +359,7 @@ footer .footer-social-links a:hover {
   line-height: 2;
   color: #74808b !important;
 }
-@media (min-width: 992px) {
+@media screen and (min-width: 992px) {
   footer .footer-col-right {
     text-align: right;
   }
