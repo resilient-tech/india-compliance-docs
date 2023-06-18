@@ -50,6 +50,7 @@ section {
   .sub-title > h6 {
 	font-weight: 300;
 	margin-bottom: 3em;
+	line-height: 1.7;
   }
   
   @media (max-width: 992px) {

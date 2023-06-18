@@ -1,4 +1,4 @@
-var privacy_contents = [
+var terms_list = [
     [
         "1. What information do we collect?",
         `<div class="mb-3"><strong>Personal information you disclose to us</strong></div>
@@ -111,7 +111,7 @@ var privacy_contents = [
     [
         "10. How can you contact us about this notice?",
         `<p>If you have questions or comments about this policy, you may email us at hello@indiacompliance.app or by post to:</p>
-         <p>Resilient Tech<br/>
+         <p><strong>Resilient Tech</strong><br/>
             319, K10 Grand,<br/>
             Sarabhai Campus, <br/>
             Subhanpura<br/>
@@ -125,16 +125,16 @@ var privacy_contents = [
 ]
 
 // Embeded accordian
-for(content in privacy_contents){
+for(content in terms_list){
     let privacy_body_html = `
     <div class="accordion-item">
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse${content}" \
             aria-expanded="false" aria-controls="faqCollapse${content}">
-            <h5 class="accordion-header" id="faq${content}"> ${privacy_contents[content][0]}</h5>
+            <h5 class="accordion-header" id="faq${content}"> ${terms_list[content][0]}</h5>
         </button>
         <div id="faqCollapse${content}" class="accordion-collapse collapse" aria-labelledby="faq${content}" data-bs-parent="#accordian-content">
             <div class="accordion-body">
-                <p>${privacy_contents[content][1]}</p>
+                <p>${terms_list[content][1]}</p>
             </div>
         </div>
     </div>`
