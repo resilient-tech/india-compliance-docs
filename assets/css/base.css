@@ -364,3 +364,12 @@ footer .footer-social-links a:hover {
     text-align: right;
   }
 }
+
+@media screen and (min-width: 360px) and (max-width: 768px) {
+  .copyright-section {
+    text-align: left;
+  }
+  .footer-logo-div {
+    float: left;
+  }
+}

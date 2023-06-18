@@ -28,14 +28,16 @@ section {
 	max-width: 50rem;
 	margin: 0 auto;
 	color: #4c5a67 !important;
-	font-size: 16px !important;
 	text-align: justify;
 	line-height: 1.7;
   }
 
+  #content h5 {
+	font-size: 1.25rem !important;
+  }
   #content p {
 	margin-bottom: 1rem;
-	font-size: 1.05rem;
+	font-size: 1rem;
 	font-weight: 400;
   }
   
@@ -72,11 +74,9 @@ section {
 	}
   }
 
-  @media screen and (max-width: 360px) and (min-width: 576px), (min-width: 768px) {
-	#content {
-		font-size: 20px !important;
-		margin: 0 0px;
-		padding: 0 0px;
+  @media screen and (min-width: 360px) and (max-width: 768px) {
+	#content h5{
+		font-size: 1.5rem !important;
 	}
 	#content p {
 		font-size: 1.25rem;
