@@ -300,6 +300,9 @@ footer .footer-links a:hover {
 footer .footer-logo-div {
   margin-bottom: 2rem;
 }
+footer .footer-col-right {
+  text-align: right;
+}
 table td:last-child {
   padding-right: 0;
 }
@@ -359,17 +362,12 @@ footer .footer-social-links a:hover {
   line-height: 2;
   color: #74808b !important;
 }
-@media screen and (min-width: 992px) {
-  footer .footer-col-right {
-    text-align: right;
-  }
-}
 
-@media screen and (min-width: 360px) and (max-width: 768px) {
+@media screen and (max-width: 768px) {
   .copyright-section {
     text-align: left;
   }
   .footer-logo-div {
-    float: left;
+    text-align: left;
   }
 }
