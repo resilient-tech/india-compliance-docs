@@ -26,14 +26,6 @@ a:hover {
 }
 
 /*--------------------------------------------------------------
-# Disable AOS delay on mobile
---------------------------------------------------------------*/
-@media screen and (max-width: 768px) {
-  [data-aos-delay] {
-    transition-delay: 0 !important;
-  }
-}
-/*--------------------------------------------------------------
 # Header
 --------------------------------------------------------------*/
 #header {
@@ -71,11 +63,7 @@ a:hover {
 .header-social-links {
   margin: 0 0 0 30px;
 }
-@media (max-width: 768px) {
-  .header-social-links {
-    margin: 0 15px 0 0;
-  }
-}
+
 .header-social-links a {
   color: #7b909a;
   display: inline-block;
@@ -123,13 +111,17 @@ a:hover {
 .navbar a:focus i {
   font-size: 20px;
   line-height: 0;
-  margin-left: 5px;
+  /* margin-left: 5px; */
 }
 .navbar a:hover,
 .navbar .active,
 .navbar .active:focus,
 .navbar li:hover > a {
   color: #009cea;
+}
+.navbar-light .navbar-nav .nav-link:hover {
+  color: #038af7;
+  text-decoration: none;
 }
 .nav-link {
   display: block;
@@ -246,18 +238,6 @@ section {
 
 }
 
-@media only screen and (max-width: 768px) {
-  .parent-section h1 {
-    font-size: 30px;
-    line-height: 40px;
-  }
-  .parent-section h2 {
-    font-size: 20px;
-  }
-  #header .logo h1 {
-    font-size: 28px !important;
-  }
-}
 /*--------------------------------------------------------------
 # Footer
 --------------------------------------------------------------*/
@@ -329,27 +309,13 @@ footer ul {
   }
 }
 
-@media screen and (max-width: 768px) {
-  footer {
-    font-size: x-small;
-  }
-  footer td {
-    padding-right: 1em;
-    padding-bottom: 1em;
-    
-  }
-}
 /*--------------------------------------------------------------
 # Footer Social Links
 --------------------------------------------------------------*/
 footer .footer-social-links {
   margin: 0 0 0 30px;
 }
-@media screen and (max-width: 768px) {
-  footer .footer-social-links {
-    margin: 0 15px 0 0;
-  }
-}
+
 footer .footer-social-links a {
   color: #7b909a;
   display: inline-block;
@@ -369,11 +335,46 @@ footer .footer-social-links a:hover {
   color: #74808b !important;
 }
 
+
+/*--------------------------------------------------------------
+# Media Queries for Mobile
+--------------------------------------------------------------*/
 @media screen and (max-width: 768px) {
+  [data-aos-delay] {
+    transition-delay: 0 !important;
+  }
+  .navbar a,
+  .navbar a:focus {
+    font-size: 28px !important;
+  }
   .copyright-section {
     text-align: left;
   }
   .footer-logo-div {
     text-align: left;
+  }
+  footer .footer-social-links {
+    margin: 0 15px 0 0;
+  }
+  footer {
+    font-size: x-small;
+  }
+  footer td {
+    padding-right: 1em;
+    padding-bottom: 1em;
+    
+  }
+  .parent-section h1 {
+    font-size: 30px;
+    line-height: 40px;
+  }
+  .parent-section h2 {
+    font-size: 20px;
+  }
+  #header .logo h1 {
+    font-size: 28px !important;
+  }
+  .header-social-links {
+    margin: 0 15px 0 0;
   }
 }

@@ -252,18 +252,7 @@ section {
 .g-custom {
   --bs-gutter-x: 10rem;
 }
-/* @media only screen and only screen and (max-width: 1200px) {
-  .info-grid {
-    padding-right: 5em;
-    padding-left: 5em;
-  }
-  .info-grid h1 {
-    font-size: 25px;
-  }
-  .info-grid h2 {
-    font-size: 18px;
-  }
-} */
+
 @media only screen and (max-width: 1200px) {
   .info-grid {
     padding-right: 1em;
