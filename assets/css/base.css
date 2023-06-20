@@ -101,7 +101,6 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   padding: 10px 0 10px 30px;
-  font-size: 26px;
   font-family: "Inter", sans-serif;
   color: #7b909a;
   white-space: nowrap;
@@ -111,7 +110,6 @@ a:hover {
 .navbar a:focus i {
   font-size: 20px;
   line-height: 0;
-  /* margin-left: 5px; */
 }
 .navbar a:hover,
 .navbar .active,
@@ -132,111 +130,8 @@ a:hover {
   font-size: 16px;
   color: #475569;
 }
-/*--------------------------------------------------------------
-# Sections General
---------------------------------------------------------------*/
-section {
-  padding: 60px 0;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  scroll-snap-align: start;
-}
 
-.section-bg {
-  background-color: #f7f8f9;
-}
 
-.section-title {
-  padding-bottom: 30px;
-}
-.section-title h2 {
-  font-size: 32px;
-  font-weight: 400;
-  margin-bottom: 20px;
-  padding-bottom: 0;
-  font-family: "Inter", sans-serif;
-  color: #627680;
-}
-.section-title p {
-  margin-bottom: 0;
-}
-/*--------------------------------------------------------------
-# parent-section Section
---------------------------------------------------------------*/
-.parent-section {
-  width: 100%;
-  margin-top: 70px;
-  padding: 60px 0;
-}
-.parent-section h1 {
-  margin: 1em 0 1.2em 0;
-  font-size: 48px;
-  font-weight: 700;
-  color: #000000;
-}
-.parent-section h2 {
-  color: #707070;
-  font-weight: 500;
-  font-size: 22px;
-}
-.parent-section .btn-get-started {
-  font-family: "Inter", sans-serif;
-  font-weight: 600;
-  font-size: 13px;
-  display: inline-block;
-  padding: 12px 28px;
-  border-radius: 6px;
-  transition: 0.5s;
-  color: #fff;
-  background: #038af7;
-}
-.parent-section .btn-coming-soon {
-  width: max-content;
-  color: #000000;
-  background: #ffc727;
-}
-
-.parent-section .parent-section-img {
-  text-align: center;
-}
-.parent-section .parent-section-img img {
-  width: 100%;
-}
-@media screen and (max-width: 1200px) {
-  .parent-section h1 {
-    font-size: 38px;
-    line-height: 40px;
-  }
-  .parent-section h2 {
-    font-size: 20px;
-  }
-  
-
-}
-
-@media screen and (max-width: 992px) {
-  .parent-section a {
-    align-self: center;
-  }
-
-  .parent-section h1 {
-    font-size: 32px;
-    line-height: 40px;
-  }
-  .parent-section h2 {
-    font-size: 20px;
-    align-self: center;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .hero-img  {
-    display: block;
-    margin: 0 auto;
-    width: 25em;
-  }
-
-}
 
 /*--------------------------------------------------------------
 # Footer
@@ -299,15 +194,6 @@ footer ul {
   list-style-type: none;
   line-height: 2.5em;
 }
-@media screen and (max-width: 992px) {
-  footer {
-    font-size: small;
-  }
-  footer td {
-    padding-right: 5em;
-    padding-bottom: 1em;
-  }
-}
 
 /*--------------------------------------------------------------
 # Footer Social Links
@@ -344,7 +230,7 @@ footer .footer-social-links a:hover {
     transition-delay: 0 !important;
   }
   .navbar a,
-  .navbar a:focus {
+  .navbar a:hover {
     font-size: 28px !important;
   }
   .copyright-section {
@@ -371,10 +257,26 @@ footer .footer-social-links a:hover {
   .parent-section h2 {
     font-size: 20px;
   }
+  #header {
+    height: 80px;
+  }
   #header .logo h1 {
     font-size: 28px !important;
   }
   .header-social-links {
     margin: 0 15px 0 0;
+  }
+  .hero-img {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 992px) {
+  footer {
+    font-size: small;
+  }
+  footer td {
+    padding-right: 5em;
+    padding-bottom: 1em;
   }
 }
