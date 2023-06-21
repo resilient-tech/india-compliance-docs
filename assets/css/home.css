@@ -577,12 +577,6 @@ img.image-with-blur.hero-image.image-loaded::after {
 /*--------------------------------------------------------------
 # Media Queries
 --------------------------------------------------------------*/
-@media (max-width: 576px) {
-  img.image-with-blur.hero-image.image-loaded { 
-		display: none;
-		/* max-width: 28rem; */
-	}
-}
 
 @media (min-width: 576px) {
   section.section.section-padding-top.section-padding-bottom { 
@@ -591,7 +585,7 @@ img.image-with-blur.hero-image.image-loaded::after {
 	}
 
   div.container { 
-		/* max-width: 540px; */
+		max-width: 540px;
 		padding-left: 0px;
 		padding-right: 0px;
 	}
@@ -608,7 +602,7 @@ img.image-with-blur.hero-image.image-loaded::after {
 		margin-top: -1rem;
 	}
 
-  h2.section-title { 
+ 	h2.section-title { 
 		font-size: 2rem;
 		margin-bottom: 0.75rem;
 		margin-top: 4rem;
@@ -617,9 +611,19 @@ img.image-with-blur.hero-image.image-loaded::after {
 	p { 
 		font-size: 1.05rem;
 	}
-  h3.card-title.mt-0 { 
+  	h3.card-title.mt-0 { 
 		font-size: 1.4rem;
 		margin-top: 2.5rem;
+	}
+	img.image-with-blur.hero-image.image-loaded { 
+		display: none;
+		/* max-width: 28rem; */
+	}
+}
+@media (max-width: 576px) {
+  	img.image-with-blur.hero-image.image-loaded { 
+		display: none;
+		/* max-width: 28rem; */
 	}
 }
 
@@ -634,7 +638,7 @@ img.image-with-blur.hero-image.image-loaded::after {
 
 	img.image-with-blur.hero-image.image-loaded { 
 		display: block;
-		max-width: 28rem;
+		max-width: 25rem;
 	}
 
 	img.image-with-blur.full-width-image.image-loaded { 
@@ -775,7 +779,7 @@ img.image-with-blur.hero-image.image-loaded::after {
 	a.btn.btn-lg.btn-primary { 
 		margin-right: 1rem;
 	}
-  img.image-with-blur.hero-image.image-loaded { 
+  	img.image-with-blur.hero-image.image-loaded { 
 		max-width: 32rem;
 	}
 }
@@ -1069,7 +1073,7 @@ img.image-with-blur.hero-image.image-loaded::after {
 		text-decoration: underline;
 	}
 
-  p { 
+  	p { 
 		box-shadow: none !important;
 		orphans: 3;
 		text-shadow: none !important;
