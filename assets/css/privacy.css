@@ -112,9 +112,4 @@ section {
 	}
   }
 
-  @media (max-width: 576px) {
-	.mt-faq-title {
-		margin-top: -1rem !important;
-	  }
-  }
 

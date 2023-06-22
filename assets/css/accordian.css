@@ -122,4 +122,8 @@
 	.mt-faq-title {
 		margin-top: 2.5rem;
 	  }
+	section.section.section-padding-top.section-padding-bottom {
+		padding-top: 6rem;
+		padding-bottom: 6rem;
+	}
   }

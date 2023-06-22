@@ -127,7 +127,7 @@ a:hover {
 }
 .navbar .nav-link {
   font-weight: 600;
-  font-size: 16px;
+  font-size: 14px;
   color: #475569;
 }
 
@@ -776,5 +776,4 @@ footer ul {
 		max-width: 50%;
 		text-align: left;
 	}
-
 }
