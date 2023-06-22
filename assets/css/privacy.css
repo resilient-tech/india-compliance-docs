@@ -22,7 +22,7 @@ section {
 	font-size: 32px;
   }
   .mt-faq-title {
-	margin-top: 3.5em;
+	margin-top: 1em !important;
   }
   #content {
 	max-width: 50rem;
@@ -54,31 +54,6 @@ section {
 	margin-bottom: 3em;
 	line-height: 1.7;
   }
-  
-  @media screen and (max-width: 992px) {
-  
-	#faq-title {
-	  font-size: 25px;
-	}
-  }
-  
-  @media screen and (max-width: 768px) {
-	#faq-title {
-	  font-size: 20px;
-	}
-	.sub-title > h4 {
-	  font-size: larger;
-	}
-	.sub-title > h6 {
-	  font-size: medium;
-	}
-	#content h5{
-		font-size: 1.5rem !important;
-	}
-	#content p {
-		font-size: 1.25rem;
-	}
-  }
 
 /*--------------------------------------------------------------
 # Sections General
@@ -105,3 +80,41 @@ section {
 	margin-left: auto;
 	margin-right: auto;
   }
+
+
+  
+  @media (max-width: 992px) {
+  
+	#faq-title {
+	  font-size: 25px;
+	}
+  }
+
+/*--------------------------------------------------------------
+# Media Queries
+--------------------------------------------------------------*/
+  
+  @media (max-width: 768px) {
+	#faq-title {
+	  font-size: 20px;
+	}
+	.sub-title > h4 {
+	  font-size: larger;
+	}
+	.sub-title > h6 {
+	  font-size: medium;
+	}
+	#content h5{
+		font-size: 1.5rem !important;
+	}
+	#content p {
+		font-size: 1.25rem;
+	}
+  }
+
+  @media (max-width: 576px) {
+	.mt-faq-title {
+		margin-top: -1rem !important;
+	  }
+  }
+

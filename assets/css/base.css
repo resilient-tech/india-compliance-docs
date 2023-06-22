@@ -131,131 +131,613 @@ a:hover {
   color: #475569;
 }
 
+/*--------------------------------------------------------------
+# Headings
+--------------------------------------------------------------*/
+
+h1.hero-title { 
+	box-sizing: border-box;
+	color: #1e293b;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	font-size: 56px;
+	font-weight: 800;
+	letter-spacing: -0.025em;
+	line-height: 56px;
+	margin-bottom: 0.5rem;
+	margin-top: 0rem;
+	max-width: 42rem;
+	text-align: left;
+}
+
+/*--------------------------------------------------------------
+# Section
+--------------------------------------------------------------*/
+
+section.section.section-padding-top.section-padding-bottom { 
+	box-sizing: border-box;
+	color: #64748b;
+	display: block;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	line-height: 24px;
+	padding-bottom: 3rem;
+	padding-top: 3rem;
+	text-align: left;
+}
+
+h2.section-title { 
+	box-sizing: border-box;
+	color: #1e293b;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	font-size: 40px;
+	font-weight: 800;
+	line-height: 1.2;
+	margin-bottom: 0.5rem;
+	margin-top: 0px;
+	text-align: left;
+}
+
+p.section-description { 
+	box-sizing: border-box;
+	color: #64748b;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	font-size: 1.25rem;
+	line-height: 1.7;
+	margin-bottom: 1rem;
+	margin-top: 0.5rem;
+	max-width: 56rem;
+	text-align: left;
+}
+
 
 
 /*--------------------------------------------------------------
 # Footer
 --------------------------------------------------------------*/
-footer {
-  display: unset;
-  color: #a0a0a0;
+footer.web-footer { 
+	background-color: #ffffff;
+	border-top: 0px;
+	box-sizing: border-box;
+	color: #64748b;
+	display: block;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	line-height: 24px;
+	margin-top: auto;
+	min-height: 140px;
+	padding: 3rem 0px;
+	text-align: left;
 }
-footer h1 {
-  text-align: center;
-  color: #707070;
-  font-size: 24px;
-  margin-top: 3em;
-  margin-bottom: 3em;
-}
-footer td {
-  padding-right: 10em;
-  padding-bottom: 1em;
-}
-footer table {
-  float: right;
-  color: #a0a0a0;
-}
-footer a {
-  color: #74808b;
-}
-footer a:hover {
-  color: #74808b;
-}
-footer .footer-links {
-  padding-top: 0.8rem;
-  padding-bottom: 1rem;
-  line-height: 2;
-}
-footer .footer-links a{
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #4c5a67;
-  margin-right: 1rem;
-  display: inline-block;
-  transition: 0.3s;
 
+div.footer-logo-extension { 
+	box-sizing: border-box;
+	color: #64748b;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	line-height: 24px;
+	text-align: left;
 }
-footer .footer-links a:hover {
-  color: #009cea;
+
+img.footer-logo {
+	bottom: 0px;
+	box-sizing: border-box;
+	color: #64748b;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	height: auto;
+	left: 0px;
+	line-height: 24px;
+	max-width: 100%;
+	min-width: 5rem;
+	object-fit: contain;
+	object-position: left center;
+	position: relative;
+	right: 0px;
+	text-align: left;
+	top: 0px;
+	vertical-align: middle;
 }
-footer .footer-logo-div {
-  margin-bottom: 2rem;
+
+img.footer-logo::after { 
+	align-items: center;
+	background-color: rgba(0, 0, 0, 0);
+	border-radius: 0px;
+	/* content: url("data:image/svg+xml;
+	display: flex;
+	flex-direction: row;
+	height: 175px;
+	justify-content: center;
+	left: 0px;
+	position: absolute;
+	top: 0px;
+	utf8,<svg xmlns='http: //www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='lightgrey' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-image'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'/><circle cx='8.5' cy='8.5' r='1.5'/><polyline points='21 15 16 10 5 21'/></svg>"); */
+	width: 100%;
+	z-index: 1;
 }
-footer .footer-col-right {
-  text-align: right;
+
+div.footer-grouped-links { 
+	box-sizing: border-box;
+	color: #64748b;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	line-height: 24px;
+	margin-bottom: 2rem;
+	text-align: left;
 }
-table td:last-child {
-  padding-right: 0;
+
+.footer-grouped-links .row { 
+	box-sizing: border-box;
+	color: #64748b;
+	display: flex;
+	flex-wrap: wrap;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	line-height: 24px;
+	margin-left: -15px;
+	margin-right: -15px;
+	text-align: left;
 }
+
+div.footer-links { 
+	box-sizing: border-box;
+	color: #64748b;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	line-height: 24px;
+	text-align: left;
+}
+
+.footer-links .row { 
+	box-sizing: border-box;
+	color: #64748b;
+	display: flex;
+	flex-wrap: wrap;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	line-height: 24px;
+	margin-left: -25px;
+	margin-right: -15px;
+	text-align: left;
+}
+
 footer i {
-  font-size: 1.6em;
+	font-size: 1.45rem;
+	color: #64748b;
 }
+
+div.footer-col-left.col-sm-6 { 
+	bottom: 0px;
+	box-sizing: border-box;
+	color: #64748b;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	left: 0px;
+	line-height: 2;
+	padding-bottom: 1rem;
+	padding-left: 15px;
+	padding-right: 15px;
+	padding-top: 0.8rem;
+	position: relative;
+	right: 0px;
+	text-align: left;
+	top: 0px;
+	width: 100%;
+}
+
+a.footer-link { 
+	background-color: rgba(0, 0, 0, 0);
+	box-sizing: border-box;
+	color: #4c5a67;
+	cursor: pointer;
+	font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	/* font-size: 0.875rem; */
+	font-weight: 500;
+	line-height: 28px;
+	margin-right: 1rem;
+	text-align: left;
+	text-decoration: none;
+}
+
+a.footer-link:hover { 
+	color: #2490ef;
+	text-decoration: none;
+}
+
+div.footer-col-right.col-sm-6 { 
+	bottom: 0px;
+	box-sizing: border-box;
+	color: #64748b;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	left: 0px;
+	line-height: 2;
+	padding-bottom: 1rem;
+	padding-left: 15px;
+	padding-right: 15px;
+	padding-top: 0.8rem;
+	position: relative;
+	right: 0px;
+	text-align: right;
+	top: 0px;
+	width: 100%;
+}
+
+img { 
+	bottom: 0px;
+	box-sizing: border-box;
+	color: #4c5a67;
+	cursor: pointer;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	font-size: 14px;
+	font-weight: 500;
+	height: auto;
+	left: 0px;
+	line-height: 28px;
+	max-width: 100%;
+	position: relative;
+	right: 0px;
+	text-align: right;
+	top: 0px;
+	vertical-align: middle;
+}
+
+img::after { 
+	align-items: center;
+	background-color: rgba(0, 0, 0, 0);
+	border-radius: 0px;
+	/* content: url("data:image/svg+xml;
+	display: flex;
+	flex-direction: row;
+	height: 175px;
+	justify-content: center;
+	left: 0px;
+	position: absolute;
+	top: 0px;
+	utf8,<svg xmlns='http: //www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='lightgrey' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-image'><rect x='3' y='3' width='18' height='18' rx='2' ry='2'/><circle cx='8.5' cy='8.5' r='1.5'/><polyline points='21 15 16 10 5 21'/></svg>"); */
+	width: 100%;
+	z-index: 1;
+}
+
+div.footer-info { 
+	box-sizing: border-box;
+	color: #74808b;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	font-size: 0.875rem;
+	line-height: 21px;
+	text-align: left;
+}
+
+.footer-info .row { 
+	box-sizing: border-box;
+	color: #74808b;
+	display: flex;
+	flex-wrap: wrap;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	font-size: 16px;
+	line-height: 21px;
+	margin-left: -15px;
+	margin-right: -15px;
+	text-align: left;
+}
+
+div.footer-col-left.col-sm-6.col-12 { 
+	bottom: 0px;
+	box-sizing: border-box;
+	color: #74808b;
+	flex: 0 0 100%;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	font-size: 16px;
+	left: 0px;
+	line-height: 2;
+	max-width: 100%;
+	padding-bottom: 1rem;
+	padding-left: 15px;
+	padding-right: 15px;
+	padding-top: 0.8rem;
+	position: relative;
+	right: 0px;
+	text-align: left;
+	top: 0px;
+	width: 100%;
+}
+
+br { 
+	box-sizing: border-box;
+	color: #74808b;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	font-size: 14px;
+	line-height: 28px;
+	text-align: left;
+}
+
+div.footer-col-right.col-sm-6.col-12.footer-powered { 
+	bottom: 0px;
+	box-sizing: border-box;
+	color: #74808b;
+	flex: 0 0 100%;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	font-size: 16px;
+	left: 0px;
+	line-height: 2;
+	max-width: 100%;
+	padding-bottom: 1rem;
+	padding-left: 15px;
+	padding-right: 15px;
+	padding-top: 0.8rem;
+	position: relative;
+	right: 0px;
+	text-align: right;
+	top: 0px;
+	width: 100%;
+}
+
+a.text-muted { 
+	background-color: rgba(0, 0, 0, 0);
+	box-sizing: border-box;
+	color: #74808b;
+	cursor: pointer;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	font-size: 16px;
+	line-height: 28px;
+	text-align: right;
+	text-decoration: none;
+}
+
+a.text-muted:hover { 
+	color: #0e69b9;
+	text-decoration: underline;
+}
+
 footer ul {
   list-style-type: none;
   line-height: 2.5em;
 }
 
 /*--------------------------------------------------------------
-# Footer Social Links
---------------------------------------------------------------*/
-footer .footer-social-links {
-  margin: 0 0 0 30px;
-}
-
-footer .footer-social-links a {
-  color: #7b909a;
-  display: inline-block;
-  line-height: 0px;
-  transition: 0.3s;
-  padding-left: 10px;
-}
-footer .footer-social-links a:hover {
-  color: #009cea;
-}
-/*--------------------------------------------------------------
-# Copyright Section
---------------------------------------------------------------*/
-.copyright-section {
-  font-size: 0.875rem;
-  line-height: 2;
-  color: #74808b !important;
-}
-
-
-/*--------------------------------------------------------------
 # Media Queries for Mobile
 --------------------------------------------------------------*/
-@media screen and (max-width: 768px) {
+
+@media print { 
+	footer.web-footer { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	div.container { 
+		box-shadow: none !important;
+		min-width: 992px !important;
+		text-shadow: none !important;
+	}
+
+	div.footer-logo-extension { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	div.row { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	div.text-left.col-md-6 { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	div { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	img.footer-logo { 
+		box-shadow: none !important;
+		break-inside: avoid;
+		text-shadow: none !important;
+	}
+
+	div.text-right.col-md-6 { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	div.footer-grouped-links { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	.footer-grouped-links .row { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	div.footer-links { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	.footer-links .row { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	div.footer-col-left.col-sm-6 { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	a.footer-link { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	a.footer-link:not(.btn) { 
+		text-decoration: underline;
+	}
+
+  	div.footer-col-right.col-sm-6 { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+  img { 
+		box-shadow: none !important;
+		break-inside: avoid;
+		text-shadow: none !important;
+	}
+
+  div.footer-info { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	.footer-info .row { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	div.footer-col-left.col-sm-6.col-12 { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	br { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+  div.footer-col-right.col-sm-6.col-12.footer-powered { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	a.text-muted { 
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	a.text-muted:not(.btn) { 
+		text-decoration: underline;
+	}
+}
+
+
+@media (min-width: 576px) { 
+	div.container { 
+		max-width: 540px;
+		padding-left: 0px;
+		padding-right: 0px;
+	}
+
+	h1.hero-title { 
+		font-size: 2.5rem;
+		margin-bottom: 1.25rem;
+		margin-top: 3.5rem;
+	}
+
+	h2.section-title { 
+		font-size: 2rem;
+		margin-bottom: 0.75rem;
+		margin-top: 4rem;
+	}
+
+	section.section.section-padding-top.section-padding-bottom { 
+		padding-bottom: 5rem;
+		padding-top: 5rem;
+	}
+
+
+	div.footer-col-left.col-sm-6 { 
+		flex: 0 0 50%;
+		max-width: 50%;
+	}
+
+	div.footer-col-right.col-sm-6 { 
+		flex: 0 0 50%;
+		max-width: 50%;
+		text-align: right;
+	}
+
+	a.footer-link { 
+		margin-left: 1rem;
+		margin-right: 0px;
+	}
+
+	div.footer-col-left.col-sm-6.col-12 { 
+		flex: 0 0 50%;
+		max-width: 50%;
+	}
+
+	div.footer-col-right.col-sm-6.col-12.footer-powered { 
+		flex: 0 0 50%;
+		max-width: 50%;
+		text-align: right;
+	}
+
+}
+
+@media (min-width: 768px) { 
+	div.container { 
+		max-width: 840px;
+	}
+
+	div.text-left.col-md-6 { 
+		flex: 0 0 50%;
+		max-width: 50%;
+	}
+
+	div.text-right.col-md-6 { 
+		flex: 0 0 50%;
+		max-width: 50%;
+	}
+
+	a.footer-link {
+		margin-right: 1rem;
+	}
+
+}
+
+@media (min-width: 992px) { 
+	div.container { 
+		max-width: 1090px;
+		padding-left: 2.5rem;
+		padding-right: 2.5rem;
+	}
+
+}
+
+@media (min-width: 1200px) { 
+	div.container { 
+		max-width: 1290px;
+		padding-left: 5rem;
+		padding-right: 5rem;
+	}
+
+	h1.hero-title { 
+		font-size: 3.5rem;
+		line-height: 1;
+		margin-top: 4rem;
+	}
+	h2.section-title { 
+		font-size: 2.5rem;
+		margin-top: 4rem;
+	}
+
+	section.section.section-padding-top.section-padding-bottom { 
+		padding-bottom: 8rem;
+		padding-top: 8rem;
+	}
+	section.section.section-padding-top.section-padding-bottom.bg-light { 
+		padding-bottom: 8rem;
+		padding-top: 8rem;
+	}
+}
+
+@media (min-width: 1440px) { 
+	div.container { 
+		padding-left: 3rem;
+		padding-right: 3rem;
+	}
+
+}
+
+
+@media (max-width: 768px) {
   [data-aos-delay] {
     transition-delay: 0 !important;
   }
   .navbar a,
   .navbar a:hover {
     font-size: 28px !important;
-  }
-  .copyright-section {
-    text-align: left;
-  }
-  .footer-logo-div {
-    text-align: left;
-  }
-  footer .footer-social-links {
-    margin: 0 15px 0 0;
-  }
-  footer {
-    font-size: x-small;
-  }
-  footer td {
-    padding-right: 1em;
-    padding-bottom: 1em;
-    
-  }
-  .parent-section h1 {
-    font-size: 30px;
-    line-height: 40px;
-  }
-  .parent-section h2 {
-    font-size: 20px;
   }
   #header {
     height: 80px;
@@ -271,12 +753,28 @@ footer .footer-social-links a:hover {
   }
 }
 
-@media screen and (min-width: 768px) and (max-width: 992px) {
-  footer {
-    font-size: small;
-  }
-  footer td {
-    padding-right: 5em;
-    padding-bottom: 1em;
-  }
+@media (max-width: 576px) {
+	h1.hero-title { 
+		margin-bottom: 1.25rem;
+		margin-top: 3.5rem;
+		font-size: 2.5rem;
+	}
+
+	h2.section-title { 
+		font-size: 2rem;
+		margin-top: 4rem;
+	}
+
+	div.footer-col-right.col-sm-6 { 
+		flex: 0 0 50%;
+		max-width: 50%;
+		text-align: left;
+	}
+
+	div.footer-col-right.col-sm-6.col-12.footer-powered { 
+		flex: 0 0 50%;
+		max-width: 50%;
+		text-align: left;
+	}
+
 }

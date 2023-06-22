@@ -435,7 +435,7 @@ a.btn.btn-lg.btn-primary-light {
 	background-color: #ebeff5;
 	border: 1px solid #e2e8f0;
 	border-radius: 6px;
-	box-shadow: #334155 0px 0px 0px 0px;
+	box-shadow: #334155 0px 0px 0px 0px;margin-bottom: 0.5rem;
 	box-sizing: border-box;
 	color: #334155;
 	display: inline-block;
@@ -578,13 +578,14 @@ img.image-with-blur.hero-image.image-loaded::after {
 # Media Queries
 --------------------------------------------------------------*/
 
+
 @media (min-width: 576px) {
-  section.section.section-padding-top.section-padding-bottom { 
+  	section.section.section-padding-top.section-padding-bottom { 
 		padding-bottom: 5rem;
 		padding-top: 5rem;
 	}
 
-  div.container { 
+  	div.container { 
 		max-width: 540px;
 		padding-left: 0px;
 		padding-right: 0px;
@@ -616,12 +617,6 @@ img.image-with-blur.hero-image.image-loaded::after {
 		margin-top: 2.5rem;
 	}
 	img.image-with-blur.hero-image.image-loaded { 
-		display: none;
-		/* max-width: 28rem; */
-	}
-}
-@media (max-width: 576px) {
-  	img.image-with-blur.hero-image.image-loaded { 
 		display: none;
 		/* max-width: 28rem; */
 	}
@@ -751,30 +746,19 @@ img.image-with-blur.hero-image.image-loaded::after {
 
 }
 
-@media (max-width: 768px) { 
-	img.image-with-blur.full-width-image.image-loaded { 
-		border-radius: 6px;
-	}
-
-	img.screenshot, video.screenshot { 
-		border-radius: 6px;
-	}
-
-}
-
-@media (max-width: 992px) { 
-	div.container { 
-		padding-left: 1.5rem;
-		padding-right: 1.5rem;
-	}
-
-}
-
-@media (min-width: 992px) { 
-  div.container { 
+@media (min-width: 992px) {
+	.bg-light .container {
 		max-width: 1090px;
 		padding-left: 2.5rem;
 		padding-right: 2.5rem;
+	}
+ 	div.container { 
+		max-width: 1090px;
+		padding-left: 2.5rem;
+		padding-right: 2.5rem;
+	}
+	.web-footer .container {
+		max-width: 1090px;
 	}
 	a.btn.btn-lg.btn-primary { 
 		margin-right: 1rem;
@@ -938,6 +922,38 @@ img.image-with-blur.hero-image.image-loaded::after {
 	}
 
 }
+
+@media (max-width: 992px) { 
+	div.container { 
+		padding-left: 1.5rem;
+		padding-right: 1.5rem;
+	}
+
+}
+
+@media (max-width: 768px) { 
+	img.image-with-blur.full-width-image.image-loaded { 
+		border-radius: 6px;
+	}
+
+	img.screenshot, video.screenshot { 
+		border-radius: 6px;
+	}
+
+}
+
+@media (max-width: 576px) {
+	img.image-with-blur.hero-image.image-loaded { 
+	  display: none;
+	  /* max-width: 28rem; */
+	}
+	h1.hero-title { 
+		margin-bottom: 1.25rem;
+		margin-top: 3.5rem;
+		font-size: 2.5rem;
+	}
+}
+
 
 
 @media (prefers-reduced-motion: reduce) { 
