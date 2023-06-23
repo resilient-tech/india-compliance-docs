@@ -19,43 +19,9 @@
 	<symbol fill="none" id="icon-menu" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
 		<path clip-rule="evenodd" d="M3.25 6C3.25 5.72386 3.47386 5.5 3.75 5.5H20.2474C20.5236 5.5 20.7474 5.72386 20.7474 6C20.7474 6.27614 20.5236 6.5 20.2474 6.5H3.75C3.47386 6.5 3.25 6.27614 3.25 6ZM3.25 12C3.25 11.7239 3.47386 11.5 3.75 11.5H20.2474C20.5236 11.5 20.7474 11.7239 20.7474 12C20.7474 12.2761 20.5236 12.5 20.2474 12.5H3.75C3.47386 12.5 3.25 12.2761 3.25 12ZM3.75 17.5C3.47386 17.5 3.25 17.7239 3.25 18C3.25 18.2761 3.47386 18.5 3.75 18.5H20.2474C20.5236 18.5 20.7474 18.2761 20.7474 18C20.7474 17.7239 20.5236 17.5 20.2474 17.5H3.75Z" fill="var(--icon-stroke)" fill-rule="evenodd"></path>
 	</symbol></svg>
-	<nav class="navbar navbar-light navbar-expand-lg">
-		<div class="container">
-			<a class="navbar-brand" href="index.html">India Compliance</a>
-      <button aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbarSupportedContent" data-bs-toggle="collapse" type="button">
-        <span>
-          <svg class="icon icon-lg">
-			      <use href="#icon-menu"></use>
-          </svg>
-        </span>
-      </button>
-			<div class="collapse navbar-collapse" id="navbarSupportedContent">
-				<ul class="mr-auto navbar-nav"></ul>
-				<ul class="ml-auto navbar-nav">
-					<li class="nav-item">
-						<a class="nav-link" href="https://docs.indiacompliance.app/">Docs</a>
-					</li>
-					<li class="nav-item">
-						<a class="nav-link" href="https://discuss.frappe.io/c/erpnext/india-compliance/65" target="_blank">Community</a>
-					</li>
-          <li class="nav-item">
-						<a class="nav-link" href="https://docs.indiacompliance.app/blog/">Blog</a>
-					</li>
-          <li class="nav-item">
-            <a class="nav-link" href="https://github.com/resilient-tech/india-compliance" target="_blank">
-              <i class="bi bi-github"></i>
-            </a>
-          </li>
-          <!-- post login tools -->
-				</ul>
-			</div>
-			<div class="form-group mb-0 hide" id="language-switcher">
-				<select class="form-control">
-				</select>
-			</div>
-		</div>
-	</nav>
   <!-- ======= Header ======= -->
+  <div id="nav-header">
+  </div>
   <div data-doctype="Web Page" data-path="homepage" id="page-home">
     <div class="page-content-wrapper">
       <!-- breadcrumbs -->
@@ -69,16 +35,18 @@
             <section class="section section-padding-top section-padding-bottom" data-section-template="Hero with Right Image">
               <div class="container">
                 <div class="hero-with-right-image">
-                <div class="hero-content">
-                  <div>
-                    <h1 class="hero-title">Simple, yet powerfull compliance solutions for Indian businesses</h1>
-                    <p class="hero-subtitle">Open Source compliance features integrated nicely with ERPNext so that you can focus on what matters</p>
+                  <div class="hero-content">
                     <div>
-                      <a class="btn btn-lg btn-primary" href="https://frappecloud.com/dashboard/signup?referrer=99df7a8f">Get Started</a>
-                      <a class="btn btn-lg btn-primary-light" href="https://github.com/resilient-tech/india-compliance">View on GitHub</a>
+                      <h1 class="hero-title">Simple, yet powerful compliance solutions for Indian businesses</h1>
+                      <p class="hero-subtitle">Open Source compliance features integrated nicely with ERPNext so that you can focus on what matters</p>
+                      <div>
+                        <a class="btn btn-lg btn-primary" href="https://frappecloud.com/dashboard/signup?referrer=99df7a8f">Get Started</a>
+                        <a class="btn btn-lg btn-primary-light" href="https://github.com/resilient-tech/india-compliance">View on GitHub</a>
+                      </div>
                     </div>
                   </div>
-                </div><img alt="" class="img-responsive image-with-blur hero-image image-loaded" data-src="assets/images/Homepage.svg" height="1024" src="assets/images/Homepage.svg" width="1136"></div>
+                  <img alt="" class="img-responsive image-with-blur hero-image image-loaded" data-src="assets/images/Homepage.svg" height="1024" src="assets/images/Homepage.svg" width="1136">
+                </div>
               </div>
             </section>
 
@@ -228,6 +196,16 @@
               </div>
             </section>
             <!-- End Page 6 -->
+            <!-- ======= Page 7 ======= -->
+            <section class="section section-padding-top section-padding-bottom" data-section-idx="6" data-section-template="Custom Call To Action">
+              <div class="container">
+                <div class="section-cta" style=" display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+                  <h2 class="title" style="text-align: center">Download Frappe Books for free now</h2>
+                  <p style="margin: 0px; max-width: 500px">Frappe Books simplifies invoicing, billing, and accounting for freelancers and small business owners.</p><a class="cta-button btn btn-lg btn-primary" href="https://frappebooks.com/download">Download</a>
+                </div>
+              </div>
+            </section>
+            <!-- End Page 7 -->
           </div>
         <div class="page-footer"></div>
       </main>
@@ -235,64 +213,6 @@
   </div>
   <!-- Footer-->
   <footer class="web-footer">
-    <div class="container">
-      <div class="footer-logo-extension">
-        <div class="row">
-          <div class="text-left col-md-6">
-            <div>
-              <img alt="Footer Logo" class="footer-logo" src="assets/images/resilient-logo.svg">
-            </div>
-          </div>
-          <div class="text-right col-md-6">
-          </div>
-        </div>
-      </div>
-      <div class="footer-grouped-links">
-        <div class="row">
-        </div>
-      </div>
-      <div class="footer-links">
-        <div class="row">
-          <div class="footer-col-left col-sm-6">
-            <a class="footer-link" href="faq.html" rel="noreferrer" target="_blank">FAQs</a>
-            <a class="footer-link" href="termsandconditions.html" rel="noreferrer" target="_blank">Terms</a>
-            <a class="footer-link" href="privacy.html" rel="noreferrer" target="_blank">Privacy Policy</a>
-            <a class="footer-link" href="#" rel="noreferrer" target="_blank">Contact</a>
-            <a class="footer-link" href="https://docs.indiacompliance.app/blog/" rel="noreferrer">Blog</a>
-            <a class="footer-link" href="https://docs.indiacompliance.app/" rel="noreferrer">Docs</a>
-          </div>
-          <div class="footer-col-right col-sm-6">
-            <a class="footer-link" href="#" rel="noreferrer" target="_blank"><i class="bi bi-telegram"></i>&nbsp;</a>
-            <a class="footer-link" href="https://github.com/resilient-tech/india-compliance" rel="noreferrer" target="_blank">
-              <i class="bi bi-github"></i>&nbsp;
-            </a>
-            <a class="footer-link" href="https://twitter.com/techresilient" rel="noreferrer" target="_blank"><i class="bi bi-twitter"></i></a>
-            <a class="footer-link" href="https://in.linkedin.com/company/resilient-tech" rel="noreferrer" target="_blank"><i class="bi bi-linkedin"></i></a>
-          </div>
-        </div>
-      </div>
-      <div class="footer-info">
-        <div class="row">
-          <div class="footer-col-left col-sm-6 col-12">  
-            © 2023 <a href="https://www.resilient.tech/" class="text-muted" target="_blank">Resilient Tech</a> . All Rights Reserved.
-            <br>
-            <div><a href = "mailto: hello@indiacompliance.app" class="text-muted">hello@indiacompliance.app</a></div>
-            <div><br>
-            </div>
-          </div>
-          <div class="footer-col-right col-sm-6 col-12 footer-powered">
-            Built on 
-            <a href="https://frappeframework.com?source=website_footer" class="text-muted" target="_blank">
-              Frappe
-            </a>
-            and
-            <a href="https://erpnext.com/?source=website_footer" class="text-muted" target="_blank">
-              ERPNext
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>    
   </footer>
   <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js" integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf" crossorigin="anonymous"></script>

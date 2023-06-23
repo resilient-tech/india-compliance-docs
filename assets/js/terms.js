@@ -1,4 +1,4 @@
-var terms_list = [
+var faq_list = [
     [
         "1. Agreement to Terms",
         `
@@ -266,19 +266,23 @@ var terms_list = [
 ]
 
 // Embeded accordian
-for(content in terms_list) {
-    let privacy_body_html = `
-    <div class="accordion-item">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse${content}" \
-            aria-expanded="false" aria-controls="faqCollapse${content}">
-            <h5 class="accordion-header" id="faq${content}"> ${terms_list[content][0]}</h5>
-        </button>
-        <div id="faqCollapse${content}" class="accordion-collapse collapse" aria-labelledby="faq${content}" data-bs-parent="#accordian-content">
-            <div class="accordion-body">
-                <p>${terms_list[content][1]}</p>
-            </div>
+for(term in faq_list){
+    let terms_html = `
+    <div class="collapsible-item">
+      <a aria-controls="id-${term}" aria-expanded="false" class="collapsible-title" data-bs-toggle="collapse" href="#id-${term}" role="button">
+        <div class="collapsible-item-title"> ${faq_list[term][0]}</div>
+        <svg class="collapsible-icon" height="24" viewBox="0 0 16 16" width="24" xmlns="http://www.w3.org/2000/svg">
+            <path class="vertical" d="M8 4V12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"></path>
+            <path class="horizontal" d="M4 8H12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"></path>
+        </svg>
+    </a>
+    <div class="collapse collapsible-content from-markdown" id="id-${term}">
+        <div>
+          <p>${faq_list[term][1]}</p>
         </div>
-    </div>`
-
-    document.getElementById("accordian-content").innerHTML = document.getElementById("accordian-content").innerHTML + privacy_body_html
-}
+    </div>
+  </div>`
+  
+    document.getElementById("collapsible").innerHTML = document.getElementById("collapsible").innerHTML + terms_html
+  }
+  

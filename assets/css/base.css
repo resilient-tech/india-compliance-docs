@@ -1965,6 +1965,7 @@ box-shadow: 0px 4px 20px 0px hsl(216deg 33% 94%);
     padding: 3rem 2rem;
     text-align: center;
     background-color: #eef0f2;
+    background: conic-gradient(from -64.95deg at 42.71% 121.04%, #f0f8ff -12.62deg, #e5f3ff 303.88deg, #f0f8ff 347.38deg, #e5f3ff 663.88deg);
     border-radius: 0.75rem;
 }
 @media (min-width: 576px) {
@@ -2096,7 +2097,7 @@ box-shadow: 0px 4px 20px 0px hsl(216deg 33% 94%);
 }
 .footer-logo {
     min-width: 5rem;
-    height: 1.5rem;
+    height: 3.5rem;
     object-fit: contain;
     object-position: left;
 }
@@ -2108,6 +2109,10 @@ box-shadow: 0px 4px 20px 0px hsl(216deg 33% 94%);
 .footer-link:hover {
     color: #2490ef;
     text-decoration: none;
+}
+.footer-link i {
+    font-size: 22px;
+	color: #64748b;
 }
 @media (min-width: 576px) {
     .footer-col-right {

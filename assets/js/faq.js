@@ -55,17 +55,20 @@ var faq_list = [
 // Embeded accordian
 for(faq in faq_list){
   let faq_html = `
-  <div class="accordion-item">
-      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse${faq}" \
-          aria-expanded="false" aria-controls="faqCollapse${faq}">
-          <h5 class="accordion-header" id="faq${faq}"> ${faq_list[faq][0]}</h5>
-      </button>
-      <div id="faqCollapse${faq}" class="accordion-collapse collapse" aria-labelledby="faq${faq}" data-bs-parent="#accordian-content">
-          <div class="accordion-body">
-              <p>${faq_list[faq][1]}</p>
-          </div>
+  <div class="collapsible-item">
+    <a aria-controls="id-${faq}" aria-expanded="false" class="collapsible-title" data-bs-toggle="collapse" href="#id-${faq}" role="button">
+      <div class="collapsible-item-title"> ${faq_list[faq][0]}</div>
+      <svg class="collapsible-icon" height="24" viewBox="0 0 16 16" width="24" xmlns="http://www.w3.org/2000/svg">
+          <path class="vertical" d="M8 4V12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"></path>
+          <path class="horizontal" d="M4 8H12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5"></path>
+      </svg>
+  </a>
+  <div class="collapse collapsible-content from-markdown" id="id-${faq}">
+      <div>
+        <p>${faq_list[faq][1]}</p>
       </div>
-  </div>`
+  </div>
+</div>`
 
-  document.getElementById("accordian-content").innerHTML = document.getElementById("accordian-content").innerHTML + faq_html
+  document.getElementById("collapsible").innerHTML = document.getElementById("collapsible").innerHTML + faq_html
 }
