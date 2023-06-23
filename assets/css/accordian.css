@@ -275,6 +275,12 @@ path.horizontal {
     top: 0
 }
 
+@media (max-width: 576px) {
+    .img-fluid {
+        display: none;
+    }
+}
+
 @media print {
     .section-with-collapsible-content { 
 		box-shadow: none !important;

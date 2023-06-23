@@ -843,7 +843,7 @@ select.form-control:focus::-ms-value {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    padding: 1rem 1rem;
+    padding: 0.5rem 0.5rem;
 }
 .navbar .container {
     display: flex;
@@ -924,7 +924,7 @@ select.form-control:focus::-ms-value {
 .navbar-light .navbar-brand {
     /* color: rgba(0, 0, 0, 0.9); */
 	color: #038af7;
-	font-size: 26px;
+	font-size: 24px;
 	font-weight: 600;  
 }
 .navbar-light .navbar-brand:hover,
