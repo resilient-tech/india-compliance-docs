@@ -2025,6 +2025,8 @@ box-shadow: 0px 4px 20px 0px hsl(216deg 33% 94%);
     width: 2.5rem;
     height: 2.5rem;
     object-fit: contain;
+    filter: invert(12%) sepia(38%) saturate(653%) hue-rotate(177deg) brightness(94%) contrast(92%);
+    
 }
 .section-title {
     margin-top: 0;

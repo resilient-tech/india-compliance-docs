@@ -10,8 +10,8 @@ var privacy_list = [
             <strong>Information Provided by You.</strong> The personal information that we collect depends on the context of your interactions with us and the Services, the
             choices you make, and the products and features you use. The personal information we collect may include the following:
             <ul>
-                <li>email addresses</li>
-                <li>gstin</li>
+                <li>Email Addresses</li>
+                <li>GSTIN</li>
             </ul>
         </p>
         <p>
@@ -19,9 +19,9 @@ var privacy_list = [
         </p>
         <p>
             <strong>Payment Data.</strong> We do not collect your payment information. All payment data is stored/used directly by Cashfree Payments India Private
-            Limited to process the payment. You may find their privacy notice link(s) here:<a href="https://www.cashfree.com/privacypolicy.html">https://www.cashfree.com/privacypolicy.html</a> and
-            <a href="https://paytm.com/about-us/our-policies/#tandc">https://paytm.com/about-us/our-policies/#tandc.</a>
-        </p>
+            Limited to process the payment. You may find their privacy notice link(s) here:<a href="https://www.cashfree.com/privacypolicy.html">https://www.cashfree.com/privacypolicy.html</a>        </p>
+        <p>
+        <strong>API Services Data</strong> Data generated through the API services is directly transmitted to GST Suvidha Providers (Adaequare Info Private Limited). You can find their privacy notice here:<a href="https://www.adaequare.com/privacy-policy">https://www.adaequare.com/privacy-policy</a>.</p>
         <p>All personal information that you provide to us must be true, complete, and accurate, and you must notify us of any changes to such personal information.</p>
         <p><strong>Information automatically collected</strong></p>
         <p><i><strong>In Short:</strong> Some information — such as your Internet Protocol (IP) address and/or browser and device characteristics — is collected automatically when you visit our Services.</i></p>
@@ -49,7 +49,7 @@ var privacy_list = [
         <p><strong>We process your personal information for a variety of reasons, depending on how you interact with our Services, including: </strong></p>
         <ul>
             <li><strong>facilitate account creation and authentication and otherwise manage user accounts.</strong> We may process your information so you can create and log in to your account, as well as keep your account in working order. </li>
-            <li><strong>deliver and facilitate delivery of services to the user.</strong> We may process your information to provide you with the requested service.</li>
+            <li><strong>Deliver and facilitate delivery of services to the user.</strong> We may process your information to provide you with the requested service.</li>
             <li><strong>To respond to user inquiries/offer support to users.</strong> We may process your information to respond to your inquiries and solve any potential issues you might have with the requested service. </li>
             <li><strong>To send administrative information to you.</strong> We may process your information to send you details about our products and services, changes to our terms and policies, and other similar information. </li>
             <li><strong>To enable user-to-user communications.</strong> We may process your information if you choose to use any of our offerings that allow for communication with another user. </li>
@@ -60,7 +60,7 @@ var privacy_list = [
         </ul>`
     ],
     [
-        "3. When and with whome do we share your personal information?",
+        "3. When and with whom do we share your personal information?",
         `<p><i><strong>In Short:</strong> We may share information in specific situations described in this section and/or with the following third parties.</i></p>
         <p>We may need to share your personal information in the following situations:</p>
         <ul>
@@ -86,7 +86,7 @@ var privacy_list = [
     [
         "7. What are your privacy rights?",
         `<p><i><strong>In Short:</strong>In Short: You may review, change, or terminate your account at any time.</i></p><br/>
-        <p><strong>Withdrawing your consent: </strong> If we are relying on your consent to process your personal information, which may be express and/or implied consent depending on the applicable law, you have the right to withdraw your consent at any time. You can withdraw your consent at any time by contacting us by using the contact details provided in the section <a href="#contact-us">"HOW CAN YOU CONTACT US ABOUT THIS NOTICE?"</a> below.</p>
+        <p><strong>Withdrawing your consent: </strong> If we are relying on your consent to process your personal information, which may be express and/or implied consent depending on the applicable law, you have the right to withdraw your consent at any time. You can withdraw your consent at any time by contacting us by using the contact details provided in the section <a href="#id-10">below</a>.</p>
         <p>However, please note that this will not affect the lawfulness of the processing before its withdrawal, nor when applicable law allows, will it affect the processing of your personal information conducted in reliance on lawful processing grounds other than consent.</p>
         <br/>
         <p><strong>Account Information</strong>If you would at any time like to review or change the information in your account or terminate your account, you can:
@@ -109,7 +109,11 @@ var privacy_list = [
         <p>We may update this privacy policy from time to time. The updated version will be indicated by an updated "Revised" date and the updated version will be effective as soon as it is accessible. If we make material changes to this privacy policy, we may notify you either by prominently posting a notice of such changes or by directly sending you a notification. We encourage you to review this privacy policy frequently to be informed of how we are protecting your information.</p>`
     ],
     [
-        "10. How can you contact us about this notice?",
+        "10. How can you review, update, OR delete the data we collect from you?",
+        `<p>Based on the applicable laws of your country, you may have the right to request access to the personal information we collect from you, change that information, or delete it in some circumstances. To request to review, update, or delete your personal information, please visit: https://indiacompliance.app/contact. </p>`
+    ],
+    [
+        "11. How can you contact us about this notice?",
         `<p>If you have questions or comments about this policy, you may email us at hello@indiacompliance.app or by post to:</p>
          <p><strong>Resilient Tech</strong><br/>
             319, K10 Grand,<br/>
@@ -118,13 +122,9 @@ var privacy_list = [
             Vadodara , Gujarat<br/>
             India - 390023</p>`
     ],
-    [
-        "11. How can you review, update, OR delete the data we collect from you?",
-        `<p>Based on the applicable laws of your country, you may have the right to request access to the personal information we collect from you, change that information, or delete it in some circumstances. To request to review, update, or delete your personal information, please visit: https://indiacompliance.app/contact. </p>`
-    ]
 ]
 
-// Embeded accordian
+// Embedded accordion
 for(content in privacy_list){
     let privacy_html = `
     <div class="collapsible-item">

@@ -5,7 +5,7 @@ var faq_list = [
   ],
   [
     "Why do you charge for API credits?",
-    "The charges for API credits cover the cost of services provided by GSPs (GST Suvidha Providers) for seamless integration with government portals and maintaining the app's performance and reliability",
+    "The charges for API credits cover the cost of services provided by GSPs (GST Suvidha Providers) for seamless integration with government portals and maintaining the app's performance and reliability.",
   ],
   [
     "Why should we purchase from you and not GSPs?",
@@ -14,7 +14,7 @@ var faq_list = [
             <li>One bundled package to access all APIs</li>
             <li>Virtually lifetime validity for your credits</li>
             <li>Easy purchase and management</li>
-            <li>Micro pricing to ensure you pay only for what you use</li>
+            <li>Micro pricing ensures you pay only for what you use</li>
             <li>Support for Open Source initiatives</li>
     `,
   ],
@@ -81,7 +81,7 @@ var faq_list = [
   ]
 ];
 
-// Embeded accordian
+// Embedded accordion
 for (faq in faq_list) {
   let faq_html = `
   <div class="collapsible-item">
