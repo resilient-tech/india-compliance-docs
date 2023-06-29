@@ -19,9 +19,9 @@ var privacy_list = [
         </p>
         <p>
             <strong>Payment Data.</strong> We do not collect your payment information. All payment data is stored/used directly by Cashfree Payments India Private
-            Limited to process the payment. You may find their privacy notice link(s) here:<a href="https://www.cashfree.com/privacypolicy.html">https://www.cashfree.com/privacypolicy.html</a>        </p>
+            Limited to process the payment. You may find their privacy notice link(s) here:<a href="https://www.cashfree.com/privacypolicy.html"> https://www.cashfree.com/privacypolicy.html</a>        </p>
         <p>
-        <strong>API Services Data</strong> Data generated through the API services is directly transmitted to GST Suvidha Providers (Adaequare Info Private Limited). You can find their privacy notice here:<a href="https://www.adaequare.com/privacy-policy">https://www.adaequare.com/privacy-policy</a>.</p>
+        <strong>API Services Data.</strong> Requests made through the API services is directly transmitted to GST Suvidha Providers (Adaequare Info Private Limited). You can find their privacy notice here: <a href="https://www.adaequare.com/privacy-policy">https://www.adaequare.com/privacy-policy</a>.</p>
         <p>All personal information that you provide to us must be true, complete, and accurate, and you must notify us of any changes to such personal information.</p>
         <p><strong>Information automatically collected</strong></p>
         <p><i><strong>In Short:</strong> Some information — such as your Internet Protocol (IP) address and/or browser and device characteristics — is collected automatically when you visit our Services.</i></p>
@@ -44,11 +44,11 @@ var privacy_list = [
     ],
     [
         "2. How do we process your information?",
-        `<p><i><strong>In Short: </strong>We process your information to provide, improve, and administer our Services, communicate with you, for security and fraud prevention, and to comply with law. We may also process your information for other purposes with your consent. </i>
+        `<p><i><strong>In Short: </strong> We process your information to provide, improve, and administer our Services, communicate with you, for security and fraud prevention, and to comply with law. We may also process your information for other purposes with your consent. </i>
         </p>
         <p><strong>We process your personal information for a variety of reasons, depending on how you interact with our Services, including: </strong></p>
         <ul>
-            <li><strong>facilitate account creation and authentication and otherwise manage user accounts.</strong> We may process your information so you can create and log in to your account, as well as keep your account in working order. </li>
+            <li><strong>Facilitate account creation and authentication and otherwise manage user accounts.</strong> We may process your information so you can create and log in to your account, as well as keep your account in working order. </li>
             <li><strong>Deliver and facilitate delivery of services to the user.</strong> We may process your information to provide you with the requested service.</li>
             <li><strong>To respond to user inquiries/offer support to users.</strong> We may process your information to respond to your inquiries and solve any potential issues you might have with the requested service. </li>
             <li><strong>To send administrative information to you.</strong> We may process your information to send you details about our products and services, changes to our terms and policies, and other similar information. </li>
@@ -80,7 +80,7 @@ var privacy_list = [
     ],
     [
         "6. Do we collect information from minors?",
-        `<p><i><strong>In Short:</strong>We do not knowingly collect data from or market to children under 18 years of age.</i></p>
+        `<p><i><strong>In Short:</strong> We do not knowingly collect data from or market to children under 18 years of age.</i></p>
         <p>We do not knowingly solicit data from or market to children under 18 years of age. By using the Services, you represent that you are at least 18 or that you are the parent or guardian of such a minor and consent to such minor dependent’s use of the Services. If we learn that personal information from users less than 18 years of age has been collected, we will deactivate the account and take reasonable measures to promptly delete such data from our records. If you become aware of any data we may have collected from children under age 18, please contact us at hello@indiacompliance.app.</p>`
     ],
     [

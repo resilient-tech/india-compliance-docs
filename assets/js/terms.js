@@ -254,7 +254,7 @@ var faq_list = [
         <p>11.7 There is no joint venture, partnership, employment or agency relationship created between you and us as a result of these Terms and Conditions or use of the Site or Services.</p>
         <p>11.8 These Terms and Conditions, their subject matter and their formation (and any non-contractual disputes or claims) are governed by Indian Law. We both agree to the exclusive jurisdiction of the courts where company is located as per section 11.10.</p>
         <p>11.9 A person who is not a party to these Terms and Conditions shall have no right under The Indian Contract Act 1872 to enforce any term of these Terms and Conditions.</p>
-        <p>11.10 In order to resolve a complaint regarding the Services or to receive further information regarding use of the Services, please contact us by email at indiacompliance@resilient.tech or by post to:</p>
+        <p>11.10 In order to resolve a complaint regarding the Services or to receive further information regarding use of the Services, please contact us by email at hello@indiacompliance.app or by post to:</p>
         <p><strong>Resilient Tech</strong><br>
             319, K10 Grand,<br>
             Sarabhai Campus,<br>
