@@ -1856,6 +1856,18 @@ box-shadow: 0px 4px 20px 0px hsl(216deg 33% 94%);
 .hero-title {
     line-height: 1.18;
 }
+
+@media (max-width: 450px) {
+    .hero-content .btn-primary-light, .hero-content .btn-primary {
+        display: block;
+        margin-right: unset;
+    }
+
+    .hero-content .btn-primary-light {
+        margin-top: 1rem;
+    }
+}
+
 .section-description {
     max-width: 56rem;
     color: var(--text-muted);
