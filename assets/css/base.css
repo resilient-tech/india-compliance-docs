@@ -925,7 +925,7 @@ select.form-control:focus::-ms-value {
     /* color: rgba(0, 0, 0, 0.9); */
 	color: #038af7;
 	font-size: 24px;
-	font-weight: 600;  
+	font-weight: 600;
 }
 .navbar-light .navbar-brand:hover,
 .navbar-light .navbar-brand:focus {
@@ -1759,7 +1759,7 @@ img[alt]:after {
     flex-direction: row;
     z-index: 1;
 }
-.screenshot { 
+.screenshot {
     border: 1px solid var(--gray-200);
     border-radius: 8px;
     bottom: 0px;
@@ -1817,16 +1817,12 @@ box-shadow: 0px 4px 20px 0px hsl(216deg 33% 94%);
     margin-bottom: 3rem;
 }
 .hero-content .btn-primary {
-    margin-top: 1rem;
     margin-right: 0.5rem;
 }
 @media (min-width: 992px) {
     .hero-content .btn-primary {
         margin-right: 1rem;
     }
-}
-.hero-content .btn-primary-light {
-    margin-top: 1rem;
 }
 .hero-subtitle {
     color: var(--text-muted);
@@ -1855,6 +1851,10 @@ box-shadow: 0px 4px 20px 0px hsl(216deg 33% 94%);
     max-width: 42rem;
     margin-top: 0rem;
     margin-bottom: 0.5rem;
+}
+
+.hero-title {
+    line-height: 1.18;
 }
 .section-description {
     max-width: 56rem;
@@ -2026,7 +2026,7 @@ box-shadow: 0px 4px 20px 0px hsl(216deg 33% 94%);
     height: 2.5rem;
     object-fit: contain;
     filter: invert(26%) sepia(0%) saturate(899%) hue-rotate(192deg) brightness(102%) contrast(89%);
-    
+
 }
 .section-title {
     margin-top: 0;
