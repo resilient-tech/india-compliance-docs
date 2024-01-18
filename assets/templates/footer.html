@@ -63,7 +63,7 @@
     <div class="row">
 
       <div class="footer-col-left col-sm-6 col-12">
-        © 2023
+        © <span class="current-year"> </span>
         <a href="https://www.resilient.tech/" class="text-muted" target="_blank">Resilient Tech</a>.
         All Rights Reserved.
         <br>
@@ -92,3 +92,10 @@
   </div>
 
 </div>
+
+<!-- dynmic current year -->
+<script>
+  document.querySelectorAll(".current-year").forEach(function(element) {
+    element.innerText = new Date().getFullYear();
+  });
+</script>
