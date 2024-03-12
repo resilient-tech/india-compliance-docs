@@ -2095,7 +2095,7 @@ box-shadow: 0px 4px 20px 0px hsl(216deg 33% 94%);
 }
 .navbar-light .navbar-nav .nav-link {
     color: #4c5a67;
-    font-size: 1.2rem;
+    font-size: 0.875rem;
     font-weight: 500;
 }
 .navbar-light .navbar-nav .nav-link:hover,
