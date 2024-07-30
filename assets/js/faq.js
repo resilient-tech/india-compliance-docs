@@ -37,7 +37,7 @@ var faq_list = [
   [
     "What is the pricing plan offered?",
     `
-    We offer a simple pricing plan with pay for what you use model. The minimum purchase plan comes with as low as 2000 requests per annum and any further in multiples of 2000.
+    We offer a simple pricing plan with pay for what you use model. The minimum purchase plan comes with as low as 1000 requests per annum and any further in multiples of 1000.
     <div class="card card-pricing" >
     <table class="plan-detail">
   <tr>
