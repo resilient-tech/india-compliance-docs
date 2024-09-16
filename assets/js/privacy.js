@@ -115,7 +115,7 @@ var privacy_list = [
     [
         "11. How can you contact us about this notice?",
         `<p>If you have questions or comments about this policy, you may email us at hello@indiacompliance.app or by post to:</p>
-         <p><strong>Resilient Tech</strong><br/>
+         <p><strong>Resilient Software Services LLP</strong><br/>
             101, Deepam Signature,<br/>
             Jetalpur Road, <br/>
             Alkapuri, Vadodara,<br/>
