@@ -112,9 +112,10 @@ The generation process of GSTR-1 is queued and may require some time to finalize
 
 ![GSTR-1 Beta](./assets/gstr_1_ready_to_file.png)
 
-- If you wish to upload the data again, click `Mark as Unfiled`.
+- If you wish to upload the data again, click `Back to Upload`.
   Filing status will change to Not Filed and
   the `Upload` button will become available for re-uploading the data.
+  Nothing changes on the GST Portal until you upload again.
 
 ### File GSTR-1
 
