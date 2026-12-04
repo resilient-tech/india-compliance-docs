@@ -57,6 +57,8 @@ A Purchase Invoice needs an e-Invoice when all of these are true:
 - The invoice is not an opening entry.
 - The posting date is on or after **e-Invoice from Purchase Invoice Applicable From** in [GST Settings](gst_settings#e-invoice-settings).
 
+In sandbox mode, the posting date is not checked, so you can test any self-invoice. Delete these test invoices before you switch to production.
+
 The e-Invoice shows the supplier as the seller with GSTIN `URP`, and your company as the buyer. The supply type is `RCMDOM` for an unregistered supplier and `RCMIMP` for import of services.
 
 ### Before You Start
