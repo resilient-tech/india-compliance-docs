@@ -94,7 +94,7 @@ You need to first enable API to access e-Invoice Settings
 Enable e-Invoicing if it is applicable to you.
 
 - **Automatically Generate e-Invoice on Invoice Submission**  
-If this setting is enabled, an e-Invoice will automatically be generated on submission of the Sales Invoice.
+If this setting is enabled, an e-Invoice will automatically be generated on submission of the Sales Invoice, or of a [reverse charge self-invoice](generating_e_invoice#e-invoice-for-reverse-charge-self-invoices).
 
 - **Generate e-Waybill with e-Invoice**
 e-Waybill will be generated along with e-Invoice if the invoice value threshold is met, and data is available and valid.
@@ -131,6 +131,9 @@ This setting will allow you to configure e-Invoicing for Selected Companies only
 
 - **e-Invoice Applicable Companies**
 Set **Applicable From** date for each Company. Validation checks will be performed based on this setting.
+
+- **e-Invoice from Purchase Invoice Applicable From**  
+Reverse charge self-invoices dated on or after this date need an e-Invoice. When you save GST Settings with this date empty, it is set to the later of 15 December 2026 and the company's e-Invoice date. Change it to start later. See [e-Invoice for Reverse Charge Self-Invoices](generating_e_invoice#e-invoice-for-reverse-charge-self-invoices).
 
 - **Enable Retry e-Invoice Generation**
 If this setting is enabled, e-Invoice generation will automatically retry e-Invoice generation in case of Gateway Timout Errors.
