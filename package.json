@@ -37,5 +37,6 @@
     "dependencies": {
         "medium-zoom": "^1.0.6"
     },
+    "packageManager": "yarn@1.22.22",
     "repository": "https://github.com/resilient-tech/india-compliance-docs.git"
 }
