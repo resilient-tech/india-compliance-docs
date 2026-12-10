@@ -38,7 +38,7 @@ Click on `Yes`, specify the duration for which you wish to keep session active a
 </Steps>
 
 ::: tip
-Keep the session active for a longer duration (30 days) to avoid frequent OTP authentications. This will be helpful for auto reconciliation feature.
+Keep the session active for a longer duration (30 days) to avoid frequent OTP authentications. This will be helpful for auto reconciliation feature. Also see [Keep the GST Login Active](#keep-the-gst-login-active).
 :::
 
 ![Enable API Access](./assets/enable_api_access.png)
@@ -54,3 +54,22 @@ You must use the same username that you use to log into the GST Portal at gst.go
 ![GST Settings for Returns Credentials](./assets/gst_settings_for_returns_credentials.png)
 
 With this, you are ready to use the Purchase Reconciliation Tool.
+
+## Keep the GST Login Active
+
+After you authenticate a GSTIN with OTP, the login stays active for about 6 hours. India Compliance renews it before it ends, so you do not have to enter an OTP again and again.
+
+- **By default**, the login is kept active from 8 AM to 8 PM each day. It ends at night, so your first GST Returns action the next day asks for an OTP.
+- **To keep the login active until the API access period set on the GST Portal ends** (for example, 30 days), enable **Keep GST Login Active Till API Access Ends** in GST Settings, in the Credentials tab.
+
+![Keep GST Login Active Till API Access Ends](./assets/keep_gst_login_active.png)
+
+::: tip
+This option is always on when [Auto Reconciliation](auto_reconcile) is enabled, because the night download of GSTR-2A / 2B needs an active login.
+:::
+
+::: info
+Each renewal is one API call. If you use the GST Returns API only during working hours, the default is enough.
+:::
+
+When the API access period on the GST Portal ends, the renewal stops and you must authenticate with OTP again.
