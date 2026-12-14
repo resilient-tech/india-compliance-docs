@@ -9,61 +9,33 @@ Welcome to the India Compliance App documentation! It includes tutorials, guides
 
 ## Folder Structure
 
-The India Compliance App repository has the following folder structure:
-
 ```md
 pages
-│
 ├── .vitepress
-│   └── config.js
-│
+│   ├── config.mjs        site settings and the sidebar
+│   └── theme
 ├── blog
-│   ├── authors
-│   │   └── *.md
-│   └── posts
-│       └── *.md
-│
+│   ├── authors/*.md
+│   └── posts/*.md
 └── docs
-    └── topics
-        |── *.md
-        └── assets
-            └── *.png
+    └── <section>         e.g. configuration, gst-reports
+        ├── *.md
+        └── assets/*.png, *.gif
 ```
-
-- The `pages` folder contains the source code for the documentation site.
-- The `docs` folder contains the Markdown files for the documentation topics.
-- The `assets` folder within `docs` folder contains images or gif used for documentation.
-- The `blog` folder contains the Markdown files for blog posts.
-- The `authors` folder within `blog` contains Markdown files for author information.
 
 ## Adding Documentation
 
-To add documentation, create a new Markdown (.md) file in the appropriate directory for the topic:
+1. Create the page in the section it belongs to: `pages/docs/<section>/<page>.md`.
+2. Put its images and GIFs in that section's `assets/` folder.
+3. Add it to the sidebar in `pages/.vitepress/config.mjs`:
 
-```sh
-pages/docs/topics/*.md
-```
+   ```js
+   { text: "Sales Transaction", link: "/docs/configuration/sales_transaction" },
+   ```
 
-Then, add the file to the sidebar configuration in `.vitepress/config.js` using the Vitepress sidebar syntax. For example:
+4. Preview with `yarn docs:dev`, and check the build with `yarn docs:build`.
 
-```js
-module.exports = {
-  themeConfig: {
-    sidebar: [
-      {
-        text: 'Topics',
-        children: [
-          '/docs/topics/introduction.md',
-          '/docs/topics/getting-started.md',
-          // Add new topics here
-        ],
-      },
-    ],
-  },
-};
-```
-
-For more help see the [Vitepress documentation](https://vitepress.dev/).
+For more help see the [VitePress documentation](https://vitepress.dev/).
 
 ## Creating Blog Posts
 
