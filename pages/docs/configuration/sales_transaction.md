@@ -26,6 +26,10 @@ If you have set up the GSTIN of your Customers and Suppliers, and your tax templ
 
 ![GST Invoice](./assets/gst_invoice.gif)
 
+::: tip
+For a sale that GST does not cover, such as goods bought and sold abroad, see [Out of Scope of GST](./out_of_scope_of_gst.md).
+:::
+
 ### Printing GST Tax Invoice  
 To print Tax Invoices as per GST guidelines, please select **GST Tax Invoice** print format. This print format includes company address, GSTIN numbers, HSN/SAC Code and item-wise tax breakup. While printing, select the correct value of the `Invoice Copy` field to mention whether it is for the Customer, Supplier or Transporter.
 
