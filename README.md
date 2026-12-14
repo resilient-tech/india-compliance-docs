@@ -25,7 +25,8 @@ pages
 
 ## Adding Documentation
 
-1. Create the page in the section it belongs to: `pages/docs/<section>/<page>.md`.
+1. Create the page in the section it belongs to:
+   `pages/docs/<section>/<page>.md`.
 2. Put its images and GIFs in that section's `assets/` folder.
 3. Add it to the sidebar in `pages/.vitepress/config.mjs`:
 
