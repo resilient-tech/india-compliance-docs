@@ -29,6 +29,10 @@ GST Purchase Transactions involve the acquisition of goods or services by a busi
 
 ![GST Invoice](./assets/gst_purchase_invoice.gif)
 
+::: tip
+For a purchase that GST does not cover, such as goods bought abroad that never enter India, see [Out of Scope of GST](./out_of_scope_of_gst.md).
+:::
+
 ## GST Asset Purchase
 For purchasing a new asset:
 1. Create an Asset Category.
