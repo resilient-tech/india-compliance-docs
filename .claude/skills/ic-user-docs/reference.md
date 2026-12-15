@@ -112,16 +112,10 @@ In **<Screen>**, click **<Button>**. <What you see.>
 ::: details <The exact message, copied from the screen>
 **Why:** <1 line>. **Fix:** <1 to 3 steps>.
 :::
-
-## Next
-
-::: cards
-
-- [<The next task>](./page)
-  <1 line on what it gets you.>
-
-:::
 ````
+
+End on the last task, with no Next section: the footer already links the next
+page in the sidebar. Link a related page in the sentence that needs it.
 
 ### Concept
 
