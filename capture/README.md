@@ -19,11 +19,13 @@ Output lands in `capture/out/<section>/<name>/`:
 | `<name>_framed.webm` | With `--framed`: the video on a soft gradient, for the website hero or YouTube |
 | `frames/`, `timeline.json` | Raw recording; `capture/out/serve.log` holds the server log |
 
-**`--publish` copies `<name>.webm` and every `<name>_<shot>.png` into `pages/docs/<section>/assets/`.** Embed the video in the page:
+**`--publish` copies `<name>.webm` and every `<name>_<shot>.png` into `pages/docs/<section>/assets/`.** Embed the video in the page like an image. The words in square brackets say what it proves, and the words in quotes show as its caption:
 
-```html
-<video src="./assets/<name>.webm" autoplay loop muted playsinline controls></video>
+```md
+![IGST at 18% filling in on a Sales Invoice](./assets/<name>.webm "The buyer is in another state, so IGST fills in.")
 ```
+
+The page plays it as a clip with controls, while it is on screen. Publish a still only when the page uses it.
 
 ## Set up once
 
@@ -83,11 +85,14 @@ The director `d` has these steps. A target is a CSS selector or a Playwright loc
 
 ## Worlds and prepared documents
 
-A world is one company setup with its parties and items, on its own site: `capture/site/worlds/<world>.py`. Only `aarav` exists: Aarav Textiles Pvt Ltd, a Surat mill selling 5% GST fabric to buyers in and out of Gujarat.
+A world is one company setup with its parties and items, on its own site: `capture/site/worlds/<world>.py`. Two exist:
+
+- `aarav`: Aarav Textiles Pvt Ltd, a Surat mill selling 5% GST fabric to buyers in and out of Gujarat.
+- `resilient`: Resilient Tech LLP, an Ahmedabad firm selling 18% GST ERPNext implementation and support, with Frappe Technologies as a supplier. Its customers and suppliers sit in Gujarat, Karnataka and abroad.
 
 - Add a story's parties and items to the world's `ADDRESSES`, `ITEMS` or `records()`. Every `yarn capture` runs `records()`, and `ensure()` skips what exists.
 - A story that needs a document to exist first (a submitted invoice, a downloaded 2B) names a world function in `prepare`. The function creates the document and returns what the story needs, such as its name.
-- Take GSTINs from India Compliance's public test records, and match each PAN's 5th letter to the party name.
+- Resilient Tech and Frappe appear as themselves, with their own GSTINs. Every other party is a made-up name with a GSTIN from India Compliance's public test records, and its PAN's 5th letter matches the name.
 - Add a world only when its company setup would visibly change another world's recordings: a second company brings the Company field back into every form, and several company GSTINs change the GSTIN filters in reports.
 
 ## Look and sizes
