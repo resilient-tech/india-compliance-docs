@@ -194,83 +194,81 @@ function nav() {
 function sidebarDocs() {
     return [
         {
-            text: "Getting Started",
+            text: "Get started",
             collapsible: true,
             items: [
                 { text: "Introduction", link: "/docs/getting-started/introduction" },
+                { text: "Install India Compliance", link: "/docs/getting-started/installation" },
+                { text: "India Compliance account", link: "/docs/getting-started/india_compliance_account" },
                 { text: "Versions", link: "/docs/versions" },
-                { text: "Installation", link: "/docs/getting-started/installation" },
-                { text: "India Compliance Account", link: "/docs/getting-started/india_compliance_account" }
-
             ]
         },
         {
-            text: "Configuration",
+            text: "Set up",
             collapsible: true,
             items: [
-                { text: "Setting Up", link: "/docs/configuration/gst_setup" },
-                { text: "Sales Transaction", link: "/docs/configuration/sales_transaction" },
-                { text: "Purchase Transaction", link: "/docs/configuration/purchase_transaction" },
-                { text: "Out of Scope of GST", link: "/docs/configuration/out_of_scope_of_gst" },
-                { text: "Input Service Distribution", link: "/docs/configuration/input_service_distribution" },
-                { text: "TDS Configuration", link: "/docs/configuration/tds_configuration" },
-                { text: "Other Transaction", link: "/docs/configuration/other_transaction" },
+                { text: "GST setup", link: "/docs/configuration/gst_setup" },
+                { text: "e-Invoice and e-Waybill setup", link: "/docs/ewaybill-and-einvoice/gst_settings" },
+                { text: "GST Returns API setup", link: "/docs/purchase-reconciliation/purchase_reconciliation_setup" },
+                { text: "TDS setup", link: "/docs/configuration/tds_configuration" },
             ]
         },
         {
-            text: "e-Waybill And e-Invoice",
+            text: "Transactions",
             collapsible: true,
             items: [
-                { text: "Setting Up", link: "/docs/ewaybill-and-einvoice/gst_settings" },
-                { text: "Generating e-Waybill", link: "/docs/ewaybill-and-einvoice/generating_e_waybill" },
-                { text: "Generating e-Invoice", link: "/docs/ewaybill-and-einvoice/generating_e_invoice" },
-                { text: "FAQs", link: "/docs/ewaybill-and-einvoice/faqs" }
+                { text: "Sales transactions", link: "/docs/configuration/sales_transaction" },
+                { text: "Purchase transactions", link: "/docs/configuration/purchase_transaction" },
+                { text: "Other GST transactions", link: "/docs/configuration/other_transaction" },
+                { text: "Out of scope of GST", link: "/docs/configuration/out_of_scope_of_gst" },
+                { text: "Input service distribution", link: "/docs/configuration/input_service_distribution" },
+                { text: "Generate an e-Invoice", link: "/docs/ewaybill-and-einvoice/generating_e_invoice" },
+                { text: "Generate an e-Waybill", link: "/docs/ewaybill-and-einvoice/generating_e_waybill" },
+                { text: "Lower deduction certificate", link: "/docs/miscellaneous/lower_deduction_certificate" },
             ]
         },
         {
-            text: "GST Reports",
+            text: "Returns",
             collapsible: true,
             collapsed: true,
             items: [
                 { text: "GSTR-1", link: "/docs/gst-reports/gstr1" },
                 { text: "GSTR-3B", link: "/docs/gst-reports/gstr3b" },
+            ]
+        },
+        {
+            text: "Reconciliation",
+            collapsible: true,
+            collapsed: true,
+            items: [
+                { text: "Reconcile purchases", link: "/docs/purchase-reconciliation/reconciling_purchase" },
+                { text: "Auto reconcile", link: "/docs/purchase-reconciliation/auto_reconcile" },
                 { text: "Invoice Management System", link: "/docs/gst-reports/gst_ims" },
-                { text: "Miscellaneous Reports", link: "/docs/gst-reports/miscellaneous_reports" },
             ]
         },
         {
-            text: "Purchase Reconciliation",
+            text: "Reports and checks",
             collapsible: true,
             collapsed: true,
             items: [
-                { text: "Setting Up", link: "/docs/purchase-reconciliation/purchase_reconciliation_setup" },
-                { text: "Reconciling Purchase", link: "/docs/purchase-reconciliation/reconciling_purchase" },
-                { text: "Auto Reconcile", link: "/docs/purchase-reconciliation/auto_reconcile" }
+                { text: "Other GST reports", link: "/docs/gst-reports/miscellaneous_reports" },
+                { text: "Transaction validations", link: "/docs/miscellaneous/transaction_validations" },
+                { text: "GSTIN verification", link: "/docs/miscellaneous/gstin_verification" },
+                { text: "Audit trail", link: "/docs/miscellaneous/audit_trail" },
+                { text: "e-Invoice and e-Waybill FAQs", link: "/docs/ewaybill-and-einvoice/faqs" },
             ]
         },
         {
-            text: "Miscellaneous",
+            text: "Developer guide",
             collapsible: true,
             collapsed: true,
             items: [
-                { text: "Audit Trail", link: "/docs/miscellaneous/audit_trail" },
-                { text: "GSTIN Verification", link: "/docs/miscellaneous/gstin_verification" },
-                { text: "Transaction Validations", link: "/docs/miscellaneous/transaction_validations" },
-                { text: "Lower Deduction Certificate", link: "/docs/miscellaneous/lower_deduction_certificate" },
-            ]
-        },
-        {
-            text: "Developer Guide",
-            collapsible: true,
-            collapsed: true,
-            items: [
-                { text: "Multi Site Setup", link: "/docs/developer-guide/multi-site-setup" },
-                { text: "Migrating from V13", link: "/docs/developer-guide/migrating-from-v13" },
-                { text: "Migration Guide", link: "/docs/developer-guide/migration-guide" },
+                { text: "Multi-site setup", link: "/docs/developer-guide/multi-site-setup" },
+                { text: "Migrating from v13", link: "/docs/developer-guide/migrating-from-v13" },
+                { text: "Migration guide", link: "/docs/developer-guide/migration-guide" },
                 { text: "Sandbox", link: "/docs/developer-guide/sandbox" },
-                { text: "E-Invoice QR", link: "/docs/developer-guide/e_invoice_qr" },
+                { text: "e-Invoice QR", link: "/docs/developer-guide/e_invoice_qr" },
             ]
         },
-
     ];
 }
