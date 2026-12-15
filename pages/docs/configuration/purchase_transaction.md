@@ -21,9 +21,9 @@ GST Purchase Transactions involve the acquisition of goods or services by a busi
 
 ## Purchase Invoice
 1. Select the Supplier and Item.
-2. Add the **Supplier Invoice No** and **Supplier Invoice Date**. The number is mandatory for a registered supplier, unless you turned that off in GST Settings.
-3. Check if the GSTIN of your Company and Supplier have been correctly set.
-4. Check if the HSN Number has been set correctly in the Item.
+2. Add the **Supplier Invoice No** and **Supplier Invoice Date**. You need the number for a registered supplier, unless you turned that off in GST Settings.
+3. Make sure your Company and the Supplier have the right GSTIN.
+4. Confirm the Item has the right HSN Number.
 5. Check the tax template. India Compliance selects **Input GST In-state** or **Input GST Out-state** from the place of supply.
 6. Save and Submit the Invoice.
 
@@ -69,17 +69,17 @@ A new company gets its reverse charge accounts in GST Settings, under the accoun
 
 - ### Making purchase invoices liable to reverse charge
 
-To book a purchase under reverse charge, follow the steps:
+To book a purchase under reverse charge:
 
 * Check **Reverse Charge Applicable** on the Supplier.
-* Create the Purchase Invoice and add items as usual. **Is Reverse Charge** is checked from the Supplier.
+* Create the Purchase Invoice and add items as usual. **Is Reverse Charge** comes ticked from the Supplier.
 * India Compliance picks the reverse charge tax template. It adds the GST and deducts the same amount, so you pay the supplier no GST.
 
 ![Reverse Charge](./assets/reverse_charge_add.png)
 
 ![Reverse Charge](./assets/reverse_charge_deduct.png)
 
-* Save and Submit. **ITC Classification** is set to **ITC on Reverse Charge** for you.
+* Save and Submit. India Compliance sets **ITC Classification** to **ITC on Reverse Charge** for you.
 
 To use your own template, create a Tax Category and a Purchase Taxes and Charges Template with that category, and set the category on the Supplier.
 
@@ -92,7 +92,7 @@ To use your own template, create a Tax Category and a Purchase Taxes and Charges
 
 ## ITC Ineligibility
 
-India Compliance reverses ITC with a GL Entry when you are not eligible to claim input tax credit.
+Not eligible to claim input tax credit on a purchase? India Compliance reverses it with a GL Entry.
 
 ### Configurations
 
@@ -100,7 +100,7 @@ India Compliance reverses ITC with a GL Entry when you are not eligible to claim
 
 ![Default GST Expense](./assets/default_gst_expense.png)
 
-* If ITC is not eligible for specific items, enable **Is Ineligible for Input Tax Credit** in Item Taxes.
+* For items that don't qualify for ITC, enable **Is Ineligible for Input Tax Credit** in Item Taxes.
 
 ![Is Ineligible for ITC](./assets/is_ineligible_for_itc.png)
 
