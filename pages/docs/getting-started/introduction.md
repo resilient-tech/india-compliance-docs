@@ -35,3 +35,22 @@ It builds on top of [ERPNext](https://github.com/frappe/erpnext) and the [Frappe
 - Autofill Party and Address details by entering their GSTIN
 - Configurable features based on business needs
 - Powerful validations to ensure correct compliance
+
+## Where to go next
+
+::: cards
+
+- [Install India Compliance](/docs/getting-started/installation)
+  Add the app to your ERPNext site.
+- [GST setup](/docs/configuration/gst_setup)
+  Set your company's GST accounts, tax templates and HSN codes.
+- [Sales transactions](/docs/configuration/sales_transaction)
+  Make a GST invoice for your customer.
+- [GSTR-1](/docs/gst-reports/gstr1)
+  Prepare and file your monthly return.
+- [Reconcile purchases](/docs/purchase-reconciliation/reconciling_purchase)
+  Match your purchases with GSTR-2B before you claim ITC.
+- [Other GST reports](/docs/gst-reports/miscellaneous_reports)
+  Check GST balances, registers and job work stock.
+
+:::
