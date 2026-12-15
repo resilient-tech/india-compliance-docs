@@ -17,7 +17,7 @@ structured_data:
 # Fix GST returns errors
 
 Seeing a message while you prepare, download or reconcile a GST return? Search this page for its first words.
-You'll find why it appears and how to fix it.
+The cause and the fix are right under it.
 
 ## Logging in to the GST Returns API
 
@@ -25,7 +25,7 @@ For API credits or a GSP connection error, see [Fix e-Invoice and e-Waybill erro
 
 ### Please set the relevant credentials for GSTIN … in GST Settings to use the GST Returns API
 
-**Why:** The **Credentials** tab in **GST Settings** has no row for this GSTIN with **Service** set to **Returns**. GSTR-1 says the same as "Credentials are missing for GSTIN … for service Returns in GST Settings" and shows your books only.
+**Why:** The **Credentials** tab in **GST Settings** has no row for this GSTIN with **Service** set to **Returns**. GSTR-1 puts it as "Credentials are missing for GSTIN … for service Returns in GST Settings" and shows your books only.
 **Fix:** Add that row with your GST Portal username, then run the action again and enter the OTP. See [GST Returns API setup](../purchase-reconciliation/purchase_reconciliation_setup).
 
 ### Sandbox mode not supported for Returns API
@@ -42,12 +42,12 @@ For API credits or a GSP connection error, see [Fix e-Invoice and e-Waybill erro
 
 ### GSTR-1 is being prepared. Please wait for the process to complete.
 
-**Why:** GSTR-1 for this GSTIN and period is already being generated in the background. When the GST Portal queues the download, the message reads "GSTR-1 download is queued and could take some time".
+**Why:** India Compliance is already generating GSTR-1 for this GSTIN and period in the background. When the GST Portal queues the download, the message reads "GSTR-1 download is queued and could take some time".
 **Fix:** Wait. The **GSTR-1** page (**GSTR-1 Beta** before version 16) loads the data when it's ready.
 
 ### Books data was updated after the computation of GSTR-1 data. Please generate GSTR-1 again.
 
-**Why:** A transaction in this period was submitted or cancelled after GSTR-1 was generated.
+**Why:** A transaction in this period was submitted or cancelled after you generated GSTR-1.
 **Fix:** Click **Generate** to compute GSTR-1 from your books again.
 
 ### Error while preparing GSTR-1 data, please check the error log for more details.
@@ -81,7 +81,7 @@ For API credits or a GSP connection error, see [Fix e-Invoice and e-Waybill erro
 
 ### GSTR-3B Report for November 2026 already exists
 
-**Why:** India Compliance keeps one **GSTR 3B Report** per GSTIN and period, and this period has one.
+**Why:** India Compliance keeps 1 **GSTR 3B Report** per GSTIN and period, and this period has one.
 **Fix:** Open it from the link in the message and click **Regenerate**.
 
 ### GSTR-3B is filed for Nov 2026.
@@ -91,7 +91,7 @@ For API credits or a GSP connection error, see [Fix e-Invoice and e-Waybill erro
 
 ### You are not allowed to submit Sales Invoice as GSTR-1 has been filed upto 30-11-2026
 
-**Why:** **Restrict Changes to Transactions After Filing** is on in **GST Settings**, and the posting date falls in a period whose GSTR-1 is filed. The message says cancel or update for those actions.
+**Why:** **Restrict Changes to Transactions After Filing** is on in **GST Settings**, and the posting date falls in a period whose GSTR-1 is filed. When you cancel or update, the message says that instead.
 **Fix:** Record the change in an open period, for example as a credit note dated today. Or ask a user with the role in **Role Allowed to Modify Transactions** to make it.
 
 ## Downloading GSTR-2A and GSTR-2B
@@ -128,7 +128,7 @@ See [Reconcile purchases](../purchase-reconciliation/reconciling_purchase) for w
 ### Accept applies only to matched rows. Rows with one side missing were skipped.
 
 **Why:** Some selected rows are **Only in 2A/2B** or **Only in Books**, and Accept needs both your purchase and the supplier's invoice.
-**Fix:** Click such a row and **Link** it, or **Create** the Purchase Invoice for an **Only in 2A/2B** row. Then **Accept** it.
+**Fix:** Click a skipped row and **Link** it, or **Create** the Purchase Invoice for an **Only in 2A/2B** row. Then **Accept** it.
 
 ### Ignore applies only to rows that are Only in 2A/2B or Only in Books. Matched rows were skipped.
 

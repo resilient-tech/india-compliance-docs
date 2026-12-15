@@ -16,8 +16,8 @@ structured_data:
 
 # Fix e-Invoice and e-Waybill errors
 
-An e-Invoice or e-Waybill failed? Search this page for the first words of the message you see.
-You'll find why it appears and how to fix it.
+An e-Invoice or e-Waybill failed? Search this page for the first words of its message.
+The cause and the fix are right under it.
 
 ## Connecting to the API
 
@@ -50,7 +50,7 @@ You'll find why it appears and how to fix it.
 
 ### City/Town is missing in Address Resilient Tech-Billing. Please update it and try again.
 
-**Why:** The e-Invoice and e-Waybill send every address on the document to the portal, and this one lacks a field the portal needs.
+**Why:** India Compliance sends every address on the document to the e-Invoice or e-Waybill portal, and this one lacks a field it needs.
 **Fix:** Open the address from the message, fill in the field it names, save it, and generate again.
 
 ### Postal Code 560001 for address Resilient Tech-Billing is not associated with Gujarat.
