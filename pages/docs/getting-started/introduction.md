@@ -43,7 +43,7 @@ It builds on top of [ERPNext](https://github.com/frappe/erpnext) and the [Frappe
 - [Install India Compliance](/docs/getting-started/installation)
   Add the app to your ERPNext site.
 - [GST setup](/docs/configuration/gst_setup)
-  Set your company's GST accounts, tax templates and HSN codes.
+  Add your GSTINs and HSN codes, and turn on the GST settings you need.
 - [Sales transactions](/docs/configuration/sales_transaction)
   Bill a customer, and GST fills in.
 - [GSTR-1](/docs/gst-reports/gstr1)

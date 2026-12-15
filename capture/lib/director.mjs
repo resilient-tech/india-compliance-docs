@@ -215,7 +215,7 @@ function director(page, events, now, capture, still) {
       await sleep(450);
     },
     hold: (ms = 2500) => sleep(ms),
-    // 2x still, STILL_WIDTH wide and centred on the targets, with an optional green ring on the part the text names.
+    // 2x still, STILL_WIDTH wide and centred on the targets, with an optional green ring around the ring target or targets.
     async shot(name, targets, { pad = 20, ring } = {}) {
       targets = [].concat(targets);
       await d.scrollTo(targets[0], 150, 1);
@@ -232,12 +232,17 @@ function director(page, events, now, capture, still) {
         VIEWPORT.width - STILL_WIDTH,
       );
       const y0 = Math.max(0, Math.min(...boxes.map((b) => b[1])) - pad);
+      // A story can make the page taller for a still of a long form.
       const y1 = Math.min(
-        VIEWPORT.height,
+        page.viewportSize().height,
         Math.max(...boxes.map((b) => b[1] + b[3])) + pad,
       );
       await page.evaluate(() => document.activeElement?.blur());
       if (ring) {
+        const rings = await Promise.all([].concat(ring).map(box));
+        const [rx, ry] = [Math.min(...rings.map((b) => b[0])), Math.min(...rings.map((b) => b[1]))];
+        const rw = Math.max(...rings.map((b) => b[0] + b[2])) - rx;
+        const rh = Math.max(...rings.map((b) => b[1] + b[3])) - ry;
         await page.evaluate(
           ([x, y, w, h]) => {
             const r = Object.assign(document.createElement("div"), { id: "docs-ring" });
@@ -255,12 +260,14 @@ function director(page, events, now, capture, still) {
             });
             document.body.append(r);
           },
-          await box(ring),
+          [rx, ry, rw, rh],
         );
       }
       const { data } = await capture({
         format: "png",
         clip: { x: x0, y: y0, width: STILL_WIDTH, height: y1 - y0, scale: DPR },
+        // Paint below the first 720 px when a story made the page taller.
+        captureBeyondViewport: true,
       });
       fs.writeFileSync(still(name), Buffer.from(data, "base64"));
       await page.evaluate(() => document.getElementById("docs-ring")?.remove());
