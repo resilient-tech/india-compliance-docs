@@ -40,7 +40,7 @@ Resilient Tech's October has 4 documents:
 
 ## Before you begin
 
-- Submit the period's Sales Invoices, each with the customer's GSTIN and an HSN/SAC code. See [GST setup](../configuration/gst_setup).
+- Submit the period's Sales Invoices, each with an HSN/SAC code, and the customer's GSTIN when they're registered. See [GST setup](../configuration/gst_setup).
 - To upload and file from India Compliance, you need API access through your [India Compliance Account](../getting-started/india_compliance_account), a **Returns** credential for the GSTIN in **GST Settings**, and API access turned on [at the GST Portal](../purchase-reconciliation/purchase_reconciliation_setup#configuration-on-gst-portal). Then tick **Enable GSTR-1 API Features** in **GST Settings**.
 
 No API access? You still prepare GSTR-1 here, and file it on the portal with its JSON.
