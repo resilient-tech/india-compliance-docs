@@ -214,7 +214,7 @@ function sidebarDocs() {
             ]
         },
         {
-            text: "Daily transactions",
+            text: "Transactions",
             collapsible: true,
             items: [
                 { text: "Sales transactions", link: "/docs/configuration/sales_transaction" },
@@ -228,7 +228,7 @@ function sidebarDocs() {
             ]
         },
         {
-            text: "Monthly returns",
+            text: "Returns",
             collapsible: true,
             collapsed: true,
             items: [

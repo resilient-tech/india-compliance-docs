@@ -47,7 +47,7 @@ It builds on top of [ERPNext](https://github.com/frappe/erpnext) and the [Frappe
 - [Sales transactions](/docs/configuration/sales_transaction)
   Make a GST invoice for your customer.
 - [GSTR-1](/docs/gst-reports/gstr1)
-  Prepare and file your monthly return.
+  Prepare and file your return of sales.
 - [Reconcile purchases](/docs/purchase-reconciliation/reconciling_purchase)
   Match your purchases with GSTR-2B before you claim ITC.
 - [Other GST reports](/docs/gst-reports/miscellaneous_reports)
