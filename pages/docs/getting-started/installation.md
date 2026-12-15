@@ -17,10 +17,10 @@ structured_data:
 
 ## Frappe Cloud
 
-Don`t have a frappe site? New to ERPNext? Not an expert with cloud management? We've got you covered.
+Don't have a Frappe site? New to ERPNext? Not an expert with cloud management? We've got you covered.
 
 - Simply signup with [Frappe Cloud](https://frappecloud.com/dashboard/signup?referrer=99df7a8f) for a free trial and create a new site.
-- Select Frappe Version-14 or above and select ERPNext and India Compliance from Apps to Install.
+- Select Frappe version 16 and select ERPNext and India Compliance from Apps to Install. Version 15 is also supported.
 
 You can get started in a few minutes with a new site and a fresh install to try out the simple and cool features of the App.
 
@@ -39,11 +39,11 @@ Sample Apps JSON
 export APPS_JSON='[
   {
     "url": "https://github.com/frappe/erpnext",
-    "branch": "version-15"
+    "branch": "version-16"
   },
   {
     "url": "https://github.com/resilient-tech/india-compliance",
-    "branch": "version-15"
+    "branch": "version-16"
   }
 ]'
 
@@ -52,12 +52,14 @@ export APPS_JSON_BASE64=$(echo ${APPS_JSON} | base64 -w 0)
 
 ## Manual
 
-Once you've [set up a Frappe site](https://frappeframework.com/docs/v14/user/en/installation/), installing India Compliance is simple:
+Once you've [set up a Frappe site](https://docs.frappe.io/framework/user/en/installation), installing India Compliance is simple:
 Download the App using the Bench CLI
 
 ```sh
-bench get-app https://github.com/resilient-tech/india-compliance.git
+bench get-app --branch version-16 https://github.com/resilient-tech/india-compliance.git
 ```
+
+Use the branch that matches your Frappe version: `version-16` or `version-15`. Without `--branch`, you get `develop`, which is not released.
 
 Install the App on your site
 
