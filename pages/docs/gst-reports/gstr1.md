@@ -63,7 +63,7 @@ The generation process of GSTR-1 is queued and may require some time to finalize
 
 - Filing Status: Shows the status of the GSTR-1 Filing for the selected period.
 - Net Output GST: Presents the balance in GST Output Ledgers (Credit - Debit).
-- Tabs Navigation: Easily navigate through various Tabs to access specific data.
+- Tabs: Move between tabs to reach each kind of data.
 - Tab Actions: Perform actions like downloading data in Excel or JSON format, syncing data with the GST Portal, and more.
 - Detailed Views: Click on sub-categories to delve into detailed data.
 
