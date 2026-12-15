@@ -232,3 +232,52 @@ def gstr1_october():
         },
     )
     return {"log": GSTR1_LOG, "month": GSTR1_MONTH, "year": GSTR1_YEAR, "karnataka": karnataka}
+
+
+def gstr1_october_portal():
+    """The data the GSTR-1 form gets with the API on, one per state, built from what the portal would send back."""
+    from india_compliance.gst_india.doctype.gstr_1.gstr_1_export import get_gstr_1_json
+    from india_compliance.gst_india.utils.gstr_1 import RawField as raw
+    from india_compliance.gst_india.utils.gstr_1.gstr_1_json_map import convert_to_internal_data_format
+
+    data = gstr1_october()
+    log = frappe.get_doc("GST Return Log", GSTR1_LOG)
+    # Compare in memory, so the stored books stay as the video left them.
+    log.update_json_for = lambda *args, **kwargs: None
+    filters = frappe._dict(company=COMPANY, month_or_quarter=GSTR1_MONTH, year=GSTR1_YEAR)
+
+    # What India Compliance uploads; the portal sends the same payload back.
+    upload = get_gstr_1_json(log.gstin, GSTR1_YEAR, GSTR1_MONTH)["data"]
+    by_buyer = {group[raw.CUST_GSTIN]: group for group in upload["b2b"]}
+    mysuru, ahmedabad = by_buyer[ADDRESSES[3][2]], by_buyer[ADDRESSES[2][2]]
+
+    def state(status, portal, **extra):
+        log.filing_status = status
+        books = log.get_json_for("books")
+        gov = convert_to_internal_data_format(portal)
+        gov_field = "filed" if status == "Filed" else "unfiled"
+        out = {
+            "status": status,
+            "filing_preference": "Monthly",
+            "reconcile": log.normalize_data(log.get_reconcile_gstr1_data(gov, books)),
+            gov_field: log.normalize_data(gov),
+            "books": log.normalize_data(books),
+            **extra,
+        }
+        log.summarize_data(out, filters)
+        return out
+
+    # The e-invoice system has passed the Mysuru invoice to GSTR-1; nothing is uploaded yet.
+    data["unfiled"] = state("Not Filed", {"b2b": [mysuru]})
+    # The portal's error for a test GSTIN, as on the old docs page.
+    rejected = {**ahmedabad, raw.ERROR_CD: "RT028", raw.ERROR_MSG: "GSTIN is invalid. Enter valid GSTIN"}
+    data["errors"] = state(
+        "Not Filed",
+        {"b2b": [mysuru]},
+        errors={"status_cd": "PE", "error_report": convert_to_internal_data_format({"b2b": [rejected]}, True)},
+    )
+    data["uploaded"] = state("Uploaded", upload)
+    data["ready"] = state("Ready to File", upload)
+    # A real filing leaves an ARN, which hides Mark as Unfiled; the form never shows it.
+    data["filed"] = state("Filed", upload, acknowledgement_number="AA2410260512345")
+    return data
