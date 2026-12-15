@@ -186,6 +186,18 @@ def reco_parties():
             },
         )
 
+    # The mail icon in Supplier View writes to the supplier's primary contact; Rudra is the one Resilient Tech chases.
+    ensure(
+        "Billing-Rudra Facility Services Pvt Ltd",
+        {
+            "doctype": "Contact",
+            "first_name": "Billing",
+            "is_primary_contact": 1,
+            "email_ids": [{"email_id": "billing@rudrafacility.example", "is_primary": 1}],
+            "links": [{"link_doctype": "Supplier", "link_name": "Rudra Facility Services Pvt Ltd"}],
+        },
+    )
+
     for item_code, sac in RECO_ITEMS:
         ensure(
             item_code,

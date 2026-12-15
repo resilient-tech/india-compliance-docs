@@ -63,16 +63,7 @@ export default {
 
     await d.step(null);
     await d.hold(500);
+    // The page's stills come from reconciling_purchase_stills.mjs.
     d.end();
-
-    // Still: a 2B row with no bill in the books, and what you can do with it. Let the Pending toast go first.
-    await page.waitForFunction(() => !document.body.innerText.includes("Action applied successfully"), null, { timeout: 20000 });
-    await tab("Document View").click();
-    await d.wait(600);
-    await row("invoice_data", "Ishaara").locator(".btn.eye").click();
-    await dialog.locator("tr[data-compare]").first().waitFor();
-    await dialog.locator(".section-head", { hasText: "Link Filters" }).click();
-    await d.wait(800);
-    await d.shot("only_in_2b", dialog, { ring: button(dialog, "Create").locator("xpath=.."), pad: 10 });
   },
 };
