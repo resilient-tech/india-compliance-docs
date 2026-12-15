@@ -36,7 +36,7 @@ pages
 
 4. Preview with `yarn docs:dev`, then run `yarn docs:build` and `yarn docs:lint`.
 
-[Blocks for docs pages](https://docs.indiacompliance.app/docs/blocks) shows the steps, callouts, tabs and other blocks you can type.
+`pages/docs/blocks.md` shows the steps, callouts, tabs and other blocks you can type. It is left out of the published site: run `yarn docs:dev` and open `/docs/blocks` to see it.
 
 For more help see the [VitePress documentation](https://vitepress.dev/).
 

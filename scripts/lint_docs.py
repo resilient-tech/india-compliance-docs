@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Fail on the writing rules a tool can check. Usage: yarn docs:lint [page.md ...]
-
-With no pages named, checks only the lines that differ from origin/main, so an
-old page fails on what you wrote and not on what was there.
-"""
+"""Fail on the writing rules a tool can check, on the lines that differ from origin/main."""
 
 import re
 import subprocess
