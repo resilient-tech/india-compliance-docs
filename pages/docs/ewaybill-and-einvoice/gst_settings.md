@@ -106,14 +106,3 @@ Selling within your state? Add your state to **e-Waybill Threshold for Intrastat
 | **Automatically Cancel e-Waybill on Cancellation** | Cancels the e-Waybill when you cancel its document within 24 hours of generating it | Off |
 | **Restrict Cancellation if e-Invoice not Cancellable** | Stops anyone cancelling an invoice once its IRN is more than 24 hours old. Issue a credit note instead | Off |
 | **Enable Retry e-Invoice/e-Waybill Generation** | Retries every 5 minutes while the GSP or GST server is down, for e-invoices and Sales Invoice e-Waybills. Generate other e-Waybills again yourself | On for a new site |
-
-## Next
-
-::: cards
-
-- [Generate an e-invoice](./generating_e_invoice)
-  Get, print and cancel the IRN of an invoice.
-- [Generate an e-Waybill](./generating_e_waybill)
-  Add transport details, extend and cancel an e-Waybill.
-
-:::
