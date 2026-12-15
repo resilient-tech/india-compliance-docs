@@ -29,7 +29,8 @@ RULES = [
 
 
 def git(*args):
-    return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
+    # Only fixed git subcommands reach this, never text from a page.
+    return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout  # nosec B603
 
 
 def changed():
