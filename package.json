@@ -9,7 +9,9 @@
     "scripts": {
         "docs:dev": "vitepress dev pages",
         "docs:build": "vitepress build pages",
-        "docs:serve": "vitepress serve pages"
+        "docs:serve": "vitepress serve pages",
+        "capture": "node capture/capture.mjs",
+        "capture:setup": "node capture/capture.mjs setup"
     },
     "keywords": [],
     "devDependencies": {

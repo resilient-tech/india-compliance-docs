@@ -1,12 +1,12 @@
-"""Turn a kit.mjs capture into a docs video: camera zoom, cursor, click ripples and captions.
+"""Turn a director.mjs capture into a docs video: camera zoom, cursor, click ripples and captions.
 
-    python render.py out/<name>            -> <name>.webm (docs page: no frame)
-    python render.py out/<name> --framed   -> <name>-framed.webm (site hero, social)
+    FFMPEG=... python render.py out/<section>/<name>            -> <name>.webm (docs page: no frame)
+    FFMPEG=... python render.py out/<section>/<name> --framed   -> <name>_framed.webm (site hero, social)
     python render.py --frame-image in.png out.png
-Needs Pillow and Inter SemiBold (or CAPTION_FONT); encodes with Playwright's ffmpeg (VP9 WebM).
+Needs Pillow and Inter SemiBold (or CAPTION_FONT). FFMPEG is the ffmpeg the repo's playwright-core installs
+(VP8 only); capture.mjs passes it.
 """
 
-import glob
 import json
 import os
 import subprocess
@@ -19,9 +19,6 @@ OUT_W, OUT_H, FPS = 1920, 1080, 30
 CURSOR_H = 52
 ZOOM_SECONDS = 0.6
 FONT = os.environ.get("CAPTION_FONT") or os.path.expanduser("~/Library/Fonts/Inter_600SemiBold.ttf")
-FFMPEG = os.environ.get("FFMPEG") or sorted(
-    glob.glob(os.path.expanduser("~/Library/Caches/ms-playwright/ffmpeg-*/ffmpeg-mac"))
-)[-1]
 BRAND = (24, 121, 78)
 
 
@@ -43,10 +40,12 @@ def main(src, framed=False):
     captions = [(e["t"], e["text"]) for e in events if e["kind"] == "caption"]
 
     name = os.path.basename(os.path.normpath(src))
-    webm = os.path.join(src, f"{name}{'-framed' if framed else ''}.webm")
+    webm = os.path.join(src, f"{name}{'_framed' if framed else ''}.webm")
+    ffmpeg = os.environ.get("FFMPEG") or sys.exit("render.py: set FFMPEG to Playwright's ffmpeg; yarn capture does")
     enc = subprocess.Popen(
-        [FFMPEG, "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "pipe:0",
-         "-c:v", "libvpx-vp9", "-crf", "34", "-b:v", "0", "-row-mt", "1", "-deadline", "good", "-cpu-used", "4", webm],
+        [ffmpeg, "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "pipe:0",
+         "-c:v", "libvpx", "-crf", "20", "-b:v", "1300k", "-deadline", "good", "-cpu-used", "2",
+         "-auto-alt-ref", "1", "-lag-in-frames", "16", webm],
         stdin=subprocess.PIPE,
     )
     cache = {}
@@ -77,7 +76,8 @@ def main(src, framed=False):
             img = frame(img)
         img.save(enc.stdin, "JPEG", quality=92)
     enc.stdin.close()
-    enc.wait()
+    if enc.wait():
+        sys.exit(f"render.py: ffmpeg exited with {enc.returncode}")
     print(webm, f"{os.path.getsize(webm) / 1e6:.2f} MB, {end:.1f}s")
 
 

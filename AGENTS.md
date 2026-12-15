@@ -17,7 +17,7 @@ are accountants using ERPNext.
 
 ## What the repo doesn't show
 
-- Screenshots and videos come from the recording site that `capture/` builds.
+- Screenshots and videos come from the recording sites that `capture/` builds.
   The repo is public: no real GSTIN, PAN, names or invoice numbers.
 - Motion is a WebM video in a `<video>` tag with controls.
 
