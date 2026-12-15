@@ -38,7 +38,7 @@ Moreover, there are rules that share the responsibility of the business to ensur
 
 ## Download GSTR2A and GSTR2B
 
-Click **Download 2A/2B** in the Purchase Reconciliation Tool. When you actually try downloading, an encrypted session will be initialized between GST Portal and your site. You will receive OTP, which you can enter and proceed with download.
+Click **Download 2A/2B** in the Purchase Reconciliation Tool. If your GST Portal session has expired, you get an OTP: enter it and the download starts.
 
 There could be instances where because of too many records, the GST portal would queue your request for GSTR2A. In such cases download would be retried every few minutes until the file is available for download.
 
@@ -73,14 +73,12 @@ Hence usually GSTR2B is only downloaded once a month, but GSTR2A for the current
 
 ## Reconciliation
 
-### Understanding which documents shall be considered for reconciliation {#understaning-which-documents-shall-be-considered-for-reconciliation}
-- **Period:** Pick a period such as `Last Month` or `This Quarter`, or pick `Custom` and enter a **From Date** and **To Date**. The tool shows GSTR2A/2B documents of the return periods in this range and purchases posted in this range.
-- **GST Return:** Pick `GSTR 2B` or `Both GSTR 2A & 2B`.
-- Click **Generate**.
+### Which documents the tool compares {#understaning-which-documents-shall-be-considered-for-reconciliation}
+- Pick the **Period** and click **Generate**. The tool shows the GSTR2A/2B documents of the return periods in that range, and the purchases posted in it.
 
 #### Choosing a period {#recomended-filters-and-how-to-change-them}
 - To find a match for a GSTR2A/2B document, the tool also searches unmatched purchases posted from the start of the previous fiscal year.
-- In case you have too many records, use a short period such as `This Quarter` or `Last Month`. Unmatched purchases of the previous and current fiscal year are still matched.
+- With many records, use a short period such as `This Quarter` or `Last Month`. Unmatched purchases of the previous and current fiscal year are still matched.
 
 ### Bulk Actions
 Objective: Purchase Reconciliation Tool is a single doctype and your last reconciliation status is never saved. Instead matching of invoices or actions performed for each individual transaction is saved in GST Inward Supply. This information is then recompiled with newly available information and presented to you in Purchase Reconciliation Tool.

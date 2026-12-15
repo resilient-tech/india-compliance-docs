@@ -22,7 +22,7 @@ India Compliance generates your GSTR-1, exports it as JSON or Excel, and helps y
 
 ### Feature Highlights
 
-Simplify GSTR-1 filing, and file with confidence using GSTR-1.
+Generate, review, upload and file GSTR-1 from one form.
 
 - **Seamless API Integration:** Effortlessly fetch both unfiled and filed data from the GST Portal for comparison before and after filing GSTR-1. Easily upload and reset data and file GSTR-1 as needed, with all actions conveniently accessible in one place.
 - **Comprehensive Overview:** Access to complete overview of Ledger Balances, Transactions, and data as per GST Portal.
@@ -51,11 +51,9 @@ If you plan to leverage API features, make sure that API access is enabled on th
 
 ### Generate GSTR-1
 
-Go to **GST India > GSTR-1**. Select the **Company**, **Company GSTIN**, **Year**, **Filing Preference** (Monthly or Quarterly) and **Month/Quarter**. Click **Generate**.
+Go to **GST India > GSTR-1** (**GSTR-1 Beta** before version 16), pick the company and the period, and click **Generate**.
 
-On version 15 this form is named **GSTR-1 Beta**.
-
-When **Enable GSTR-1 API Features** is on, India Compliance fills **Filing Preference** for you and you cannot edit it.
+With **Enable GSTR-1 API Features** on, India Compliance fills **Filing Preference** for you.
 
 For API features, an OTP may be required for authentication; input the received OTP from your registered contact details.
 
@@ -156,14 +154,14 @@ The generation process of GSTR-1 is queued and may require some time to finalize
 ## GSTR-1 Report (Legacy)
 
 ::: danger IMPORTANT
-This report is available only on version 15. Version 16 removed it. Use [GSTR-1](#gstr-1-beta) instead.
+This report exists on version 15 only. From version 16 onwards, use [GSTR-1](#gstr-1-beta).
 :::
 
 To generate GSTR-1 Report in ERPNext navigate to
 
 **Accounting > GST India > GSTR-1**
 
-or simply search for GSTR-1 in awesomebar.
+or search for GSTR-1 in the awesomebar.
 
 - Enter the following details to generate the report:
 

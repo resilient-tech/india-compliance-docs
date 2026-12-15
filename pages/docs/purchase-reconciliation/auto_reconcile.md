@@ -44,7 +44,7 @@ Set **Inward Supply Period in months**. This is the number of months for which t
 </Step>
 <Step title="Setup Auto Reconciliation Days">
 
-Under **Auto Reconciliation Days**, check the days of the week when the system should run. On each of these days, it downloads GSTR-2A and GSTR-2B at 2 AM and reconciles them with your purchases at 4 AM. eg: If you check Tuesday, your reconciliation is ready every Tuesday morning. This could be useful if you are processing payments on every Tuesday.
+Under **Auto Reconciliation Days**, check the days of the week to run on. On each of these days, the system downloads GSTR-2A and GSTR-2B at 2 AM and reconciles them with your purchases at 4 AM. Check Tuesday, and your reconciliation is ready every Tuesday morning, in time for a Tuesday payment run.
 </Step>
 <Step title="Authenticate with OTPs">
 
