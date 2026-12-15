@@ -42,7 +42,7 @@ To summarize, it records the following information:
 
 ## Documents where Track Changes are enabled
 
-India Compliance turns on Audit Trail for these documents and makes it mandatory ([reference](https://github.com/resilient-tech/india-compliance/blob/version-16/india_compliance/hooks.py)):
+India Compliance turns on Audit Trail for these documents and makes it mandatory ([hooks.py](https://github.com/resilient-tech/india-compliance/blob/version-16/india_compliance/hooks.py)):
 
 - Accounts Settings
 - Dunning

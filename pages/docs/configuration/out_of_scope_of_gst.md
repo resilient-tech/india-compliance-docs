@@ -43,7 +43,7 @@ When you update India Compliance, your past opening and same-GSTIN invoices are 
 
 ## GST returns
 
-India Compliance leaves out-of-scope transactions out of GSTR-1, GSTR-3B and the other GST reports.
+India Compliance keeps out-of-scope transactions out of GSTR-1, GSTR-3B and the other GST reports.
 
 You'll still find these invoices in GSTR-1's **Document Issued**, on **Excluded from Report** rows such as **Excluded from Report (Out of Scope of GST)**. Those rows never go to the GST Portal.
 

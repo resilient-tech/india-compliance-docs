@@ -27,7 +27,7 @@ Set these up first:
 ## Record the certificate {#how-to-create-a-lower-deduction-certificate}
 
 1. Go to the Lower Deduction Certificate list and click **New**.
-2. Copy in the certificate's details: its number, the Tax Withholding Category, the supplier, its validity dates, the rate and the limit.
+2. Copy in the certificate's details, rate and limit included.
 3. Save.
 
 ![The certificate's supplier and validity](./assets/lower_deduction_certificate.png)
@@ -44,6 +44,6 @@ Set the same Tax Withholding Category on the Supplier. On their Purchase Invoice
 
 ![Supplier with the matching category](./assets/supplier_with_tax_withholding_category.png)
 
-Book their ₹20,000 bill and save it. TDS of ₹200 lands in **Purchase Taxes and Charges**: 1%, the rate in the certificate, not 5%. It applies until its limit is used up, on invoices dated within its validity, for every supplier with the same PAN.
+Book their ₹20,000 bill and save it. TDS of ₹200 lands in **Purchase Taxes and Charges**: 1%, the rate in the certificate, not 5%. The certificate applies until its limit is used up, on invoices dated within its validity, for every supplier with the same PAN.
 
 ![TDS at the certificate's rate](./assets/lower_tax_withholding_in_purchase_invoice.png)
