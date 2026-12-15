@@ -34,7 +34,7 @@ First, you shall be required to upgrade your ERPNext site from version 13 to ver
 India-specific features have been removed from ERPNext, and you shall be required to install the new app, India Compliance.
 :::
 
-Once done, you must add the India Compliance App and install it as per instructions [here](../getting-started/installation#self-hosted).
+Once done, you must add the India Compliance App and install it with the [manual installation steps](../getting-started/installation#manual).
 
 Now we shall cover changes to specific features below.
 
