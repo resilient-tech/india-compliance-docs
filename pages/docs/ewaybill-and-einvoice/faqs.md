@@ -22,7 +22,7 @@ structured_data:
 
 We have a seamless integration for you where both are applicable to you. Following points shall help you understand the same in detail.
 
-- India Compliance sets `Automatically Generate e-Waybill on Invoice Submission` for you. It is enabled when both `Automatically Generate e-Invoice on Invoice Submission` and `Generate e-Waybill with e-Invoice` are enabled.
+- India Compliance turns on `Automatically Generate e-Waybill on Invoice Submission` for you once both `Automatically Generate e-Invoice on Invoice Submission` and `Generate e-Waybill with e-Invoice` are on.
 
 - While generating an e-Invoice, e-Waybill shall be generated automatically if applicable and required fields (Transport Details) are present. In case, data is not available, and e-Waybill is not generated or only Part A of e-Waybill is generated, you shall be able to generate or update e-Waybill from e-Waybill menu items.
 
