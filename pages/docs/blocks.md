@@ -231,13 +231,13 @@ These docs describe the latest version. New features reach every supported versi
 # Remove the line on release day.
 unreleased: true
 
-# A screen or a name on this page changed in this version. One line, plain words.
+# A feature this version adds or removes. One line, plain words.
 changes:
   - v: 16
-    text: GSTR-1 Beta is now named GSTR-1.
+    text: e-Waybill from Asset Movement.
 ---
 ```
 
 See an `unreleased` page at [Out of Scope of GST](/docs/configuration/out_of_scope_of_gst), and a `changes` note at [GSTR-1](/docs/gst-reports/gstr1).
 
-In the text, say a small difference in one sentence next to the step it changes: "On version 15, this form is named GSTR-1 Beta." When a whole screen looks different, show both in [tabs](#tabs) with `key:version`, so a reader picks their version once.
+Note only what a version adds or removes, next to the step it changes: "Asset Movement (version 16 onwards)". Skip where a screen sits or how it looks on each version: readers find any screen from the search bar.
