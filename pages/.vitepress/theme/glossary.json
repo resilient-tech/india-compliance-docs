@@ -37,7 +37,7 @@
     },
     "gstr-2b": {
         "name": "GSTR-2B",
-        "means": "The statement the GST portal draws up each month from your suppliers' returns. It shows the input tax credit available to you and does not change once generated."
+        "means": "The statement the GST portal draws up each month from your suppliers' returns. It shows the input tax credit available to you."
     },
     "ims": {
         "name": "IMS (Invoice Management System)",
