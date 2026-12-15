@@ -4,6 +4,10 @@ description: Learn how to configure GST in ERPNext with India Compliance, coveri
 og_title : Configuring GST in ERPNext - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/configuration/gst_setup
 
+changes:
+  - v: 16
+    text: GST India is a top-level icon on the desk. On version 15 it sits under Accounting.
+
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"

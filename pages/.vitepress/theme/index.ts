@@ -2,7 +2,7 @@ import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme';
 import { inBrowser, onContentUpdated, useRoute } from 'vitepress';
 import mediumZoom from "medium-zoom";
-import { nextTick, onMounted, watch } from 'vue';
+import { h, nextTick, onMounted, watch } from 'vue';
 import type { App } from 'vue';
 import { anu } from 'anu-vue';
 import Posts from './components/blog/Posts.vue';
@@ -14,6 +14,7 @@ import AuthorDetail from './components/blog/AuthorDetail.vue';
 import Step from './components/Step.vue'
 import Steps from './components/Steps.vue'
 import Term from './components/Term.vue'
+import VersionBanner from './components/VersionBanner.vue'
 import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
 
 import './index.css';
@@ -53,6 +54,7 @@ function playClipsInView() {
 
 export default {
   extends: DefaultTheme,
+  Layout: () => h(DefaultTheme.Layout, null, { 'doc-before': () => h(VersionBanner) }),
   setup() {
     const route = useRoute()
     onMounted(() => {

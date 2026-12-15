@@ -108,6 +108,9 @@ export default defineConfig({
     },
 
     themeConfig: {
+        // The versions that get new features. The docs describe the first one.
+        versions: [16, 15],
+
         outline: { level: [2, 3] },
 
         notFound: {
@@ -195,6 +198,7 @@ function sidebarDocs() {
             collapsible: true,
             items: [
                 { text: "Introduction", link: "/docs/getting-started/introduction" },
+                { text: "Versions", link: "/docs/versions" },
                 { text: "Installation", link: "/docs/getting-started/installation" },
                 { text: "India Compliance Account", link: "/docs/getting-started/india_compliance_account" }
 

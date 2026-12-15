@@ -5,6 +5,10 @@ description: Learn how to manage e-Waybills in ERPNext, including generation, up
 og_title : e-Waybill Management - ERPNext Documentation
 og_url : https://docs.indiacompliance.app/docs/ewaybill-and-einvoice/generating_e_waybill
 
+changes:
+  - v: 16
+    text: e-Waybill for Subcontracting Inward and for Asset Movement.
+
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"

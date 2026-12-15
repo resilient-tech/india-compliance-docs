@@ -23,6 +23,7 @@ This page is for writers. It shows when you run `yarn docs:dev`, and it is left 
 | [Cards](#cards) | Links to what comes next |
 | [Badge](#badge) | The version a feature starts from |
 | [Glossary term](#glossary-term) | A GST term, the first time it shows on a page |
+| [Version notes](#version-notes) | What differs between versions |
 
 ## Steps
 
@@ -219,3 +220,24 @@ Claim <Term>ITC</Term> only on invoices that show in your <Term k="gstr-2b">2B</
 Claim <Term>ITC</Term> only on invoices that show in your <Term k="gstr-2b">2B</Term>.
 
 The meanings live in `pages/.vitepress/theme/glossary.json`, and the [glossary](/docs/glossary) page lists them all. Add a term there before you use it.
+
+## Version notes
+
+These docs describe the latest version. New features reach every supported version together, so most pages need no note. **Say what differs in the page's frontmatter**, and the [Versions](/docs/versions) page picks it up.
+
+```yaml
+---
+# The page is about a feature that is merged and not in a release yet.
+# Remove the line on release day.
+unreleased: true
+
+# A screen or a name on this page changed in this version. One line, plain words.
+changes:
+  - v: 16
+    text: GSTR-1 Beta is now named GSTR-1.
+---
+```
+
+A page with `unreleased` shows a line above its title: see [Out of Scope of GST](/docs/configuration/out_of_scope_of_gst).
+
+In the text, say a small difference in one sentence next to the step it changes: "On version 15, this form is named GSTR-1 Beta." When a whole screen looks different, show both in [tabs](#tabs) with `key:version`, so a reader picks their version once.
