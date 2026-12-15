@@ -8,6 +8,9 @@ import frappe
 from frappe.utils import getdate, today
 from seed import ensure
 
+from india_compliance.gst_india.constants.custom_fields import E_INVOICE_FIELDS, E_WAYBILL_FIELDS
+from india_compliance.utils.custom_fields import toggle_custom_fields
+
 COMPANY = "Aarav Textiles Pvt Ltd"
 ABBR = "ATPL"
 
@@ -60,6 +63,9 @@ def records():
             "enable_e_waybill": 1,
         },
     )
+    # set_single_value skips GST Settings' on_update, which shows the e-Invoice and e-Waybill fields on forms.
+    toggle_custom_fields(E_INVOICE_FIELDS, True)
+    toggle_custom_fields(E_WAYBILL_FIELDS, True)
     for title, gstin, line1, city, state, pincode in ADDRESSES:
         is_company = title == COMPANY
         if not is_company:
