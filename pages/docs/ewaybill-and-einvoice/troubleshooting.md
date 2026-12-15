@@ -68,12 +68,17 @@ These come from the portal itself, after "Error generating e-Invoice". Yours not
 ### 3026: E-Invoice Options are not enabled for this GSTIN
 
 **Why:** e-Invoicing is off for your GSTIN on the e-Invoice portal. Turning it on in India Compliance doesn't change that.
-**Fix:** On the [e-Invoice portal](https://einvoice1.gst.gov.in), open **Registration > e-Invoice Enablement** and enable your GSTIN. Then click **Generate** in the **e-Invoice** menu.
+**Fix:** On the [e-Invoice portal](https://einvoice1.gst.gov.in), open **Registration > e-Invoice Enablement** and enable your GSTIN. Then click **Generate** in the **e-Invoice** menu. If the portal doesn't let you enable it, sync your GSTIN first, as for 2300 below.
+
+### 2300: Supplier GSTIN should be of type Regular or SED or Casual Taxable Person
+
+**Why:** e-Invoicing is off for your GSTIN on the e-Invoice portal, or the portal hasn't synced your details from the GST Portal.
+**Fix:** Enable your GSTIN, as for [3026](#_3026-e-invoice-options-are-not-enabled-for-this-gstin). Already enabled? Sync it once: open [Taxpayer Search](https://einvoice1.gst.gov.in/Others/TaxpayerSearch) on the portal, enter your GSTIN, click **Go**, then **Update**. Then generate again.
 
 ### 3074: GSTIN is cancelled and document date is later than de-registration date
 
 **Why:** The portal has this GSTIN, usually your customer's, as cancelled before the invoice date.
-**Fix:** Check its status on the GST Portal. If it's cancelled, ask your customer for their current GSTIN. If it's active, the e-Invoice portal has old details: search the GSTIN there under **Search > Tax Payer / GSTIN**, click **Update**, and generate again. "3029: GSTIN is inactive or cancelled" has the same fix.
+**Fix:** Check its status on the GST Portal. If it's cancelled, ask your customer for their current GSTIN. If it's active, the e-Invoice portal has old details: find the GSTIN in its [Taxpayer Search](https://einvoice1.gst.gov.in/Others/TaxpayerSearch), click **Update**, and generate again. "3029: GSTIN is inactive or cancelled" has the same fix.
 
 ### 2273: Dispatch from PIN code cannot be 999999
 
