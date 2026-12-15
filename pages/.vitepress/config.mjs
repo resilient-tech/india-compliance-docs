@@ -259,6 +259,14 @@ function sidebarDocs() {
             ]
         },
         {
+            text: "Troubleshooting",
+            collapsible: true,
+            collapsed: true,
+            items: [
+                { text: "e-Invoice and e-Waybill errors", link: "/docs/ewaybill-and-einvoice/troubleshooting" },
+            ]
+        },
+        {
             text: "Developer guide",
             collapsible: true,
             collapsed: true,
