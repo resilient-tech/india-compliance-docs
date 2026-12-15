@@ -135,16 +135,3 @@ Cirrusfield's ₹7,200 shows twice in November: as tax you owe in 3.1(d), and as
 | December 2026 | Not included | ₹7,200 |
 
 With **Filter By** at **Posting Date**, both stay in November.
-
-## Next
-
-::: cards
-
-- [Purchase Reconciliation Tool](/docs/purchase-reconciliation/reconciling_purchase)
-  Match your bills with GSTR-2B, so each claim period is right.
-- [Invoice Management System](./gst_ims)
-  Accept, reject or hold your suppliers' invoices before you file.
-- [GSTR-1](./gstr1)
-  File the sales that the portal copies into Table 3.1.
-
-:::
