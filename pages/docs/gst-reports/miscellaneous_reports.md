@@ -4,6 +4,10 @@ description: Learn about additional reports in India Compliance App to help you 
 og_title: Miscellaneous Reports - India Compliance App
 og_url: https://docs.indiacompliance.app/docs/gst-reports/miscellaneous_reports
 
+changes:
+  - v: 16
+    text: GST Sales Register Beta and GST Purchase Register Beta are now named GST Sales Register and GST Purchase Register. The itemised registers are removed.
+
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"

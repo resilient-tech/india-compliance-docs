@@ -4,6 +4,8 @@ description: Learn how to keep a sales or purchase transaction out of GST with t
 og_title : Out of Scope of GST - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/configuration/out_of_scope_of_gst
 
+unreleased: true
+
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"

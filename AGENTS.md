@@ -7,6 +7,7 @@ are accountants using ERPNext.
 
 - Preview: `yarn docs:dev`
 - Build check: `yarn docs:build`
+- Writing check, before a pull request: `yarn docs:lint`
 
 ## Where things go
 
@@ -20,10 +21,11 @@ are accountants using ERPNext.
 ## What the repo doesn't show
 
 - Screenshots and videos come from the recording sites that `capture/` builds.
-  The repo is public: no real GSTIN, PAN, names or invoice numbers.
-- Motion is a WebM video in a `<video>` tag with controls.
+  The repo is public: Resilient Tech and Frappe appear as themselves, and
+  nothing comes from a client: no client GSTIN, PAN, name or invoice number.
+- Motion is a WebM clip from the capture kit, embedded like an image.
 
 ## Skills
 
-- Writing or trimming a page → `ic-user-docs`
+- Writing, trimming or restructuring a page → `ic-user-docs`
 - Recording a video or taking a still → `ic-docs-capture`

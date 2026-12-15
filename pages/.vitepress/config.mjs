@@ -4,6 +4,9 @@ import { version } from '../../package.json'
 import { blocks } from './blocks.mjs'
 
 
+// Pages for writers: they show in `yarn docs:dev` and stay out of the published site.
+const writerPages = ['docs/blocks.md', 'docs/glossary.md']
+
 export default defineConfig({
     lang: "en-IN",
 
@@ -41,6 +44,7 @@ export default defineConfig({
     og_url:"https://docs.indiacompliance.app/",
 
     lastUpdated: true,
+    srcExclude: process.env.NODE_ENV === 'production' ? writerPages : [],
     cleanUrls: "without-subfolders",
 
     // for specific page  meta(head) tags
@@ -104,6 +108,9 @@ export default defineConfig({
     },
 
     themeConfig: {
+        // The versions that get new features. The docs describe the first one.
+        versions: [16, 15],
+
         outline: { level: [2, 3] },
 
         notFound: {
@@ -191,6 +198,7 @@ function sidebarDocs() {
             collapsible: true,
             items: [
                 { text: "Introduction", link: "/docs/getting-started/introduction" },
+                { text: "Versions", link: "/docs/versions" },
                 { text: "Installation", link: "/docs/getting-started/installation" },
                 { text: "India Compliance Account", link: "/docs/getting-started/india_compliance_account" }
 

@@ -42,7 +42,7 @@ To summarize, it records the following information:
 
 ## Documents where Track Changes are enabled
 
-Documents for which Audit Trail is enabled and made mandatory are as follows ([reference](https://github.com/resilient-tech/india-compliance/blob/develop/india_compliance/hooks.py#L203)):
+Documents for which Audit Trail is enabled and made mandatory are as follows ([reference](https://github.com/resilient-tech/india-compliance/blob/version-16/india_compliance/hooks.py)):
 
 - Accounts Settings
 - Dunning
@@ -55,21 +55,22 @@ Documents for which Audit Trail is enabled and made mandatory are as follows ([r
 - Sales Invoice
 - Asset
 - Asset Capitalization
+- Asset Movement (version 16 onwards)
 - Asset Repair
-- Loan Balance Adjustment
-- Loan Disbursement
-- Loan Interest Accrual
-- Loan Refund
-- Loan Repayment
-- Loan Write Off
 - Delivery Note
 - Landed Cost Voucher
 - Purchase Receipt
 - Stock Entry
 - Stock Reconciliation
 - Subcontracting Receipt
+- Asset Depreciation Schedule
 - POS Invoice
+- Cost Center Allocation
+- Exchange Rate Revaluation
+- Asset Value Adjustment
 - Bill of Entry
+- ISD Distribution Invoice
+- ISD Recipient Invoice
 
 ## Audit Trail Report
 

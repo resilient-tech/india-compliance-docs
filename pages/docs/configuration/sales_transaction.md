@@ -21,7 +21,7 @@ If you have set up the GSTIN of your Customers and Suppliers, and your tax templ
 1. Select the Customer and Item.
 2. Check if the GSTIN of your Company and Customer have been correctly set.
 3. Check if the HSN Number has been set correctly in the Item.
-4. Select  **In State GST** or **Out of State GST** as a tax template.
+4. Check the tax template. India Compliance selects **Output GST In-state** or **Output GST Out-state** from the place of supply.
 5. Save and Submit the Invoice.
 
 ![IGST at 18% filling in on a Sales Invoice for a customer in Karnataka](./assets/gst_on_service_invoice.webm "Resilient Tech bills a Mysuru customer ₹1,00,000 for implementation. The buyer is in another state, so IGST of ₹18,000 fills in.")

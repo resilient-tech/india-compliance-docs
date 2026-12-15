@@ -5,6 +5,10 @@ description: Learn how to manage e-Waybills in ERPNext, including generation, up
 og_title : e-Waybill Management - ERPNext Documentation
 og_url : https://docs.indiacompliance.app/docs/ewaybill-and-einvoice/generating_e_waybill
 
+changes:
+  - v: 16
+    text: e-Waybill for Subcontracting Inward and for Asset Movement.
+
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
@@ -28,13 +32,13 @@ You can generate the e-Waybill using the bulk generation facility or the APIs.
 - Purchase Receipt
 - Stock Entry
 - Subcontracting Receipt
-- Asset Movement
+- Asset Movement (version 16 onwards)
 
 ## Prerequisites
 - [GSP credentials in ERPNext](gst_settings#gsp-credentials)
 - [India Compliance Account](../getting-started/india_compliance_account#account-creation)
 - API should be enabled under GST Settings.
-- [e-Waybill Configration](gst_settings#e-waybill-settings)
+- [e-Waybill Configuration](gst_settings#e-waybill-settings)
 
 ## e-Waybill Generation Using API
  
@@ -58,7 +62,7 @@ If the distance is set to zero (0), e-Waybill Portal will suggest the distance b
 ## Update Transporter Details
 
 ::: warning
-Updating or cancelling e-Waybill is possible only within the validity period. These options will be visible only if you have generated the e-Waybill using API and the validity to do so has not expired.
+Update an e-Waybill within its validity period, and cancel it within 24 hours of generation. Both options show only for an e-Waybill generated using the API.
 :::
 
 Use this feature to update the GSTIN of the transporter to your e-Waybill.  
@@ -77,7 +81,7 @@ Use this feature to update the vehicle information (say, vehicle number) to your
 ![Update Vehicle Info](./assets/update_vehicle_info.gif)
 
 ## Extend e-Waybill Validity
-The validity of e-Waybill can be extended between 8 hours before expiry time and 8 hours after expiry time.
+The validity of e-Waybill can be extended between 8 hours before expiry time and 8 hours after expiry time. Before this window opens, click **Schedule** in the dialog, and India Compliance extends the e-Waybill after it expires. If a GST Transporter ID other than your company GSTIN is set, the transporter must extend the e-Waybill.
 From the e-Waybill menu, Click on "Extend Validity". In the dialog box, enter the required details, specify the reason for the extensions and click Extend to extend the validity of the e-Waybill.
 
 1. click on "Extend Validity"
@@ -104,12 +108,12 @@ You can print e-waybill in two formats similar to the e-Waybill portal:
 </div>
 
 ## Attach e-Waybill
-It is a manual trigger to attach an e-Waybill to a Sales Invoice. A new attachment will replace the old attachment if present.
+It is a manual trigger to attach an e-Waybill to the document. A new attachment will replace the old attachment if present.
 
-Set one print format from the options above as the default for the e-Waybill Log, and it will be automatically selected when you attach it to a Sales Invoice. You can also create a new print format from scratch and use it as the default.
+Set one print format from the options above as the default for the e-Waybill Log, and it will be automatically selected when you attach it to the document. You can also create a new print format from scratch and use it as the default.
 
 ## Cancel e-Waybill
-If within validity, you shall be allowed to cancel the e-Waybill.  
+You can cancel the e-Waybill within 24 hours of its generation.  
 From the e-Waybill menu, Cancel e-Waybill. In the cancellation dialog, Specify the reason for cancelling and click cancel to cancel the e-Waybill.
 >*While you cancel the e-Waybill, the attachment of the old e-Waybill, shall be removed.*
     
@@ -137,7 +141,7 @@ e-Waybills can be generated in bulk in two ways.
 - Select the documents from the Sales Invoice List for which you want to generate an e-Waybill JSON.
 - Click Actions --> Generate e-Waybill JSON
 - Login to your e-Waybill Account --> Select Generate Bulk e-Waybill --> Choose the JSON file and upload it --> Click Generate.
-- e-Waybill shall be generated --> Update the e-Waybill number in your Sales Invoice / Delivery Note.
+- The portal generates the e-Waybills. Update each e-Waybill number in its Sales Invoice.
 
 <!-- ToDo: Update GIF from Portal -->
 
@@ -170,13 +174,15 @@ You shall not be able to update transport fields while you download e-Waybill JS
 
 In subcontracting (job work), goods move on a **Delivery Challan** without a tax invoice, recorded in ERPNext as a **Stock Entry**. India Compliance generates the e-Waybill for these Stock Entries — both when you send goods out for job work and when you process goods for a customer.
 
-To use this, enable [e-Waybill Generation for Subcontracting](gst_settings#e-waybill-settings) under GST Settings.
+To use this, enable [e-Waybill Generation for Subcontracting and Material Transfer](gst_settings#e-waybill-settings) under GST Settings.
 
 The following Stock Entry purposes are supported, based on your role:
 
 - **Send to Subcontractor** *(you are the principal)* — You send raw materials to your subcontractor for processing.
 - **Subcontracting Delivery** *(you are the job worker)* — You deliver the finished goods back to your customer.
 - **Return Raw Material to Customer** *(you are the job worker)* — You return the unused raw materials provided by your customer.
+
+**Subcontracting Delivery** and **Return Raw Material to Customer** are supported from version 16 onwards.
 
 When you act as the job worker, the **Subcontracting Delivery** and **Return Raw Material to Customer** Stock Entries are created from the **Subcontracting Inward Order**. India Compliance fills the *Bill From* (your Company) and *Bill To* (your Customer) addresses from this order, and you can change them if needed.
 

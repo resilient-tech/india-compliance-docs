@@ -22,14 +22,14 @@ This guide will help you generate GSTR-3B Report in ERPNext.
 
 To generate GSTR-3B Report in ERPNext navigate to
 
-**Accounting > Goods and Services Tax (GST India) > GSTR 3B Report**
+**GST India > GSTR-3B**
 
 or simply search for GSTR 3B Report in awesomebar.
 
 - **GSTR-3B now supports generating the report based on Month or Quarter.**
 
-- Click New to generate a new report or select an existing report to update it
-  or download JSON.
+- Click New to generate a new report or select an existing report to
+  regenerate or download it.
 
 - Enter the following details to generate the report:
 
@@ -38,13 +38,13 @@ or simply search for GSTR 3B Report in awesomebar.
   3. Year
   4. Month or Quarter
 
-- Click Save to generate the report and view form. An existing report can also
-  be updated/regenerated on clicking save.
+- Click **Generate**. The GSTR-3B form shows on the same page.
+  To update an existing report, open it and click **Regenerate**.
 
 ![GSTR-3B Report](./assets/gstr_3b_form.png)
 
-If you want to print the report it can also be printed and viewed in GSTR-3B
-Form by clicking on View Form as shown below
+To download the report, click **Download** and pick **JSON**, **Excel** or
+**PDF**.
 
 ![Download Option in GSTR-3B](./assets/gstr_3b_view_form.png)
 
@@ -71,11 +71,8 @@ compliance checks).
 #### Document Creation
 
 When you create a document and do not set the field manually, India Compliance
-sets it automatically:
-
-1. Start from the posting period, or the later of the posting period and the 2B
-   return period when a 2B period is available.
-2. Move forward to the next unfiled period, up to the Section 16(4) deadline.
+sets it automatically. It uses the posting period, or the later of the posting
+period and the 2B return period when a 2B period is available.
 
 #### IMS
 
@@ -93,10 +90,11 @@ If IMS actions are available, they take priority:
 
 - The period must be in `MMYYYY` format or `Deferred`. Any other value is
   rejected.
-- You cannot set the claim period to a period whose GSTR-3B has already been
-  filed.
-- After submission, the claim period cannot be changed if GSTR-3B has been filed
-  for either the old or the new period.
+- If GSTR-3B is already filed for the claim period you set, India Compliance
+  shows the warning "GSTR-3B is filed for Apr 2026." and saves the document.
+  Check the period before you continue.
+- After submission, you can still change the claim period. The same warning
+  shows when GSTR-3B is filed for the new period.
 
 ### Behavior in Reports
 

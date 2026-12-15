@@ -27,8 +27,8 @@ Item Tax Templates have been enhanced to have a wider scope.
 Following breaking change is introduced to simplify setup, reduce errors, and better visibility in transactions.
 
 - Introduced <strong>GST Details</strong> in all transactions. [Learn more](../configuration/sales_transaction.md#gst-details)
-- Fields <strong>Depricated</strong> from Item; `Is Nil Exempt` and `Is Non-GST`. Instead `GST Treatment` is introduced in Item Tax Templates. [Learn More](../configuration/gst_setup.md#item-tax-templates)
-- Splitting of `Is Nil Exempt` to `Nil-Rated` and `Exepted`
+- Fields <strong>Deprecated</strong> from Item; `Is Nil Exempt` and `Is Non-GST`. Instead `GST Treatment` is introduced in Item Tax Templates. [Learn More](../configuration/gst_setup.md#item-tax-templates)
+- Splitting of `Is Nil Exempt` to `Nil-Rated` and `Exempted`
 - <strong>Patch</strong>: Items marked as `Is Nil Exempt` will be marked as `Nil-Rated` in Item Tax Templates. If this is not acceptable for a few items, you should manually update your configuration as required.
 
 <strong>Best approach to manually update:</strong>
