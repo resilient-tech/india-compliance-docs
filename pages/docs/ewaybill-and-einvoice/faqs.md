@@ -40,9 +40,9 @@ Adjust the difference with a credit or debit note over and above this invoice. T
 
 ### We cancelled the e-Invoice on the portal. How do we update ERPNext?
 
-India Compliance doesn't check the portal for e-Invoices cancelled there, so cancel the invoice in ERPNext too. If its IRN is still there, click **Mark as Cancelled** in the **e-Invoice** menu and enter the date you cancelled it.
+India Compliance doesn't check the portal for cancelled e-Invoices, so cancel the invoice in ERPNext too. If its IRN is still there, click **Mark as Cancelled** in the **e-Invoice** menu and enter when you cancelled it.
 
-After 24 hours, **Restrict Cancellation if e-Invoice not Cancellable** in GST Settings can stop you. Turn it off, cancel the invoice, and turn it on again.
+Once the e-Invoice is 24 hours old, **Restrict Cancellation if e-Invoice not Cancellable** in **GST Settings** blocks this. Turn it off, cancel, and turn it on again.
 
 ### Can we generate e-Invoice for an invoice that contains only Nil-Rated or Exempted items?
 

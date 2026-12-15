@@ -38,8 +38,8 @@ The cause and the fix are right under it.
 
 ### The Scheduler is currently inactive, which needs to be active to use e-Invoicing and e-Waybill features.
 
-**Why:** Background jobs are off on your site, so nothing is generated on submission either.
-**Fix:** Ask your server administrator to turn on **Enable Scheduler** in **System Settings** and to check that the site isn't in maintenance mode. Then select the invoices you missed in the Sales Invoice list, and click **Actions > Enqueue Bulk e-Invoice Generation**.
+**Why:** Scheduled jobs are off on your site, so nothing is generated on submission either.
+**Fix:** Ask your server administrator to turn on the scheduler and to check that the site isn't in maintenance mode. Then select the invoices you missed in the Sales Invoice list, and click **Actions > Enqueue Bulk e-Invoice Generation**.
 
 ### Error establishing connection to GSP.
 
@@ -53,12 +53,12 @@ The cause and the fix are right under it.
 
 ## Codes from the e-Invoice portal
 
-These come from the portal itself, after "Error generating e-Invoice". Is yours not here? The portal lists [every code and its reason](https://einvoice1.gst.gov.in/others/geterrorcodes/INV).
+These come from the portal itself, after "Error generating e-Invoice". Yours not here? The portal lists [the invoice codes and their reasons](https://einvoice1.gst.gov.in/others/geterrorcodes/INV).
 
 ### 1017: Incorrect user id/User does not exists
 
-**Why:** The username on the **Credentials** tab of **GST Settings** isn't an API user. Your own portal login doesn't work here.
-**Fix:** Create an API user on the portal, and enter its username and password on that tab. See [e-Invoice and e-Waybill setup](./gst_settings). For "1019: Incorrect Password", enter that API user's current password.
+**Why:** The username on the **Credentials** tab of **GST Settings** isn't an API user. Your portal login doesn't work here.
+**Fix:** Find or create your API user on the portal, and enter its username and password on that tab. See [e-Invoice and e-Waybill setup](./gst_settings). For "1019: Incorrect Password", enter that user's current password.
 
 ### 1018: Client Id is not mapped to this user
 

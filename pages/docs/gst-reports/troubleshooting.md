@@ -41,7 +41,7 @@ For API credits or a GSP connection error, see [Fix e-Invoice and e-Waybill erro
 ### API access is not available or user expiry Duration is less than or equal to auth token expiry duration
 
 **Why:** API access is off for your GSTIN on the GST Portal, or the period you turned it on for has ended. You also see this when the **Returns** row in **GST Settings** has your e-Invoice username.
-**Fix:** On the GST Portal, open **My Profile > Manage API Access** and turn it on again, for 30 days if you can. Then check that the **Returns** row has the username you log in to the GST Portal with. See [GST Returns API setup](../purchase-reconciliation/purchase_reconciliation_setup#configuration-on-gst-portal).
+**Fix:** On the GST Portal, open **My Profile > Manage API Access** and turn it on again for 30 days. Then check that the **Returns** row has the username you log in to the GST Portal with. See [GST Returns API setup](../purchase-reconciliation/purchase_reconciliation_setup#configuration-on-gst-portal).
 
 ## Preparing GSTR-1
 
@@ -67,8 +67,8 @@ For API credits or a GSP connection error, see [Fix e-Invoice and e-Waybill erro
 
 ### The HSN summary shows a unit as OTH-OTHERS
 
-**Why:** The unit on the invoice doesn't match any GST unit. Services always show OTH-OTHERS, and that's right.
-**Fix:** For goods, add the unit and its GST unit under **UOM Mapping** in **GST Settings**, then click **Generate** again. Your e-Invoices and e-Waybills use the same mapping.
+**Why:** The invoice's unit doesn't match any GST unit. Services always show OTH-OTHERS, and that's right.
+**Fix:** For goods, add the unit and its GST unit under **UOM Mapping** in **GST Settings**. Then click **Recompute** on the **Books** tab. e-Invoices and e-Waybills use the same mapping.
 
 ## Uploading and filing GSTR-1
 
@@ -143,7 +143,7 @@ See [Reconcile purchases](../purchase-reconciliation/reconciling_purchase) for w
 ### Request Timed Out
 
 **Why:** India Compliance matches your bills while the page waits. A full year can take longer than your server allows.
-**Fix:** Set **Period** to **Custom**, enter the dates of 1 month and generate. Do the other months the same way, then pick the longer period.
+**Fix:** Set **Period** to **Custom**, enter 1 month's dates and click **Generate**. Do the other months the same way, then pick the longer period.
 
 ### Accept applies only to matched rows. Rows with one side missing were skipped.
 
