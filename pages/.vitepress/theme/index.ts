@@ -1,6 +1,6 @@
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme';
-import { inBrowser, useRoute } from 'vitepress';
+import { inBrowser, onContentUpdated, useRoute } from 'vitepress';
 import mediumZoom from "medium-zoom";
 import { nextTick, onMounted, watch } from 'vue';
 import type { App } from 'vue';
@@ -13,8 +13,10 @@ import PostAuthor from './components/blog/PostAuthor.vue';
 import AuthorDetail from './components/blog/AuthorDetail.vue';
 import Step from './components/Step.vue'
 import Steps from './components/Steps.vue'
+import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
 
 import './index.css';
+import './blocks.css';
 import 'uno.css';
 
 // An old link keeps its #fragment; send it to the heading that holds the content now.
@@ -29,14 +31,29 @@ const movedAnchors: Record<string, string> = {
   [`${reports}#gst-purchase-register-report`]: `${reports}#gst-purchase-register-beta-report`,
 }
 
+// Clips play only while on screen, and stay still for readers who ask for less motion.
+let clipsInView: IntersectionObserver | undefined
+
+function playClipsInView() {
+  if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return
+  clipsInView ??= new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      const clip = target as HTMLVideoElement
+      isIntersecting ? clip.play().catch(() => {}) : clip.pause()
+    }
+  }, { threshold: 0.5 })
+  document.querySelectorAll('.vp-doc video').forEach((clip) => clipsInView!.observe(clip))
+}
+
 export default {
-  ...DefaultTheme,
+  extends: DefaultTheme,
   setup() {
     const route = useRoute()
     onMounted(() => {
       const to = movedAnchors[location.pathname + location.hash]
       if (to) location.replace(to)
     })
+    onContentUpdated(playClipsInView)
     watch(
       () => route.path,
       () => nextTick(() => {
@@ -60,5 +77,6 @@ export default {
     app.component('AuthorDetail', AuthorDetail)
     app.component('Step', Step)
     app.component('Steps', Steps)
+    enhanceAppWithTabs(app)
   },
 } satisfies Theme

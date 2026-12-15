@@ -1,0 +1,45 @@
+import container from 'markdown-it-container'
+import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
+
+// The blocks a writer types in Markdown. pages/docs/blocks.md shows each one.
+export function blocks(md) {
+    md.use(tabsMarkdownPlugin)
+    md.use(container, 'steps')
+    md.use(container, 'cards')
+    md.use(container, 'check', {
+        render(tokens, i) {
+            if (tokens[i].nesting !== 1) return '</div>\n'
+            const title = tokens[i].info.trim().slice('check'.length).trim() || 'Check'
+            return `<div class="check custom-block"><p class="custom-block-title">${md.utils.escapeHtml(title)}</p>\n`
+        },
+    })
+    md.core.ruler.push('figure', figure)
+}
+
+// An image alone on its line with a "caption", or a .webm/.mp4, becomes a <figure>.
+// The paragraph itself turns into the figure, because <figure> is not valid inside <p>.
+function figure(state) {
+    const tokens = state.tokens
+    for (let i = 1; i < tokens.length - 1; i++) {
+        const kids = tokens[i].children
+        if (tokens[i - 1].type !== 'paragraph_open' || kids?.length !== 1 || kids[0].type !== 'image') continue
+
+        const image = kids[0]
+        const src = image.attrGet('src')
+        const caption = image.attrGet('title')
+        const isVideo = /\.(webm|mp4)$/.test(src)
+        if (!caption && !isVideo) continue
+
+        tokens[i - 1].tag = tokens[i + 1].tag = 'figure'
+        const html = (content) => Object.assign(new state.Token('html_inline', '', 0), { content })
+
+        if (isVideo) {
+            // #t=0.001 makes Safari show the first frame before play.
+            const label = state.md.utils.escapeHtml(image.content)
+            kids[0] = html(`<video src="${src}#t=0.001" aria-label="${label}" muted loop playsinline controls preload="metadata"></video>`)
+        } else {
+            image.attrs = image.attrs.filter(([name]) => name !== 'title')
+        }
+        if (caption) kids.push(html(`<figcaption>${state.md.utils.escapeHtml(caption)}</figcaption>`))
+    }
+}
