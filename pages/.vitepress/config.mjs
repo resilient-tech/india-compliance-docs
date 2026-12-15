@@ -4,14 +4,14 @@ import { version } from '../../package.json'
 
 
 export default defineConfig({
-    lang: "en-UK",
+    lang: "en-IN",
 
     // common meta(head) tags
     head: [
 
         ['link', { rel: 'icon', href: 'https://docs.indiacompliance.app/favicon.ico' }],
 
-        ['meta', { name: 'viewport', content: 'width=device-width,initial-scale=1,user-scalable=no' }],
+        ['meta', { name: 'viewport', content: 'width=device-width,initial-scale=1' }],
         ['meta', { name: 'author', content: 'Resilient Tech' }],
         ['meta', { name: 'keywords', content: 'India Compliance, Resilient Tech, ERP, ERPNext, Frappe, GSTR2A/2B, Reconciliation Tool, e-Invoice, e-Waybill, GST, India' }],
         ['meta', { name: 'robots', content: 'index, follow' }],
@@ -91,7 +91,21 @@ export default defineConfig({
         lastmodDateOnly: false
     },
 
+    markdown: {
+        image: { lazyLoading: true },
+    },
+
     themeConfig: {
+        outline: { level: [2, 3] },
+
+        notFound: {
+            title: "This page has moved or never existed",
+            quote: "Search the docs with the box at the top, or start from the introduction.",
+            link: "/docs/getting-started/introduction",
+            linkText: "Open the docs",
+            linkLabel: "Open the docs introduction",
+        },
+
         editLink: {
             pattern:
                 "https://github.com/resilient-tech/india-compliance-docs/edit/main/pages/:path",
