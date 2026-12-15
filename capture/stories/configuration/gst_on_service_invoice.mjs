@@ -1,4 +1,4 @@
-// Resilient Tech (Ahmedabad) bills a Mysuru client for ERPNext implementation; IC picks IGST 18%.
+// Resilient Tech (Vadodara) bills a Mysuru client for ERPNext implementation; IC picks IGST 18%.
 export default {
   world: "resilient",
   url: "/desk/sales-invoice/new",

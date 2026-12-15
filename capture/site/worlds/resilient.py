@@ -1,4 +1,4 @@
-"""Resilient Tech LLP, an Ahmedabad firm selling ERPNext implementation and support at 18% GST, with Frappe as a supplier."""
+"""Resilient Tech LLP, a Vadodara firm selling ERPNext implementation and support at 18% GST, with Frappe as a supplier."""
 
 # Only Resilient Tech and Frappe are real. Every other party is made up, with a GSTIN from India Compliance's
 # public test records, and each PAN's 5th letter matches the party name.

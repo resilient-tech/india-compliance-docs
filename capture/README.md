@@ -88,7 +88,7 @@ The director `d` has these steps. A target is a CSS selector or a Playwright loc
 A world is one company setup with its parties and items, on its own site: `capture/site/worlds/<world>.py`. Two exist:
 
 - `aarav`: Aarav Textiles Pvt Ltd, a Surat mill selling 5% GST fabric to buyers in and out of Gujarat.
-- `resilient`: Resilient Tech LLP, an Ahmedabad firm selling 18% GST ERPNext implementation and support, with Frappe Technologies as a supplier. Its customers and suppliers sit in Gujarat, Karnataka and abroad.
+- `resilient`: Resilient Tech LLP, a Vadodara firm selling 18% GST ERPNext implementation and support, with Frappe Technologies as a supplier. Its customers and suppliers sit in Gujarat, Karnataka and abroad.
 
 - Add a story's parties and items to the world's `ADDRESSES`, `ITEMS` or `records()`. Every `yarn capture` runs `records()`, and `ensure()` skips what exists.
 - A story that needs a document to exist first (a submitted invoice, a downloaded 2B) names a world function in `prepare`. The function creates the document and returns what the story needs, such as its name.
