@@ -17,50 +17,44 @@ structured_data:
 
 # TDS Configuration
 
-India Compliance sets up TDS as per the Income Tax Act 2025 and the Income-tax Rules 2026, which apply from FY 2026-27 (checked 15 Dec 2026).
+India Compliance creates the TDS categories, rates and payable account for your company, and deducts TDS on a purchase once the supplier crosses the threshold.
 
-## Tax Withholding Categories
+::: info Legal basis
+Income Tax Act 2025, with section codes from the Income-tax Rules 2026. Applies to every deductor, for payments from FY 2026-27. Checked 15 Dec 2026.
+:::
 
-When you create a company in India, India Compliance creates 127 Tax Withholding Categories with rates for FY 2026-27. Each category is named after the payment and the deductee, such as **Professional Fees - Company**.
+## Tax withholding categories
 
-![tds_defaults](./assets/tds_defaults.png)
+A new company in India gets 127 Tax Withholding Categories with the rates for FY 2026-27. Each is named after the payment and who receives it, such as **Professional Fees - Company**.
 
-Each category has these fields under **Income Tax Details**:
+![Tax Withholding Categories created for a new company](./assets/tds_defaults.png)
 
-- **Section**: the section and return code under the Income Tax Act 2025, such as `393(1) [Table: Sl. No. 6(iii).D(b)] - 1027` for professional fees.
-- **Old Income Tax Section**: read-only. For a category created before FY 2026-27, it keeps the section under the Income Tax Act 1961, such as `194J`.
-- **Entity**: **Individual**, **Company**, **Company Assessee** or **No PAN / Invalid PAN**.
+A category you created before FY 2026-27 keeps its old section, such as 194J, next to the new one.
 
-To add a category, click **New** on the Tax Withholding Category list.
+![A Tax Withholding Category with its rates and thresholds](./assets/creating_tax_witholding_category.png)
 
-## Rates and Thresholds
+## TDS Payable account
 
-Each row in **Rates** has a **From Date**, **To Date**, **Tax Withholding Rate**, **Transaction Threshold** and **Cumulative Threshold**. On version 15, the thresholds are **Single Transaction Threshold** and **Cumulative Transaction Threshold**.
+India Compliance creates a **TDS Payable** account for your company and sets it on each category. To use another account, change it in the category's **Account Details**.
 
-![creating_tax_witholding_category](./assets/creating_tax_witholding_category.png)
+![TDS Payable account set on a Tax Withholding Category](./assets/tds_default_company_account.png)
 
-## TDS Payable Account
+## Apply TDS to a supplier
 
-India Compliance creates a **TDS Payable** account under **Duties and Taxes** for your company and sets it in **Account Details** of each category. Change it there if you use another account.
+1. Set the supplier's **PAN**.
+2. Set its **Tax Withholding Category**.
 
-![tds_default_company_account](./assets/tds_default_company_account.png)
+![Tax Withholding Category set on a Supplier](./assets/configure_tds_in_party.png)
 
-## Apply TDS to a Supplier
-
-1. Open the Supplier and set its **PAN**.
-2. Set the **Tax Withholding Category**.
-
-![configure_tds_in_party](./assets/configure_tds_in_party.png)
-
-Thresholds count all suppliers that share the same PAN.
+Suppliers that share a PAN share one threshold.
 
 ## TDS in a Purchase Invoice
 
-When you create a Purchase Invoice for this supplier, check **Consider for Tax Withholding**. On version 15, this is **Apply Tax Withholding Amount**. Once the threshold is crossed, the TDS is added to **Purchase Taxes and Charges** on save.
+Check **Consider for Tax Withholding** on the Purchase Invoice (**Apply Tax Withholding Amount** before version 16). Once the supplier crosses the threshold, saving the invoice adds the TDS to **Purchase Taxes and Charges**.
 
-![apply_tds_in_transactions](./assets/apply_tds_in_transactions.png)
+![TDS added to the taxes of a Purchase Invoice](./assets/apply_tds_in_transactions.png)
 
 ## Reports
 
-- **Tax Withholding Details-India**: TDS on each transaction, with the new section, the old section and the entity.
-- **TDS Computation Summary-India**: TDS totals for each party and category, with the same columns.
+- **Tax Withholding Details-India**: the TDS on each transaction.
+- **TDS Computation Summary-India**: TDS totals for each party and category.

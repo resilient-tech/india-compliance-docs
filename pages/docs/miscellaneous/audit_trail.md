@@ -55,7 +55,7 @@ Documents for which Audit Trail is enabled and made mandatory are as follows ([r
 - Sales Invoice
 - Asset
 - Asset Capitalization
-- Asset Movement (not on version 15)
+- Asset Movement (version 16 onwards)
 - Asset Repair
 - Delivery Note
 - Landed Cost Voucher

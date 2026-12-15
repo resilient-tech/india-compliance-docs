@@ -27,12 +27,8 @@ Before you create a Lower Deduction Certificate, set up:
 ## How to create a Lower Deduction Certificate
 
 1. Go to the Lower Deduction Certificate list and click **New**.
-2. Select the **Tax Withholding Category**, **Fiscal Year** and **Company**.
-3. Enter the **Certificate No**.
-4. Select the **Supplier**. **PAN No** is fetched from the Supplier.
-5. Enter **Valid From** and **Valid Up To**. On version 15, the second field is **Valid Upto**.
-6. Enter the **Rate Of TDS As Per Certificate** and the **Certificate Limit**.
-7. Save.
+2. Enter the details from the certificate: its number, the Tax Withholding Category, the supplier, the dates it is valid for, the rate and the limit.
+3. Save.
 
 ![lower-deduction-certificate](./assets/lower_deduction_certificate.png)
 
@@ -44,10 +40,10 @@ In this example, the supplier's Tax Withholding Category has a rate of 5%, and t
 
 ![tax-withholding-category](./assets/tax_withholding_category.png)
 
-Set the same Tax Withholding Category on the Supplier. When you select this Supplier in a Purchase Invoice, check **Consider for Tax Withholding**. On version 15, this is **Apply Tax Withholding Amount**.
+Set the same Tax Withholding Category on the Supplier. On the Purchase Invoice, check **Consider for Tax Withholding** (**Apply Tax Withholding Amount** before version 16).
 
 ![supplier-with-tax-withholding-category](./assets/supplier_with_tax_withholding_category.png)
 
-Create an invoice for 20,000 and save it. The TDS is added to **Purchase Taxes and Charges** at 1%, the rate in the certificate, until the **Certificate Limit** is used up. The certificate applies on invoices dated between **Valid From** and **Valid Up To**, for every supplier with the same PAN.
+Create an invoice for ₹20,000 and save it. TDS of ₹200 is added to **Purchase Taxes and Charges**: 1%, the rate in the certificate, instead of 5%. The certificate applies until its limit is used up, on invoices dated within its validity, for every supplier with the same PAN.
 
 ![lower-tax-withholding-in-purchase-invoice](./assets/lower_tax_withholding_in_purchase_invoice.png)

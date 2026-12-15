@@ -21,7 +21,7 @@ GST Purchase Transactions involve the acquisition of goods or services by a busi
 
 ## Purchase Invoice
 1. Select the Supplier and Item.
-2. Add the **Supplier Invoice No** and **Supplier Invoice Date**. **Supplier Invoice No** is mandatory unless the supplier is unregistered or you turn off **Require Vendor Document Reference for GST Purchases or Receipts** in GST Settings.
+2. Add the **Supplier Invoice No** and **Supplier Invoice Date**. The number is mandatory for a registered supplier, unless you turned that off in GST Settings.
 3. Check if the GSTIN of your Company and Supplier have been correctly set.
 4. Check if the HSN Number has been set correctly in the Item.
 5. Check the tax template. India Compliance selects **Input GST In-state** or **Input GST Out-state** from the place of supply.
@@ -63,7 +63,7 @@ Setting up reverse charge and posting reverse charge purchase invoices.
 
 - ### Add reverse charge accounts in GST Settings
 
-For a new company, India Compliance adds the **Input Tax CGST RCM**, **Input Tax SGST RCM** and **Input Tax IGST RCM** accounts to GST Settings as a **Purchase Reverse Charge** row. To use your own accounts, add a row with the account type **Purchase Reverse Charge**.
+A new company gets its reverse charge accounts in GST Settings, under the account type **Purchase Reverse Charge**. To use your own accounts, add a row with that account type.
 
 ![GST Reverse Charge Settings](./assets/gst_reverse_charge_setting.png)
 
@@ -73,7 +73,7 @@ To book a purchase under reverse charge, follow the steps:
 
 * Check **Reverse Charge Applicable** on the Supplier.
 * Create the Purchase Invoice and add items as usual. **Is Reverse Charge** is checked from the Supplier.
-* India Compliance selects **Input GST RCM In-state** or **Input GST RCM Out-state**. The template adds GST on the Input Tax accounts and deducts the same amount on the reverse charge accounts, so the net GST payable to the supplier is 0.
+* India Compliance picks the reverse charge tax template. It adds the GST and deducts the same amount, so you pay the supplier no GST.
 
 ![Reverse Charge](./assets/reverse_charge_add.png)
 
@@ -81,7 +81,7 @@ To book a purchase under reverse charge, follow the steps:
 
 * Save and Submit. **ITC Classification** is set to **ITC on Reverse Charge** for you.
 
-To use your own template, create a Tax Category and a Purchase Taxes and Charges Template with that category, and set the category on the Supplier. India Compliance selects the template of the Supplier's tax category first.
+To use your own template, create a Tax Category and a Purchase Taxes and Charges Template with that category, and set the category on the Supplier.
 
 ![Reverse Charge Tax Category](./assets/reverse_charge_tax_category.png)
 

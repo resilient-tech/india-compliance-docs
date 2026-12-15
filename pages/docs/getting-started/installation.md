@@ -17,7 +17,7 @@ structured_data:
 
 ## Frappe Cloud
 
-Don't have a Frappe site? New to ERPNext? Not an expert with cloud management? We've got you covered.
+The quickest way to try India Compliance is a new site on Frappe Cloud.
 
 - Simply signup with [Frappe Cloud](https://frappecloud.com/dashboard/signup?referrer=99df7a8f) for a free trial and create a new site.
 - Select Frappe version 16 and select ERPNext and India Compliance from Apps to Install. Version 15 is also supported.
@@ -52,7 +52,7 @@ export APPS_JSON_BASE64=$(echo ${APPS_JSON} | base64 -w 0)
 
 ## Manual
 
-Once you've [set up a Frappe site](https://docs.frappe.io/framework/user/en/installation), installing India Compliance is simple:
+Once you've [set up a Frappe site](https://docs.frappe.io/framework/user/en/installation), install India Compliance:
 Download the App using the Bench CLI
 
 ```sh

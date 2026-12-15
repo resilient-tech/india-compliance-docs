@@ -28,7 +28,7 @@ You can generate the e-Waybill using the bulk generation facility or the APIs.
 - Purchase Receipt
 - Stock Entry
 - Subcontracting Receipt
-- Asset Movement (not on version 15)
+- Asset Movement (version 16 onwards)
 
 ## Prerequisites
 - [GSP credentials in ERPNext](gst_settings#gsp-credentials)
@@ -58,7 +58,7 @@ If the distance is set to zero (0), e-Waybill Portal will suggest the distance b
 ## Update Transporter Details
 
 ::: warning
-You can update an e-Waybill only within its validity period, and cancel it only within 24 hours of generation. These options are visible only if you generated the e-Waybill using the API and the time to do so has not passed.
+Update an e-Waybill within its validity period, and cancel it within 24 hours of generation. Both options show only for an e-Waybill generated using the API.
 :::
 
 Use this feature to update the GSTIN of the transporter to your e-Waybill.  
@@ -137,7 +137,7 @@ e-Waybills can be generated in bulk in two ways.
 - Select the documents from the Sales Invoice List for which you want to generate an e-Waybill JSON.
 - Click Actions --> Generate e-Waybill JSON
 - Login to your e-Waybill Account --> Select Generate Bulk e-Waybill --> Choose the JSON file and upload it --> Click Generate.
-- e-Waybill shall be generated --> Update the e-Waybill number in your Sales Invoice.
+- The portal generates the e-Waybills. Update each e-Waybill number in its Sales Invoice.
 
 <!-- ToDo: Update GIF from Portal -->
 
@@ -178,7 +178,7 @@ The following Stock Entry purposes are supported, based on your role:
 - **Subcontracting Delivery** *(you are the job worker)* — You deliver the finished goods back to your customer.
 - **Return Raw Material to Customer** *(you are the job worker)* — You return the unused raw materials provided by your customer.
 
-On version 15, only **Send to Subcontractor** is supported from this list.
+**Subcontracting Delivery** and **Return Raw Material to Customer** are supported from version 16 onwards.
 
 When you act as the job worker, the **Subcontracting Delivery** and **Return Raw Material to Customer** Stock Entries are created from the **Subcontracting Inward Order**. India Compliance fills the *Bill From* (your Company) and *Bill To* (your Customer) addresses from this order, and you can change them if needed.
 

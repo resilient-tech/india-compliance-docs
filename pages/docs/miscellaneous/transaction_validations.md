@@ -15,7 +15,7 @@ structured_data:
 
 # Validations
 
-India Compliance comes with Powerful validations to ensure correct compliance.
+India Compliance checks each transaction against GST rules before you submit it.
 
 
 ## Missing Fields
