@@ -148,5 +148,4 @@ Following reports and doctypes have been deprecated starting v14
 
 - E-Invoice Settings (Moved to GST Settings)
 - E-Invoice Request Log (Migrated to Integration Request)
-- Report E-Invoice Summary
 - Report Eway Bill

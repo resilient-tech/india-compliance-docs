@@ -49,6 +49,12 @@ You can test e-Invoice and its interaction with e-Waybill with the following res
 - You will not be able to update the transporter or vehicle information from the sandbox.
 - Other than this, you can test the generation or cancellation of e-Invoice & e-Waybills.
 
+## Sandbox for GST Returns
+
+GST Returns APIs do not work in sandbox mode. This covers downloading GSTR-2A and GSTR-2B, IMS, GSTR-1 upload and filing, and **Regenerate 2B**. They show the error "Sandbox mode not supported for Returns API".
+
+Auto Reconciliation of purchases does not run in sandbox mode.
+
 ## Sandbox for Public APIs
 
 Please note that Public APIs are not supported in the sandbox mode.
