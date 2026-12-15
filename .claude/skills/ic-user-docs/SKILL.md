@@ -1,31 +1,38 @@
 ---
 name: ic-user-docs
-description: Write or update an India Compliance user docs page and its screenshots or video. Use when a feature people see needs docs, a page is out of date, or someone asks for docs, screenshots or a recording.
+description: Write, trim or restructure an India Compliance user docs page. Use when a feature people see needs docs, a page is out of date, or someone asks for docs. For a video or a still, use ic-docs-capture.
 ---
 
 # User docs
 
-**A page tells a busy accountant what the feature does for them, and shows it
-working.**
+**A busy accountant reads 2 lines, sees the result, and finishes the task on
+this page.**
 
-## Rules
+`reference.md` has the page templates, the story, the voice and the word list.
+`pages/docs/blocks.md` shows every block and how to type it.
 
-1. **Answer first.** Line 1 says what the feature does, in the user's words.
-2. **Practical cases over field lists.** Show the 2 or 3 situations a user
-   meets, and what they do in each.
-3. **Leave out what the screen shows or the user expects.** "Available on all
-   sales and purchase transactions" beats a list of doctypes, and defaults like
-   locks after submit need no words.
-4. **Show it working.** A video of the main flow, plus a screenshot only for
-   what the video doesn't show. `ic-docs-capture` makes both.
-5. **Demo data only.** The repo is public: no client site, GSTIN, PAN, name or
-   invoice number.
-6. **One home per topic.** Extend the page that covers the flow. A feature that
-   spans flows gets its own page, linked from the related ones.
-7. **A law-driven feature cites its source** in a Legal basis block at the top:
-   the provision, who it applies to, from when, and when you last checked it.
+## Principles
+
+1. **Answer first.** Line 1 says what the feature does for the reader. Line 2
+   says when they need it.
+2. **One page, one job.** Pick the page type and start from its template.
+   Extend the page that owns a topic, and link to it from everywhere else.
+3. **Result, then steps.** Show the video or the finished document first. Then
+   numbered steps, one action each: where, what to do, what you see.
+4. **Tell it as a story.** One example runs through the page and its video:
+   Resilient Tech's own month, with Frappe as a supplier. Every number adds up.
+5. **Cases over fields.** Write the 2 or 3 situations a user meets and what
+   they do in each. Leave out what the screen already shows.
+6. **Write like a colleague who knows GST.** "You", active voice, plain words.
+   Put each error next to the step that raises it, with its cause and fix.
+   Keep filing, cancelling and money plain and exact.
+7. **Cite the law that drives a feature** in a Legal basis block after line 2:
+   the provision, who it applies to, from when, and the date you checked it.
+8. **Our own data only.** The repo is public: Resilient Tech and Frappe appear
+   as themselves, every other party is a made-up name with a test GSTIN, and
+   nothing comes from a client's site.
 
 ## Check
 
-Read only the first 2 lines and watch the video: a user knows what the feature
-does and when to use it.
+In 30 seconds: lines 1 and 2 say what and when, the first visual shows the
+result, one number adds up, and `yarn docs:lint` is clean.

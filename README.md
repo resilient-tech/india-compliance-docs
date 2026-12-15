@@ -20,21 +20,23 @@ pages
 └── docs
     └── <section>         e.g. configuration, gst-reports
         ├── *.md
-        └── assets/*.png, *.gif
+        └── assets/*.png, *.webm
 ```
 
 ## Adding Documentation
 
 1. Create the page in the section it belongs to:
    `pages/docs/<section>/<page>.md`.
-2. Put its images and GIFs in that section's `assets/` folder.
+2. Put its images and videos in that section's `assets/` folder.
 3. Add it to the sidebar in `pages/.vitepress/config.mjs`:
 
    ```js
    { text: "Sales Transaction", link: "/docs/configuration/sales_transaction" },
    ```
 
-4. Preview with `yarn docs:dev`, and check the build with `yarn docs:build`.
+4. Preview with `yarn docs:dev`, then run `yarn docs:build` and `yarn docs:lint`.
+
+[Blocks for docs pages](https://docs.indiacompliance.app/docs/blocks) shows the steps, callouts, tabs and other blocks you can type.
 
 For more help see the [VitePress documentation](https://vitepress.dev/).
 

@@ -7,6 +7,7 @@ are accountants using ERPNext.
 
 - Preview: `yarn docs:dev`
 - Build check: `yarn docs:build`
+- Writing check, before a pull request: `yarn docs:lint`
 
 ## Where things go
 
@@ -25,5 +26,5 @@ are accountants using ERPNext.
 
 ## Skills
 
-- Writing or trimming a page → `ic-user-docs`
+- Writing, trimming or restructuring a page → `ic-user-docs`
 - Recording a video or taking a still → `ic-docs-capture`
