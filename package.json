@@ -12,7 +12,8 @@
         "docs:serve": "vitepress serve pages",
         "docs:check": "python3 scripts/check_urls.py origin/main",
         "capture": "node capture/capture.mjs",
-        "capture:setup": "node capture/capture.mjs setup"
+        "capture:setup": "node capture/capture.mjs setup",
+        "docs:lint": "python3 scripts/lint_docs.py"
     },
     "keywords": [],
     "devDependencies": {
