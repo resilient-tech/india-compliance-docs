@@ -49,15 +49,20 @@ def changed():
 
 def body(path):
     """Yield (line number, text) outside frontmatter and code fences."""
-    in_frontmatter = in_code = False
+    in_frontmatter, fence = False, ""
     for number, line in enumerate(Path(path).read_text(encoding="utf8").splitlines(), 1):
+        marks = re.match(r"\s*(`{3,}|~{3,})", line)
         if number == 1 and line.strip() == "---":
             in_frontmatter = True
         elif in_frontmatter:
             in_frontmatter = line.strip() != "---"
-        elif line.lstrip().startswith("```"):
-            in_code = not in_code
-        elif not in_code:
+        elif fence:
+            # Only the same mark, at least as long, closes a fence: a longer one can hold a shorter one.
+            if marks and marks[1].startswith(fence) and line.strip() == marks[1]:
+                fence = ""
+        elif marks:
+            fence = marks[1]
+        else:
             yield number, line
 
 
@@ -76,10 +81,13 @@ def main(pages):
 
 def demo():
     sample = Path(__file__).with_name("_lint_demo.md")
-    sample.write_text("---\ntitle: a — b\n---\n# Ok\n![a_b](x.gif)\n[here](./y) is seamless — really\n```\n— in code\n```\n")
+    sample.write_text(
+        "---\ntitle: a — b\n---\n# Ok\n![a_b](x.gif)\n[here](./y) is seamless — really\n"
+        "```\n— in code\n```\n````md\n```\n— in a nested fence\n```\n````\n~~~\n— in tildes\n~~~\n"
+    )
     try:
         found = [line for _, line in body(sample)]
-        assert "title: a — b" not in found and "— in code" not in found, "frontmatter and code are skipped"
+        assert not [line for line in found if line.startswith(("title", "— in"))], "frontmatter and code are skipped"
         hits = {m for _, line in body(sample) for p, m in RULES if re.search(p, line, re.IGNORECASE)}
         assert len(hits) == 5, hits
     finally:
