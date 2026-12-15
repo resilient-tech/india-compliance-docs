@@ -40,12 +40,18 @@ export default {
 
     await d.shot(
       "taxes",
-      [field("taxes_and_charges"), field("taxes"), field("total_taxes_and_charges")],
+      [
+        field("taxes_and_charges"),
+        field("taxes"),
+        field("total_taxes_and_charges"),
+      ],
       { ring: field("taxes") },
     );
     await tab("Address & Contact").click();
-    await d.shot("customer", [field("customer_address"), field("territory"), field("place_of_supply")], {
-      ring: field("place_of_supply"),
-    });
+    await d.shot(
+      "customer",
+      [field("customer_address"), field("territory"), field("place_of_supply")],
+      { ring: field("place_of_supply") },
+    );
   },
 };

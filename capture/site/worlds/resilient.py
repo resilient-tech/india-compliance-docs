@@ -1,8 +1,8 @@
-"""Resilient Tech LLP, an Ahmedabad firm selling 18% GST ERPNext implementation and support, with Frappe as a supplier.
+"""Resilient Tech LLP, an Ahmedabad firm selling ERPNext implementation and support at 18% GST, with Frappe as a supplier."""
 
-Only Resilient Tech and Frappe are real; every other party is made up, with a GSTIN from India Compliance's public test records.
-Each PAN's 5th letter matches the party name. Add a story's parties and items here; scenario functions return the documents a story uses up.
-"""
+# Only Resilient Tech and Frappe are real. Every other party is made up, with a GSTIN from India Compliance's
+# public test records, and each PAN's 5th letter matches the party name.
+# Add a story's parties and items here. Scenario functions return the documents a story uses up.
 
 import frappe
 from frappe.utils import getdate, today
@@ -13,10 +13,14 @@ ABBR = "RTL"
 
 ADDRESSES = [
     # (title, doctype, gstin, gst_category, line1, city, state, pincode, country)
-    (COMPANY, "Company", "24ABGFR8461H1ZY", "Registered Regular", "704, Prahlad Business Hub, Prahladnagar", "Ahmedabad", "Gujarat", "380015", "India"),
-    ("Frappe Technologies Pvt Ltd", "Supplier", "27AAACW8099E1ZX", "Registered Regular", "301, Andheri Tech Centre, MIDC Andheri East", "Mumbai", "Maharashtra", "400059", "India"),
-    ("Tanvi Agro Foods LLP", "Customer", "24AADFT5917A1ZK", "Registered Regular", "12, Sarkhej Bavla Highway, Changodar", "Ahmedabad", "Gujarat", "382213", "India"),
-    ("Malnad Silkweave Pvt Ltd", "Customer", "29AAHCM7727Q1ZI", "Registered Regular", "41, KRS Road, Metagalli Industrial Area", "Mysuru", "Karnataka", "570016", "India"),
+    (COMPANY, "Company", "24ABGFR8461H1ZY", "Registered Regular",
+     "704, Prahlad Business Hub, Prahladnagar", "Ahmedabad", "Gujarat", "380015", "India"),
+    ("Frappe Technologies Pvt Ltd", "Supplier", "27AAACW8099E1ZX", "Registered Regular",
+     "301, Andheri Tech Centre, MIDC Andheri East", "Mumbai", "Maharashtra", "400059", "India"),
+    ("Tanvi Agro Foods LLP", "Customer", "24AADFT5917A1ZK", "Registered Regular",
+     "12, Sarkhej Bavla Highway, Changodar", "Ahmedabad", "Gujarat", "382213", "India"),
+    ("Malnad Silkweave Pvt Ltd", "Customer", "29AAHCM7727Q1ZI", "Registered Regular",
+     "41, KRS Road, Metagalli Industrial Area", "Mysuru", "Karnataka", "570016", "India"),
     ("Cirrusfield Cloud Inc", "Supplier", "", "Overseas", "500 Howard Street, Suite 300", "San Francisco", "California", "94105", "United States"),
     ("Harbourline Logistics Ltd", "Customer", "", "Overseas", "18 Canary Wharf Road", "London", "", "E14 5AB", "United Kingdom"),
     ("Chirag Chauhan", "Supplier", "", "Unregistered", "B-14, Satyam Society, Naranpura", "Ahmedabad", "Gujarat", "380013", "India"),
