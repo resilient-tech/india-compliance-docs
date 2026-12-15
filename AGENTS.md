@@ -10,17 +10,18 @@ are accountants using ERPNext.
 
 ## Where things go
 
-- A page: `pages/docs/<section>/<page>.md`. Its images and GIFs: that section's
-  `assets/`.
+- A page: `pages/docs/<section>/<page>.md`. Its images and videos: that
+  section's `assets/`.
 - Every new page gets a sidebar entry in `pages/.vitepress/config.mjs`.
 - Pull request title: `docs(<section>): what changed`.
 
 ## What the repo doesn't show
 
-- Screenshots and recordings come from a demo site with test data. The repo is
-  public: no real GSTIN, PAN, names or invoice numbers.
-- Motion is a GIF, embedded as an image.
+- Screenshots and videos come from the recording sites that `capture/` builds.
+  The repo is public: no real GSTIN, PAN, names or invoice numbers.
+- Motion is a WebM video in a `<video>` tag with controls.
 
 ## Skills
 
-- Writing, trimming or re-capturing a page → `ic-user-docs`
+- Writing or trimming a page → `ic-user-docs`
+- Recording a video or taking a still → `ic-docs-capture`

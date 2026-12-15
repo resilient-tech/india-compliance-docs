@@ -1,0 +1,32 @@
+---
+name: ic-docs-capture
+description: Record a docs video or take a docs still with the capture kit, from a saved story on the story's world site. Use when a page needs a new or re-captured video or screenshot, or someone asks for a demo recording.
+---
+
+# Docs capture
+
+**A video shows one task as a story an accountant recognises, and every still
+looks like it came from the same camera.**
+
+`capture/README.md` has the commands, the story steps and the numbers.
+
+## Rules
+
+1. **Record on the story's world site.** When `yarn capture` reports the site
+   missing, ask the person before you run `yarn capture:setup`.
+2. **One saved story per video.** The story in `capture/stories/` is the
+   video's source: to change the video, change the story and re-run it.
+3. **Data lives in the world file.** Parties, items and prepared documents go
+   in `capture/site/worlds/`, never into a client or test site.
+4. **One task per video.** Each caption names the outcome of its step, so the
+   captions alone tell the task.
+5. **The camera follows the work.** Focus on the field in use, hold on the
+   result, pull back before the next step.
+6. **Same size everywhere.** The kit fixes the browser, video and still sizes;
+   keep them, and ring the one part the text names.
+7. **Video, never GIF.** WebM from the kit, in a `<video>` tag with controls.
+
+## Check
+
+Watch the video at the docs column width with the sound off: the captions alone
+tell the task, every number adds up, and no test name shows.

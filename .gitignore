@@ -8,3 +8,8 @@ pages/.vitepress/dist
 
 # vitepress cache
 pages/.vitepress/cache
+
+# capture kit renders and per-machine settings
+capture/out
+capture/local.json
+__pycache__

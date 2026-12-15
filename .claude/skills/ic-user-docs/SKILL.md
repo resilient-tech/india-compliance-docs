@@ -1,6 +1,6 @@
 ---
 name: ic-user-docs
-description: Write or update an India Compliance user docs page and its screenshots or GIF. Use when a feature people see needs docs, a page is out of date, or someone asks for docs, screenshots or a recording.
+description: Write or update an India Compliance user docs page and its screenshots or video. Use when a feature people see needs docs, a page is out of date, or someone asks for docs, screenshots or a recording.
 ---
 
 # User docs
@@ -16,8 +16,8 @@ working.**
 3. **Leave out what the screen shows or the user expects.** "Available on all
    sales and purchase transactions" beats a list of doctypes, and defaults like
    locks after submit need no words.
-4. **Show it working.** A GIF of the main flow, plus a screenshot only for what
-   the GIF doesn't show, cropped to the part the text names.
+4. **Show it working.** A video of the main flow, plus a screenshot only for
+   what the video doesn't show. `ic-docs-capture` makes both.
 5. **Demo data only.** The repo is public: no client site, GSTIN, PAN, name or
    invoice number.
 6. **One home per topic.** Extend the page that covers the flow. A feature that
@@ -27,5 +27,5 @@ working.**
 
 ## Check
 
-Read only the first 2 lines and watch the GIF: a user knows what the feature
+Read only the first 2 lines and watch the video: a user knows what the feature
 does and when to use it.
