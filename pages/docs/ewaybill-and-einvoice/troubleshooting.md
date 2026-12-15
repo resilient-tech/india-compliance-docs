@@ -16,7 +16,7 @@ structured_data:
 
 # Fix e-Invoice and e-Waybill errors
 
-An e-Invoice or e-Waybill failed? Search this page for the first words of its message.
+An e-Invoice or e-Waybill failed? Search this page for its error code, or the first words of its message.
 The cause and the fix are right under it.
 
 ## Connecting to the API
@@ -28,8 +28,18 @@ The cause and the fix are right under it.
 
 ### Your India Compliance API credits have exhausted
 
-**Why:** The India Compliance account behind the **API Secret** in **GST Settings** has no API credits left.
+**Why:** The India Compliance account this site is logged in to has no API credits left.
 **Fix:** Buy credits for that account. See [India Compliance account](../getting-started/india_compliance_account).
+
+### Your India Compliance API key is invalid
+
+**Why:** The key this site saved when you logged in to your India Compliance account no longer works.
+**Fix:** Open **India Compliance Account** and log in again, which saves a new key. If the page stays blank, reload it.
+
+### The Scheduler is currently inactive, which needs to be active to use e-Invoicing and e-Waybill features.
+
+**Why:** Background jobs are off on your site, so nothing is generated on submission either.
+**Fix:** Ask your server administrator to turn on **Enable Scheduler** in **System Settings** and to check that the site isn't in maintenance mode. Then select the invoices you missed in the Sales Invoice list, and click **Actions > Enqueue Bulk e-Invoice Generation**.
 
 ### Error establishing connection to GSP.
 
@@ -39,7 +49,36 @@ The cause and the fix are right under it.
 ### Government services are currently slow/down. We apologize for the inconvenience caused.
 
 **Why:** The e-Invoice or e-Waybill portal is down or not answering.
-**Fix:** With **Enable Retry e-Invoice/e-Waybill Generation** on in **GST Settings**, India Compliance retries every 5 minutes and sets the status to **Auto-Retry**. Otherwise, generate it again later from the **e-Invoice** or **e-Waybill** menu.
+**Fix:** With **Enable Retry e-Invoice/e-Waybill Generation** on in **GST Settings**, India Compliance retries every 5 minutes and sets the status to **Auto-Retry**. Otherwise, generate it again later from the **e-Invoice** or **e-Waybill** menu. If it stopped an e-Waybill from printing, print it once the portal is back.
+
+## Codes from the e-Invoice portal
+
+These come from the portal itself, after "Error generating e-Invoice". Is yours not here? The portal lists [every code and its reason](https://einvoice1.gst.gov.in/others/geterrorcodes/INV).
+
+### 1017: Incorrect user id/User does not exists
+
+**Why:** The username on the **Credentials** tab of **GST Settings** isn't an API user. Your own portal login doesn't work here.
+**Fix:** Create an API user on the portal, and enter its username and password on that tab. See [e-Invoice and e-Waybill setup](./gst_settings). For "1019: Incorrect Password", enter that API user's current password.
+
+### 1018: Client Id is not mapped to this user
+
+**Why:** The API user was created for another GSP, so the portal doesn't accept it from India Compliance.
+**Fix:** Create an API user with **Adaequare Info Private Limited** as its GSP, and enter it on the **Credentials** tab. See [e-Invoice and e-Waybill setup](./gst_settings).
+
+### 3026: E-Invoice Options are not enabled for this GSTIN
+
+**Why:** e-Invoicing is off for your GSTIN on the e-Invoice portal. Turning it on in India Compliance doesn't change that.
+**Fix:** On the [e-Invoice portal](https://einvoice1.gst.gov.in), open **Registration > e-Invoice Enablement** and enable your GSTIN. Then click **Generate** in the **e-Invoice** menu.
+
+### 3074: GSTIN is cancelled and document date is later than de-registration date
+
+**Why:** The portal has this GSTIN, usually your customer's, as cancelled before the invoice date.
+**Fix:** Check its status on the GST Portal. If it's cancelled, ask your customer for their current GSTIN. If it's active, the e-Invoice portal has old details: search the GSTIN there under **Search > Tax Payer / GSTIN**, click **Update**, and generate again. "3029: GSTIN is inactive or cancelled" has the same fix.
+
+### 2273: Dispatch from PIN code cannot be 999999
+
+**Why:** The invoice's **Dispatch Address Name** is an address outside India, which goes to the portal with PIN code 999999. Only an export can have that.
+**Fix:** Pick the address in India the goods leave from, and generate again.
 
 ## Generating an e-Invoice
 
@@ -81,7 +120,7 @@ The cause and the fix are right under it.
 ### Error generating e-Invoice
 
 **Why:** The e-Invoice portal rejected the invoice. The lines after the message give its error code and reason.
-**Fix:** Correct the field the reason names, then click **Generate** in the **e-Invoice** menu. "Error generating e-Waybill" comes from the e-Waybill portal and has the same fix.
+**Fix:** Look for the code under [Codes from the e-Invoice portal](#codes-from-the-e-invoice-portal). If it isn't there, correct the field the reason names. Then click **Generate** in the **e-Invoice** menu. "Error generating e-Waybill" comes from the e-Waybill portal and has the same fix.
 
 ### An e-Invoice already exists for Invoice No SINV-26-00012, but with different details compared to the current Invoice
 
