@@ -264,6 +264,7 @@ function sidebarDocs() {
             collapsed: true,
             items: [
                 { text: "e-Invoice and e-Waybill errors", link: "/docs/ewaybill-and-einvoice/troubleshooting" },
+                { text: "GST returns errors", link: "/docs/gst-reports/troubleshooting" },
             ]
         },
         {
