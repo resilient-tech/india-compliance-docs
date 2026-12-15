@@ -16,13 +16,13 @@ structured_data:
 
 # Configuring GST in ERPNext
 
-As of 2017, India will fall under the new GST (Goods and Services Tax) regime and India Compliance makes it easy for users to track the details of its Suppliers and Customers across Invoices and make the required reports.
+India Compliance tracks the GST details of your suppliers and customers across invoices and prepares the GST reports.
 
 **Following Points are to be considered for GST Setup in ERPNext.**
 
 - ## HSN Codes
 
-According to the GST Law, your itemised invoices must contain the HSN Code related to that Item. India Compliance comes pre-installed with all 12,000+ HSN Codes so that you can easily select the relevant HSN Code in your Item.
+According to the GST Law, your itemised invoices must contain the HSN Code related to that Item. India Compliance comes pre-installed with 18,000+ HSN Codes so that you can easily select the relevant HSN Code in your Item.
 
 ![HSN in Item](./assets/hsn_item.gif)
 
@@ -34,7 +34,7 @@ With new installations, you get default GST Accounts created for your company.
 
 - ## Tax Templates
 
-Default Sales and Purchase Tax Templates are pre-configured for your company.
+Default Sales and Purchase Tax Templates are pre-configured for your company: **Output GST In-state**, **Output GST Out-state**, **Input GST In-state**, **Input GST Out-state**, and the reverse charge templates **Output GST RCM In-state**, **Output GST RCM Out-state**, **Input GST RCM In-state** and **Input GST RCM Out-state**. India Compliance selects the template in each transaction from the place of supply and, for purchases, from **Reverse Charge Applicable** on the supplier.
 
 ![GST Tax Template](./assets/gst_tax_template.png)
 
@@ -64,7 +64,12 @@ Where GST Accounts are auto-created, their settings are automatically updated fo
 
 **GST Accounts form a very important part of GST Settings. Many validations and calculations are based on these settings.**
 
-- You should have 3 rows for each company in GST Accounts one for each Input, Output and Reverse Charge Accounts.
+- Add one row for each **Account Type** your company uses. India Compliance adds the first 4 for a new company.
+    - **Input**: GST paid on purchases.
+    - **Output**: GST charged on sales.
+    - **Purchase Reverse Charge**: GST you pay under reverse charge on purchases.
+    - **Sales Reverse Charge**: GST on sales under reverse charge.
+    - **Output Refund**: optional, for GST refunds. See [GST Refund Accounting](/blog/posts/gst-refund-accounting.md).
 
 - Specify individual CGST / SGST / IGST / Cess Accounts as created and applicable to you.
 
@@ -143,20 +148,20 @@ In scenarios where tax withholding is mandated for suppliers, it becomes imperat
 - **Enable Reverse Charge in Sales Transactions**
     Enable this setting, if reverse charge is applicable on goods/services you sell.
 
-- **Enable SEZ/Overseas Transactions**
+- **Enable SEZ / Overseas Transactions**
     Enable this option if you engage in Import/Export transactions with SEZ/Overseas Entities. Certain fields or validations are simplified if it's not applicable to you.
 
 - **Round Off GST Values**  
     Enabling this option will round off individual GST components in all the invoices.
 
-- **Require Supplier Invoice Number for GST Purchases**
-    By enabling this option, the Supplier Invoice Number will become mandatory for all purchases (except from unregistered suppliers). This enhancement will contribute to seamless purchase reconciliation processes.
+- **Require Vendor Document Reference for GST Purchases or Receipts**
+    When enabled, **Supplier Invoice No** is mandatory on Purchase Invoices (except from unregistered suppliers), and **Job Worker Delivery Note** is mandatory on Subcontracting Receipts. This setting is on by default and helps purchase reconciliation and e-Waybill generation.
 
-- **Validate HSN Code in Sales Item and Transactions**  
-    Enable this setting to make HSN/SAC mandatory for selling items. As per Central Tax Notification No. 78/2020, the HSN/SAC code must be specified in the Sales Invoice with a minimum of 4 or 6 digits (based on turnover).
+- **Validate HSN/SAC Code in Sales Items and Transactions**  
+    Enable this setting to make HSN/SAC mandatory for selling items. As per Central Tax Notification No. 78/2020, the HSN/SAC code must be specified in the Sales Invoice with a minimum of 4 or 6 digits (based on turnover). Import purchases always need HSN/SAC.
 
 - **Minimum HSN/SAC Code Digits**
-    Validation for minimum HSN/SAC code digits can be set here based on your turnover.
+    Select 4, 6 or 8 digits. The default is 6.
 
 - **Enable Reverse Charge for Purchase from Unregistered Supplier**
     Enable this option if you are making purchases from an unregistered supplier, and the reverse charge is applicable. This will automatically apply and enforce reverse charges on purchase transactions from unregistered suppliers.

@@ -21,11 +21,11 @@ GST Purchase Transactions involve the acquisition of goods or services by a busi
 
 ## Purchase Invoice
 1. Select the Supplier and Item.
-2. Add Supplier Invoice Number and Supplier Invoice Date. (optional)
-2. Check if the GSTIN of your Company and Supplier have been correctly set.
-3. Check if the HSN Number has been set correctly in the Item.
-4. Select  **In State GST** or **Out of State GST** as a tax template.
-5. Save and Submit the Invoice.
+2. Add the **Supplier Invoice No** and **Supplier Invoice Date**. **Supplier Invoice No** is mandatory unless the supplier is unregistered or you turn off **Require Vendor Document Reference for GST Purchases or Receipts** in GST Settings.
+3. Check if the GSTIN of your Company and Supplier have been correctly set.
+4. Check if the HSN Number has been set correctly in the Item.
+5. Check the tax template. India Compliance selects **Input GST In-state** or **Input GST Out-state** from the place of supply.
+6. Save and Submit the Invoice.
 
 ![GST Invoice](./assets/gst_purchase_invoice.gif)
 
@@ -63,57 +63,44 @@ Setting up reverse charge and posting reverse charge purchase invoices.
 
 - ### Add reverse charge accounts in GST Settings
 
-Add reverse charge accounts for GST as shown in the image below and select the Account Type as "Reverse Charge" as shown in the image below. Instead of a separate reverse charge account the Output GST tax account used for sales can also be marked as a reverse charge account
+For a new company, India Compliance adds the **Input Tax CGST RCM**, **Input Tax SGST RCM** and **Input Tax IGST RCM** accounts to GST Settings as a **Purchase Reverse Charge** row. To use your own accounts, add a row with the account type **Purchase Reverse Charge**.
 
 ![GST Reverse Charge Settings](./assets/gst_reverse_charge_setting.png)
 
 - ### Making purchase invoices liable to reverse charge
 
-To make purchase invoices liable to reverse charge invoices, follow the steps:
+To book a purchase under reverse charge, follow the steps:
 
-* Select Supplier and add items to the invoice as usual
-* Enable "Is Reverse Charge" in Purchase Invoice
-* If GST paid is eligible for the input tax credit, in "Eligibility for ITC" select "ITC on Reverse Charge"
-* "Add" taxes using the regular Input Tax account heads
+* Check **Reverse Charge Applicable** on the Supplier.
+* Create the Purchase Invoice and add items as usual. **Is Reverse Charge** is checked from the Supplier.
+* India Compliance selects **Input GST RCM In-state** or **Input GST RCM Out-state**. The template adds GST on the Input Tax accounts and deducts the same amount on the reverse charge accounts, so the net GST payable to the supplier is 0.
 
 ![Reverse Charge](./assets/reverse_charge_add.png)
 
-* "Deduct" the same amount of taxes using the reverse charge accounts so that the net GST payable by the supplier is 0
-
 ![Reverse Charge](./assets/reverse_charge_deduct.png)
 
-* Save and Submit
+* Save and Submit. **ITC Classification** is set to **ITC on Reverse Charge** for you.
 
-To avoid the manual selection of accounts and automate this process you can select an already generated default Tax Template for Reverse Charge In-State as well as Out-State Or to create your own please follow the below steps:
-
-* Create a Tax Category for reverse charge
+To use your own template, create a Tax Category and a Purchase Taxes and Charges Template with that category, and set the category on the Supplier. India Compliance selects the template of the Supplier's tax category first.
 
 ![Reverse Charge Tax Category](./assets/reverse_charge_tax_category.png)
 
-* Update tax category in the relevant supplier masters
-
 ![Supplier Tax Category](./assets/supplier_tax_category.png)
 
-* Create Purchase Taxes and Charges template for reverse charge
-
 ![Reverse Charge Template](./assets/reverse_charge_template.png)
-
-* Once this configuration is done, on selection of supplier appropriate Purchase Taxes and Charges Template will be applied
 
 
 ## ITC Ineligibility
 
-> Introduced in v14.18.0
-
-A new feature was recently introduced in version 14 that automates ITC Reversal with GL Entry if you are not eligible to claim input tax credit.
+India Compliance reverses ITC with a GL Entry when you are not eligible to claim input tax credit.
 
 ### Configurations
 
-* GST Expense Account should be set in company doctype
+* Set the **Default GST Expense Account** in the Company.
 
 ![Default GST Expense](./assets/default_gst_expense.png)
 
-* If ITC is not eligible for specific items, enable Is Ineligible for ITC in Item Taxes.
+* If ITC is not eligible for specific items, enable **Is Ineligible for Input Tax Credit** in Item Taxes.
 
 ![Is Ineligible for ITC](./assets/is_ineligible_for_itc.png)
 
