@@ -17,10 +17,13 @@ import Steps from './components/Steps.vue'
 import './index.css';
 import 'uno.css';
 
-// _redirects keeps the old #fragment; send it to the page that holds the heading now.
+// An old link keeps its #fragment; send it to the heading that holds the content now.
+const reports = '/docs/gst-reports/miscellaneous_reports'
 const movedAnchors: Record<string, string> = {
-  '/docs/gst-reports/gstr3b#gst-balance-report':
-    '/docs/gst-reports/miscellaneous_reports#gst-balance-report',
+  '/docs/gst-reports/gstr3b#gst-balance-report': `${reports}#gst-balance-report`,
+  // Version 16 links to the reports by their new names; the headings still say Beta.
+  [`${reports}#gst-sales-register-report`]: `${reports}#gst-sales-register-beta-report`,
+  [`${reports}#gst-purchase-register-report`]: `${reports}#gst-purchase-register-beta-report`,
 }
 
 export default {

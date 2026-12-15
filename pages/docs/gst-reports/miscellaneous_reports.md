@@ -72,8 +72,6 @@ multi-company setup, you'll need to manually update for each document, as GSTIN
 cannot be determined.
 :::
 
-<a id="gst-sales-register-report"></a>
-
 ## GST Sales Register Beta Report
 
 The GST Sales Register Beta Report provides:
@@ -90,8 +88,6 @@ or simply search for GST Sales Register Beta in awesomebar.
 ![Sales Register Beta Overview](./assets/sales_register_beta_overview.png)
 
 ![Sales Register Beta Detail View](./assets/sales_register_beta_detail_view.png)
-
-<a id="gst-purchase-register-report"></a>
 
 ## GST Purchase Register Beta Report
 
