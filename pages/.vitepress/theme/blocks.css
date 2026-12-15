@@ -1,0 +1,257 @@
+/* Styles for the blocks in pages/docs/blocks.md. Colours come from the VitePress theme variables. */
+
+/* ---------- Callouts: a visible edge and an icon before the title ---------- */
+
+.vp-doc .custom-block:not(.details) {
+  --tone: var(--vp-c-text-2);
+
+  border-color: color-mix(in srgb, var(--tone) 28%, transparent);
+}
+
+.vp-doc .custom-block.tip,
+.vp-doc .custom-block.check {
+  --tone: var(--vp-c-tip-1);
+}
+
+.vp-doc .custom-block.warning {
+  --tone: var(--vp-c-warning-1);
+}
+
+.vp-doc .custom-block.danger,
+.vp-doc .custom-block.caution {
+  --tone: var(--vp-c-danger-1);
+}
+
+.vp-doc .custom-block.note {
+  --tone: var(--vp-c-note-1);
+}
+
+.vp-doc .custom-block.important {
+  --tone: var(--vp-c-important-1);
+}
+
+.vp-doc .custom-block.check {
+  background-color: var(--vp-custom-block-tip-bg);
+  color: var(--vp-custom-block-tip-text);
+}
+
+.vp-doc .custom-block:not(.details) > .custom-block-title::before {
+  content: "";
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.45em;
+  vertical-align: -0.22em;
+  background-color: var(--tone);
+  mask: var(--icon) center / contain no-repeat;
+}
+
+/* Heroicons outline (MIT), one stroke weight for every block. */
+.vp-doc .custom-block {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0Z'/%3E%3C/svg%3E");
+}
+
+.vp-doc .custom-block.tip {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547Z'/%3E%3C/svg%3E");
+}
+
+.vp-doc .custom-block.warning {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3Z'/%3E%3C/svg%3E");
+}
+
+.vp-doc .custom-block.danger,
+.vp-doc .custom-block.caution,
+.vp-doc .custom-block.important {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8v4m0 4h.01M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0Z'/%3E%3C/svg%3E");
+}
+
+.vp-doc .custom-block.check {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 12l2 2l4-4m6 2a9 9 0 1 1-18 0a9 9 0 0 1 18 0Z'/%3E%3C/svg%3E");
+}
+
+/* ---------- Steps: each ### heading is one numbered step ---------- */
+
+.vp-doc .steps {
+  --badge: 28px;
+
+  position: relative;
+  margin: 24px 0 32px;
+  padding-left: calc(var(--badge) + 16px);
+  counter-reset: step;
+}
+
+.vp-doc .steps::before {
+  content: "";
+  position: absolute;
+  top: var(--badge);
+  bottom: 4px;
+  left: calc(var(--badge) / 2);
+  width: 1px;
+  background-color: var(--vp-c-divider);
+}
+
+.vp-doc .steps > h3 {
+  position: relative;
+  margin: 28px 0 8px;
+  font-size: 18px;
+  line-height: var(--badge);
+  counter-increment: step;
+}
+
+.vp-doc .steps > h3:first-child {
+  margin-top: 0;
+}
+
+.vp-doc .steps > h3::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: calc(-1 * (var(--badge) + 16px));
+  width: var(--badge);
+  height: var(--badge);
+  border-radius: 6px;
+
+  /* Solid, so the line behind the badge doesn't show through. */
+  background-color: color-mix(in srgb, var(--vp-c-brand-1) 14%, var(--vp-c-bg));
+  color: var(--vp-c-brand-1);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.vp-doc .steps > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Figures and clips ---------- */
+
+.vp-doc figure {
+  margin: 20px 0;
+}
+
+.vp-doc figure > img,
+.vp-doc figure > video {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+.vp-doc figcaption {
+  margin-top: 8px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ---------- Accordion: ::: details, joined when they follow each other ---------- */
+
+.vp-doc .custom-block.details {
+  padding: 0 16px;
+  border-color: var(--vp-c-divider);
+  background-color: transparent;
+}
+
+.vp-doc .custom-block.details summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 0;
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+  list-style: none;
+}
+
+.vp-doc .custom-block.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.vp-doc .custom-block.details summary::before {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5l7 7l-7 7'/%3E%3C/svg%3E");
+
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background-color: var(--vp-c-text-2);
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.vp-doc .custom-block.details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.vp-doc .custom-block.details[open] {
+  padding-bottom: 8px;
+}
+
+.vp-doc .custom-block.details:has(+ .custom-block.details) {
+  margin-bottom: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.vp-doc .custom-block.details + .custom-block.details {
+  margin-top: -1px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* ---------- Motion, for readers who haven't asked for less ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .vp-doc .custom-block.details summary::before {
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .vp-doc .cards > ul > li {
+    transition: border-color 0.2s;
+  }
+}
+
+/* ---------- Cards: a list of links inside ::: cards ---------- */
+
+.vp-doc .cards > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc .cards > ul > li {
+  position: relative;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.vp-doc .cards > ul > li:hover,
+.vp-doc .cards > ul > li:focus-within {
+  border-color: var(--vp-c-brand-1);
+}
+
+.vp-doc .cards > ul > li > a:first-child {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--vp-c-text-1);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* The whole card is the link. */
+.vp-doc .cards > ul > li > a:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}

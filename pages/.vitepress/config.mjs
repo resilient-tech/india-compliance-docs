@@ -1,6 +1,7 @@
 import Unocss from 'unocss/vite'
 import { defineConfig } from 'vitepress'
 import { version } from '../../package.json'
+import { blocks } from './blocks.mjs'
 
 
 export default defineConfig({
@@ -92,6 +93,14 @@ export default defineConfig({
 
     markdown: {
         image: { lazyLoading: true },
+        config: blocks,
+        container: {
+            tipLabel: "Tip",
+            infoLabel: "Info",
+            warningLabel: "Warning",
+            dangerLabel: "Danger",
+            detailsLabel: "Details",
+        },
     },
 
     themeConfig: {
