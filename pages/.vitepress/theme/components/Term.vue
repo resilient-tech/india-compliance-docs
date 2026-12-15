@@ -36,7 +36,6 @@ function opened(event: Event) {
     <span :id="id" ref="card" popover class="term-card" @toggle="opened">
       <strong>{{ entry.name }}</strong>
       {{ entry.means }}
-      <a :href="`/docs/glossary#${key}`">Glossary</a>
     </span>
   </template>
   <slot v-else />

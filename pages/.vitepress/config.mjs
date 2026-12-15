@@ -5,7 +5,7 @@ import { blocks } from './blocks.mjs'
 
 
 // Pages for writers: they show in `yarn docs:dev` and stay out of the published site.
-const writerPages = ['docs/blocks.md']
+const writerPages = ['docs/blocks.md', 'docs/glossary.md']
 
 export default defineConfig({
     lang: "en-IN",
@@ -253,7 +253,6 @@ function sidebarDocs() {
                 { text: "GSTIN Verification", link: "/docs/miscellaneous/gstin_verification" },
                 { text: "Transaction Validations", link: "/docs/miscellaneous/transaction_validations" },
                 { text: "Lower Deduction Certificate", link: "/docs/miscellaneous/lower_deduction_certificate" },
-                { text: "Glossary", link: "/docs/glossary" },
             ]
         },
         {

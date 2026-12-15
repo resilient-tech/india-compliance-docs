@@ -258,7 +258,7 @@
 
 /* ---------- Glossary term ---------- */
 
-.vp-doc button.term {
+.vp-doc .term {
   padding: 0;
   border-bottom: 1px dashed var(--vp-c-text-3);
   color: inherit;
@@ -267,8 +267,8 @@
   cursor: help;
 }
 
-.vp-doc button.term:hover,
-.vp-doc button.term[aria-expanded="true"] {
+.vp-doc .term:hover,
+.vp-doc .term[aria-expanded="true"] {
   border-bottom-color: var(--vp-c-brand-1);
 }
 
@@ -298,18 +298,13 @@
   color: var(--vp-c-text-1);
 }
 
-.term-card a {
-  color: var(--vp-c-brand-1);
-  font-weight: 500;
-}
-
-.vp-doc dl.glossary dt {
+.vp-doc .glossary dt {
   margin-top: 20px;
   color: var(--vp-c-text-1);
   font-weight: 600;
   scroll-margin-top: 80px;
 }
 
-.vp-doc dl.glossary dd {
+.vp-doc .glossary dd {
   margin: 4px 0 0;
 }
