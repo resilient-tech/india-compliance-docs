@@ -260,6 +260,15 @@ function sidebarDocs() {
             ]
         },
         {
+            text: "Troubleshooting",
+            collapsible: true,
+            collapsed: true,
+            items: [
+                { text: "e-Invoice and e-Waybill errors", link: "/docs/ewaybill-and-einvoice/troubleshooting" },
+                { text: "GST returns errors", link: "/docs/gst-reports/troubleshooting" },
+            ]
+        },
+        {
             text: "Developer guide",
             collapsible: true,
             collapsed: true,

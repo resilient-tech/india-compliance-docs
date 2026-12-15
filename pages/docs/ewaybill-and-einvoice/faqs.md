@@ -38,6 +38,12 @@ e-Invoice is a legal record. Cancelling your invoice (although e-Invoice is not 
 
 Adjust the difference with a credit or debit note over and above this invoice. To block such cancellations, enable **Restrict Cancellation if e-Invoice not Cancellable** in GST Settings.
 
+### We cancelled the e-Invoice on the portal. How do we update ERPNext?
+
+India Compliance doesn't check the portal for cancelled e-Invoices, so cancel the invoice in ERPNext too. If its IRN is still there, click **Mark as Cancelled** in the **e-Invoice** menu and enter when you cancelled it.
+
+Once the e-Invoice is 24 hours old, **Restrict Cancellation if e-Invoice not Cancellable** in **GST Settings** blocks this. Turn it off, cancel, and turn it on again.
+
 ### Can we generate e-Invoice for an invoice that contains only Nil-Rated or Exempted items?
 
 Yes, if the invoice is otherwise eligible for e-Invoice, India Compliance can
