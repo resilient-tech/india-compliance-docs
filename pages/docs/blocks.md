@@ -22,6 +22,7 @@ This page is for writers. It shows when you run `yarn docs:dev`, and it is left 
 | [Tabs](#tabs) | The same task done 2 ways |
 | [Cards](#cards) | Links to what comes next |
 | [Badge](#badge) | The version a feature starts from |
+| [Glossary term](#glossary-term) | A GST term, the first time it shows on a page |
 
 ## Steps
 
@@ -206,3 +207,15 @@ For the version a feature starts from. Put it after the heading.
 ```
 
 ### Invoice Management System <Badge type="info" text="v15+" />
+
+## Glossary term
+
+For a GST term, the first time it shows on a page. The reader clicks or taps it to see the meaning.
+
+```md
+Claim <Term>ITC</Term> only on invoices that show in your <Term k="gstr-2b">2B</Term>.
+```
+
+Claim <Term>ITC</Term> only on invoices that show in your <Term k="gstr-2b">2B</Term>.
+
+The meanings live in `pages/.vitepress/theme/glossary.json`, and the [glossary](/docs/glossary) page lists them all. Add a term there before you use it.

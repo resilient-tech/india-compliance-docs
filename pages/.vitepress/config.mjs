@@ -253,6 +253,7 @@ function sidebarDocs() {
                 { text: "GSTIN Verification", link: "/docs/miscellaneous/gstin_verification" },
                 { text: "Transaction Validations", link: "/docs/miscellaneous/transaction_validations" },
                 { text: "Lower Deduction Certificate", link: "/docs/miscellaneous/lower_deduction_certificate" },
+                { text: "Glossary", link: "/docs/glossary" },
             ]
         },
         {

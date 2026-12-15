@@ -1,0 +1,54 @@
+{
+    "gstin": {
+        "name": "GSTIN (GST Identification Number)",
+        "means": "The 15-character registration number of a taxpayer. The first 2 digits are the state code and the next 10 are the PAN."
+    },
+    "itc": {
+        "name": "ITC (input tax credit)",
+        "means": "GST you paid on purchases, which you set off against the GST you owe on sales."
+    },
+    "rcm": {
+        "name": "RCM (reverse charge mechanism)",
+        "means": "The buyer pays the GST to the government instead of the supplier."
+    },
+    "hsn": {
+        "name": "HSN (Harmonised System of Nomenclature)",
+        "means": "The code that classifies goods for GST. Services use SAC codes."
+    },
+    "irn": {
+        "name": "IRN (Invoice Reference Number)",
+        "means": "The 64-character number the e-invoice portal gives an invoice when it registers it."
+    },
+    "e-waybill": {
+        "name": "e-Waybill",
+        "means": "The electronic document that travels with goods in transit, generated on the e-waybill portal."
+    },
+    "gstr-1": {
+        "name": "GSTR-1",
+        "means": "The return in which you report your sales, every month or every quarter."
+    },
+    "gstr-3b": {
+        "name": "GSTR-3B",
+        "means": "The summary return in which you declare the tax you owe and the input tax credit you claim, and pay the tax."
+    },
+    "gstr-2a": {
+        "name": "GSTR-2A",
+        "means": "A statement on the GST portal of the purchases your suppliers have reported. It changes as suppliers file."
+    },
+    "gstr-2b": {
+        "name": "GSTR-2B",
+        "means": "The statement the GST portal draws up each month from your suppliers' returns. It shows the input tax credit available to you and does not change once generated."
+    },
+    "ims": {
+        "name": "IMS (Invoice Management System)",
+        "means": "The GST portal screen where you accept, reject or keep pending each invoice your suppliers report, before it reaches your GSTR-2B."
+    },
+    "isd": {
+        "name": "ISD (Input Service Distributor)",
+        "means": "An office that receives invoices for services used by several branches and passes the credit on to them."
+    },
+    "lut": {
+        "name": "LUT (Letter of Undertaking)",
+        "means": "A declaration filed on the GST portal that lets you export without paying IGST."
+    }
+}
