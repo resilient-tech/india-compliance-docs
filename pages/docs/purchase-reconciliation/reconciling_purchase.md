@@ -1,131 +1,106 @@
 ---
-description: Explore ERPNext's Advanced Purchase Reconciliation Tool, streamlining GST purchase reconciliation. Share insightful mismatch reports with vendors for accurate records and compliance.
+description: Match your purchase invoices with GSTR-2B in ERPNext each month, then decide what to do with every bill that doesn't match, from accepting and linking to asking the supplier for a correction.
 
-og_title : Advanced Purchase Reconciliation Tool
+og_title : Reconcile purchases with GSTR-2B - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/purchase-reconciliation/reconciling_purchase
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "Advanced Purchase Reconciliation Tool - ERPNext Documentation"
-    description: "Explore ERPNext's Advanced Purchase Reconciliation Tool, streamlining GST purchase reconciliation. Share insightful mismatch reports with vendors for accurate records and compliance."
-
+    name: "Reconcile purchases with GSTR-2B - India Compliance Documentation"
+    description: "Match your purchase invoices with GSTR-2B in ERPNext each month, then decide what to do with every bill that doesn't match, from accepting and linking to asking the supplier for a correction."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/purchase-reconciliation/reconciling_purchase"
 ---
 
+# Reconcile purchases with GSTR-2B
 
-# Advanced Purchase Reconciliation Tool
+The Purchase Reconciliation Tool sets your purchase invoices beside the bills your suppliers reported in <Term k="gstr-2b">GSTR-2B</Term>, and shows you which ones match. You claim <Term>ITC</Term> on those, and chase the rest.
 
-As per GST laws, a business is required to file GSTR-3B after taking into consideration the input tax credit available as per GSTR-2B. 
+Run it each month once 2B is out on the 14th, and before you file <Term k="gstr-3b">GSTR-3B</Term>.
 
-Moreover, there are rules that share the responsibility of the business to ensure suppliers have filed GSTR-3B as well. This is where the Advanced Purchase Reconciliation Tool comes in.
+::: info Legal basis
+Section 16(2)(aa) of the CGST Act 2017, in force from 1 Jan 2022 by [Notification 39/2021-Central Tax](https://www.gstcouncil.gov.in/sites/default/files/2024-05/notfctn-39-central-tax-english-2021.pdf), and Rule 36(4) of the CGST Rules 2017: a registered buyer claims ITC on an invoice only once the supplier reports it in GSTR-1 and it shows in the buyer's GSTR-2B. Checked 15 Dec 2026.
+:::
 
-## Feature Highlights
+![Generating September's reconciliation, accepting the exact match and marking the rent mismatch Pending](./assets/reconciling_purchase.webm "Frappe's bill matches, so Resilient Tech accepts it. The rent bill waits for the landlord's correction.")
 
-- Dual reconciliation: Reconcile both 2A and 2B in one go.
-- Advanced algorithm: Complex yet performant algorithm ensuring even PAN level matching for accuracy.
-- One-click report: Download and share your report with vendors in a click.
-- Easy purchase creation: Quickly generate missing purchases to maximize your input credits.
-- Click Less, Do More: Bulk actions to help you narrow down to unreconciled entries.
-- Secure: End-to-end encryption with GST Portal to ensure your data is safe.
+Resilient Tech booked 3 bills in September, and its 2B for September has 3 rows. Frappe's ₹25,000 hosting bill, with IGST ₹4,500, is the only one that matches. The rest each need a decision: a rent bill that differs, a housekeeping bill the supplier hasn't reported, and conference passes nobody booked.
 
-<div style="position: relative; padding-bottom: 56.25%; height: 0;">
-    <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"  src="//www.youtube.com/embed/hDRGq0dlP_c?autoplay=1&amp;feature=oembed&amp;wmode=opaque" frameborder="0" allowfullscreen>
-    </iframe>
-</div>
+## Before you begin
 
-## Download GSTR2A and GSTR2B
+- Set up API access to the GST Portal once: see [Setting up Purchase Reconciliation Tool](./purchase_reconciliation_setup).
+- Book each purchase with the supplier's bill number in **Supplier Invoice No**. The tool matches on it.
 
-Click **Download 2A/2B** in the Purchase Reconciliation Tool. If your GST Portal session has expired, you get an OTP: enter it and the download starts.
+## Reconcile a month {#reconciliation}
 
-There could be instances where because of too many records, the GST portal would queue your request for GSTR2A. In such cases download would be retried every few minutes until the file is available for download.
+::: steps
 
-On download following records are created:
-- *GST Inward Supply:* This is the invoice level record that is created for each invoice in GSTR2A and GSTR2B
-- *GSTR Import Log:* This helps in tracking the monthly download status for GSTR2A and GSTR2B
+### Download the month's GSTR-2B
 
-## Upload GSTR2A and GSTR2B
+In **Purchase Reconciliation Tool**, click **Download 2A/2B**, keep **GSTR 2B** and pick the period. **Download Missing** fetches the months you don't have yet. If your GST Portal session has expired, enter the OTP the portal sends you.
 
-This option is only visible if APIs are disabled for your site. You can download JSON files manually from the GST Portal and upload them here for reconciliation. A similar GST Inward Supply and GSTR Import Log will be created for the uploaded files.
+No API access? Download the 2B JSON from the GST Portal, click **Upload 2A/2B** and attach it. The tool reads the month from the file. To download and reconcile on a schedule instead, turn on [Auto Reconcile Purchases](./auto_reconcile).
 
-## What is fundamental difference between GSTR2A and GSTR2B? Should I download both?
+### Generate
 
-GSTR2B is a **static record** for new Input Credit available since the generation of last GSTR2B. Invoice in current GSTR2B may relate to any previous period. Only the invoices for which GSTR1 is filed by the supplier are available in GSTR2B.
+Set **Period** to **Custom**, from 1 Sep to 30 Sep, and click **Generate**. The tool pairs 2B rows with your purchase invoices, and **Match Summary** counts them by status.
 
-GSTR2A is a **dynamic record**. This will give information about invoices as on the date.
+### Act on each status
 
-eg: If your supplier files the GSTR1 of April 2023 on 20th May 2023, then the invoices will be available in GSTR2A (of April 2023) after 20th May 2023. However the same will be available in GSTR2B of May 2023 since GSTR2B of April 2023 was already generated on 14th May 2023.
+Accept what matches, then decide on the rest, case by case below. The tool keeps every match and action, so your next **Generate** picks up where you stopped.
 
-### Why is GSTR2B Important?
-As required by GST laws, this should be used as a base for filing GSTR3B.
+:::
 
-### Why is GSTR2A Important?
-This gives a lot more valuable information about invoices than that available in GSTR2B.
-- Live GSTIN Status as on the date of download.
-- GSTR3B Filing Status of the Invoice.
-- Invoices already uploaded as of the date to GSTR-1 (even though it may not be filled yet).
+## When the bill matches
 
-This additional information could be useful while releasing the vendor payments.
+**Exact Match** means the bill number and every amount agree. **Suggested Match** means the bill number is close, or an amount differs by ₹1 or less: open it and check before you accept.
 
-Hence usually GSTR2B is only downloaded once a month, but GSTR2A for the current fiscal year is downloaded every few days.
+To accept a whole status at once, tick it in **Match Summary** and click **Actions > Accept**. Resilient Tech does this for Frappe's ₹29,500 bill. The purchase invoice then shows **2A/2B Status: Reconciled** under **Supplier Invoice No**.
 
-## Reconciliation
+Accept works only on pairs. Tick a row with one side missing, and the tool skips it and says "Accept applies only to matched rows".
 
-### Which documents the tool compares {#understaning-which-documents-shall-be-considered-for-reconciliation}
-- Pick the **Period** and click **Generate**. The tool shows the GSTR2A/2B documents of the return periods in that range, and the purchases posted in it.
+## When the amounts differ
 
-#### Choosing a period {#recomended-filters-and-how-to-change-them}
-- To find a match for a GSTR2A/2B document, the tool also searches unmatched purchases posted from the start of the previous fiscal year.
-- With many records, use a short period such as `This Quarter` or `Last Month`. Unmatched purchases of the previous and current fiscal year are still matched.
+**Mismatch** means the tool paired the bill, but something differs: an amount, the bill number, or the supplier's GSTIN under the same PAN. In **Document View**, click the eye on the row to see both sides, with the differences marked.
 
-### Bulk Actions
-Objective: Purchase Reconciliation Tool is a single doctype and your last reconciliation status is never saved. Instead matching of invoices or actions performed for each individual transaction is saved in GST Inward Supply. This information is then recompiled with newly available information and presented to you in Purchase Reconciliation Tool.
+Atulya Spaces raised the office rent to ₹60,000 from September. Resilient Tech booked ₹60,000 with CGST ₹5,400 and SGST ₹5,400, but the landlord reported last year's ₹50,000 in GSTR-1. So 2B gives ₹9,000 of ITC, not ₹10,800.
 
-- **Accept:** You can accept matched transactions. Rows that are **Only in 2A/2B** or **Only in Books** are skipped.
+- **The supplier's figure is wrong:** ask them to amend the invoice in their next GSTR-1, and mark the row **Pending**. The amended invoice comes in a later 2B and takes this row's place, with your link and action. Accept it then.
+- **Your books are wrong:** cancel and amend the purchase invoice, then click **Generate** again.
 
-- **Ignore:** You can ignore few transactions if they are not financially important for you and you don't expect a match in the future. eg: Incorrectly showing in GSTR2A/2B or transactions of transporter where accuracy is less important because you already pay tax on reverse charge basis. Ignore applies only to rows that are **Only in 2A/2B** or **Only in Books**.
+Until then, claim only the ITC that 2B shows.
 
-- **Pending:** You can mark few transactions as pending if you expect a match in the future. eg: Transactions of vendors who have not yet filed GSTR1 for the period. Pending does not apply to **Only in Books** rows.
+## When the supplier hasn't reported the bill
 
-Bulk actions can be performed in any of the tabs and it would then be applied to all transactions within the group of match or supplier applied.
+**Only in Books** means you booked the bill, but your supplier hasn't reported it in GSTR-1 yet. Resilient Tech's ₹21,240 housekeeping bill from Rudra Facility Services is one: it isn't in 2B, so it gives no ITC this month.
 
-Ignored transactions are hidden. Check **Include Ignored** to show them again.
+Write to the supplier from **Supplier View**: click the mail icon on their row. India Compliance opens a ready email to them, with their reconciliation sheet attached. The download icon beside it saves the same sheet, and **Export** saves every row on screen.
 
-![Bulk Actions in Purchase Reconciliation Tool](./assets/bulk_actions_in_purchase_reconciliation_tool.png)
+Leave the bill as it is. Once the supplier files, it shows in a later 2B and matches on your next **Generate**. Until then, a Payment Entry to the supplier marks the bill with a warning, so you can hold the payment.
 
-### Quick Filter
-You can quickly filter out transactions based on
+Pending is for 2B rows, so it doesn't apply here. **Ignore** a bill only when no 2B row will ever come for it. Ignored rows leave the list: tick **Include Ignored** to see them again.
 
-- Match Status: from match summary tab --> By clicking on Match summary
-- Supplier GSTIN: from a supplier or document view --> By clicking on Supplier GSTIN
+## When the bill isn't in your books
 
-![Click to Filter Match Summary](./assets/click_to_filter_match_summary.png)
+**Only in 2A/2B** means a supplier reported a bill you never booked. One of Resilient Tech's team bought conference passes from Ishaara Events on the company GSTIN, and the ₹23,600 bill never reached accounts.
 
-### Processing Individual Transactions
-Once you have narrowed down to unreconciled transactions, you can process them individually.
+Click the eye on the row, then pick what fits:
 
-- Match Available: You can unlink the match if you think the match is incorrect. This will then be available for reconciliation again. Or you can accept the match if you think the match is correct.
+- **Create** makes a purchase invoice from the row, with the supplier, bill number and date filled in. Add the items and submit: the tool links the invoice to the row. If your amounts differ from 2B, India Compliance says so when you save.
+- **Link** pairs the row with a bill you booked under another number. Pick it in **Document Name**.
+- **Pending** keeps the row open while you find the bill.
+- **Ignore** is for a bill that isn't yours. Ask the supplier to correct the GSTIN they billed, or reject the bill in the [Invoice Management System](/docs/gst-reports/gst_ims).
 
-![Perform Actions where Match is Available](./assets/perform_actions_where_match_is_available.png)
+![Detail view of Ishaara Events' 2B row, with no purchase invoice beside it and the 4 ways to settle it](./assets/reconciling_purchase_only_in_2b.png)
 
-- Only in 2A/2B: You can **create** a purchase for the transaction if you think the transaction is missing in your books. This will then be reconciled automatically. You can also link this with an existing purchase in your books.
-- Only in Books: You can link the transaction with an existing GSTR2A/2B record (GST Inward Supply) or Ignore it if you think the transaction is not important for you.
+## Copy the bill number and date from 2B {#copy-details-from-gstr2a-2b}
 
-![Perform Actions for Missing in Purchase](./assets/perform_actions_for_missing_in_purchase.png)
+When a pair differs only in the bill number or date you typed, open it, tick the values and click **Copy**. India Compliance writes the supplier's values into your purchase invoice. For many pairs at once, tick them and click **Actions > Copy Data**.
 
-### Copy Details from GSTR2A/2B {#copy-details-from-gstr2a-2b}
+## Which bills the tool compares {#understaning-which-documents-shall-be-considered-for-reconciliation}
 
-Copy the Bill No and Bill Date reported in GSTR2A/2B to your matched purchase.
-
-- **Detail View:** Select Bill No and/or Bill Date and click **Copy**.
-- **Bulk:** Select transactions, click **Actions > Copy Data**, choose the
-  fields and click **Apply**.
-
-![Copy Details from GSTR2A/2B](./assets/copy_2a_2b_data.gif)
-
-### Sharing Reports with Vendors
-Finally, you can download the report and share it with your vendors. This report will contain all the transactions that are missing in your books and the transactions that are missing in GSTR2A/2B. This comes preformatted and highlights the important differences to you.
-
-![Sample Export Report](./assets/sample_export_report.png)
+- The 2B rows of each month in **Period**.
+- Your purchase invoices posted in **Period**, and any still unmatched from the start of the previous financial year. A bill booked in August can still find its row in September's 2B.
+- With **GST Return** set to **Both GSTR 2A & 2B**, the 2A rows too, so you also see bills suppliers reported for those months after their 2B was made.
