@@ -16,8 +16,8 @@ structured_data:
 
 # Fix e-Invoice and e-Waybill errors
 
-This page explains the messages India Compliance shows when an e-Invoice or e-Waybill fails, with the fix for each.
-Search the page for the first words of the message you see.
+An e-Invoice or e-Waybill failed? Search this page for the first words of the message you see.
+You'll find why it appears and how to fix it.
 
 ## Connecting to the API
 
@@ -34,7 +34,7 @@ Search the page for the first words of the message you see.
 ### Error establishing connection to GSP.
 
 **Why:** The GSP refused the request from India Compliance.
-**Fix:** Click the support address in the message. It opens an email with the error filled in; send it.
+**Fix:** Click the support address in the message and send the email it opens. The error's already in it.
 
 ### Government services are currently slow/down. We apologize for the inconvenience caused.
 
@@ -55,7 +55,7 @@ Search the page for the first words of the message you see.
 
 ### Postal Code 560001 for address Resilient Tech-Billing is not associated with Gujarat.
 
-**Why:** The first 3 digits of the **Postal Code** do not belong to the address's **State/Province**, as per the e-Invoice master codes.
+**Why:** The first 3 digits of the **Postal Code** don't belong to the address's **State/Province**, as per the e-Invoice master codes.
 **Fix:** Correct the **Postal Code** or the **State/Province** on the address, save it, and generate again.
 
 ### HSN/SAC must exist and should be 4, 6 or 8 digits long for the following row numbers
@@ -75,8 +75,8 @@ Search the page for the first words of the message you see.
 
 ### e-Invoice cannot be generated because the posting date exceeds the reporting time limit of 30 days as specified in GST Settings.
 
-**Why:** More days have passed since the **Posting Date** than **e-Invoice Reporting Time Limit (in Days)** in **GST Settings** allows. It is 30 unless you change it.
-**Fix:** Check that the **Posting Date** is right. If your limit differs, change the setting; leave it empty to turn the check off.
+**Why:** More days have passed since the **Posting Date** than **e-Invoice Reporting Time Limit (in Days)** in **GST Settings** allows. It's 30 unless you change it.
+**Fix:** Check that the **Posting Date** is right. If your limit differs, change the setting, or leave it empty to turn the check off.
 
 ### Error generating e-Invoice
 
@@ -85,7 +85,7 @@ Search the page for the first words of the message you see.
 
 ### An e-Invoice already exists for Invoice No SINV-26-00012, but with different details compared to the current Invoice
 
-**Why:** The portal already has an IRN for this invoice number with a different buyer GSTIN or invoice amount, so India Compliance does not attach it to this invoice.
+**Why:** The portal already has an IRN for this invoice number with a different buyer GSTIN or invoice amount, so India Compliance doesn't attach it to this invoice.
 **Fix:** Create a new invoice for this sale. Then cancel the old e-Invoice on the e-Invoice portal, or correct it in GSTR-1, where the portal reports it.
 
 ### e-Invoice auto-generation failed with error
@@ -122,7 +122,7 @@ Search the page for the first words of the message you see.
 
 ### E-way bill(s) are already generated for the same document number, you cannot generate again on same document number
 
-**Why:** The e-Waybill portal already has an e-Waybill for this document number, for example from an earlier attempt that timed out. India Compliance searched for it on the document date and today, and did not find it.
+**Why:** The e-Waybill portal already has an e-Waybill for this document number, for example from an earlier attempt that timed out. India Compliance searched for it on the document date and today, and didn't find it.
 **Fix:** In the **e-Waybill** menu, click **Fetch if Generated** and enter the date the e-Waybill was generated.
 
 ## Changing a submitted invoice
