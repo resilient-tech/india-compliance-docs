@@ -12,7 +12,8 @@ SKIP = re.compile(r"^pages/(blog/authors|\.vitepress)/")
 
 
 def git(*args):
-    return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
+    # Fixed git subcommands; main() refuses a base that could pass as an option.
+    return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout  # nosec B603
 
 
 def url(path):
@@ -57,45 +58,61 @@ def page_file(u):
             return c
 
 
-def main(base):
-    rules = {}
-    errors = []
+def read_rules():
+    """Return ({old path: new path}, problems) from the redirects file."""
+    rules, errors = {}, []
     for n, line in enumerate(Path(REDIRECTS).read_text().splitlines(), 1):
         if not line.strip() or line.startswith("#"):
             continue
         parts = line.split()
         if len(parts) < 2:
             errors.append(f"{REDIRECTS}:{n}: malformed line")
-            continue
-        if parts[0] in rules:
+        elif parts[0] in rules:
             errors.append(f"{REDIRECTS}:{n}: duplicate source {parts[0]}")
-        rules[parts[0]] = parts[1]
+        else:
+            rules[parts[0]] = parts[1]
     if len(rules) >= 2000:
         errors.append("redirect file reaches the 2,000 static-rule limit")
+    return rules, errors
 
+
+def rule_errors(src, dst, rules, live):
+    """Yield what is wrong with one redirect rule."""
+    if src in live:
+        yield f"{src} is a live page but also a redirect source"
+    if dst.startswith("http"):
+        return
+    path, _, frag = dst.partition("#")
+    path = path.rstrip("/") or "/"
+    if path in rules:
+        yield f"{src} -> {dst} is a chain (target is also a redirect source)"
+    f = page_file("/index" if path == "/" else path)
+    if not f:
+        yield f"{src} -> {dst}: target page does not exist"
+    elif frag and frag not in anchors(f):
+        yield f"{src} -> {dst}: anchor does not exist"
+
+
+def og_url_error(u):
+    """A moved file keeps its old og_url unless someone updates it."""
+    f = page_file("/index" if u == "/" else u)
+    m = re.search(r"^og_url\s*:\s*(\S+)", Path(f).read_text(encoding="utf8"), re.M)
+    if m and m.group(1).rstrip("/") != "https://docs.indiacompliance.app" + u.rstrip("/"):
+        return f"{f}: og_url is {m.group(1)}, page is served at {u}"
+
+
+def main(base):
+    if base.startswith("-"):
+        sys.exit("base must be a branch or a commit")
+    rules, errors = read_rules()
     live = {url(str(f)) for f in Path(ROOT).rglob("*.md") if not SKIP.match(str(f))}
-    for gone in sorted(urls_at(base) - live):
-        if gone not in rules:
-            errors.append(f"{gone} existed on {base}, is gone, and has no redirect")
-    for src, dst in rules.items():
-        if src in live:
-            errors.append(f"{src} is a live page but also a redirect source")
-        if dst.startswith("http"):
-            continue
-        path, _, frag = dst.partition("#")
-        path = path.rstrip("/") or "/"
-        if path in rules:
-            errors.append(f"{src} -> {dst} is a chain (target is also a redirect source)")
-        f = page_file("/index" if path == "/" else path)
-        if not f:
-            errors.append(f"{src} -> {dst}: target page does not exist")
-        elif frag and frag not in anchors(f):
-            errors.append(f"{src} -> {dst}: anchor does not exist")
-    for u in sorted(live):
-        f = page_file("/index" if u == "/" else u)
-        m = re.search(r"^og_url\s*:\s*(\S+)", Path(f).read_text(encoding="utf8"), re.M)
-        if m and m.group(1).rstrip("/") != "https://docs.indiacompliance.app" + u.rstrip("/"):
-            errors.append(f"{f}: og_url is {m.group(1)}, page is served at {u}")
+    errors += [
+        f"{gone} existed on {base}, is gone, and has no redirect"
+        for gone in sorted(urls_at(base) - live)
+        if gone not in rules
+    ]
+    errors += [e for src, dst in rules.items() for e in rule_errors(src, dst, rules, live)]
+    errors += filter(None, map(og_url_error, sorted(live)))
     print(f"{len(rules)} redirect rules, {len(live)} live pages, base {base}")
     for e in errors:
         print("ERROR", e)
