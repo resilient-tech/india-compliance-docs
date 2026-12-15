@@ -1,15 +1,19 @@
-// Stills for the GST setup page: what India Compliance set up for Resilient Tech, and the in-state invoice it gives.
+// Stills for the GST setup page: one per step, and the in-state invoice that checks the setup. No video.
 export default {
   world: "resilient",
   url: "/desk/sales-invoice/new",
   prepare: null,
   async run(d) {
-    const { cell, page } = d;
+    const { page } = d;
+    // render.py needs a few frames; the page uses only the stills.
+    await d.hold(1000);
+    d.end();
+
     // Match the control on screen, not a hidden copy on another tab.
     const field = (name) =>
       page.locator(`.frappe-control[data-fieldname="${name}"]:visible`).first();
     const tab = (name) => page.getByRole("tab", { name, exact: true });
-    // Leave the unsaved invoice without the "Leave site?" prompt.
+    // Leave unsaved forms without the "Leave site?" prompt.
     page.on("dialog", (dialog) => dialog.accept());
     const open = async (doctype, name = "") => {
       await page.goto(new URL(`/desk/${doctype}/${encodeURIComponent(name)}`, page.url()).href);
@@ -17,65 +21,50 @@ export default {
       await d.ready();
     };
 
-    await d.step("Resilient Tech bills a client in Ahmedabad");
-    await d.focus(field("customer"), { zoom: 1.7 });
-    await d.click(field("customer").locator("input"));
-    await d.type("Tanvi");
-    await d.pick("Tanvi Agro Foods");
-
-    await d.step("Add ₹1,00,000 of ERPNext implementation");
-    await d.focus(field("items"), { zoom: 1.5 });
-    await d.click(cell("items", 1, "item_code"));
-    await d.type("ERPNext Imp");
-    await d.pick("ERPNext Implementation");
-    await page.waitForFunction("cur_frm.doc.total_taxes_and_charges > 1000");
-
-    await d.step("Same state, so CGST and SGST at 9% each");
-    await d.focus(field("taxes"), { zoom: 1.6 });
-    await d.hold(2500);
-    await d.step(null);
-    d.end();
-
-    await d.shot(
-      "invoice",
-      [field("taxes_and_charges"), field("taxes"), field("total_taxes_and_charges")],
-      { ring: field("taxes") },
-    );
+    // The check: Resilient Tech bills the Ahmedabad client, and CGST and SGST fill in.
+    await page.evaluate(async () => {
+      await cur_frm.set_value("customer", "Tanvi Agro Foods LLP");
+      const row = cur_frm.doc.items[0];
+      await frappe.model.set_value(row.doctype, row.name, "item_code", "ERPNext Implementation");
+    });
+    await page.waitForFunction("cur_frm.doc.total_taxes_and_charges === 18000");
+    await d.wait(800);
+    // Customer to taxes is taller than the 720 px viewport.
+    await page.setViewportSize({ width: 1280, height: 1300 });
+    await d.wait(500);
+    await d.shot("invoice", [field("customer"), field("taxes")], { ring: field("taxes") });
+    await page.setViewportSize({ width: 1280, height: 720 });
 
     await open("company", "Resilient Tech LLP");
     await d.shot("company", [field("gstin"), field("pan"), field("gst_category")], {
       ring: field("gst_category"),
     });
 
+    await tab("Print Options").click();
+    await d.wait(600);
+    await d.shot("print_options", [
+      field("show_physical_signature"),
+      field("bank_details_for_printing"),
+      field("registration_details_for_printing"),
+    ]);
+
     await open("item", "ERPNext Implementation");
     await d.shot("item", [field("item_group"), field("gst_hsn_code")], {
       ring: field("gst_hsn_code"),
     });
 
-    await open("item-tax-template", "GST 18% - RTL");
-    await d.shot("item_tax_template", [field("title"), field("gst_treatment"), field("gst_rate")], {
-      ring: field("gst_treatment"),
+    await open("address", "Tanvi Agro Foods LLP-Billing");
+    await d.shot("address", [field("city"), field("state"), field("gstin"), field("gst_category")], {
+      ring: field("gstin"),
     });
 
     await open("gst-settings");
-    await tab("Accounts").click();
-    await d.wait(600);
-    // Ring the Account Type column: the text names the 4 kinds of row.
-    const accountType = [
-      field("gst_accounts").locator('.grid-heading-row [data-fieldname="account_type"]').first(),
-      ...[1, 2, 3, 4].map((row) => cell("gst_accounts", row, "account_type")),
-    ];
-    await d.shot("accounts", [field("gst_accounts")], { ring: accountType });
-
-    // Resilient Tech exports to London and buys from San Francisco; shown ticked, not saved.
-    await page.evaluate(() => {
-      cur_frm.scroll_to_field("enable_overseas_transactions");
-      return cur_frm.set_value("enable_overseas_transactions", 1);
-    });
+    // Resilient Tech bills a client in London; shown ticked, not saved.
+    await page.evaluate(() => cur_frm.set_value("enable_overseas_transactions", 1));
     await d.wait(800);
     await d.shot(
       "settings",
-      [field("hsn_wise_tax_breakup"), field("enable_rcm_for_unregistered_supplier")],
+      [field("hsn_wise_tax_breakup"), field("enable_rcm_for_unregistered_supplier"), field("require_supplier_invoice_no")],
       { ring: field("enable_overseas_transactions") },
     );
   },

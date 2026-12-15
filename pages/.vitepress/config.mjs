@@ -208,6 +208,7 @@ function sidebarDocs() {
             collapsible: true,
             items: [
                 { text: "GST setup", link: "/docs/configuration/gst_setup" },
+                { text: "How GST is picked", link: "/docs/configuration/how_gst_is_applied" },
                 { text: "e-Invoice and e-Waybill setup", link: "/docs/ewaybill-and-einvoice/gst_settings" },
                 { text: "GST Returns API setup", link: "/docs/purchase-reconciliation/purchase_reconciliation_setup" },
                 { text: "TDS setup", link: "/docs/configuration/tds_configuration" },
