@@ -13,6 +13,8 @@ are accountants using ERPNext.
 - A page: `pages/docs/<section>/<page>.md`. Its images and videos: that
   section's `assets/`.
 - Every new page gets a sidebar entry in `pages/.vitepress/config.mjs`.
+- A moved or deleted page gets a line in `pages/public/_redirects` in the same
+  pull request. `yarn docs:check` verifies it.
 - Pull request title: `docs(<section>): what changed`.
 
 ## What the repo doesn't show
