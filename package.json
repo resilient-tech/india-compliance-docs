@@ -34,8 +34,8 @@
         "playwright-core": "1.61.1",
         "typescript": "^4.9.4",
         "unocss": "^0.48.0",
-        "vitepress": "^1.0.0-rc.35",
-        "vue": "^3.2.45"
+        "vitepress": "^1.6.4",
+        "vue": "^3.5.13"
     },
     "dependencies": {
         "medium-zoom": "^1.0.6"
