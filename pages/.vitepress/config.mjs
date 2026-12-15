@@ -39,7 +39,6 @@ export default defineConfig({
     og_title:"India Compliance",
     og_url:"https://docs.indiacompliance.app/",
 
-    ignoreDeadLinks: true,
     lastUpdated: true,
     cleanUrls: "without-subfolders",
 

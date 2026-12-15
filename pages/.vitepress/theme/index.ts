@@ -2,7 +2,7 @@ import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme';
 import { inBrowser, useRoute } from 'vitepress';
 import mediumZoom from "medium-zoom";
-import { nextTick, watch } from 'vue';
+import { nextTick, onMounted, watch } from 'vue';
 import type { App } from 'vue';
 import { anu } from 'anu-vue';
 import Posts from './components/blog/Posts.vue';
@@ -17,10 +17,20 @@ import Steps from './components/Steps.vue'
 import './index.css';
 import 'uno.css';
 
+// _redirects keeps the old #fragment; send it to the page that holds the heading now.
+const movedAnchors: Record<string, string> = {
+  '/docs/gst-reports/gstr3b#gst-balance-report':
+    '/docs/gst-reports/miscellaneous_reports#gst-balance-report',
+}
+
 export default {
   ...DefaultTheme,
   setup() {
     const route = useRoute()
+    onMounted(() => {
+      const to = movedAnchors[location.pathname + location.hash]
+      if (to) location.replace(to)
+    })
     watch(
       () => route.path,
       () => nextTick(() => {
