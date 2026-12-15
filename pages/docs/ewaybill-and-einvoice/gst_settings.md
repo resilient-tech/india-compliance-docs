@@ -28,7 +28,7 @@ Rule 138(1), CGST Rules 2017: a registered person who moves goods of consignment
 
 ![Submitting a Sales Invoice and getting its IRN](./assets/e_invoice_setup.webm "Resilient Tech submits a ₹1,18,000 invoice and the IRN arrives on it.")
 
-Resilient Tech bills Malnad Silkweave in Mysuru ₹1,00,000 for ERPNext implementation: IGST ₹18,000, a total of ₹1,18,000. They submit it, and the IRN is on the invoice.
+Resilient Tech bills Malnad Silkweave in Mysuru ₹1,00,000 for ERPNext implementation: IGST ₹18,000, a total of ₹1,18,000.
 
 ## Get API access {#gsp-credentials}
 
@@ -58,7 +58,7 @@ In the **Credentials** tab, add a row for your GSTIN with the service **e-Waybil
 
 ## Turn on e-invoicing {#e-invoice-settings}
 
-Check **Enable e-Invoicing** and set **e-Invoice Applicable From** to the first posting date that needs an e-invoice. From that date, each Sales Invoice you submit gets its IRN when:
+Once e-invoicing applies to your company, check **Enable e-Invoicing** and set **e-Invoice Applicable From** to the first posting date that needs an e-invoice. From that date, each Sales Invoice you submit gets its IRN when:
 
 - the customer has a GSTIN other than yours, or the place of supply is outside India,
 - at least one item is taxable or zero-rated, and
