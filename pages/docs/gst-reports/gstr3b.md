@@ -54,7 +54,7 @@ Click **Generate**, and India Compliance fills the GSTR-3B form from the period'
 
 ### Download
 
-Under **Download**, pick **JSON**, **Excel** or **PDF**. The Excel file is the GST Portal's GSTR-3B offline utility, with your figures in it.
+Pick a format under **Download**. The Excel file is the GST Portal's GSTR-3B offline utility, with your figures in it.
 
 :::
 
@@ -68,17 +68,12 @@ Booked a late bill, or changed a claim period? Open the month's report and click
 
 **Filter By** decides which bills count. **ITC Claim Period**, the default, takes the bills whose [ITC claim period](#itc-claim-period) is the month; **Posting Date** takes the bills posted in it. Sales, and the tax you owe under reverse charge in 3.1(d), always go by posting date.
 
-| Table | India Compliance fills it from |
-| --- | --- |
-| 3.1(a) | Sales Invoices, plus GST on advances you received, less advances you adjusted against invoices |
-| 3.1(b) | Exports and sales to SEZ units |
-| 3.1(c) and (e) | Sales of items with a nil-rated, exempted or non-GST item tax template |
-| 3.1(d) | Purchase Invoices under reverse charge, imports of services included |
-| 3.2 | The part of 3.1(a) sold to unregistered buyers, composition dealers and UIN holders in other states, by state |
-| 4(A) | Purchase Invoices, Bills of Entry and ISD Recipient Invoices, each in its own row |
-| 4(B) | Items marked **Is Ineligible for Input Tax Credit**, whose GST also shows in 4(A), and **Reversal Of ITC** journal entries |
-| 4(D) | **Reclaim of ITC Reversal** journal entries in (1), and bills whose place of supply is another state in (2) |
-| 5 | Purchases from composition suppliers, and of nil-rated, exempted and non-GST items |
+- **Received an advance?** 3.1(a) adds its GST to your Sales Invoices, less advances you adjusted against invoices.
+- **Sold to an unregistered buyer, a composition dealer or a UIN holder in another state?** The sale counts in 3.1(a), and 3.2 shows it again by state.
+- **Nil-rated, exempted or non-GST?** A sale with that item tax template lands in 3.1(c) or (e). A purchase of such items, or from a composition supplier, lands in Table 5.
+- **Can't claim ITC on an item?** Items marked **Is Ineligible for Input Tax Credit** show their GST in 4(A) and again in 4(B), with your **Reversal Of ITC** journal entries.
+- **Claiming back a reversal?** Your **Reclaim of ITC Reversal** journal entries land in 4(D)(1).
+- **Place of supply in another state?** The bill lands in 4(D)(2).
 
 ## Check it before you file {#check-before-you-file}
 
@@ -120,10 +115,11 @@ India Compliance never moves a bill out of a month you've already filed. In the 
 Anand Facility Services cleans Resilient Tech's office and files its GSTR-1 once a quarter. Its November bill, ₹10,000 with CGST ₹900 and SGST ₹900, shows up only in December's GSTR-2B, after Anand files for October to December. Claim the ₹1,800 in November, and you'd be claiming ITC your GSTR-2B doesn't show yet.
 
 1. Book the bill in November and set **ITC Claim Period** to **Deferred**, so November's GSTR-3B leaves it out.
+
+   ![Anand Facility Services' bill with ITC Claim Period set to Deferred](./assets/gstr3b_deferred.png)
+
 2. In January, download December's GSTR-2B and reconcile. The match sets the period to `122026`.
 3. Generate December's GSTR-3B, and the ₹1,800 shows in 4(A)(5).
-
-![Anand Facility Services' bill with ITC Claim Period set to Deferred](./assets/gstr3b_deferred.png)
 
 ### Reverse charge claimed the next month {#rcm-purchase-invoice-with-itc-claimed-in-a-different-month}
 
