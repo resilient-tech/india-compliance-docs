@@ -23,7 +23,7 @@ are accountants using ERPNext.
 - Screenshots and videos come from the recording sites that `capture/` builds.
   The repo is public: Resilient Tech and Frappe appear as themselves, and
   nothing comes from a client: no client GSTIN, PAN, name or invoice number.
-- Motion is a WebM video in a `<video>` tag with controls.
+- Motion is a WebM clip from the capture kit, embedded like an image.
 
 ## Skills
 
