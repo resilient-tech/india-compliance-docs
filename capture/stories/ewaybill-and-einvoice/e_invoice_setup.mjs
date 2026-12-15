@@ -55,13 +55,5 @@ export default {
     await tab("Credentials").click();
     await d.wait(800);
     await d.shot("credentials", field("credentials"), { ring: cell("credentials", 1, "service") });
-
-    await tab("General").click();
-    await d.wait(800);
-    await d.shot(
-      "settings",
-      [field("enable_e_invoice"), field("auto_generate_e_invoice"), field("nil_exempt_e_invoice_treatment")],
-      { ring: field("enable_e_invoice"), pad: 10 },
-    );
   },
 };

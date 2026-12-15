@@ -38,6 +38,8 @@ Resilient Tech bills Malnad Silkweave in Mysuru ₹1,00,000 for ERPNext implemen
 
 Set up your [India Compliance Account](../getting-started/india_compliance_account), then check **Enable API Features** in **GST Settings**. The **Credentials** tab appears.
 
+![Enable API Features checked, with the Credentials tab beside General](./assets/gst_settings_stills_api.png)
+
 ### Create an API user on the e-Waybill portal
 
 Your portal login doesn't work for API access, so you need a separate user. Log in to the e-Waybill portal, open **Registration > For GSP** and enter the OTP. Add a user with **Adaequare Info Private Limited** as the GSP. It works on the e-Invoice portal too.
@@ -64,10 +66,12 @@ Once e-invoicing applies to your company, check **Enable e-Invoicing** and set *
 - at least one item is taxable or zero-rated, and
 - the invoice is at most 30 days old, the default **e-Invoice Reporting Time Limit (in Days)**.
 
-![Enable e-Invoicing checked in GST Settings](./assets/e_invoice_setup_settings.png)
+![Enable e-Invoicing checked and e-Invoice Applicable From set to 1 Apr 2026](./assets/gst_settings_stills_e_invoice.png)
 
-- **Only some of your companies e-invoice:** check **Apply e-Invoice for Selected Companies** and give each company its own date.
 - **Reverse charge self-invoices:** see [e-Invoice for reverse charge self-invoices](./generating_e_invoice#e-invoice-for-reverse-charge-self-invoices).
+- **Only some of your companies e-invoice:** check **Apply e-Invoice for Selected Companies** and give each company its own date.
+
+![Resilient Tech LLP in e-Invoice Applicable Companies with its own date](./assets/gst_settings_stills_companies.png)
 
 ## Choose where e-Waybills apply {#e-waybill-settings}
 
@@ -97,12 +101,26 @@ Selling within your state? Add your state to **e-Waybill Threshold for Intrastat
 
 ## Automatic generation, cancellation and retry {#additional-api-specific-settings}
 
+In the **e-Invoice** section, choose what happens when you submit or cancel an invoice:
+
 | Setting | What it does | Default |
 | --- | --- | --- |
 | **Automatically Generate e-Invoice on Invoice Submission** | Gets the IRN on submit. Turn it off to [generate it yourself](./generating_e_invoice#manual-trigger) | On |
 | **Generate e-Waybill with e-Invoice** | Gets the e-Waybill with the IRN when the e-Waybill is due | On |
-| **Automatically Generate e-Waybill on Invoice Submission** | Gets a Sales Invoice's e-Waybill on submit. With e-invoicing on, it follows the 2 settings above | On |
 | **Automatically Cancel e-Invoice on Invoice Cancellation** | Cancels the e-invoice and its e-Waybill when you cancel the invoice within 24 hours of the IRN | Off |
-| **Automatically Cancel e-Waybill on Cancellation** | Cancels the e-Waybill when you cancel its document within 24 hours of generating it | Off |
 | **Restrict Cancellation if e-Invoice not Cancellable** | Stops anyone cancelling an invoice once its IRN is more than 24 hours old. Issue a credit note instead | Off |
-| **Enable Retry e-Invoice/e-Waybill Generation** | Retries every 5 minutes while the GSP or GST server is down, for e-invoices and Sales Invoice e-Waybills. Generate other e-Waybills again yourself | On for a new site |
+
+![The 4 e-Invoice settings for submit and cancel](./assets/gst_settings_stills_e_invoice_automation.png)
+
+The **e-Waybill** section has the same choices for e-Waybills. With e-invoicing on, you can't change them here: they follow the e-Invoice settings above.
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Automatically Generate e-Waybill on Invoice Submission** | Gets a Sales Invoice's e-Waybill on submit | On |
+| **Automatically Cancel e-Waybill on Cancellation** | Cancels the e-Waybill when you cancel its document within 24 hours of generating it | Off |
+
+![Automatic e-Waybill settings locked while e-invoicing is on](./assets/e_waybill_setup_automation.png)
+
+While the GSP or GST server is down, **Enable Retry e-Invoice/e-Waybill Generation** retries every 5 minutes. It covers e-invoices and Sales Invoice e-Waybills, and is on for a new site. Generate other e-Waybills again yourself.
+
+![Enable Retry e-Invoice/e-Waybill Generation checked](./assets/gst_settings_stills_retry.png)
