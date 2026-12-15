@@ -23,8 +23,9 @@ looks like it came from the same camera.**
 5. **The camera follows the work.** Focus on the field in use, hold on the
    result, pull back before the next step.
 6. **Same size everywhere.** The kit fixes the browser, video and still sizes;
-   keep them, and ring the one part the text names.
-7. **Video, never GIF.** WebM from the kit, in a `<video>` tag with controls.
+   keep them, and ring the one part the text names, never the whole still.
+7. **Video, never GIF.** WebM from the kit, embedded like an image with a
+   caption. The page plays it as a clip with controls.
 
 ## Check
 

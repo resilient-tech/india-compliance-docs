@@ -19,11 +19,13 @@ Output lands in `capture/out/<section>/<name>/`:
 | `<name>_framed.webm` | With `--framed`: the video on a soft gradient, for the website hero or YouTube |
 | `frames/`, `timeline.json` | Raw recording; `capture/out/serve.log` holds the server log |
 
-**`--publish` copies `<name>.webm` and every `<name>_<shot>.png` into `pages/docs/<section>/assets/`.** Embed the video in the page:
+**`--publish` copies `<name>.webm` and every `<name>_<shot>.png` into `pages/docs/<section>/assets/`.** Embed the video in the page like an image. The words in square brackets say what it proves, and the words in quotes show as its caption:
 
-```html
-<video src="./assets/<name>.webm" autoplay loop muted playsinline controls></video>
+```md
+![IGST at 18% filling in on a Sales Invoice](./assets/<name>.webm "The buyer is in another state, so IGST fills in.")
 ```
+
+The page plays it as a clip with controls, while it is on screen. Publish a still only when the page uses it.
 
 ## Set up once
 
@@ -74,7 +76,7 @@ The director `d` has these steps. A target is a CSS selector or a Playwright loc
 | `d.click(target)`, `d.move(target)` | Glides the cursor to the target, then clicks; `move` only glides. |
 | `d.type(text)`, `d.replace(text)` | Types like a person; `replace` selects the field's text first. |
 | `d.pick(text)` | Clicks the dropdown option holding the text. |
-| `d.shot(shot, targets, { ring, pad })` | Saves `<name>_<shot>.png` around the targets, with a green ring on `ring`. |
+| `d.shot(shot, targets, { ring, pad })` | Saves `<name>_<shot>.png` around the targets, with a green ring around `ring`: one target, or several ringed together. |
 | `d.end()` | Ends the video. Take stills after it. |
 | `d.field(fieldname)`, `d.cell(table, row, fieldname)` | Finds a form field, or a child-table cell (rows count from 1). |
 | `d.caption(text)`, `d.zoom(target, max)`, `d.zoomOut()` | Caption or camera alone, without the waits `step` and `focus` add. |
@@ -83,11 +85,14 @@ The director `d` has these steps. A target is a CSS selector or a Playwright loc
 
 ## Worlds and prepared documents
 
-A world is one company setup with its parties and items, on its own site: `capture/site/worlds/<world>.py`. Only `aarav` exists: Aarav Textiles Pvt Ltd, a Surat mill selling 5% GST fabric to buyers in and out of Gujarat.
+A world is one company setup with its parties and items, on its own site: `capture/site/worlds/<world>.py`. Two exist:
+
+- `aarav`: Aarav Textiles Pvt Ltd, a Surat mill selling 5% GST fabric to buyers in and out of Gujarat.
+- `resilient`: Resilient Tech LLP, a Vadodara firm selling 18% GST ERPNext implementation and support, with Frappe Technologies as a supplier. Its customers and suppliers sit in Gujarat, Karnataka and abroad.
 
 - Add a story's parties and items to the world's `ADDRESSES`, `ITEMS` or `records()`. Every `yarn capture` runs `records()`, and `ensure()` skips what exists.
 - A story that needs a document to exist first (a submitted invoice, a downloaded 2B) names a world function in `prepare`. The function creates the document and returns what the story needs, such as its name.
-- Take GSTINs from India Compliance's public test records, and match each PAN's 5th letter to the party name.
+- Resilient Tech and Frappe appear as themselves, with their own GSTINs. Every other party is a made-up name with a GSTIN from India Compliance's public test records, and its PAN's 5th letter matches the name.
 - Add a world only when its company setup would visibly change another world's recordings: a second company brings the Company field back into every form, and several company GSTINs change the GSTIN filters in reports.
 
 ## Look and sizes
@@ -103,7 +108,7 @@ A world is one company setup with its parties and items, on its own site: `captu
 - **Zoom** 1.5x to 1.8x onto the field in use, easing over 0.6 s. Hold once the result shows.
 - **Cursor** 52 px tall at 1080p, gliding in 0.35 to 0.9 s. Each click shows a green ripple for 0.5 s.
 - **Captions** one per step, at most 42 characters, naming the outcome: "Buyer is in Karnataka, so IGST 5% applies". Inter SemiBold, 40 px at 1080p, white on a dark pill, bottom centre.
-- **Ring** 3 px in docs green `#18794e`, on the part the text names. For a framed still: `python capture/lib/render.py --frame-image in.png out.png`.
+- **Ring** 3 px in docs green `#18794e`, on the part the text names, never the whole still. For a framed still: `python capture/lib/render.py --frame-image in.png out.png`.
 - **Length** 10 to 30 s per video, 2 to 4 s per step. Open on the screen the user starts from; end on the result.
 - **Video, never GIF.** The ffmpeg that `playwright-core` installs encodes the WebM, so every machine writes the same file. The 32 s sample is 4.3 MB.
 
