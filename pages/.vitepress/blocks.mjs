@@ -31,6 +31,8 @@ function figure(state) {
         if (!caption && !isVideo) continue
 
         tokens[i - 1].tag = tokens[i + 1].tag = 'figure'
+        // A tight list hides its paragraph tags; the figure has to show.
+        tokens[i - 1].hidden = tokens[i + 1].hidden = false
         const html = (content) => Object.assign(new state.Token('html_inline', '', 0), { content })
 
         if (isVideo) {

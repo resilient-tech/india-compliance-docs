@@ -33,16 +33,21 @@ const movedAnchors: Record<string, string> = {
 
 // Clips play only while on screen, and stay still for readers who ask for less motion.
 let clipsInView: IntersectionObserver | undefined
+let motionOk: MediaQueryList | undefined
 
 function playClipsInView() {
-  if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return
-  clipsInView ??= new IntersectionObserver((entries) => {
+  const clips = [...document.querySelectorAll<HTMLVideoElement>('.vp-doc video')]
+  const motion = (motionOk ??= matchMedia('(prefers-reduced-motion: no-preference)'))
+  // Stop watching the last page's clips, so they can be freed.
+  clipsInView?.disconnect()
+  clipsInView = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
       const clip = target as HTMLVideoElement
-      isIntersecting ? clip.play().catch(() => {}) : clip.pause()
+      isIntersecting && motion.matches ? clip.play().catch(() => {}) : clip.pause()
     }
   }, { threshold: 0.5 })
-  document.querySelectorAll('.vp-doc video').forEach((clip) => clipsInView!.observe(clip))
+  clips.forEach((clip) => clipsInView!.observe(clip))
+  motion.onchange = () => motion.matches || clips.forEach((clip) => clip.pause())
 }
 
 export default {
