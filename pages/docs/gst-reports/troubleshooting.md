@@ -16,8 +16,8 @@ structured_data:
 
 # Fix GST returns errors
 
-This page explains the messages India Compliance shows while you prepare, download and reconcile GST returns, with the fix for each.
-Search the page for the first words of the message you see.
+Seeing a message while you prepare, download or reconcile a GST return? Search this page for its first words.
+You'll find why it appears and how to fix it.
 
 ## Logging in to the GST Returns API
 
@@ -35,7 +35,7 @@ For API credits or a GSP connection error, see [Fix e-Invoice and e-Waybill erro
 
 ### Invalid OTP was provided for GSTIN … Please try again.
 
-**Why:** The GST Portal did not accept the OTP you entered for this GSTIN.
+**Why:** The GST Portal didn't accept the OTP you entered for this GSTIN.
 **Fix:** Click **Resend OTP**, enter the new OTP sent to the GSTIN's registered mobile or email, and click **Submit**.
 
 ## Preparing GSTR-1
@@ -43,7 +43,7 @@ For API credits or a GSP connection error, see [Fix e-Invoice and e-Waybill erro
 ### GSTR-1 is being prepared. Please wait for the process to complete.
 
 **Why:** GSTR-1 for this GSTIN and period is already being generated in the background. When the GST Portal queues the download, the message reads "GSTR-1 download is queued and could take some time".
-**Fix:** Wait. The **GSTR-1** page (**GSTR-1 Beta** before version 16) loads the data when it is ready.
+**Fix:** Wait. The **GSTR-1** page (**GSTR-1 Beta** before version 16) loads the data when it's ready.
 
 ### Books data was updated after the computation of GSTR-1 data. Please generate GSTR-1 again.
 
@@ -69,7 +69,7 @@ For API credits or a GSP connection error, see [Fix e-Invoice and e-Waybill erro
 
 ### OTP is either expired or incorrect.
 
-**Why:** The GST Portal did not accept the OTP you entered to file GSTR-1.
+**Why:** The GST Portal didn't accept the OTP you entered to file GSTR-1.
 **Fix:** In the filing dialog, click **Resend OTP**, enter the new OTP, and click **File**.
 
 ### Latest Summary is not available. Please generate summary and try again.
@@ -86,7 +86,7 @@ For API credits or a GSP connection error, see [Fix e-Invoice and e-Waybill erro
 
 ### GSTR-3B is filed for Nov 2026.
 
-**Why:** The document's **ITC Claim Period** is a month whose GSTR-3B is filed, so this ITC is not in that return. The document is saved: the message is a warning.
+**Why:** The document's **ITC Claim Period** is a month whose GSTR-3B is filed, so this ITC isn't in that return. The document is saved: the message is a warning.
 **Fix:** Click **Go to ITC Claim Period** and set the month you claim this ITC in. See [GSTR-3B](./gstr3b).
 
 ### You are not allowed to submit Sales Invoice as GSTR-1 has been filed upto 30-11-2026
@@ -99,7 +99,7 @@ For API credits or a GSP connection error, see [Fix e-Invoice and e-Waybill erro
 ### Some returns are queued for download at GSTN as there may be large data.
 
 **Why:** The GST Portal queued the download, as it does for large returns.
-**Fix:** Do nothing. India Compliance retries every few minutes until the download succeeds; click **Download 2A/2B** to follow it.
+**Fix:** Leave it: India Compliance retries every few minutes until the download succeeds. Click **Download 2A/2B** to follow it.
 
 ### Data received seems to be invalid from the GST Portal. Please try again or raise support ticket.
 
@@ -108,7 +108,7 @@ For API credits or a GSP connection error, see [Fix e-Invoice and e-Waybill erro
 
 ### GSTR 2B download for period 112026 is in progress, due to pending regeneration.
 
-**Why:** GSTR-2B for that period is not generated on the GST Portal yet, so India Compliance asks the portal to generate it and then downloads it.
+**Why:** GSTR-2B for that period isn't generated on the GST Portal yet, so India Compliance asks the portal to generate it and then downloads it.
 **Fix:** Wait for the download to finish. If you then see "Failed to regenerate GSTR-2B", download that period again later.
 
 ### There are no pending downloads for the selected period.
@@ -118,7 +118,7 @@ For API credits or a GSP connection error, see [Fix e-Invoice and e-Waybill erro
 
 ### Please make sure you have uploaded the correct file. File Uploaded is not for GSTR-2B
 
-**Why:** The JSON file you attached is not for the return you selected after clicking **Upload 2A/2B**.
+**Why:** The JSON file you attached isn't for the return you selected after clicking **Upload 2A/2B**.
 **Fix:** Attach the JSON file of that return from the GST Portal, or select the return your file is for.
 
 ## Reconciling purchases
@@ -146,7 +146,7 @@ See [Invoice Management System](./gst_ims) for the actions and when to use them.
 
 ### Some invoices are not allowed to be marked as Pending.
 
-**Why:** The GST Portal does not allow **Pending** for these invoices. India Compliance reads this from the portal with each download.
+**Why:** The GST Portal doesn't allow **Pending** for these invoices. India Compliance reads this from the portal with each download.
 **Fix:** **Accept** or **Reject** these invoices, or leave them with **No Action**.
 
 ### Some invoices cannot be Accepted. Please ensure they are linked to a purchase.
