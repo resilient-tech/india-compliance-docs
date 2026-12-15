@@ -61,7 +61,7 @@ Free credits get activated on e-mail verification.
 We give one year's validity to any purchase that you make. However, it immediately gets extended when you make a new purchase before the expiry (even for the unused credits).
 
 ## Balance
-Usage of the credits shall be available from within your system from the integration request log.
+To see how many credits you used, open the **India Compliance API Usage** report.
 Credits balance shall be available from the My Account Page. However, it’s not live and we update it at intervals of 10 minutes.
 
 ![API Dashboard](./assets/api_dashboard.png)

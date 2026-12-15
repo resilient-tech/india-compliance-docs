@@ -16,13 +16,13 @@ structured_data:
 
 # Configuring GST in ERPNext
 
-As of 2017, India will fall under the new GST (Goods and Services Tax) regime and India Compliance makes it easy for users to track the details of its Suppliers and Customers across Invoices and make the required reports.
+India Compliance tracks the GST details of your suppliers and customers across invoices and prepares the GST reports.
 
 **Following Points are to be considered for GST Setup in ERPNext.**
 
 - ## HSN Codes
 
-According to the GST Law, your itemised invoices must contain the HSN Code related to that Item. India Compliance comes pre-installed with all 12,000+ HSN Codes so that you can easily select the relevant HSN Code in your Item.
+GST law asks for the HSN code of each item on your invoices. India Compliance comes with 18,000+ HSN codes, so you pick the code in the Item.
 
 ![HSN in Item](./assets/hsn_item.gif)
 
@@ -34,7 +34,7 @@ With new installations, you get default GST Accounts created for your company.
 
 - ## Tax Templates
 
-Default Sales and Purchase Tax Templates are pre-configured for your company.
+Default Sales and Purchase Tax Templates are pre-configured for your company. India Compliance picks the right one in each transaction.
 
 ![GST Tax Template](./assets/gst_tax_template.png)
 
@@ -64,7 +64,7 @@ Where GST Accounts are auto-created, their settings are automatically updated fo
 
 **GST Accounts form a very important part of GST Settings. Many validations and calculations are based on these settings.**
 
-- You should have 3 rows for each company in GST Accounts one for each Input, Output and Reverse Charge Accounts.
+- Add a row for each **Account Type** your company uses: Input, Output, Purchase Reverse Charge and Sales Reverse Charge. A new company gets all 4. Add an Output Refund row if you [account for GST refunds](/blog/posts/gst-refund-accounting.md).
 
 - Specify individual CGST / SGST / IGST / Cess Accounts as created and applicable to you.
 
@@ -143,20 +143,20 @@ In scenarios where tax withholding is mandated for suppliers, it becomes imperat
 - **Enable Reverse Charge in Sales Transactions**
     Enable this setting, if reverse charge is applicable on goods/services you sell.
 
-- **Enable SEZ/Overseas Transactions**
+- **Enable SEZ / Overseas Transactions**
     Enable this option if you engage in Import/Export transactions with SEZ/Overseas Entities. Certain fields or validations are simplified if it's not applicable to you.
 
 - **Round Off GST Values**  
     Enabling this option will round off individual GST components in all the invoices.
 
-- **Require Supplier Invoice Number for GST Purchases**
-    By enabling this option, the Supplier Invoice Number will become mandatory for all purchases (except from unregistered suppliers). This enhancement will contribute to seamless purchase reconciliation processes.
+- **Require Vendor Document Reference for GST Purchases or Receipts**
+    When enabled, **Supplier Invoice No** is mandatory on Purchase Invoices from registered suppliers, and **Job Worker Delivery Note** on Subcontracting Receipts. It is on by default.
 
-- **Validate HSN Code in Sales Item and Transactions**  
-    Enable this setting to make HSN/SAC mandatory for selling items. As per Central Tax Notification No. 78/2020, the HSN/SAC code must be specified in the Sales Invoice with a minimum of 4 or 6 digits (based on turnover).
+- **Validate HSN/SAC Code in Sales Items and Transactions**  
+    Enable this setting to make HSN/SAC mandatory for selling items. As per Central Tax Notification No. 78/2020, the HSN/SAC code must be specified in the Sales Invoice with a minimum of 4 or 6 digits (based on turnover). Import purchases always need HSN/SAC.
 
 - **Minimum HSN/SAC Code Digits**
-    Validation for minimum HSN/SAC code digits can be set here based on your turnover.
+    Select 4, 6 or 8 digits. The default is 6.
 
 - **Enable Reverse Charge for Purchase from Unregistered Supplier**
     Enable this option if you are making purchases from an unregistered supplier, and the reverse charge is applicable. This will automatically apply and enforce reverse charges on purchase transactions from unregistered suppliers.

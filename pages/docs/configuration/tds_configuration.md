@@ -17,26 +17,44 @@ structured_data:
 
 # TDS Configuration
 
-To set up *TDS* in ERPNext follow the below steps:
+India Compliance creates the TDS categories, rates and payable account for your company, and deducts TDS on a purchase once the supplier crosses the threshold.
 
-- First, you have to define Tax withholding categories, by default 28 categories are already pre-defined as per Indian statutory compliances. But if you want to add a new category then you can create the same by clicking on "New"(button at right top corner)
+::: info Legal basis
+Income Tax Act 2025, with section codes from the Income-tax Rules 2026. Applies to every deductor, for payments from FY 2026-27. Checked 15 Dec 2026.
+:::
 
-![tds_defaults](./assets/tds_defaults.png)
+## Tax withholding categories
 
-- As per category you have to define the Tax withholding rate along with "Single Transaction Threshold" & "Cumulative Transaction Threshold" for the Financial/Fiscal year.
+A new company in India gets 127 Tax Withholding Categories with the rates for FY 2026-27. Each is named after the payment and who receives it, such as **Professional Fees - Company**.
 
-![creating_tax_witholding_category](./assets/creating_tax_witholding_category.png)
+![Tax Withholding Categories created for a new company](./assets/tds_defaults.png)
 
-- On the same screen you will find another section of "Account Detail" to set company-wise TDS Payable account.
+A category you created before FY 2026-27 keeps its old section, such as 194J, next to the new one.
 
-![tds_default_company_account](./assets/tds_default_company_account.png)
+![A Tax Withholding Category with its rates and thresholds](./assets/creating_tax_witholding_category.png)
 
-- Once you are done with the Tax withholding setup go to Supplier master and assign the Tax withholding category.
+## TDS Payable account
 
-![configure_tds_in_party](./assets/configure_tds_in_party.png)
+India Compliance creates a **TDS Payable** account for your company and sets it on each category. To use another account, change it in the category's **Account Details**.
 
-- Now when you create a Purchase invoice against that supplier make sure the "Apply Tax withholding Amount" is checked then only the system will auto fetch TDS Payable amount in the "Taxes & Charges" table based on the Threshold you have defined.
+![TDS Payable account set on a Tax Withholding Category](./assets/tds_default_company_account.png)
 
-![apply_tds_in_transactions](./assets/apply_tds_in_transactions.png)
+## Apply TDS to a supplier
 
-The standard report is also available to check monthly payable, just search for the "TDS payable monthly" report for the same.
+1. Set the supplier's **PAN**.
+2. Set its **Tax Withholding Category**.
+
+![Tax Withholding Category set on a Supplier](./assets/configure_tds_in_party.png)
+
+Suppliers that share a PAN share one threshold.
+
+## TDS in a Purchase Invoice
+
+Check **Consider for Tax Withholding** on the Purchase Invoice (**Apply Tax Withholding Amount** before version 16). Once the supplier crosses the threshold, saving the invoice adds the TDS to **Purchase Taxes and Charges**.
+
+![TDS added to the taxes of a Purchase Invoice](./assets/apply_tds_in_transactions.png)
+
+## Reports
+
+- **Tax Withholding Details-India**: the TDS on each transaction.
+- **TDS Computation Summary-India**: TDS totals for each party and category.
