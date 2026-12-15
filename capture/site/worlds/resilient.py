@@ -93,6 +93,8 @@ def records():
             "enable_e_invoice": 1,
             "e_invoice_applicable_from": f"{fy_start_year()}-04-01",
             "enable_e_waybill": 1,
+            # Cirrusfield bills Resilient Tech from San Francisco.
+            "enable_overseas_transactions": 1,
         },
     )
     for title, doctype, gstin, gst_category, line1, city, state, pincode, country in ADDRESSES:
@@ -140,3 +142,104 @@ def records():
             {"item_code": item_code, "price_list": "Standard Selling"},
             {"doctype": "Item Price", "item_code": item_code, "price_list": "Standard Selling", "price_list_rate": rate},
         )
+
+
+# GSTR-3B page (gst-reports/gstr3b): Resilient Tech's November 2026. This page creates documents in that month only.
+
+GSTR3B_SUPPLIER = ("Anand Facility Services", "24AANFA2641L1ZF", "7, Sampatrao Colony, R C Dutt Road", "Vadodara", "390007")
+GSTR3B_ITEMS = [("Office Housekeeping", "998533"), ("Cloud Backup Storage", "998315")]
+
+
+def gstr3b_november():
+    """2 sales and 3 bills in November 2026, and no GSTR-3B for the month yet. Returns the bills' names."""
+    title, gstin, line1, city, pincode = GSTR3B_SUPPLIER
+    ensure(gstin, {"doctype": "GSTIN", "gstin": gstin, "status": "Active"})
+    ensure(title, party(title, "Supplier", gstin, "Registered Regular", "India"))
+    ensure(
+        {"address_title": title},
+        {
+            "doctype": "Address",
+            "address_title": title,
+            "address_type": "Billing",
+            "address_line1": line1,
+            "city": city,
+            "state": "Gujarat",
+            "pincode": pincode,
+            "country": "India",
+            "gstin": gstin,
+            "gst_category": "Registered Regular",
+            "is_primary_address": 1,
+            "links": [{"link_doctype": "Supplier", "link_name": title}],
+        },
+    )
+    for item_code, sac in GSTR3B_ITEMS:
+        ensure(
+            item_code,
+            {
+                "doctype": "Item",
+                "item_code": item_code,
+                "item_group": "Services",
+                "stock_uom": "Nos",
+                "gst_hsn_code": sac,
+                "is_stock_item": 0,
+                "is_sales_item": 0,
+                "taxes": [{"item_tax_template": f"GST 18% - {ABBR}"}],
+            },
+        )
+
+    for customer, date, item_code, rate, template in (
+        ("Tanvi Agro Foods LLP", "2026-11-06", "ERPNext Implementation", 100000, "Output GST In-state"),
+        ("Malnad Silkweave Pvt Ltd", "2026-11-18", "Annual Support", 60000, "Output GST Out-state"),
+    ):
+        if not frappe.db.exists("Sales Invoice", {"customer": customer, "posting_date": date, "docstatus": 1}):
+            _gstr3b_invoice("Sales Invoice", {"customer": customer}, date, item_code, rate, template)
+
+    bills = {}
+    for key, supplier, bill_no, date, item_code, rate, template, extra in (
+        ("frappe", "Frappe Technologies Pvt Ltd", "FC-2611-0412", "2026-11-03", "Frappe Cloud Hosting", 25000,
+         "Input GST Out-state", {}),
+        ("import", "Cirrusfield Cloud Inc", "CF-88231", "2026-11-10", "Cloud Backup Storage", 40000,
+         "Input GST RCM Out-state", {"is_reverse_charge": 1}),
+        # Anand files GSTR-1 quarterly, so this bill misses November's GSTR-2B.
+        ("deferred", title, "AFS/112", "2026-11-24", "Office Housekeeping", 10000,
+         "Input GST In-state", {"itc_claim_period": "Deferred"}),
+    ):
+        bills[key] = frappe.db.get_value(
+            "Purchase Invoice", {"supplier": supplier, "bill_no": bill_no, "docstatus": 1}
+        ) or _gstr3b_invoice(
+            "Purchase Invoice",
+            {"supplier": supplier, "bill_no": bill_no, "bill_date": date, **extra},
+            date,
+            item_code,
+            rate,
+            template,
+        )
+
+    # The video clicks Generate on a new report, and a second report for the month is refused.
+    report = f"GSTR3B-November-2026-{ADDRESSES[0][2]}"
+    if frappe.db.exists("GSTR 3B Report", report):
+        frappe.delete_doc("GSTR 3B Report", report, force=True)
+
+    return bills
+
+
+def _gstr3b_invoice(doctype, fields, date, item_code, rate, template):
+    from erpnext.controllers.accounts_controller import get_taxes_and_charges
+
+    side = "Sales" if doctype == "Sales Invoice" else "Purchase"
+    doc = frappe.get_doc(
+        {
+            "doctype": doctype,
+            "company": COMPANY,
+            "set_posting_time": 1,
+            "posting_date": date,
+            "due_date": date,
+            **fields,
+            "items": [{"item_code": item_code, "qty": 1, "rate": rate}],
+            "taxes_and_charges": f"{template} - {ABBR}",
+        }
+    )
+    doc.set("taxes", get_taxes_and_charges(f"{side} Taxes and Charges Template", doc.taxes_and_charges))
+    doc.insert()
+    doc.submit()
+    return doc.name
