@@ -29,6 +29,7 @@
         "fs-extra": "^11.1.0",
         "gray-matter": "^4.0.3",
         "markdown-it": "^13.0.1",
+        "playwright-core": "1.61.1",
         "typescript": "^4.9.4",
         "unocss": "^0.48.0",
         "vitepress": "^1.0.0-rc.35",
