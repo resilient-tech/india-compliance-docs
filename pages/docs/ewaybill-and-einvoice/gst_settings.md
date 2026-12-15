@@ -151,7 +151,7 @@ Set **Applicable From** date for each Company. Validation checks will be perform
 Reverse charge self-invoices dated on or after this date need an e-Invoice. When you save GST Settings with this date empty, it is set to the later of 15 December 2026 and the company's e-Invoice date. Change it to start later. See [e-Invoice for Reverse Charge Self-Invoices](generating_e_invoice#e-invoice-for-reverse-charge-self-invoices).
 
 - **Enable Retry e-Invoice/e-Waybill Generation**
-If this setting is enabled, India Compliance retries e-Invoice and e-Waybill generation every 5 minutes when the GSP or GST server returns an error.
+If this setting is enabled, India Compliance retries generation every 5 minutes when the GSP or GST server returns an error. It retries e-Invoices, and e-Waybills for Sales Invoices. For an e-Waybill from any other document, generate it again yourself.
 
 - **Automatically Cancel e-Invoice on Invoice Cancellation**
 When you cancel the invoice, its e-Invoice is cancelled too, if it is within 24 hours of generation.
