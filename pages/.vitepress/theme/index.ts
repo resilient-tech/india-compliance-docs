@@ -23,11 +23,24 @@ import 'uno.css';
 
 // An old link keeps its #fragment; send it to the heading that holds the content now.
 const reports = '/docs/gst-reports/miscellaneous_reports'
+const gstr3b = '/docs/gst-reports/gstr3b'
+const claimPeriod = '/docs/gst-reports/itc_claim_period'
 const movedAnchors: Record<string, string> = {
   '/docs/gst-reports/gstr3b#gst-balance-report': `${reports}#gst-balance-report`,
   // The old GST Reports page held 3 reports; its redirect lands on GSTR-3B.
   '/docs/gst-reports/gstr3b#gstr-1-report': '/docs/gst-reports/gstr1',
   '/docs/gst-reports/gstr3b#gstr3b-report': '/docs/gst-reports/gstr3b#gstr-3b-report',
+  // ITC claim period moved to its own page.
+  [`${gstr3b}#itc-claim-period`]: claimPeriod,
+  [`${gstr3b}#how-india-compliance-sets-itc-claim-period`]: `${claimPeriod}#how-india-compliance-sets-itc-claim-period`,
+  [`${gstr3b}#document-creation`]: `${claimPeriod}#how-india-compliance-sets-itc-claim-period`,
+  [`${gstr3b}#ims`]: `${claimPeriod}#how-india-compliance-sets-itc-claim-period`,
+  [`${gstr3b}#validation-rules`]: `${claimPeriod}#how-india-compliance-sets-itc-claim-period`,
+  [`${gstr3b}#example-scenario`]: `${claimPeriod}#quarterly-purchase-invoice-with-itc-deferred-to-next-month`,
+  [`${gstr3b}#quarterly-purchase-invoice-with-itc-deferred-to-next-month`]: `${claimPeriod}#quarterly-purchase-invoice-with-itc-deferred-to-next-month`,
+  [`${gstr3b}#rcm-in-gstr-3b`]: `${claimPeriod}#rcm-purchase-invoice-with-itc-claimed-in-a-different-month`,
+  [`${gstr3b}#rcm-purchase-invoice-with-itc-claimed-in-a-different-month`]: `${claimPeriod}#rcm-purchase-invoice-with-itc-claimed-in-a-different-month`,
+  [`${gstr3b}#behavior-in-reports`]: `${gstr3b}#where-each-figure-comes-from`,
   // Version 16 links to the reports by their new names; the headings still say Beta.
   [`${reports}#gst-sales-register-report`]: `${reports}#gst-sales-register-beta-report`,
   [`${reports}#gst-purchase-register-report`]: `${reports}#gst-purchase-register-beta-report`,
