@@ -3,7 +3,7 @@ export default {
   world: "resilient",
   url: "/desk/gstr-3b-report/new",
   prepare: "gstr3b_november",
-  async run(d, bills) {
+  async run(d) {
     const { field, page } = d;
     const form = field("gstr3b_form");
     const row = (text) => form.locator("tr", { hasText: text }).first();
@@ -64,14 +64,5 @@ export default {
     const header = (i) => page.locator(`.dt-cell--header.dt-cell--col-${i}`).first();
     const total = page.locator(".dt-footer .dt-cell--col-4").first();
     await d.shot("details", [header(0), d.field("month_or_quarter"), header(8), total], { ring: total });
-
-    // Anand's bill waits for its supplier's quarterly return.
-    await page.goto(page.url().replace(/\/desk\/.*/, `/desk/purchase-invoice/${bills.deferred}`));
-    await d.ready();
-    await page.evaluate(() => cur_frm.scroll_to_field("itc_claim_period"));
-    await d.wait(800);
-    await d.shot("deferred", [field("itc_classification"), field("itc_claim_period")], {
-      ring: field("itc_claim_period"),
-    });
   },
 };
