@@ -16,7 +16,9 @@ this page.**
 1. **Answer first.** Line 1 says what the feature does for the reader. Line 2
    says when they need it.
 2. **One page, one job.** Pick the page type and start from its template.
-   Extend the page that owns a topic, and link to it from everywhere else.
+   What the reader does and how India Compliance works go on separate pages:
+   what the app does on its own gets 1 line and a link. Extend the page that
+   owns a topic, and link to it from everywhere else.
 3. **Picture first.** Readers look at the image, then read. Open with the
    video or the finished document, and give every step or case that names a
    screen a still of it. The text next to a picture talks about what it shows,
@@ -39,6 +41,7 @@ this page.**
 
 ## Check
 
-In 30 seconds: lines 1 and 2 say what and when, the first visual shows the
+In 30 seconds, reading only the headings and pictures, you know what to do,
+in order. Then: lines 1 and 2 say what and when, the first visual shows the
 result, one number adds up, one paragraph read aloud sounds like a person
 talking, and `yarn docs:lint` is clean.
