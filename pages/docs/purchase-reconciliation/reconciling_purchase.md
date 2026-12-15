@@ -38,7 +38,7 @@ Moreover, there are rules that share the responsibility of the business to ensur
 
 ## Download GSTR2A and GSTR2B
 
-You will see an option to download GSTR2A and GSTR2B in the Purchase Reconciliation Tool. When you actually try downloading, an encrypted session will be initialized between GST Portal and your site. You will receive OTP, which you can enter and proceed with download.
+Click **Download 2A/2B** in the Purchase Reconciliation Tool. When you actually try downloading, an encrypted session will be initialized between GST Portal and your site. You will receive OTP, which you can enter and proceed with download.
 
 There could be instances where because of too many records, the GST portal would queue your request for GSTR2A. In such cases download would be retried every few minutes until the file is available for download.
 
@@ -73,25 +73,27 @@ Hence usually GSTR2B is only downloaded once a month, but GSTR2A for the current
 
 ## Reconciliation
 
-### Understaning which documents shall be considered for reconciliation
-- Purchase Period: This will return purchases during this period where no match is found.
-- Inward Supply Period: Returns all documents from GSTR2A/2B.
+### Understanding which documents shall be considered for reconciliation {#understaning-which-documents-shall-be-considered-for-reconciliation}
+- **Period:** Pick a period such as `Last Month` or `This Quarter`, or pick `Custom` and enter a **From Date** and **To Date**. The tool shows GSTR2A/2B documents of the return periods in this range and purchases posted in this range.
+- **GST Return:** Pick `GSTR 2B` or `Both GSTR 2A & 2B`.
+- Click **Generate**.
 
-#### Recomended Filters and how to change them
-- In case your site **doesn't** have too many records Purchase Period and Inward Supply Period can be set as `This Fiscal Year`.
-- In case you have too many records: Use `This Fiscal Year` for Purchase Period and `This Quarter` or `Last Month` for the Inward Supply Period. *This will ensure that unmatched transactions for current fiscal year are carried forward for reconciliation in the next quarter/month.*
-- In case you have previous years' unreconciled purchases: Use a longer period for the Purchase Period. eg: `Last 2 Fiscal Years`
+#### Choosing a period {#recomended-filters-and-how-to-change-them}
+- To find a match for a GSTR2A/2B document, the tool also searches unmatched purchases posted from the start of the previous fiscal year.
+- In case you have too many records, use a short period such as `This Quarter` or `Last Month`. Unmatched purchases of the previous and current fiscal year are still matched.
 
 ### Bulk Actions
 Objective: Purchase Reconciliation Tool is a single doctype and your last reconciliation status is never saved. Instead matching of invoices or actions performed for each individual transaction is saved in GST Inward Supply. This information is then recompiled with newly available information and presented to you in Purchase Reconciliation Tool.
 
-- **Ignore:** You can ignore few transactions if they are not financially important for you and you don't expect a match in the future. eg: Incorrectly showing in GSTR2A/2B or transactions of transporter where accuracy is less important because you already pay tax on reverse charge basis.
+- **Accept:** You can accept matched transactions. Rows that are **Only in 2A/2B** or **Only in Books** are skipped.
 
-- **Pending:** You can mark few transactions as pending if you expect a match in the future. eg: Transactions of vendors who have not yet filed GSTR1 for the period.
+- **Ignore:** You can ignore few transactions if they are not financially important for you and you don't expect a match in the future. eg: Incorrectly showing in GSTR2A/2B or transactions of transporter where accuracy is less important because you already pay tax on reverse charge basis. Ignore applies only to rows that are **Only in 2A/2B** or **Only in Books**.
+
+- **Pending:** You can mark few transactions as pending if you expect a match in the future. eg: Transactions of vendors who have not yet filed GSTR1 for the period. Pending does not apply to **Only in Books** rows.
 
 Bulk actions can be performed in any of the tabs and it would then be applied to all transactions within the group of match or supplier applied.
 
-These can then be filtered out to narrow down to unreconciled transactions.
+Ignored transactions are hidden. Check **Include Ignored** to show them again.
 
 ![Bulk Actions in Purchase Reconciliation Tool](./assets/bulk_actions_in_purchase_reconciliation_tool.png)
 
@@ -110,8 +112,8 @@ Once you have narrowed down to unreconciled transactions, you can process them i
 
 ![Perform Actions where Match is Available](./assets/perform_actions_where_match_is_available.png)
 
-- Missing in Purchase: You can **create** a purchase for the transaction if you think the transaction is missing in your books. This will then be reconciled automatically. You can also link this with any existing transaction from GST Inward Supply.
-- Missing in GSTR2A/2B: You can link the transaction with any existing transaction from Purchase Invoices or Ignore it if you think the transaction is not important for you.
+- Only in 2A/2B: You can **create** a purchase for the transaction if you think the transaction is missing in your books. This will then be reconciled automatically. You can also link this with an existing purchase in your books.
+- Only in Books: You can link the transaction with an existing GSTR2A/2B record (GST Inward Supply) or Ignore it if you think the transaction is not important for you.
 
 ![Perform Actions for Missing in Purchase](./assets/perform_actions_for_missing_in_purchase.png)
 
