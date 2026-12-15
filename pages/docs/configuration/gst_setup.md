@@ -68,7 +68,7 @@ India Compliance creates CGST, SGST and IGST accounts for the company and lists 
 
 A new company gets 4 rows: what you pay on purchases, what you charge on sales, and the reverse charge on each side. Want your own accounts instead? Pick them in these rows. Add an **Output Refund** row if you [account for GST refunds](/blog/posts/gst-refund-accounting.md).
 
-**One set of accounts serves every rate and every GSTIN of the company.** Each account type has one row per company, and no account appears twice. Your GST reports still split the tax by rate and GSTIN.
+One set of accounts serves every rate and GSTIN of the company. Each account type has one row per company, and no account appears twice. Your GST reports still split the tax by rate and GSTIN.
 
 ## Tax templates {#tax-templates}
 
@@ -121,11 +121,9 @@ The **General** tab of **GST Settings** decides what each transaction asks for. 
 
 ## Print format {#print-format}
 
-The **GST Tax Invoice** print format, the default for Sales Invoices, prints what you enter on the company's **Print Options** tab:
+The **GST Tax Invoice** print format, the default for Sales Invoices, prints what you enter on the company's **Print Options** tab.
 
-- **Bank Details:** with a **UPI ID**, an unpaid invoice prints a UPI QR code. Below ₹1,00,000 due, the code carries the amount.
-- **Registration Details:** your MSME, LLPIN or LUT number, next to your GSTIN.
-- **Enable Physical Signature:** leaves room to sign. With it off, the invoice prints who made it and says no signature is required.
+With a **UPI ID** in **Bank Details**, unpaid invoices print a UPI QR code. Below ₹1,00,000 due, the code carries the amount. Your MSME, LLPIN or LUT number in **Registration Details** prints beside your GSTIN. **Enable Physical Signature** leaves room to sign. With it off, the invoice prints who made it and says no signature is required.
 
 ## Next
 
