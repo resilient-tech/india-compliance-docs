@@ -14,9 +14,9 @@ ABBR = "RTL"
 ADDRESSES = [
     # (title, doctype, gstin, gst_category, line1, city, state, pincode, country)
     (COMPANY, "Company", "24ABGFR8461H1ZY", "Registered Regular",
-     "704, Prahlad Business Hub, Prahladnagar", "Ahmedabad", "Gujarat", "380015", "India"),
+     "101, Deepam Signature, Jetalpur Road, Alkapuri", "Vadodara", "Gujarat", "390020", "India"),
     ("Frappe Technologies Pvt Ltd", "Supplier", "27AAACW8099E1ZX", "Registered Regular",
-     "301, Andheri Tech Centre, MIDC Andheri East", "Mumbai", "Maharashtra", "400059", "India"),
+     "C/205, Neelkanth Business Park, Vidyavihar West", "Mumbai", "Maharashtra", "400086", "India"),
     ("Tanvi Agro Foods LLP", "Customer", "24AADFT5917A1ZK", "Registered Regular",
      "12, Sarkhej Bavla Highway, Changodar", "Ahmedabad", "Gujarat", "382213", "India"),
     ("Malnad Silkweave Pvt Ltd", "Customer", "29AAHCM7727Q1ZI", "Registered Regular",
