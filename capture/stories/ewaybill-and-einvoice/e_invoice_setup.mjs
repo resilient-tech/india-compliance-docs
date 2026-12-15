@@ -54,7 +54,7 @@ export default {
     await d.ready();
     await tab("Credentials").click();
     await d.wait(800);
-    await d.shot("credentials", field("credentials"), { ring: field("credentials") });
+    await d.shot("credentials", field("credentials"), { ring: cell("credentials", 1, "service") });
 
     await tab("General").click();
     await d.wait(800);
