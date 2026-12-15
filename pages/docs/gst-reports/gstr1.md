@@ -41,11 +41,12 @@ Resilient Tech's October has 4 documents:
 ## Before you begin
 
 - Submit the period's Sales Invoices, each with an HSN/SAC code, and the customer's GSTIN when they're registered. See [GST setup](../configuration/gst_setup).
-- To upload and file from India Compliance, you need API access through your [India Compliance Account](../getting-started/india_compliance_account), a **Returns** credential for the GSTIN in **GST Settings**, and API access turned on [at the GST Portal](../purchase-reconciliation/purchase_reconciliation_setup#configuration-on-gst-portal). Then tick **Enable GSTR-1 API Features** in **GST Settings**.
+- Pick how you'll file. You prepare GSTR-1 here either way.
+  - Upload with an OTP, from India Compliance: you need API access through your [India Compliance Account](../getting-started/india_compliance_account), a **Returns** credential for the GSTIN in **GST Settings**, and API access turned on [at the GST Portal](../purchase-reconciliation/purchase_reconciliation_setup#configuration-on-gst-portal). Then tick **Enable GSTR-1 API Features** in **GST Settings**.
 
-  ![GST Settings with Enable GSTR-1 API Features ticked](./assets/gstr1_stills_api.png "Once it's ticked, GSTR-1 gets Upload and File buttons.")
+    ![GST Settings with Enable GSTR-1 API Features ticked](./assets/gstr1_stills_api.png "Once it's ticked, GSTR-1 gets Upload and File buttons.")
 
-No API access? You still prepare GSTR-1 here, and file it on the portal with its JSON.
+  - JSON on the GST Portal: nothing more to set up. You upload the file on the portal and file there.
 
 ## Prepare GSTR-1 from your books {#generate-gstr-1}
 
@@ -73,29 +74,19 @@ Click a section to list its documents: **B2B Regular** holds Resilient Tech's in
 
 ![B2B Regular listing the invoices to Tanvi Agro Foods and Malnad Silkweave](./assets/gstr1_stills_b2b.png "Each invoice with its number, the customer's GSTIN and name.")
 
-### Generate again after a change
-
-Submitted or cancelled an invoice of the period after generating? An orange note on the open form says the books changed, and the next **Generate** rebuilds the data. For any other change, click **Recompute** on the **Books** tab.
-
-![Orange note on GSTR-1 saying the books changed after it was generated](./assets/gstr1_stills_changed.png "A sale changed after you generated, so generate again.")
-
 :::
 
 ::: details GST HSN Code is missing in one or more invoices. Please ensure all invoices include the HSN Code, as it is Mandatory for filing GSTR-1.
 **Why:** an item on an invoice of the period has no HSN/SAC code. **Fix:** open the invoice, set **HSN/SAC** on the item row and click **Update**: the field stays editable after submit. Then click **Recompute** and download or upload again.
 :::
 
-## File it on the GST Portal {#compare-export-and-file}
+## File GSTR-1 {#file-gstr-1}
 
-Without the GSTR-1 API, the **File** tab holds your return as you'll file it. Click **Download JSON**, keep every section ticked, then upload the file on the GST Portal through GSTR-1's offline upload and file there.
+::::tabs key:gst-filing
 
-![Download JSON dialog with every GSTR-1 section ticked](./assets/gstr1_stills_json.png "Every section ticked, so the file holds the whole return.")
+== Upload with an OTP
 
-Prefer the government's Returns Offline Tool? **Download Excel** on the same tab gives the return in its format.
-
-## Upload and file from India Compliance {#upload-gstr-1-data}
-
-With the GSTR-1 API on, **Generate** also downloads what's already saved on the portal for the period, on the **Unfiled** tab. Invoices with an <Term>IRN</Term> are there before you upload anything, since the e-invoice system sends them on.
+**Generate** also downloads what's already saved on the portal for the period, on the **Unfiled** tab. Invoices with an <Term>IRN</Term> are there before you upload anything, since the e-invoice system sends them on.
 
 ![Unfiled tab listing the invoice to Malnad Silkweave as already on the GST Portal](./assets/gstr1_stills_unfiled.png "The Mysuru invoice is on the portal already, from its e-invoice.")
 
@@ -121,7 +112,7 @@ Rejected invoices land in the **Upload Errors** tab, each with the portal's erro
 
 ![Upload Errors tab with error RT028 on the invoice to Tanvi Agro Foods](./assets/gstr1_stills_errors.png "The portal turned down the Ahmedabad invoice over its GSTIN.")
 
-### File with an OTP {#file-gstr-1}
+### File with an OTP
 
 Click **File**. Check the total liability the portal worked out against your books, confirm the **Authorised PAN**, and click **Get OTP**. Enter the OTP, tick the confirmation and click **File**.
 
@@ -147,9 +138,29 @@ The status turns **Filed**. India Compliance downloads the filed return, and the
 **Why:** the portal has no current summary of the return to file. **Fix:** the status is back at **Not Filed**, so click **Upload** again.
 :::
 
+== JSON on the GST Portal
+
+Without the GSTR-1 API, the **File** tab holds your return as you'll file it. Click **Download JSON**, keep every section ticked, then upload the file on the GST Portal through GSTR-1's offline upload and file there.
+
+![Download JSON dialog with every GSTR-1 section ticked](./assets/gstr1_stills_json.png "Every section ticked, so the file holds the whole return.")
+
+Prefer the government's Returns Offline Tool? **Download Excel** on the same tab gives the return in its format.
+
+::::
+
 ## Change it before you file {#reset-gstr-1}
 
-- **Spotted a mistake at Ready to File:** click **Back to Upload**, and the status returns to **Not Filed**. Fix the invoice, click **Recompute** and **Upload** again. Once the portal has given an acknowledgement number, you can't go back.
+Submitted or cancelled an invoice of the period after generating? An orange note on the open form says the books changed, and the next **Generate** rebuilds the data. For any other change, click **Recompute** on the **Books** tab.
+
+![Orange note on GSTR-1 saying the books changed after it was generated](./assets/gstr1_stills_changed.png "A sale changed after you generated, so generate again.")
+
+::::tabs key:gst-filing
+
+== Upload with an OTP
+
+Then click **Upload** again.
+
+- **Spotted a mistake at Ready to File:** click **Back to Upload** before you fix it, and the status returns to **Not Filed**. Once the portal has given an acknowledgement number, you can't go back.
 
   ![Back to Upload next to File on a GSTR-1 at Ready to File](./assets/gstr1_stills_back.png "At Ready to File, Back to Upload sits next to File.")
 
@@ -160,6 +171,12 @@ The status turns **Filed**. India Compliance downloads the filed return, and the
 - **The status reads Uploaded:** the upload went through, but proceeding to file didn't finish. Click **Proceed to File** to carry on.
 
   ![Proceed to File button on a GSTR-1 whose status is Uploaded](./assets/gstr1_stills_uploaded.png "At Uploaded, Proceed to File takes the place of Upload.")
+
+== JSON on the GST Portal
+
+Then click **Download JSON** again.
+
+::::
 
 ## After you file
 

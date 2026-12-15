@@ -31,6 +31,9 @@ const movedAnchors: Record<string, string> = {
   // Version 16 links to the reports by their new names; the headings still say Beta.
   [`${reports}#gst-sales-register-report`]: `${reports}#gst-sales-register-beta-report`,
   [`${reports}#gst-purchase-register-report`]: `${reports}#gst-purchase-register-beta-report`,
+  // GSTR-1's 2 filing routes are tabs now, and a heading inside a closed tab isn't on the page.
+  '/docs/gst-reports/gstr1#compare-export-and-file': '/docs/gst-reports/gstr1#file-gstr-1',
+  '/docs/gst-reports/gstr1#upload-gstr-1-data': '/docs/gst-reports/gstr1#file-gstr-1',
 }
 
 // Clips play only while on screen, and stay still for readers who ask for less motion.
