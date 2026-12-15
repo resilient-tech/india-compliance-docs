@@ -45,7 +45,7 @@ It builds on top of [ERPNext](https://github.com/frappe/erpnext) and the [Frappe
 - [GST setup](/docs/configuration/gst_setup)
   Set your company's GST accounts, tax templates and HSN codes.
 - [Sales transactions](/docs/configuration/sales_transaction)
-  Make a GST invoice for your customer.
+  Bill a customer, and GST fills in.
 - [GSTR-1](/docs/gst-reports/gstr1)
   Prepare and file your return of sales.
 - [Reconcile purchases](/docs/purchase-reconciliation/reconciling_purchase)
