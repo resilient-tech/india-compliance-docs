@@ -59,11 +59,26 @@ You should ideally generate an e-Waybill from the sales invoice. e-Waybill gener
 - **Enable e-Waybill Generation from Purchase Invoice**
 Enable this setting to generate e-Waybill from Purchase Invoice. Businesses are generally required to generate e-Waybills for Purchases involving the movement of goods to ensure compliance, transparency and accurate taxation.
 
-- **Enable e-Waybill Generation for Subcontracting**
-Enable this setting to generate e-Waybills for the Subcontracting Workflow — both when you send materials to a subcontractor for job work and when you process materials for a customer (delivering finished goods or returning raw materials). See [e-Waybill for Subcontracting](generating_e_waybill#e-waybill-for-subcontracting) for details.
+- **Enable e-Waybill Generation from Purchase Receipt**
+Enable this setting to generate e-Waybill from Purchase Receipt.
 
-- **Invoice Value Threshold for e-Waybill Generation**  
-As per the CGST Rules, the limit is Rs.50,000 which is set by default. But it may vary state-wise so, you can configure it as per applicable laws or ensure tighter internal controls. Applicability of e-Waybill for Sales Invoice is checked based on this setting.
+- **Enable e-Waybill Generation for Subcontracting and Material Transfer**
+Enable this setting to generate e-Waybills for the Subcontracting Workflow: when you send materials to a subcontractor for job work, and when you process materials for a customer (delivering finished goods or returning raw materials). It also covers Stock Entries for **Material Transfer** and **Material Issue**. See [e-Waybill for Subcontracting](generating_e_waybill#e-waybill-for-subcontracting-inward) for details.
+
+- **Enable e-Waybill Generation from Asset Movement**
+Enable this setting to generate e-Waybill from Asset Movement. This setting is not available on version 15.
+
+- **Default Threshold Value for e-Waybill Generation**  
+The default is 50,000. Set it as per applicable laws or for tighter internal controls. Applicability of e-Waybill for Sales Invoice is checked based on this value.
+
+- **e-Waybill Threshold for Intrastate**  
+For a supply within one state, add a row for that state with **Intrastate Applicable** and **Intrastate Threshold**. Uncheck **Intrastate Applicable** if e-Waybill is not needed within the state. States not in this table use the default threshold.
+
+- **Automatically Cancel e-Waybill on Cancellation**  
+When you cancel the document, its e-Waybill is cancelled too, if it is within 24 hours of generation.
+
+- **Default Reason for e-Waybill Cancellation**  
+The reason used when the e-Waybill is cancelled automatically. The default is **Data Entry Mistake**.
 
 ![e-Waybill Settings](./assets/e_waybill_settings.png)
 
@@ -135,7 +150,22 @@ Set **Applicable From** date for each Company. Validation checks will be perform
 - **e-Invoice from Purchase Invoice Applicable From**  
 Reverse charge self-invoices dated on or after this date need an e-Invoice. When you save GST Settings with this date empty, it is set to the later of 15 December 2026 and the company's e-Invoice date. Change it to start later. See [e-Invoice for Reverse Charge Self-Invoices](generating_e_invoice#e-invoice-for-reverse-charge-self-invoices).
 
-- **Enable Retry e-Invoice Generation**
-If this setting is enabled, e-Invoice generation will automatically retry e-Invoice generation in case of Gateway Timout Errors.
+- **Enable Retry e-Invoice/e-Waybill Generation**
+If this setting is enabled, India Compliance retries e-Invoice and e-Waybill generation every 5 minutes when the GSP or GST server returns an error.
+
+- **Automatically Cancel e-Invoice on Invoice Cancellation**
+When you cancel the invoice, its e-Invoice is cancelled too, if it is within 24 hours of generation.
+
+- **Restrict Cancellation if e-Invoice not Cancellable**
+When enabled, you cannot cancel an invoice whose e-Invoice is more than 24 hours old. Create a return against it instead.
+
+- **Default Reason for e-Invoice Cancellation**
+The reason used when the e-Invoice is cancelled automatically. The default is **Data Entry Mistake**.
+
+- **e-Invoice Reporting Time Limit (in Days)**
+e-Invoice is not generated for an invoice whose posting date is older than this number of days. The default is 30.
+
+- **Fetch e-Invoice details from GST Portal**
+If the e-Invoice Portal does not return the details of an existing e-Invoice, India Compliance fetches them from the GST Portal. This is on by default.
 
 ![e-Invoice Settings](./assets/e_invoice_settings.png)

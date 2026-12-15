@@ -22,7 +22,7 @@ structured_data:
 
 We have a seamless integration for you where both are applicable to you. Following points shall help you understand the same in detail.
 
-- The `Automatically Generate e-Waybill on Invoice Submission` option will be mandatory. If the `Automatically Generate e-Invoice on Invoice Submission` setting is enabled.
+- India Compliance sets `Automatically Generate e-Waybill on Invoice Submission` for you. It is enabled when both `Automatically Generate e-Invoice on Invoice Submission` and `Generate e-Waybill with e-Invoice` are enabled.
 
 - While generating an e-Invoice, e-Waybill shall be generated automatically if applicable and required fields (Transport Details) are present. In case, data is not available, and e-Waybill is not generated or only Part A of e-Waybill is generated, you shall be able to generate or update e-Waybill from e-Waybill menu items.
 
@@ -36,7 +36,7 @@ e-Invoice has been designed to automate your GSTR-1 and e-Waybill process. You s
 
 e-Invoice is a legal record. Cancelling your invoice (although e-Invoice is not cancellable) for updates errors or returns is not a good practice in such cases.
 
-You should adjust the difference with a credit or debit note over and above this invoice.
+Adjust the difference with a credit or debit note over and above this invoice. To block such cancellations, enable **Restrict Cancellation if e-Invoice not Cancellable** in GST Settings.
 
 ### Can we generate e-Invoice for an invoice that contains only Nil-Rated or Exempted items?
 
