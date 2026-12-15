@@ -114,9 +114,6 @@ In **<Screen>**, click **<Button>**. <What you see.>
 :::
 ````
 
-End on the last task, with no Next section: the footer already links the next
-page in the sidebar. Link a related page in the sentence that needs it.
-
 ### Concept
 
 ```markdown
