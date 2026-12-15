@@ -23,9 +23,9 @@ this page.**
    Resilient Tech's own month, with Frappe as a supplier. Every number adds up.
 5. **Cases over fields.** Write the 2 or 3 situations a user meets and what
    they do in each. Leave out what the screen already shows.
-6. **Write like a colleague who knows GST.** "You", active voice, plain words.
-   Put each error next to the step that raises it, with its cause and fix.
-   Keep filing, cancelling and money plain and exact.
+6. **Sound like a colleague at the reader's desk.** Talk to 1 person about
+   their case, warm and exact. Put each error next to the step that raises it,
+   with its cause and fix.
 7. **Cite the law that drives a feature** in a Legal basis block after line 2:
    the provision, who it applies to, from when, and the date you checked it.
 8. **Our own data only.** The repo is public: Resilient Tech and Frappe appear
@@ -35,4 +35,5 @@ this page.**
 ## Check
 
 In 30 seconds: lines 1 and 2 say what and when, the first visual shows the
-result, one number adds up, and `yarn docs:lint` is clean.
+result, one number adds up, one paragraph read aloud sounds like a person
+talking, and `yarn docs:lint` is clean.

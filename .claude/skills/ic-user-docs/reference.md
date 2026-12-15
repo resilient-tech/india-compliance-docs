@@ -5,13 +5,28 @@ cut any section the page doesn't need.
 
 ## Voice
 
-Write like a senior colleague who knows GST and ERPNext: direct, calm, specific.
+Write the way a senior colleague who knows GST and ERPNext explains a task at
+your desk. Read a paragraph aloud: if nobody would say it that way, rewrite it.
 
-- Talk to "you", and name who acts: "India Compliance fills IGST".
+- Talk to "you", with contractions and everyday verbs: "you'll see", "pick".
+- Open with the reader's situation, then the action: "Your customer in
+  Karnataka needs a tax invoice. Pick them, and IGST fills in."
+- Name who acts: "India Compliance fills IGST".
+- Give the reason where it helps the reader trust a step: "Tick it, so the
+  invoice shows in GSTR-1."
+- Follow a long sentence with a short one. Open steps in different ways.
+- End a task on its result: "That's it: the IRN is on the invoice."
 - "Must" is for the law, "need" for a step the app requires, "can" for a choice.
-- Keep warmth for the example and the result line: "That's it: the IRN is on
-  the invoice." Jokes, puns on form names and "we've got you covered" stay out.
-- Filing, cancelling, penalties and money read flat and exact.
+- Keep warmth for the example, the reason and the result. Filing, cancelling,
+  penalties and money read flat and exact: no jokes, no hype.
+
+> **Before:** Check **Consider for Tax Withholding** on the Purchase Invoice.
+> Once the supplier crosses the threshold, saving the invoice adds the TDS to
+> **Purchase Taxes and Charges**.
+>
+> **After:** Booking a contractor's bill? Tick **Consider for Tax
+> Withholding** and save. TDS shows in **Purchase Taxes and Charges** once
+> their bills cross the threshold, and not before.
 
 ## The story
 
@@ -183,8 +198,8 @@ Readers paste the message into search, so the heading is the message.
   "in order to", "it's important to note", "additionally", "furthermore".
 - Cut hedges from instructions: should, may, might, could, try to, ideally,
   generally, where possible.
-- Cut "please", "simply", "easily", "shall", and openers like "This guide will
-  help you".
+- Cut "please", "simply", "easily", "shall", hype like "powerful", and openers
+  like "This guide will help you".
 
 ## Before and after
 
