@@ -55,17 +55,17 @@ Accept what matches, then decide on the rest, case by case below. The tool keeps
 
 ## When the bill matches
 
-**Exact Match** means the bill number and every amount agree. **Suggested Match** means the bill number is close, or an amount differs by ₹1 or less: open it and check before you accept.
+Frappe's bill number and every amount agree with 2B, so it's an **Exact Match**. A **Suggested Match** is nearly there: the bill number is close, or an amount differs by ₹1 or less. Open it and check before you accept.
 
-To accept a whole status at once, tick it in **Match Summary** and click **Actions > Accept**. Resilient Tech does this for Frappe's ₹29,500 bill. The purchase invoice then shows **2A/2B Status: Reconciled** under **Supplier Invoice No**.
+To accept a whole status at once, tick it in **Match Summary** and click **Actions > Accept**. Accept works only on pairs: tick a row with one side missing, and the tool skips it and says "Accept applies only to matched rows".
 
-Accept works only on pairs. Tick a row with one side missing, and the tool skips it and says "Accept applies only to matched rows".
+That's it: Frappe's ₹29,500 purchase invoice now shows **2A/2B Status: Reconciled** under **Supplier Invoice No**.
 
 ## When the amounts differ
 
-**Mismatch** means the tool paired the bill, but something differs: an amount, the bill number, or the supplier's GSTIN under the same PAN. In **Document View**, click the eye on the row to see both sides, with the differences marked.
-
 Atulya Spaces raised the office rent to ₹60,000 from September. Resilient Tech booked ₹60,000 with CGST ₹5,400 and SGST ₹5,400, but the landlord reported last year's ₹50,000 in GSTR-1. So 2B gives ₹9,000 of ITC, not ₹10,800.
+
+That's a **Mismatch**. The tool paired the bill, but something differs: an amount, the bill number, or the supplier's GSTIN under the same PAN. In **Document View**, click the eye on the row to see both sides, with the differences marked.
 
 - **The supplier's figure is wrong:** ask them to amend the invoice in their next GSTR-1, and mark the row **Pending**. The amended invoice comes in a later 2B and takes this row's place, with your link and action. Accept it then.
 - **Your books are wrong:** cancel and amend the purchase invoice, then click **Generate** again.
@@ -80,7 +80,7 @@ Write to the supplier from **Supplier View**: click the mail icon on their row. 
 
 Leave the bill as it is. Once the supplier files, it shows in a later 2B and matches on your next **Generate**. Until then, a Payment Entry to the supplier marks the bill with a warning, so you can hold the payment.
 
-Pending is for 2B rows, so it doesn't apply here. **Ignore** a bill only when no 2B row will ever come for it. Ignored rows leave the list: tick **Include Ignored** to see them again.
+**Pending** is for 2B rows, so it doesn't apply here. **Ignore** a bill only when no 2B row will ever come for it. Ignored rows leave the list: tick **Include Ignored** to see them again.
 
 ## When the bill isn't in your books
 
@@ -88,10 +88,10 @@ Pending is for 2B rows, so it doesn't apply here. **Ignore** a bill only when no
 
 Click the eye on the row, then pick what fits:
 
-- **Create** makes a purchase invoice from the row, with the supplier, bill number and date filled in. Add the items and submit: the tool links the invoice to the row. If your amounts differ from 2B, India Compliance says so when you save.
-- **Link** pairs the row with a bill you booked under another number. Pick it in **Document Name**.
-- **Pending** keeps the row open while you find the bill.
-- **Ignore** is for a bill that isn't yours. Ask the supplier to correct the GSTIN they billed, or reject the bill in the [Invoice Management System](/docs/gst-reports/gst_ims).
+- **Nobody booked it:** click **Create** for a purchase invoice with the supplier, bill number and date filled in. Add the items and submit: the tool links the invoice to the row. If your amounts differ from 2B, India Compliance says so when you save.
+- **You booked it under another number:** pick that bill in **Document Name** and click **Link**.
+- **You're still finding it:** mark it **Pending**.
+- **It isn't your bill:** **Ignore** it. Ask the supplier to correct the GSTIN they billed, or reject the bill in the [Invoice Management System](/docs/gst-reports/gst_ims).
 
 ![Detail view of Ishaara Events' 2B row, with no purchase invoice beside it and the 4 ways to settle it](./assets/reconciling_purchase_only_in_2b.png)
 
