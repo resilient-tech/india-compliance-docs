@@ -29,5 +29,5 @@ are accountants using ERPNext.
 
 - Writing, trimming or restructuring a page → `ic-user-docs`
 - Recording a video or taking a still → `ic-docs-capture`
-- Any page you write or rewrite, before the pull request → run the
-  `docs-voice-reviewer` agent
+- Before a page's pull request → an agent that didn't write it reviews the page
+  against `ic-user-docs` and fixes what fails, with facts unchanged

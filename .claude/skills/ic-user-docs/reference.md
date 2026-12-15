@@ -11,70 +11,22 @@ your desk. Read a paragraph aloud: if nobody would say it that way, rewrite it.
 - Talk to "you", with contractions and everyday verbs: "you'll see", "pick".
 - Open with the reader's situation, then the action: "Your customer in
   Karnataka needs a tax invoice. Pick them, and IGST fills in."
-- Name who acts, in the active voice: "India Compliance fills IGST".
-- Give the reason in a few words where it helps the reader decide or trust a
-  step: "Tick it, so the invoice shows in GSTR-1."
-- Follow a long sentence with a short one, and open steps in different ways.
-- Use a party from [the story](#the-story) in place of "the user".
-- Admit a real snag once, plainly, with what to do about it: "You can cancel
-  an IRN only within 24 hours, so check the buyer before you submit."
+- Name who acts: "India Compliance fills IGST".
+- Give the reason where it helps the reader trust a step: "Tick it, so the
+  invoice shows in GSTR-1."
+- Follow a long sentence with a short one. Open steps in different ways.
 - End a task on its result: "That's it: the IRN is on the invoice."
-- Head a task section with the task, and a case with the reader's question:
-  "Deduct TDS on a purchase", "When it's ticked for you".
 - "Must" is for the law, "need" for a step the app requires, "can" for a choice.
 - Keep warmth for the example, the reason and the result. Filing, cancelling,
-  penalties and money read flat and exact.
+  penalties and money read flat and exact: no jokes, no hype.
 
-### Tells to cut
-
-Each marks a page as machine-written. Rewrite the sentence around its point.
-
-- Hype and comfort: "powerful", "Absolutely", "we've got you covered".
-- Announcements: "This guide will help you", "In this section we will", "Let's
-  dive in", "Whether you're X or Y".
-- "Please", "simply", "easily", "shall", and exclamation marks.
-- Jokes and puns on filing, money or form names.
-- 2 or more rhetorical questions in a row.
-- The product or feature name opening paragraph after paragraph.
-- A list of 3 in sentence after sentence.
-- The same sentence shape line after line: "Set X. Set Y. Save."
-- Noun stacks: "TDS threshold computation settings".
-- Arrow chains for a path: "Go to A --> B --> C".
-
-### Before and after
-
-> **Before:** Check **Consider for Tax Withholding** on the Purchase Invoice
-> (**Apply Tax Withholding Amount** before version 16). Once the supplier
-> crosses the threshold, saving the invoice adds the TDS to **Purchase Taxes
-> and Charges**.
+> **Before:** Check **Consider for Tax Withholding** on the Purchase Invoice.
+> Once the supplier crosses the threshold, saving the invoice adds the TDS to
+> **Purchase Taxes and Charges**.
 >
 > **After:** Booking a contractor's bill? Tick **Consider for Tax
-> Withholding** on the Purchase Invoice (**Apply Tax Withholding Amount**
-> before version 16) and save. TDS shows in **Purchase Taxes and Charges**
-> once their bills cross the threshold, and not before.
-
-> **Before:**
-> 1. Login to the e-Waybill portal using your existing credentials.
-> 2. Go to Registration --> For GSP and authenticate yourself with OTP.
-> 3. Add New User. Choose GSP Name as **Adaequare Info Private Limited**.
-> 4. Enter the appropriate Username and Password and add the user.
->
-> **After:**
-> 1. Log in to the e-Waybill portal with the credentials you already use.
-> 2. Open Registration, then For GSP, and enter the OTP the portal sends you.
-> 3. Add a user with **Adaequare Info Private Limited** as its GSP Name.
-> 4. Pick a Username and Password, and add the user. You'll enter the same
->    pair in GST Settings next.
-
-> **Before:** **Enable e-Waybill Generation from Delivery Note**: Do you want
-> to generate an e-Waybill from the delivery note? Do you want to transfer
-> goods for Job Work or to your different warehouse? Enable "e-Waybill
-> generation from Delivery Note" to start generating e-Waybills from Delivery
-> Note.
->
-> **After:** **Enable e-Waybill Generation from Delivery Note**: turn it on
-> when you send goods for Job Work or to another of your warehouses, and
-> generate the e-Waybill straight from the Delivery Note.
+> Withholding** and save. TDS shows in **Purchase Taxes and Charges** once
+> their bills cross the threshold, and not before.
 
 ## The story
 
@@ -246,8 +198,10 @@ Readers paste the message into search, so the heading is the message.
   "in order to", "it's important to note", "additionally", "furthermore".
 - Cut hedges from instructions: should, may, might, could, try to, ideally,
   generally, where possible.
+- Cut "please", "simply", "easily", "shall", hype like "powerful", and openers
+  like "This guide will help you".
 
-### Before and after
+## Before and after
 
 > **Before:** You can cancel the e-Waybill within its validity, if required.
 >

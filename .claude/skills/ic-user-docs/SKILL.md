@@ -24,11 +24,11 @@ this page.**
 5. **Cases over fields.** Write the 2 or 3 situations a user meets and what
    they do in each. Leave out what the screen already shows.
 6. **Sound like a colleague at the reader's desk.** Talk to 1 person about
-   their case, warm and exact, by the Voice rules in `reference.md`.
-7. **Put each error under the step that raises it,** with its cause and fix.
-8. **Cite the law that drives a feature** in a Legal basis block after line 2:
+   their case, warm and exact. Put each error next to the step that raises it,
+   with its cause and fix.
+7. **Cite the law that drives a feature** in a Legal basis block after line 2:
    the provision, who it applies to, from when, and the date you checked it.
-9. **Our own data only.** The repo is public: Resilient Tech and Frappe appear
+8. **Our own data only.** The repo is public: Resilient Tech and Frappe appear
    as themselves, every other party is a made-up name with a test GSTIN, and
    nothing comes from a client's site.
 
