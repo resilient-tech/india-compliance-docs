@@ -60,7 +60,12 @@ export default {
     await open("gst-settings");
     await tab("Accounts").click();
     await d.wait(600);
-    await d.shot("accounts", [field("gst_accounts")], { ring: field("gst_accounts") });
+    // Ring the Account Type column: the text names the 4 kinds of row.
+    const accountType = [
+      field("gst_accounts").locator('.grid-heading-row [data-fieldname="account_type"]').first(),
+      ...[1, 2, 3, 4].map((row) => cell("gst_accounts", row, "account_type")),
+    ];
+    await d.shot("accounts", [field("gst_accounts")], { ring: accountType });
 
     // Resilient Tech exports to London and buys from San Francisco; shown ticked, not saved.
     await page.evaluate(() => {
