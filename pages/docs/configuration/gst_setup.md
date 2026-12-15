@@ -20,13 +20,13 @@ structured_data:
 
 # GST setup
 
-When you create a company with its <Term>GSTIN</Term>, India Compliance creates its GST accounts and tax templates, and from then on fills the right GST on every invoice.
+Create a company with its <Term>GSTIN</Term>, and India Compliance sets up its GST accounts and tax templates. From then on, it fills the right GST on every invoice.
 
 Go through this page once, when you start: check the company's GST details, add HSN/SAC codes to your items, and turn on the GST Settings your business needs.
 
 ![Sales Invoice to a Gujarat client with Output GST In-state: CGST ₹9,000 and SGST ₹9,000 on ₹1,00,000](./assets/gst_setup_invoice.png "Resilient Tech and its client are both in Gujarat, so India Compliance picks CGST and SGST.")
 
-Resilient Tech LLP, in Vadodara, bills a client in Ahmedabad ₹1,00,000 for ERPNext implementation. India Compliance picks the in-state template: CGST ₹9,000 and SGST ₹9,000, a total of ₹1,18,000. Nobody picked a template or a rate.
+Resilient Tech LLP, in Vadodara, bills a client in Ahmedabad ₹1,00,000 for ERPNext implementation. India Compliance picks the in-state template: CGST ₹9,000 and SGST ₹9,000, a total of ₹1,18,000. Nobody had to pick a template or a rate.
 
 ## Company GSTIN and address
 
@@ -34,17 +34,17 @@ Enter the company's GSTIN in the setup wizard, or later on the company. India Co
 
 ![Company with its GSTIN, the PAN and GST Category filled from it](./assets/gst_setup_company.png)
 
-Every invoice takes your GSTIN from the company's address. Add that address, if the setup wizard didn't, with the GSTIN and the **State** it belongs to.
+Every invoice takes your GSTIN from the company's address. If the setup wizard skipped it, add the address with the GSTIN and the **State** it belongs to.
 
 ::: details First 2 digits of GSTIN should match with State Number
-**Why:** the address's state is not the state of the GSTIN. **Fix:** pick the GSTIN's state. Resilient Tech's GSTIN starts with 24, so its address is in Gujarat.
+**Why:** the address's state doesn't match the GSTIN's. **Fix:** pick the GSTIN's state. Resilient Tech's GSTIN starts with 24, so its address is in Gujarat.
 :::
 
-A company you add later gets the same setup, at the **Default GST Rate** you pick when you create it. Deleted a template or a GST account by mistake? On the company, click **Manage > Create Tax Template**. India Compliance adds what is missing.
+A company you add later gets the same setup, at the **Default GST Rate** you pick when you create it. Deleted a template or a GST account by mistake? On the company, click **Manage > Create Tax Template**. India Compliance puts back what's missing.
 
 ## HSN/SAC codes {#hsn-codes}
 
-Each item you sell needs an <Term k="hsn">HSN</Term> or SAC code: India Compliance prints it on the invoice and groups your sales by it in GSTR-1. Pick it in the item's **HSN/SAC** field, from the 18,000+ codes India Compliance ships, by code or by words from the description.
+Each item you sell needs an <Term k="hsn">HSN</Term> or SAC code: India Compliance prints it on the invoice and groups your sales by it in GSTR-1. In the item's **HSN/SAC** field, type the code or a word from its description, then pick from the 18,000+ built-in codes.
 
 ![ERPNext Implementation item with SAC 998314](./assets/gst_setup_item.png)
 
@@ -62,17 +62,17 @@ Rule 46 of the CGST Rules 2017, with [Notification 78/2020-Central Tax](https://
 
 ## GST accounts {#gst-accounts}
 
-India Compliance creates CGST, SGST and IGST accounts for the company and lists them in **GST Settings**, on the **Accounts** tab. It reads these rows to find the GST in every transaction: to check the accounts on an invoice, to work out taxable value and <Term>ITC</Term>, and to fill your returns.
+India Compliance creates CGST, SGST and IGST accounts for the company and lists them in **GST Settings**, on the **Accounts** tab. It reads these rows to find the GST in every transaction: to check an invoice's accounts, work out taxable value and <Term>ITC</Term>, and fill your returns.
 
 ![GST Settings Accounts tab with Resilient Tech's Input, Output and reverse charge rows](./assets/gst_setup_accounts.png)
 
-A new company gets 4 rows: what you pay on purchases, what you charge on sales, and the reverse charge on each side. To use your own accounts, change them in these rows. Add an **Output Refund** row if you [account for GST refunds](/blog/posts/gst-refund-accounting.md).
+A new company gets 4 rows: what you pay on purchases, what you charge on sales, and the reverse charge on each side. Want your own accounts instead? Pick them in these rows. Add an **Output Refund** row if you [account for GST refunds](/blog/posts/gst-refund-accounting.md).
 
-**One set of accounts serves every rate and every GSTIN of the company.** Each account type has one row per company, and each account sits in one row. Your GST reports still split the tax by rate and by GSTIN.
+**One set of accounts serves every rate and every GSTIN of the company.** Each account type has one row per company, and no account appears twice. Your GST reports still split the tax by rate and GSTIN.
 
 ## Tax templates {#tax-templates}
 
-India Compliance creates a sales and a purchase template for each kind of supply: within your state, to another state, and both again under reverse charge. On each transaction it compares the state the supply comes from with the place of supply, and picks one.
+You get a sales and a purchase template for each kind of supply: within your state, to another state, and both again under reverse charge. On each transaction, India Compliance compares the state the supply comes from with the place of supply, and picks one.
 
 | Resilient Tech, Gujarat | Template | GST |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ The templates carry the company's **Default GST Rate**, 18% unless you picked an
 
 ## Item tax templates and GST treatment {#item-tax-templates}
 
-India Compliance creates an item tax template for 5%, 12%, 18% and 28%, and one each for nil-rated, exempted and non-GST supplies. Set the item's template in the **Taxes** table on its **Tax** tab, and every transaction taxes the item at that rate. An item with no template takes the rate of the transaction's tax template and counts as taxable.
+You start with an item tax template for 5%, 12%, 18% and 28%, and one each for nil-rated, exempted and non-GST supplies. Set an item's template in the **Taxes** table on its **Tax** tab, and every transaction taxes it at that rate. An item with no template takes the rate of the transaction's tax template and counts as taxable.
 
 ![Item Tax Template GST 18% with GST Treatment Taxable and GST Rate 18](./assets/gst_setup_item_tax_template.png)
 
@@ -100,9 +100,9 @@ India Compliance creates an item tax template for 5%, 12%, 18% and 28%, and one 
 
 ## Customers and suppliers
 
-Enter the GSTIN on each customer and supplier and on their addresses, as for your company. India Compliance takes the place of supply from the address on each transaction.
+Enter the GSTIN on each customer and supplier and on their addresses, as for your company. India Compliance takes the place of supply from the address on each transaction, so its state decides the GST.
 
-To check a GSTIN against the GST Portal, see [GSTIN verification](/docs/miscellaneous/gstin_verification). For TDS on a supplier, see [TDS configuration](./tds_configuration).
+Check a GSTIN against the GST Portal with [GSTIN verification](/docs/miscellaneous/gstin_verification), and set up TDS on a supplier in [TDS configuration](./tds_configuration).
 
 ## GST Settings for daily work {#general-settings}
 
@@ -115,8 +115,8 @@ The **General** tab of **GST Settings** decides what each transaction asks for. 
 | **Enable SEZ / Overseas Transactions** | You export, import or sell to an SEZ unit | Without it, such a transaction stops with "GST Category cannot be set to Overseas since it is disabled in GST Settings". |
 | **Enable Reverse Charge in Sales Transactions** | Your buyer pays the GST on some of your sales | Sales get an **Is Reverse Charge** box that picks the reverse charge template. |
 | **Enable Sales through E-commerce Operators** | You sell through an e-commerce operator | Sales get an **E-commerce GSTIN** field. |
-| **Round Off GST Values** | You want each GST amount in whole rupees | Each GST amount is rounded, except on foreign-currency transactions. |
-| **Require Vendor Document Reference for GST Purchases or Receipts** | On by default: keep it on | **Supplier Invoice No** is required on Purchase Invoices from registered suppliers, so purchase reconciliation can match them. |
+| **Round Off GST Values** | You want each GST amount in whole rupees | India Compliance rounds each GST amount, except on foreign-currency transactions. |
+| **Require Vendor Document Reference for GST Purchases or Receipts** | On by default: keep it on | You need **Supplier Invoice No** on Purchase Invoices from registered suppliers, so purchase reconciliation can match them. |
 | **Enable Reverse Charge for Purchase from Unregistered Supplier** | You pay GST under reverse charge on purchases from unregistered suppliers | Such purchases above **Invoice Value Threshold for Reverse Charge**, ₹5,000 by default, get reverse charge. |
 
 ## Print format {#print-format}
