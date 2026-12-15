@@ -5,7 +5,7 @@ import { blocks } from './blocks.mjs'
 
 
 // Pages for writers: they show in `yarn docs:dev` and stay out of the published site.
-const writerPages = ['docs/blocks.md']
+const writerPages = ['docs/blocks.md', 'docs/glossary.md']
 
 export default defineConfig({
     lang: "en-IN",
