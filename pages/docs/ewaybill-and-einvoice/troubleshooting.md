@@ -141,7 +141,7 @@ You'll find why it appears and how to fix it.
 
 ### e-Invoice can only be cancelled upto 24 hours after it is generated
 
-**Why:** India Compliance cancels an IRN only within 24 hours of its acknowledgement, and this one is older.
+**Why:** An e-Invoice can be cancelled only within 24 hours of its acknowledgement, and this one is older. India Compliance checks this before it asks the portal.
 **Fix:** Create a credit note against the invoice from **Create** > **Return / Credit Note**. If you cancel the invoice anyway, the IRN stays active and you exclude it by hand when you file your GST returns.
 
 ### This document cannot be cancelled because the associated e-Invoice is not cancellable.
