@@ -28,7 +28,7 @@ Rule 138(1), CGST Rules 2017: a registered person who moves goods of consignment
 
 ![Submitting a Sales Invoice and getting its IRN](./assets/e_invoice_setup.webm "Resilient Tech submits a ₹1,18,000 invoice and the IRN arrives on it.")
 
-Resilient Tech bills Malnad Silkweave in Mysuru ₹1,00,000 for ERPNext implementation: IGST ₹18,000, a total of ₹1,18,000. On submit, India Compliance gets the IRN from the e-Invoice portal.
+Resilient Tech bills Malnad Silkweave in Mysuru ₹1,00,000 for ERPNext implementation: IGST ₹18,000, a total of ₹1,18,000. They submit it, and the IRN is on the invoice.
 
 ## Get API access {#gsp-credentials}
 
@@ -40,25 +40,25 @@ Set up your [India Compliance Account](../getting-started/india_compliance_accou
 
 ### Create an API user on the e-Waybill portal
 
-Log in to the e-Waybill portal, go to **Registration > For GSP** and verify the OTP. Add a user with **Adaequare Info Private Limited** as the GSP. The same user works on the e-Invoice portal, and your own portal login does not work for API access.
+Your portal login doesn't work for API access, so you need a separate user. Log in to the e-Waybill portal, open **Registration > For GSP** and enter the OTP. Add a user with **Adaequare Info Private Limited** as the GSP. It works on the e-Invoice portal too.
 
 ![Adding a GSP user on the e-Waybill portal](./assets/create_e_waybill_e_invoice_credentials.webm "Pick Adaequare Info Private Limited as the GSP.")
 
 ### Add the user in GST Settings {#adding-gsp}
 
-In the **Credentials** tab, add a row for your company's GSTIN with the service **e-Waybill / e-Invoice** and the username and password you created. Save.
+In the **Credentials** tab, add a row for your GSTIN with the service **e-Waybill / e-Invoice** and the username and password you created, then save. India Compliance can now reach both portals.
 
 ![Credentials row for Resilient Tech's GSTIN with the e-Waybill / e-Invoice service](./assets/e_invoice_setup_credentials.png)
 
 :::
 
 ::: details Please set credentials for e-Waybill / e-Invoice to use API features.
-**Why:** e-Invoicing or e-Waybill is on, and the **Credentials** tab has no **e-Waybill / e-Invoice** row. **Fix:** add the row as in the step above.
+**Why:** e-Invoicing or e-Waybill is on, and the **Credentials** tab has no **e-Waybill / e-Invoice** row. **Fix:** add the row as above.
 :::
 
-## e-Invoice {#e-invoice-settings}
+## Turn on e-invoicing {#e-invoice-settings}
 
-Check **Enable e-Invoicing** and set **e-Invoice Applicable From** to the first posting date that needs an e-invoice. From that date, a submitted Sales Invoice gets its IRN when:
+Check **Enable e-Invoicing** and set **e-Invoice Applicable From** to the first posting date that needs an e-invoice. From that date, each Sales Invoice you submit gets its IRN when:
 
 - the customer has a GSTIN other than yours, or the place of supply is outside India,
 - at least one item is taxable or zero-rated, and
@@ -69,9 +69,9 @@ Check **Enable e-Invoicing** and set **e-Invoice Applicable From** to the first 
 - **Only some of your companies e-invoice:** check **Apply e-Invoice for Selected Companies** and give each company its own date.
 - **Reverse charge self-invoices:** see [e-Invoice for reverse charge self-invoices](./generating_e_invoice#e-invoice-for-reverse-charge-self-invoices).
 
-## e-Waybill {#e-waybill-settings}
+## Choose where e-Waybills apply {#e-waybill-settings}
 
-**Enable e-Waybill Features** is on for a new site and covers Sales Invoices. Turn on another document when goods move on it:
+**Enable e-Waybill Features** is on for a new site and covers Sales Invoices. If goods move on other documents too, turn those on:
 
 | Turn on for | When goods move on |
 | --- | --- |
@@ -84,14 +84,14 @@ Check **Enable e-Invoicing** and set **e-Invoice Applicable From** to the first 
 
 ### When an e-Waybill is due
 
-India Compliance marks a Sales Invoice's e-Waybill as due when the invoice carries goods, meaning an HSN code that does not start with 99, and its grand total is ₹50,000 or more. Change the amount in **Default Threshold Value for e-Waybill Generation**.
+India Compliance marks a Sales Invoice's e-Waybill as due when the invoice carries goods, meaning an HSN code that doesn't start with 99, and its grand total is ₹50,000 or more. Change the amount in **Default Threshold Value for e-Waybill Generation**.
 
 | Aarav Textiles ships Cotton Poplin 60s to Bengaluru | Grand total | e-Waybill |
 | --- | --- | --- |
 | 250 m at ₹185 is ₹46,250, plus IGST 5% of ₹2,312.50 | ₹48,562.50 | Not due |
 | 300 m at ₹185 is ₹55,500, plus IGST 5% of ₹2,775 | ₹58,275 | Due |
 
-For a sale within your state, add your state to **e-Waybill Threshold for Intrastate** to use its own amount, or clear **Intrastate Applicable** when your state needs no e-Waybill within the state. Every other sale uses the default.
+Selling within your state? Add your state to **e-Waybill Threshold for Intrastate** with its own amount, or clear **Intrastate Applicable** if it needs no e-Waybill within the state. Every other sale uses the default.
 
 ![Default e-Waybill threshold of ₹50,000 and the intrastate table](./assets/e_waybill_setup_threshold.png)
 
@@ -101,11 +101,11 @@ For a sale within your state, add your state to **e-Waybill Threshold for Intras
 | --- | --- | --- |
 | **Automatically Generate e-Invoice on Invoice Submission** | Gets the IRN on submit. Turn it off to [generate it yourself](./generating_e_invoice#manual-trigger) | On |
 | **Generate e-Waybill with e-Invoice** | Gets the e-Waybill with the IRN when the e-Waybill is due | On |
-| **Automatically Generate e-Waybill on Invoice Submission** | Gets the e-Waybill of a Sales Invoice on submit. With e-invoicing on, it follows the 2 settings above | On |
+| **Automatically Generate e-Waybill on Invoice Submission** | Gets a Sales Invoice's e-Waybill on submit. With e-invoicing on, it follows the 2 settings above | On |
 | **Automatically Cancel e-Invoice on Invoice Cancellation** | Cancels the e-invoice and its e-Waybill when you cancel the invoice within 24 hours of the IRN | Off |
 | **Automatically Cancel e-Waybill on Cancellation** | Cancels the e-Waybill when you cancel its document within 24 hours of generating it | Off |
 | **Restrict Cancellation if e-Invoice not Cancellable** | Stops anyone cancelling an invoice once its IRN is more than 24 hours old. Issue a credit note instead | Off |
-| **Enable Retry e-Invoice/e-Waybill Generation** | Retries every 5 minutes while the GSP or GST server is down. It covers e-invoices and the e-Waybills of Sales Invoices; generate any other e-Waybill again yourself | On for a new site |
+| **Enable Retry e-Invoice/e-Waybill Generation** | Retries every 5 minutes while the GSP or GST server is down, for e-invoices and Sales Invoice e-Waybills. Generate other e-Waybills again yourself | On for a new site |
 
 ## Next
 
