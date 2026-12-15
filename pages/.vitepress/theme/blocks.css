@@ -308,3 +308,36 @@
 .vp-doc .glossary dd {
   margin: 4px 0 0;
 }
+
+/* ---------- Version banner: above the title of a page with `unreleased: true` ---------- */
+
+.version-banner {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 4px 12px;
+  border: 1px solid color-mix(in srgb, var(--vp-c-warning-1) 40%, transparent);
+  border-radius: 999px;
+  background-color: var(--vp-c-warning-soft);
+  color: var(--vp-c-text-1);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.version-banner a {
+  margin-left: 6px;
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.version-note {
+  margin: 0 0 12px;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.version-note strong {
+  color: var(--vp-c-text-1);
+}

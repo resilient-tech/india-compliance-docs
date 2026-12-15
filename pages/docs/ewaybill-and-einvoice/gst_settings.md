@@ -4,6 +4,10 @@ description: Learn how to set up API credentials for e-Waybill and e-Invoice, ad
 og_title : Setting Up API for e-Waybill and e-Invoice
 og_url : https://docs.indiacompliance.app/docs/ewaybill-and-einvoice/gst_settings
 
+changes:
+  - v: 16
+    text: New setting, Enable e-Waybill Generation from Asset Movement.
+
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"

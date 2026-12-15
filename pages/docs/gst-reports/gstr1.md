@@ -4,6 +4,10 @@ description: Learn how to generate GSTR-1 Report, export it in JSON, or Excel, a
 og_title : GSTR-1 - India Compliance App
 og_url : https://docs.indiacompliance.app/docs/gst-reports/gstr1
 
+changes:
+  - v: 16
+    text: GSTR-1 Beta is now named GSTR-1, and the legacy GSTR-1 report is removed.
+
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
