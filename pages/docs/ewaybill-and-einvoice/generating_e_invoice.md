@@ -36,7 +36,7 @@ In case you would like to manually trigger the generation, you can do so after t
 
 ## Cancelling e-Invoice
 
-You can cancel e-Invoice from the e-Invoice menu options within 24 hours of its generation.
+Cancel an e-Invoice from the e-Invoice menu within 24 hours of generating it.
 
 **Click on e-Invoice menu --> Click Cancel button --> Give reasons for cancellation in the dialog --> and confirm to cancel the e-Invoice.**
 
@@ -71,7 +71,7 @@ The e-Invoice shows the supplier as the seller with GSTIN `URP`, and your compan
 A self-invoice follows the same e-Invoice settings as a Sales Invoice:
 
 - The e-Invoice is generated on submission if **Automatically Generate e-Invoice on Invoice Submission** is enabled. Otherwise, use **e-Invoice > Generate** after submission.
-- If the e-Invoice portal is down and **Enable Retry e-Invoice/e-Waybill Generation** is enabled, the generation is retried.
+- If the e-Invoice portal is down and **Enable Retry e-Invoice/e-Waybill Generation** is enabled, India Compliance retries the generation.
 - You can cancel the e-Invoice within 24 hours from the **e-Invoice** menu, as for a Sales Invoice.
 
 A return of a self-invoice gets its own e-Invoice as a credit note.

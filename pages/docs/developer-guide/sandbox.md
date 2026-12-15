@@ -51,7 +51,7 @@ You can test e-Invoice and its interaction with e-Waybill with the following res
 
 ## Sandbox for GST Returns
 
-GST Returns APIs do not work in sandbox mode. This covers downloading GSTR-2A and GSTR-2B, IMS, GSTR-1 upload and filing, and **Regenerate 2B**. They show the error "Sandbox mode not supported for Returns API".
+GST Returns APIs don't work in sandbox mode: downloading GSTR-2A and GSTR-2B, IMS, GSTR-1 upload and filing, and **Regenerate 2B**. Each shows the error "Sandbox mode not supported for Returns API".
 
 Auto Reconciliation of purchases does not run in sandbox mode.
 

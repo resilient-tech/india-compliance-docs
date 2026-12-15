@@ -20,7 +20,7 @@ structured_data:
 The quickest way to try India Compliance is a new site on Frappe Cloud.
 
 - Simply signup with [Frappe Cloud](https://frappecloud.com/dashboard/signup?referrer=99df7a8f) for a free trial and create a new site.
-- Select Frappe version 16 and select ERPNext and India Compliance from Apps to Install. Version 15 is also supported.
+- Select Frappe version 16 (15 works too), then ERPNext and India Compliance from Apps to Install.
 
 You can get started in a few minutes with a new site and a fresh install to try out the simple and cool features of the App.
 
