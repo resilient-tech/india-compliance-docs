@@ -4,6 +4,9 @@ import { version } from '../../package.json'
 import { blocks } from './blocks.mjs'
 
 
+// Pages for writers: they show in `yarn docs:dev` and stay out of the published site.
+const writerPages = ['docs/blocks.md']
+
 export default defineConfig({
     lang: "en-IN",
 
@@ -41,6 +44,7 @@ export default defineConfig({
     og_url:"https://docs.indiacompliance.app/",
 
     lastUpdated: true,
+    srcExclude: process.env.NODE_ENV === 'production' ? writerPages : [],
     cleanUrls: "without-subfolders",
 
     // for specific page  meta(head) tags

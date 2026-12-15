@@ -9,6 +9,8 @@ og_url: https://docs.indiacompliance.app/docs/blocks
 
 Type these in Markdown to get steps, callouts, tabs and the other blocks on this site. Each section shows what to type, then what the reader sees.
 
+This page is for writers. It shows when you run `yarn docs:dev`, and it is left out of the published site.
+
 **Each block has one job.** Pick the block by the job, and use plain text when none fits.
 
 | Block | Use it for |
