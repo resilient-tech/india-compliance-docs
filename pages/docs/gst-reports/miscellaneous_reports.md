@@ -6,7 +6,7 @@ og_url: https://docs.indiacompliance.app/docs/gst-reports/miscellaneous_reports
 
 changes:
   - v: 16
-    text: GST Sales Register Beta and GST Purchase Register Beta are now named GST Sales Register and GST Purchase Register. The itemised registers are removed.
+    text: The itemised GST Sales and Purchase Registers are removed.
 
 structured_data:
   - "@context": "https://schema.org"

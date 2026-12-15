@@ -176,7 +176,12 @@ Readers paste the message into search, so the heading is the message.
 - The text in square brackets says what the image proves: "Taxes table showing
   IGST at 18%". Each one on a page is different.
 - The steps are the text version of the video. Keep them in the video's order.
-- A still goes right after the step it shows.
+- A still goes right after the step it shows. A step or case that names a
+  screen without a still is a gap.
+- The picture shows what the text names. If the example names the customer and
+  the amount, the still shows them too.
+- The caption gives the result in 1 line, and the paragraph next to it doesn't
+  repeat it.
 - Replace a page's GIFs with video when you next edit the page.
 
 ## Words and marks

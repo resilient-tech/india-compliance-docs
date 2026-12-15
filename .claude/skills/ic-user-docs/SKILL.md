@@ -17,8 +17,10 @@ this page.**
    says when they need it.
 2. **One page, one job.** Pick the page type and start from its template.
    Extend the page that owns a topic, and link to it from everywhere else.
-3. **Result, then steps.** Show the video or the finished document first. Then
-   numbered steps, one action each: where, what to do, what you see.
+3. **Picture first.** Readers look at the image, then read. Open with the
+   video or the finished document, and give every step or case that names a
+   screen a still of it. The text next to a picture talks about what it shows,
+   with the same party and numbers. Steps are numbered, one action each.
 4. **Tell it as a story.** One example runs through the page and its video:
    Resilient Tech's own month, with Frappe as a supplier. Every number adds up.
 5. **Cases over fields.** Write the 2 or 3 situations a user meets and what
@@ -31,6 +33,9 @@ this page.**
 8. **Our own data only.** The repo is public: Resilient Tech and Frappe appear
    as themselves, every other party is a made-up name with a test GSTIN, and
    nothing comes from a client's site.
+9. **Versions by feature.** Say only what a version adds or removes: "version
+   16 onwards". Skip where a screen sits or how it looks on each version:
+   readers find any screen from the search bar (Ctrl+G).
 
 ## Check
 
