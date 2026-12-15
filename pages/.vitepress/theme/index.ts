@@ -21,6 +21,9 @@ import 'uno.css';
 const reports = '/docs/gst-reports/miscellaneous_reports'
 const movedAnchors: Record<string, string> = {
   '/docs/gst-reports/gstr3b#gst-balance-report': `${reports}#gst-balance-report`,
+  // The old GST Reports page held 3 reports; its redirect lands on GSTR-3B.
+  '/docs/gst-reports/gstr3b#gstr-1-report': '/docs/gst-reports/gstr1',
+  '/docs/gst-reports/gstr3b#gstr3b-report': '/docs/gst-reports/gstr3b#gstr-3b-report',
   // Version 16 links to the reports by their new names; the headings still say Beta.
   [`${reports}#gst-sales-register-report`]: `${reports}#gst-sales-register-beta-report`,
   [`${reports}#gst-purchase-register-report`]: `${reports}#gst-purchase-register-beta-report`,

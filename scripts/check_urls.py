@@ -76,6 +76,12 @@ def read_rules():
     return rules, errors
 
 
+def base_sources(base):
+    """The old paths redirected on the base ref; none before the file existed."""
+    shown = subprocess.run(["git", "show", f"{base}:{REDIRECTS}"], capture_output=True, text=True)  # nosec B603
+    return {line.split()[0] for line in shown.stdout.splitlines() if line.strip() and not line.startswith("#")}
+
+
 def rule_errors(src, dst, rules, live):
     """Yield what is wrong with one redirect rule."""
     if src in live:
@@ -110,6 +116,10 @@ def main(base):
         f"{gone} existed on {base}, is gone, and has no redirect"
         for gone in sorted(urls_at(base) - live)
         if gone not in rules
+    ]
+    errors += [
+        f"{src} was redirected on {base} and its line is gone"
+        for src in sorted(base_sources(base) - rules.keys() - live)
     ]
     errors += [e for src, dst in rules.items() for e in rule_errors(src, dst, rules, live)]
     errors += filter(None, map(og_url_error, sorted(live)))
