@@ -1,0 +1,80 @@
+# Redirects for docs.indiacompliance.app (Cloudflare Pages); copied to the site root on build.
+# Format: <old path> <new path> <status>. The first match wins.
+# Keep a line for good: links to it may still exist.
+
+# Old layouts: flat guide/ folder (2022-09, 2022-12-23)
+/guide/faqs /docs/ewaybill-and-einvoice/faqs 301
+/guide/generating_e_invoice /docs/ewaybill-and-einvoice/generating_e_invoice 301
+/guide/generating_e_waybill /docs/ewaybill-and-einvoice/generating_e_waybill 301
+/guide/getting-started /docs/getting-started/introduction 301
+/guide/gst_reports /docs/gst-reports/gstr3b 301
+/guide/gst_settings /docs/ewaybill-and-einvoice/gst_settings 301
+/guide/gst_setup /docs/configuration/gst_setup 301
+/guide/gstin_verification /docs/miscellaneous/gstin_verification 301
+/guide/india_compliance_account /docs/getting-started/india_compliance_account 301
+/guide/installation /docs/getting-started/installation 301
+/guide/introduction /docs/getting-started/introduction 301
+/guide/migration-guide /docs/developer-guide/migration-guide 301
+/guide/other_transaction /docs/configuration/other_transaction 301
+/guide/purchase_transaction /docs/configuration/purchase_transaction 301
+/guide/sales_transaction /docs/configuration/sales_transaction 301
+/guide/sandbox /docs/developer-guide/sandbox 301
+/guide/transaction_validations /docs/miscellaneous/transaction_validations 301
+/team / 301
+
+# Layout of 2022-12-26 (site root was the repo root; docs/guide/<section>/)
+/docs/guide/developer-option/migration-guide /docs/developer-guide/migration-guide 301
+/docs/guide/developer-option/sandbox /docs/developer-guide/sandbox 301
+/docs/guide/e-invoice-and-eway/faqs /docs/ewaybill-and-einvoice/faqs 301
+/docs/guide/e-invoice-and-eway/generating_e_invoice /docs/ewaybill-and-einvoice/generating_e_invoice 301
+/docs/guide/e-invoice-and-eway/generating_e_waybill /docs/ewaybill-and-einvoice/generating_e_waybill 301
+/docs/guide/e-invoice-and-eway/gst_settings /docs/ewaybill-and-einvoice/gst_settings 301
+/docs/guide/getting-started/india_compliance_account /docs/getting-started/india_compliance_account 301
+/docs/guide/getting-started/installation /docs/getting-started/installation 301
+/docs/guide/getting-started/introduction /docs/getting-started/introduction 301
+/docs/guide/gst-configuration/gst_setup /docs/configuration/gst_setup 301
+/docs/guide/gst-configuration/other_transaction /docs/configuration/other_transaction 301
+/docs/guide/gst-configuration/purchase_transaction /docs/configuration/purchase_transaction 301
+/docs/guide/gst-configuration/sales_transaction /docs/configuration/sales_transaction 301
+/docs/guide/other-features/gst_reports /docs/gst-reports/gstr3b 301
+/docs/guide/other-features/gstin_verification /docs/miscellaneous/gstin_verification 301
+/docs/guide/other-features/transaction_validations /docs/miscellaneous/transaction_validations 301
+
+# Layout of 2022-12-27 to 2023-01-05 (pages/docs/<old section>/)
+/docs/developer-option/migration-guide /docs/developer-guide/migration-guide 301
+/docs/developer-option/sandbox /docs/developer-guide/sandbox 301
+/docs/e-invoice-and-eway/faqs /docs/ewaybill-and-einvoice/faqs 301
+/docs/e-invoice-and-eway/generating_e_invoice /docs/ewaybill-and-einvoice/generating_e_invoice 301
+/docs/e-invoice-and-eway/generating_e_waybill /docs/ewaybill-and-einvoice/generating_e_waybill 301
+/docs/e-invoice-and-eway/gst_settings /docs/ewaybill-and-einvoice/gst_settings 301
+/docs/gst-configuration/gst_setup /docs/configuration/gst_setup 301
+/docs/gst-configuration/other_transaction /docs/configuration/other_transaction 301
+/docs/gst-configuration/purchase_transaction /docs/configuration/purchase_transaction 301
+/docs/gst-configuration/sales_transaction /docs/configuration/sales_transaction 301
+/docs/other-features/gst_reports /docs/gst-reports/gstr3b 301
+/docs/other-features/gstin_verification /docs/miscellaneous/gstin_verification 301
+/docs/other-features/transaction_validations /docs/miscellaneous/transaction_validations 301
+
+# Pages deleted or renamed later (public in the Wayback Machine or in the app)
+/docs/gst-reports/itc_04 /docs/gst-reports/miscellaneous_reports#gst-job-work-stock-movement-report 301
+/docs/miscellaneous/gst_reports /docs/gst-reports/gstr3b 301
+/docs/miscellaneous/purchase_reconciliation_tool /docs/purchase-reconciliation/reconciling_purchase 301
+
+# Aliases and truncated paths
+/docs /docs/getting-started/introduction 301
+/docs/ /docs/getting-started/introduction 301
+/guide /docs/getting-started/introduction 301
+/docs/guide /docs/getting-started/introduction 301
+
+# Blog pages that no longer exist
+/blog/posts/gst_2_0_tax_updates /blog/posts/update-taxes-for-items 301
+/blog/posts/first /blog/ 301
+/blog/pages/tags /blog/ 301
+/blog/pages/archives /blog/ 301
+/blog/pages/about /blog/ 301
+
+# Guessed URLs published by third parties (Docusaurus-style /docs/category/...)
+/docs/category/e-invoice /docs/ewaybill-and-einvoice/generating_e_invoice 301
+/docs/category/e-waybill /docs/ewaybill-and-einvoice/generating_e_waybill 301
+/docs/category/gst-settings /docs/ewaybill-and-einvoice/gst_settings 301
+/docs/category/gstr-1 /docs/gst-reports/gstr1 301

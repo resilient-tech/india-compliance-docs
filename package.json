@@ -10,6 +10,7 @@
         "docs:dev": "vitepress dev pages",
         "docs:build": "vitepress build pages",
         "docs:serve": "vitepress serve pages",
+        "docs:check": "python3 scripts/check_urls.py origin/main",
         "capture": "node capture/capture.mjs",
         "capture:setup": "node capture/capture.mjs setup"
     },
