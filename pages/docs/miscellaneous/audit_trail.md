@@ -1,112 +1,105 @@
 ---
-description: Learn about the Audit Trail feature in the India Compliance App, designed to keep a record of all actions taken within the app for compliance and accountability.
+description: Turn on the audit trail in ERPNext with India Compliance. It records who changed an accounting or stock document and when, and nobody can turn it off.
 
-og_title : Audit Trail Feature - India Compliance App Documentation
+og_title : Keep an audit trail - India Compliance App Documentation
 og_url : https://docs.indiacompliance.app/docs/miscellaneous/audit_trail
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "Audit Trail Feature - India Compliance App Documentation"
-    description:  "Learn about the Audit Trail feature in the India Compliance App, designed to keep a record of all actions taken within the app for compliance and accountability."
+    name: "Keep an audit trail - India Compliance App Documentation"
+    description: "Turn on the audit trail in ERPNext with India Compliance. It records who changed an accounting or stock document and when, and nobody can turn it off."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/miscellaneous/audit_trail"
 ---
 
+# Keep an audit trail
 
-# Audit Trail
-The Audit Trail feature in India Compliance App allows you to keep a record of all actions taken within the app by each user. This feature is useful for compliance purposes and ensures accountability for actions taken within the app.
+The audit trail records each change to your accounting and stock documents. You can see who made the change and when.
 
-In India, the Companies Act requires all companies registered in the country to maintain an Audit Trail of each and every transaction and creating an edit log of each change made in books of account. This requirement came into effect on 1st April 2023. You can read more about the MCA Notification [here](https://www.mca.gov.in/Ministry/pdf/AccountsAmendmentRules_24032021.pdf).
+If your business is a company registered in India, your accounting software must record each transaction and each change to the books. It must not be possible to turn this record off.
+<small>Source: [Companies (Accounts) Amendment Rules 2021, Gazette of India](https://egazette.gov.in/WriteReadData/2021/226081.pdf), in force from 1 Apr 2023 by the [Second Amendment Rules 2022](https://egazette.gov.in/WriteReadData/2022/234733.pdf)</small>
 
-A similar feature called [Document Versioning](https://docs.erpnext.com/docs/v14/user/manual/en/using-erpnext/document-versioning) is already available in ERPNext but this wasn't sufficient. As per the notification, companies shouldn't be able to disable such a feature and this is where Audit Trail feature comes in.
+## Turn on the audit trail
 
-## Feature Highlights
-1. This feature can be enabled from Accounts Settings or from Setup Wizard.
-1. Once this feature is enabled, it cannot be disabled.
-1. Accounts Settings with respect to Delete Accounting and Stock Ledger Entries on deletion of transaction will be disabled and made read-only. Hence it wouldn't be possible to delete any accounting and or stock transaction.
-1. Document Versioning or Track Changes would be enabled for all accounting and stock transactions by default and cannot be disabled or overridden
+::: danger You cannot turn it off later
+After you save this setting, nobody can turn off the audit trail.
+:::
 
-![Enable Audit Trail](./assets/enable_audit_trail.png)
+1. Open **Accounts Settings**.
+2. On the **Invoice and Billing** tab, tick **Enable Audit Trail**.
+3. Click **Save**.
 
-## What is recorded with document versioning?
-You can refer to the [official documentation](https://docs.erpnext.com/docs/v14/user/manual/en/using-erpnext/document-versioning) for the same.
+![Enable Audit Trail on the Invoice and Billing tab of Accounts Settings](./assets/enable_audit_trail.png)
 
-To summarize, it records the following information:
+If you set up a new site, you can tick **Enable Audit Trail** in the setup wizard instead.
 
-1. User who performed the action
-1. Date and time of the action
-1. Type of action (e.g. create, update, delete)
-1. Details of the action (e.g. which data was updated)
+India Compliance then makes 2 changes:
 
-## Documents where Track Changes are enabled
+- **Track Changes** stays on for [the documents in the audit trail](#documents). You cannot turn it off for these documents.
+- **Delete Accounting and Stock Ledger entries on deletion of transaction** in **Accounts Settings** stays off. You cannot delete a transaction that has accounting or stock entries.
 
-India Compliance turns on Audit Trail for these documents and makes it mandatory ([hooks.py](https://github.com/resilient-tech/india-compliance/blob/version-16/india_compliance/hooks.py)):
+## See who changed a document {#audit-trail-report}
 
-- Accounts Settings
-- Dunning
-- Invoice Discounting
-- Journal Entry
-- Payment Entry
-- Period Closing Voucher
-- Process Deferred Accounting
-- Purchase Invoice
-- Sales Invoice
-- Asset
-- Asset Capitalization
-- Asset Movement (version 16 onwards)
-- Asset Repair
-- Delivery Note
-- Landed Cost Voucher
-- Purchase Receipt
-- Stock Entry
-- Stock Reconciliation
-- Subcontracting Receipt
-- Asset Depreciation Schedule
-- POS Invoice
-- Cost Center Allocation
-- Exchange Rate Revaluation
-- Asset Value Adjustment
-- Bill of Entry
-- ISD Distribution Invoice
-- ISD Recipient Invoice
+1. Open the **Audit Trail** report. You need the System Manager role.
+2. In **Report**, select what you want to see:
 
-## Audit Trail Report
+   | Report | What it shows |
+   | --- | --- |
+   | **Detailed** | Each document that was created or changed in the period, with its party and amount. **Created By** and **Modified By** show the users |
+   | **Summary by DocType** | The number of new and changed records for each type of document |
+   | **Summary by User** | The number of new and changed records for each user |
 
-The Audit Trail Report provides a detailed history of all changes made to documents in the system. This includes the user who made the change, the date and time of the change, and the type of change. The report can be viewed by doctype or user, and it provides all important and relevant details about the document generated.
+3. In **Select Day**, select the period.
+4. To see only 1 type of document, select it in **DocType**.
 
-![Audit Trail Report](./assets/audit_trail_report.png)
+![Audit Trail report with 3 invoices, the date and time of the last change and the users](./assets/audit_trail_report.png)
 
-The Audit Trail Report is a valuable tool for tracking changes to documents in the system. It can be used to identify who made changes to a document, when the changes were made, and what type of changes were made. This information can be used to investigate problems, identify unauthorized changes, and ensure that documents are accurate and up-to-date.
+If you select a **User** in the **Detailed** report, it shows only the documents that this user created. To find the changes of 1 user, use **Summary by User**.
 
-## Adding custom doctypes
+To see what changed in a document, open the document. The activity at the bottom shows the old value and the new value of each change.
 
-If you have custom doctypes that you would like to enforce Audit Trail on, you can do so by adding them to the `audit_trail_doctypes` hook. Here's how:
+## What the audit trail records
 
-1. Navigate to your custom app and create a new hooks.py file if you haven't already done so.
+For each change, ERPNext records:
 
-1. Inside the hooks.py file, add the following code:
+- The user
+- The date and time
+- The type of action, for example create, update or delete
+- The data that changed
 
-```py
-audit_trail_doctypes = [
-	"Sales Invoice",
-	"Custom Doctype Name",
-	...
-]
-```
+ERPNext calls this [document versioning](https://docs.frappe.io/erpnext/document-versioning). Without the audit trail, a user can turn it off.
 
-Replace "Custom Doctype Name" with the name of the custom doctype that you want to enforce Audit Trail on.
+## Documents in the audit trail {#documents}
 
-1. Save the hooks.py file.
+The audit trail is always on for [these documents](https://github.com/resilient-tech/india-compliance/blob/version-16/india_compliance/hooks.py):
 
-1. Migrate your site to enforce the Audit Trail feature on the custom doctype by running the following command:
+| Area | Documents |
+| --- | --- |
+| Accounts | Sales Invoice, POS Invoice, Purchase Invoice, Payment Entry, Journal Entry, Dunning, Invoice Discounting, Period Closing Voucher, Process Deferred Accounting, Cost Center Allocation, Exchange Rate Revaluation, Accounts Settings |
+| Stock | Delivery Note, Purchase Receipt, Stock Entry, Stock Reconciliation, Landed Cost Voucher, Subcontracting Receipt |
+| Assets | Asset, Asset Capitalization, Asset Depreciation Schedule, Asset Repair, Asset Value Adjustment, Asset Movement (version 16 onwards) |
+| GST | Bill of Entry, ISD Distribution Invoice, ISD Recipient Invoice |
 
-```sh
-bench migrate
-```
+## Add your own doctype to the audit trail {#adding-custom-doctypes}
 
-After following these steps, the Audit Trail feature will be enforced on the custom doctype that you specified in the `audit_trail_doctypes` hook.
+If you have a custom app, you can add its doctypes to the audit trail.
 
-## Conclusion
-Enabling the Audit Trail feature in your app is important for compliance purposes and ensures accountability for actions taken within the app. By following the steps outlined in this documentation, you can also enforce the Audit Trail feature on custom doctypes in your app.
+1. Open `hooks.py` in your custom app.
+2. Add this code. Replace "Custom Doctype Name" with the name of your doctype.
+
+   ```py
+   audit_trail_doctypes = [
+   	"Custom Doctype Name",
+   ]
+   ```
+
+3. Save the file.
+4. Migrate your site:
+
+   ```sh
+   bench migrate
+   ```
+
+If the audit trail is on, you cannot turn off **Track Changes** for this doctype after the migration.
