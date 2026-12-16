@@ -589,3 +589,79 @@ def gstr1_october_portal():
     # A real filing leaves an ARN, which hides Mark as Unfiled; the form never shows it.
     data["filed"] = state("Filed", upload, acknowledgement_number="AA2410260512345")
     return data
+
+
+# --- configuration/out_of_scope_of_gst: scanners bought in Singapore and shipped straight to the client in London ---
+
+OOS_SUPPLIER = "Lumenport Devices Pte Ltd"
+OOS_ITEM = "Barcode Scanner"
+# Fixed names, far above the series, so the story's url can open the draft.
+OOS_SALE, OOS_PURCHASE = "SINV-26-00512", "PINV-26-00512"
+
+
+def out_of_scope_drafts():
+    """Put both drafts back: the sale as an export with IGST for the video to tick, the purchase already ticked."""
+    from erpnext.controllers.accounts_controller import get_taxes_and_charges
+
+    # Shows Is Export With Payment of GST, which puts IGST on the sale.
+    frappe.db.set_single_value("GST Settings", "enable_overseas_transactions", 1)
+    ensure(OOS_SUPPLIER, party(OOS_SUPPLIER, "Supplier", "", "Overseas", "Singapore"))
+    ensure(
+        {"address_title": OOS_SUPPLIER},
+        {
+            "doctype": "Address",
+            "address_title": OOS_SUPPLIER,
+            "address_type": "Billing",
+            "address_line1": "71 Ayer Rajah Crescent",
+            "city": "Singapore",
+            "pincode": "139951",
+            "country": "Singapore",
+            "gst_category": "Overseas",
+            "is_primary_address": 1,
+            "links": [{"link_doctype": "Supplier", "link_name": OOS_SUPPLIER}],
+        },
+    )
+    ensure(
+        OOS_ITEM,
+        {
+            "doctype": "Item",
+            "item_code": OOS_ITEM,
+            "item_group": "Products",
+            "stock_uom": "Nos",
+            "gst_hsn_code": "84719000",
+            "is_stock_item": 0,
+            "taxes": [{"item_tax_template": f"GST 18% - {ABBR}"}],
+        },
+    )
+
+    for doctype, name in (("Sales Invoice", OOS_SALE), ("Purchase Invoice", OOS_PURCHASE)):
+        if frappe.db.exists(doctype, name):
+            frappe.delete_doc(doctype, name)
+
+    template = f"Output GST Out-state - {ABBR}"
+    frappe.get_doc(
+        {
+            "doctype": "Sales Invoice",
+            "company": COMPANY,
+            "customer": "Harbourline Logistics Ltd",
+            "customer_address": "Harbourline Logistics Ltd-Billing",
+            "company_address": f"{COMPANY}-Billing",
+            "is_export_with_gst": 1,
+            "items": [{"item_code": OOS_ITEM, "qty": 10, "rate": 2500}],
+            "taxes_and_charges": template,
+            "taxes": get_taxes_and_charges("Sales Taxes and Charges Template", template),
+        }
+    ).insert(set_name=OOS_SALE)
+    frappe.get_doc(
+        {
+            "doctype": "Purchase Invoice",
+            "company": COMPANY,
+            "supplier": OOS_SUPPLIER,
+            "supplier_address": f"{OOS_SUPPLIER}-Billing",
+            "billing_address": f"{COMPANY}-Billing",
+            "bill_no": "LD-2291",
+            "bill_date": today(),
+            "is_out_of_scope_of_gst": 1,
+            "items": [{"item_code": OOS_ITEM, "qty": 10, "rate": 2000}],
+        }
+    ).insert(set_name=OOS_PURCHASE)
