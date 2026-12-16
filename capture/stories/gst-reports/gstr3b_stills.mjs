@@ -17,6 +17,8 @@ export default {
     const title = page.locator(".page-head .title-area").first();
     const button = (label) => page.locator(`.page-actions button:visible`, { hasText: label }).first();
 
+    // The new form defaults to last month; the world's bills are in November 2026.
+    await page.evaluate(() => cur_frm.set_value({ year: "2026", month_or_quarter: "November" }));
     await d.shot("new", [field("company"), field("month_or_quarter"), field("filter_by")], {
       ring: [field("company_gstin"), field("year"), field("month_or_quarter")],
     });

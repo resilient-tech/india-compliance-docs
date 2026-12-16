@@ -8,6 +8,9 @@ export default {
     const form = field("gstr3b_form");
     const row = (text) => form.locator("tr", { hasText: text }).first();
 
+    // The new form defaults to last month; the world's bills are in November 2026.
+    await page.evaluate(() => cur_frm.set_value({ year: "2026", month_or_quarter: "November" }));
+    await d.wait(300);
     await d.step("Resilient Tech's GSTR-3B for November");
     await d.focus(page.locator(".form-layout .form-section:visible").first(), { zoom: 1.4 });
     await d.hold(1800);
@@ -49,6 +52,9 @@ export default {
     // Where each table 4 figure comes from.
     await page.goto(page.url().replace(/\/desk\/.*/, "/desk/query-report/GSTR-3B Details"));
     await d.ready();
+    // The report also defaults to last month.
+    await page.evaluate(() => frappe.query_report.set_filter_value({ year: "2026", month_or_quarter: "November" }));
+    await d.wait(1500);
     await page.locator(".dt-row-0").first().waitFor();
     await d.wait(800);
     // Wide enough that every voucher and heading reads in full, narrow enough for one still.
