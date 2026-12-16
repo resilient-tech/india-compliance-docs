@@ -1,92 +1,63 @@
 ---
-description: Learn to add an e-Invoice QR code to custom and standard print formats with step-by-step instructions, including code snippets and configurations for both scenarios.
+description: Add the e-Invoice QR code to your own Sales Invoice print format in ERPNext, in an HTML print format or in the print format builder.
 
-og_title : Guide to Add e-Invoice QR Code in Print Formats
+og_title : Add the e-Invoice QR code to a print format - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/developer-guide/e_invoice_qr
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "Guide to Add e-Invoice QR Code in Print Formats"
-    description: "Learn to add an e-Invoice QR code to custom and standard print formats with step-by-step instructions, including code snippets and configurations for both scenarios."
+    name: "Add the e-Invoice QR code to a print format - India Compliance Documentation"
+    description: "Add the e-Invoice QR code to your own Sales Invoice print format in ERPNext, in an HTML print format or in the print format builder."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/developer-guide/e_invoice_qr"
 ---
 
-# Guide to Add e-Invoice QR Code in Print Formats
+# Add the e-Invoice QR code to a print format
 
-This guide provides instructions on how to add an e-Invoice QR code to print formats. It covers both custom print formats and standard print formats.
+You can print the e-Invoice QR code on your own Sales Invoice print format. The **e-Invoice** and **GST Tax Invoice** print formats already have it.
 
-## Custom Print Format
+- If **Custom Format** is ticked on your print format, [add the code to the HTML](#custom-print-format).
+- If you made your print format in the print format builder, [add it in the builder](#standard-print-format).
 
-To add a QR code to a custom print format, use the following code snippet:
+## Add it to an HTML print format {#custom-print-format}
 
-```
+In the **HTML** of the print format, paste this code where you want the QR code:
+
+```html
 {% if doc.irn %}
 {% set e_invoice_log = frappe.db.get_value(
  "e-Invoice Log", doc.irn, ("invoice_data", "signed_qr_code"), as_dict=True
 ) %}
 
+{% if e_invoice_log.signed_qr_code %}
 {%- set invoice_data = dict(json.loads(e_invoice_log.invoice_data)) -%}
 
 <img src="data:image/png;base64,{{ get_qr_code(e_invoice_log.signed_qr_code, scale=2) }}" class="qrcode">
 {% endif %}
-
-```
-
-::: tip
-You can also check out the implementation in the [Standard e-Invoice print format](https://github.com/resilient-tech/india-compliance/blob/4bd775ab656f81fc6764cc1dc6587d11e0097afd/india_compliance/gst_india/print_format/e_invoice/e_invoice.html#L109) for further guidance.
-:::
-
-## Standard Print Format
-
-To add an e-Invoice QR code to a standard print format, follow these steps:
-
-##### 1. Create a Web Template for the QR Code
-
-- Open the Web Template List using the awesome bar and add a new Web Template.
-- Enter the name of the Web Template as "e-Invoice QR Code"
-- Select Type as "Component"
-- Select Module as "Printing"
-- Copy the following code snippet into the template field:
-
-```
-<img src="data:image/png;base64,{{ get_qr_code(qr_text, scale=2) }}" class="qrcode">
-```
-
-##### 2. Add the following fields in the child table "Fields"
-
-- Label: QR Text
-- Fieldname: qr_text
-- Field Type: Text
-
-![web template fields](./assets/web_template_fields.png)
-
-##### 3. Adding the fields in print format
-
-- Go to the print format where you want to add the QR Code. and click on `Edit Format`.
-- Add a custom HTML section.
-- Insert the following code snippet into the custom HTML section:
-
-```
-
-{% if doc.irn %}
-{% set e_invoice_log = frappe.db.get_value(
- "e-Invoice Log", doc.irn, ("invoice_data", "signed_qr_code"), as_dict=True
-) %}
-
-{%- set invoice_data = dict(json.loads(e_invoice_log.invoice_data)) -%}
-
-
- {{ web_block('e-Invoice QR Code', values={'qr_text': e_invoice_log.signed_qr_code }) }}
 {% endif %}
-
-
 ```
 
-![print format](./assets/customise_print_format.png)
+The QR code shows only on an invoice that has an <Term>IRN</Term>. If you used **Mark as Generated** for the e-Invoice, ERPNext does not have its QR code.
 
-::: warning
-Make sure the name mentioned in `web_block` exactly matches the name of your Web Template.
-:::
+`invoice_data` has the other details of the e-Invoice, for example `AckNo`. For a full example, see the [HTML of the e-Invoice print format](https://github.com/resilient-tech/india-compliance/blob/version-16/india_compliance/gst_india/print_format/e_invoice/e_invoice.html).
+
+## Add it in the print format builder {#standard-print-format}
+
+1. Open your print format and click **Edit Format**.
+2. Drag **Custom HTML** to the place where you want the QR code.
+3. Click **Edit HTML** and paste this code:
+
+   ```html
+   {% if doc.irn %}
+   {% set qr_text = frappe.db.get_value("e-Invoice Log", doc.irn, "signed_qr_code") %}
+   {% if qr_text %}
+   {{ web_block('e-Invoice QR', values={'e_invoice_qr_text': qr_text}) }}
+   {% endif %}
+   {% endif %}
+   ```
+
+4. Click **Update**. Then click **Save**.
+
+`e-Invoice QR` is a Web Template that comes with India Compliance. You do not need to create one.
