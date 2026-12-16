@@ -94,7 +94,7 @@ export default {
     });
 
     await report("Bill of Entry Summary", { from_date: year[0], to_date: year[1] }, {
-      bill_of_entry_no: 90, total_assessable_value: 170, total_customs_duty: 150, "Input Tax IGST - RT": 160,
+      bill_of_entry_no: 90, total_assessable_value: 170, total_customs_duty: 150, "Input Tax IGST - RTL": 160,
     });
     await scrollRight();
     const igst = page.locator(".dt-cell--header", { hasText: "Input Tax IGST" }).first();
