@@ -22,10 +22,9 @@ Do this before the first transaction with a new party. If the GSTIN is wrong, yo
 
 ## Before you begin
 
-- [Set up API access](../ewaybill-and-einvoice/gst_settings#gsp-credentials) and tick **Enable API Features** in **GST Settings**.
-- In **GST Settings**, under **Other APIs**, tick **Autofill Party Information based on GSTIN**.
-
-![GST Settings with Autofill Party Information based on GSTIN ticked](./assets/gst_settings.png)
+- Sign up for an [India Compliance Account](../getting-started/india_compliance_account).
+- In **GST Settings**, tick **Enable API Features**.
+- Under **Other APIs**, keep **Autofill Party Information based on GSTIN** ticked.
 
 ## Check the GSTIN
 
@@ -34,7 +33,11 @@ Do this before the first transaction with a new party. If the GSTIN is wrong, yo
 3. Compare the details with the ones that the party gave you.
 4. Click **Save**.
 
-![Create Party Quick Entry](./assets/create_party_quick_entry.gif)
+## Check the status again later
+
+Open the customer, the supplier or the address. The status shows under **GSTIN / UIN**, with the time of the last check. To get the current status, click the refresh icon next to the time.
+
+![GSTIN of Malnad Silkweave Pvt Ltd with the status Active and the time of the last check](./assets/gstin_verification_status.png)
 
 ## If something goes wrong
 
