@@ -138,6 +138,11 @@
   border-radius: 8px;
 }
 
+/* The capture kit records at 16:9; hold that height until the clip loads. */
+.vp-doc figure > video {
+  aspect-ratio: auto 16 / 9;
+}
+
 .vp-doc figcaption {
   margin-top: 8px;
   color: var(--vp-c-text-2);

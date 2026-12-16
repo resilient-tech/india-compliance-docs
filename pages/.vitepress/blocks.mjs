@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import container from 'markdown-it-container'
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
 
@@ -13,7 +15,24 @@ export function blocks(md) {
             return `<div class="check custom-block"><p class="custom-block-title">${md.utils.escapeHtml(title)}</p>\n`
         },
     })
+    md.core.ruler.push('png_size', pngSize)
     md.core.ruler.push('figure', figure)
+}
+
+// A picture's size holds its place while it loads, so a link to a heading below it lands on the heading.
+// ponytail: PNG only, the format of the capture kit's stills. Add GIF and JPG if those pages need it.
+function pngSize(state) {
+    for (const image of state.tokens.flatMap((token) => token.children ?? [])) {
+        const src = image.type === 'image' && image.attrGet('src')
+        if (!src || !/^\.\.?\/.*\.png$/.test(src)) continue
+
+        const file = path.resolve(path.dirname(state.env.path), src)
+        if (!fs.existsSync(file)) continue
+
+        const png = fs.readFileSync(file)
+        image.attrSet('width', String(png.readUInt32BE(16)))
+        image.attrSet('height', String(png.readUInt32BE(20)))
+    }
 }
 
 // An image alone on its line with a "caption", or a .webm/.mp4, becomes a <figure>.
