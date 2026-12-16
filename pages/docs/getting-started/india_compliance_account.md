@@ -20,6 +20,8 @@ API credits pay for what India Compliance sends to the government portals for yo
 
 Is your site hosted outside Frappe Cloud? Open an account, try it with free credits, then buy what you need.
 
+Seeing **API Credits Exhausted**? Here's [what to do if you run out](#api-credits-exhausted).
+
 ::: tip On Frappe Cloud? You're already set
 API access comes with your [Frappe Cloud](https://frappecloud.com/dashboard/signup?referrer=99df7a8f) site, so there's no account to open and no credits to buy. That's also why your search may not show **India Compliance Account**. Go straight to [setting up e-Invoice and e-Waybill](../ewaybill-and-einvoice/gst_settings#gsp-credentials).
 
@@ -47,28 +49,37 @@ Not sure how many you need? Start with your e-Invoices, at 1 credit each: 1,500 
 
 ## What uses a credit {#credits}
 
-1 credit is 1 request to a government portal. Signing in is free, so OTPs and expired sessions cost you nothing.
+1 credit is 1 request to a government portal, and signing in to a portal is free. An e-Invoice uses 1 credit, even when its e-Waybill is generated with it.
+
+Here's how many requests India Compliance sends for other work:
 
 | What you do | Requests |
 | --- | --- |
-| Generate an e-Invoice, with or without its e-Waybill | 1 |
-| Generate an e-Waybill on its own | 1 |
-| Get an e-Waybill's details for its print | 1 |
 | Cancel an e-Invoice or an e-Waybill | 1 each |
 | Fill in a party's name and address from their GSTIN | 1 |
-| Download a month's GSTR-2B | 1, and more if the portal splits a large one into files |
+| Download a month's GSTR-2B | 1, or more for a large one |
 | Download your IMS invoices | 6, one for each type of document |
 | Download a month's GSTR-2A | 11, one for each section |
-| Compare a month's GSTR-1 with the portal | 12, one for each section |
+| Compare a month's GSTR-1 with the portal | Up to 12, one for each section |
 | Upload GSTR-1 and get it ready to file | 5 or more, as it checks back until the portal is done |
 
-Return work sends a few more of its own, to check what you've filed and how often you file.
+Returns take a few more than this. India Compliance also checks what you've filed and how often you file, and the portal hands over a large return in parts.
 
 Some requests go out without a click, so they can surprise you:
 
-- **e-Waybill details.** India Compliance fetches them after every e-Waybill, so its print is ready. Print only a few? Turn off **Attach e-Waybill Print After Generation** and **Fetch e-Waybill Data After Generation** in **GST Settings**, and it fetches only the ones you print.
-- **GSTIN checks.** With **Refresh and Validate GSTIN Status in Transactions** on, a party's GSTIN is checked the first time you save a document for them, and again once that check is 30 days old.
+- **GSTIN checks.** With **Refresh and Validate GSTIN Status in Transactions** on, a party's GSTIN is checked the first time you pick them in a document, and again once that check is 30 days old. You can change the 30 days in **GST Settings**.
 - **GSTR-2A and GSTR-2B.** [Auto Reconciliation](../purchase-reconciliation/auto_reconcile) downloads the months you don't have yet, on the days you picked.
+
+## If you run out: API Credits Exhausted {#api-credits-exhausted}
+
+**Why:** "Your India Compliance API credits have exhausted" means the account your site is logged in to has no credits left. Your invoices still submit, but with the e-Invoice status **Failed**.
+
+**Fix:** it depends on where your site is hosted.
+
+- **Outside Frappe Cloud:** [buy credits](#purchase-credits). Then select the failed invoices in the Sales Invoice list and click **Actions > Enqueue Bulk e-Invoice Generation**.
+- **On Frappe Cloud:** your site is logged in to its own account, and uses that before the access included with Frappe Cloud. Open **India Compliance Account** and click **Logout**. Then generate the e-Invoice again.
+
+![Logout at the end of the Actions list in India Compliance Account](./assets/india_compliance_account_logout.png)
 
 ## Open your account {#account-creation}
 
@@ -136,7 +147,7 @@ To correct the GSTIN on an invoice you already have, write to [api-support@india
 
 Credits last 12 months. Buy again before they expire, and the ones you haven't used are extended too.
 
-Resilient Tech has 1,240 credits that expire on 14 Jan 2027. It buys 20,000 more in December, so it keeps the 1,240. Even the smallest order does this.
+Resilient Tech has 1,240 credits that expire on 14 Jan 2027. It buys 20,000 more in December, so it keeps the 1,240.
 
 ## Check your balance {#balance}
 
@@ -144,17 +155,6 @@ Your account shows the credits you have left and the date they expire. The balan
 
 ![India Compliance Account showing 1,240 available credits, valid up to 14 Jan 2027](./assets/india_compliance_account_balance.png)
 
-To see where your credits went, open the **India Compliance API Usage** report. Leave out the rows ending in **auth** or **authenticate**: those are sign-ins. Resilient Tech sent 1,818 requests in November, and 118 were sign-ins, so it used 1,700 credits.
+To see where your credits went, open the **India Compliance API Usage** report. Leave out the rows ending in **auth** or **authenticate**: those are sign-ins. Resilient Tech sent 1,818 requests in November. Take away the 118 sign-ins, and 1,700 are left.
 
 ![India Compliance API Usage for November 2026, with 1,580 e-Invoice requests and 118 sign-ins](./assets/india_compliance_account_usage.png "The report stops where the To date begins: pick 1 Dec to include 30 Nov, and look for today's requests tomorrow.")
-
-## If you run out: API Credits Exhausted {#api-credits-exhausted}
-
-**Why:** "Your India Compliance API credits have exhausted" means the account your site is logged in to has no credits left. Your invoices still submit, but with the e-Invoice status **Failed**.
-
-**Fix:** it depends on where your site is hosted.
-
-- **Outside Frappe Cloud:** [buy credits](#purchase-credits). Then select the failed invoices in the Sales Invoice list and click **Actions > Enqueue Bulk e-Invoice Generation**.
-- **On Frappe Cloud:** your site is logged in to its own account, and uses that before the access included with Frappe Cloud. Open **India Compliance Account** and click **Logout**. Then generate the e-Invoice again.
-
-![Logout at the end of the Actions list in India Compliance Account](./assets/india_compliance_account_logout.png)
