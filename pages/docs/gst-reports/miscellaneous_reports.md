@@ -24,26 +24,23 @@ Each India Compliance report answers one question about your GST. Find your ques
 
 | You want to know | Open |
 | --- | --- |
-| Which sales go in which GSTR-1 table? | [GST Sales Register](#gst-sales-register-report) |
-| Which e-Invoices are still missing? | [e-Invoice Summary](#e-invoice-summary) |
-| What did I sell under each HSN code? | [HSN-wise-summary of outward supplies](#hsn-wise-summary-of-outward-supplies) |
-| How much advance GST is left to adjust? | [GST Advance Detail](#gst-advance-detail) |
-| Which bills make up this month's ITC? | [GST Purchase Register](#gst-purchase-register-report) |
+| What goes in each GSTR-1 table? | [GST Sales Register](#gst-sales-register-report) |
+| Which e-Invoices are missing? | [e-Invoice Summary](#e-invoice-summary) |
+| How much GST on advances is left? | [GST Advance Detail](#gst-advance-detail) |
+| How much ITC do I have this month? | [GST Purchase Register](#gst-purchase-register-report) |
 | Which bills are behind my GSTR-3B? | [GSTR-3B Details](./gstr3b#gstr-3b-details-report) |
-| Is my ITC from goods or services? | [Summary of ITC Availed](#summary-of-itc-availed) |
-| What did I buy under each HSN code? | [HSN-wise-summary of inward supplies](#hsn-wise-summary-of-inward-supplies) |
+| Is my ITC on goods or services? | [Summary of ITC Availed](#summary-of-itc-availed) |
 | Which expenses did my ITC come from? | [GST Account-wise Summary](#gst-account-wise-summary) |
-| What did customs charge on imports? | [Bill of Entry Summary](#bill-of-entry-summary) |
-| How much ITC did each branch get? | [ISD Invoice Register](#isd-invoice-register-report) |
-| How much GST do I owe on each GSTIN? | [GST Balance](#gst-balance-report) |
-| What did I buy or sell at each rate? | [GST Tax Rate-wise Summary](#gst-tax-rate-wise-summary) |
+| What did customs charge on my imports? | [Bill of Entry Summary](#bill-of-entry-summary) |
+| How much ITC did my ISD pass on? | [ISD Invoice Register](#isd-invoice-register-report) |
+| How much GST do I owe? | [GST Balance](#gst-balance-report) |
+| What did I sell or buy at each GST rate? | [GST Tax Rate-wise Summary](#gst-tax-rate-wise-summary) |
+| What did I sell or buy per HSN code? | HSN-wise-summary of [outward supplies](#hsn-wise-summary-of-outward-supplies) or [inward supplies](#hsn-wise-summary-of-inward-supplies) |
 | What went to and from a job worker? | [GST Job Work Stock Movement](#gst-job-work-stock-movement-report) |
 | Is a supplier's GSTIN cancelled? | [GSTIN Status](#gstin-status) |
-| What is using my API credits? | [India Compliance API Usage](#india-compliance-api-usage) |
-| How much TDS did I deduct? | [TDS reports](../configuration/tds_configuration) |
-| Who changed an entry, and when? | [Audit Trail](../miscellaneous/audit_trail#audit-trail-report) |
+| What used up my API credits? | [India Compliance API Usage](#india-compliance-api-usage) |
 
-Preparing GSTR-9? Set the dates to the whole financial year.
+Preparing GSTR-9? Set the dates to the whole financial year, and run each report for 1 GSTIN at a time. For TDS you deducted, see the [TDS reports](../configuration/tds_configuration#reports). To see who changed an entry, open the [Audit Trail](../miscellaneous/audit_trail#audit-trail-report).
 
 ## Sales
 
@@ -59,11 +56,11 @@ Is the total lower than in ERPNext's Sales Register? This report leaves out open
 
 ### e-Invoice Summary
 
-Run it before you close a month, to catch invoices that never got an <Term>IRN</Term>. In November, Malnad Silkweave's invoice has one. Tanvi Agro Foods' invoice for ₹1,18,000 failed.
+Run it every week, so no invoice passes the [30-day limit](../ewaybill-and-einvoice/gst_settings#e-invoice-settings) without an <Term>IRN</Term>. In November, Malnad Silkweave's invoice has one. Tanvi Agro Foods' invoice for ₹1,18,000 failed.
 
 ![e-Invoice Summary for November 2026 with Tanvi Agro Foods' invoice Failed and Malnad Silkweave's Generated](./assets/miscellaneous_reports_e_invoice.png)
 
-Leave **e-Invoice Status** empty. A missing e-Invoice can be Pending, Failed or Auto-Retry, so picking 1 of them hides the others. For a failed one, [find its error and the fix](../ewaybill-and-einvoice/troubleshooting).
+Leave **e-Invoice Status** empty. A missing e-Invoice can be Pending, Failed or Auto-Retry, so picking one status hides the others. For a failed one, [find its error and the fix](../ewaybill-and-einvoice/troubleshooting).
 
 An invoice isn't listed at all? Tick **Show Not Applicable**. It's there if it needs no e-Invoice, such as a sale to a customer with no GSTIN.
 
@@ -87,7 +84,7 @@ To record an advance, see [GST on advance payments](../configuration/other_trans
 
 ## Purchases and ITC
 
-GST Purchase Register, Summary of ITC Availed and the inward HSN summary count a bill in its [ITC claim period](./itc_claim_period), not in the month you posted it. Resilient Tech posted a ₹10,000 housekeeping bill in November and deferred its <Term>ITC</Term>, so these reports leave it out of November. To see everything you booked in a month, set **Filter By** to **Posting Date**.
+GST Purchase Register, Summary of ITC Availed and the inward HSN summary count a bill in its [ITC claim period](./itc_claim_period), not in the month you posted it. Resilient Tech posted a ₹10,000 housekeeping bill in November and deferred its <Term>ITC</Term>, so these reports leave it out of November. To see everything you booked in a month, set **Filter By** to **Posting Date**. GST Account-wise Summary always goes by posting date.
 
 ### GST Purchase Register {#gst-purchase-register-report}
 
@@ -121,7 +118,7 @@ How much ITC each expense account carries, and how much of it you can claim. The
 
 ![GST Account-wise Summary for May 2026 with ₹9,000 of ITC on office rent and ₹400 on entertainment expenses, none of it eligible](./assets/miscellaneous_reports_account_wise.png)
 
-The report opens on **Sales**. Pick **Purchase** in **Voucher Type** to see your ITC.
+The report opens on **Sales**. Pick **Purchase** in **Voucher Type** to see your ITC, before anything you reversed with a journal entry.
 
 ### Bill of Entry Summary
 
@@ -134,8 +131,6 @@ An import still waiting for its Bill of Entry isn't here. The dates are Bill of 
 ### ISD Invoice Register {#isd-invoice-register-report}
 
 Does your head office get bills for services that all branches use? This report follows the ITC from those bills to each branch, for your GSTR-6. **Report View** has 3 stages: the bills, what you distributed, and what each branch received.
-
-![ISD Invoice Register listing each distribution by distributor and recipient GSTIN, with eligible and ineligible ITC on separate rows](./assets/isd_invoice_register_report.png)
 
 It goes by posting date. A branch that claims its ITC in a later month has it in that month's GSTR-3B. To set up and record distributions, see [Input Service Distributor](../configuration/input_service_distribution).
 
@@ -179,9 +174,9 @@ Goods you sent to a job worker and goods that came back, as ITC-04 asks for them
 
 ![Goods received back from Palash Prints in May 2026: 150 T-shirts against challan MAT-STE-00002, and 30 with no original challan](./assets/miscellaneous_reports_job_work.png)
 
-Switch between the 2 lists in **Invoice Category**. To file, pick your **Company GSTIN** and a whole quarter, half-year or year, then click **Export JSON**. The file has both lists, ready to upload on the GST Portal.
+Switch between the 2 lists in **Invoice Category**. To file, pick your **Company GSTIN** and a whole half-year or year, then click **Export JSON**. The file has both lists, ready to upload on the GST Portal.
 
-A receipt with no **Original Challan No**, like the last 30 T-shirts, is left out of the file. On the Subcontracting Receipt, click **Fetch Original Document Reference** before you submit.
+A receipt with no **Original Challan No**, like the last 30 T-shirts, is left out of the file. On the Subcontracting Receipt, click **Fetch Original Document Reference** before you submit. Already submitted? Cancel and amend it.
 
 New to job work in ERPNext? Read [how subcontracting works](/blog/posts/post5).
 
@@ -201,4 +196,4 @@ Where your API requests go: by document, by date or by type of request. Open it 
 
 ![India Compliance API Usage by linked document, with 1 request for each invoice](./assets/miscellaneous_reports_api_usage.png)
 
-ERPNext clears this log after 90 days unless you change **Log Settings**, so an older **From** date adds nothing. For the credits you have left, see [India Compliance Account](../getting-started/india_compliance_account#balance).
+ERPNext clears this log after 90 days unless you change **Log Settings**, so an older **From** date adds nothing. It counts up to the day before **To**, so today's requests show up tomorrow. For the credits you have left, see [India Compliance Account](../getting-started/india_compliance_account#balance).
