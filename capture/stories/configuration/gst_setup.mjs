@@ -5,8 +5,6 @@ export default {
   prepare: null,
   async run(d) {
     const { page } = d;
-    // render.py needs a few frames; the page uses only the stills.
-    await d.hold(1000);
     d.end();
 
     // Match the control on screen, not a hidden copy on another tab.
