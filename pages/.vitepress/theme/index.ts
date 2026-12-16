@@ -33,6 +33,9 @@ const movedAnchors: Record<string, string> = {
   // Version 16 links to the reports by their new names; the headings still say Beta.
   [`${reports}#gst-sales-register-report`]: `${reports}#gst-sales-register-beta-report`,
   [`${reports}#gst-purchase-register-report`]: `${reports}#gst-purchase-register-beta-report`,
+  // GSTR-1's old export and upload headings, now one filing flow.
+  '/docs/gst-reports/gstr1#compare-export-and-file': '/docs/gst-reports/gstr1#file-gstr-1',
+  '/docs/gst-reports/gstr1#upload-gstr-1-data': '/docs/gst-reports/gstr1#file-gstr-1',
   // GST setup keeps the steps; what India Compliance creates moved to its own page.
   [`${setup}#gst-accounts`]: `${picks}#gst-accounts`,
   [`${setup}#tax-templates`]: `${picks}#tax-templates`,
