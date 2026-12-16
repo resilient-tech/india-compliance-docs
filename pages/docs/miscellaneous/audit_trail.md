@@ -19,7 +19,7 @@ structured_data:
 The audit trail records each change to your accounting and stock documents. You can see who made the change and when.
 
 If your business is a company registered in India, your accounting software must record each transaction and each change to the books. It must not be possible to turn this record off.
-<small>Source: [Companies (Accounts) Amendment Rules 2021, Gazette of India](https://egazette.gov.in/WriteReadData/2021/226081.pdf), in force from 1 Apr 2023 by the [Second Amendment Rules 2022](https://egazette.gov.in/WriteReadData/2022/234733.pdf)</small>
+<small>Source: [Companies (Accounts) Amendment Rules 2021, Gazette of India](https://egazette.gov.in/WriteReadData/2021/226081.pdf)</small>
 
 ## Turn on the audit trail
 
@@ -31,7 +31,7 @@ After you save this setting, nobody can turn off the audit trail.
 2. On the **Invoice and Billing** tab, tick **Enable Audit Trail**.
 3. Click **Save**.
 
-![Enable Audit Trail on the Invoice and Billing tab of Accounts Settings](./assets/enable_audit_trail.png)
+![Enable Audit Trail on the Invoice and Billing tab of Accounts Settings](./assets/audit_trail_setting.png)
 
 If you set up a new site, you can tick **Enable Audit Trail** in the setup wizard instead.
 
@@ -47,18 +47,18 @@ India Compliance then makes 2 changes:
 
    | Report | What it shows |
    | --- | --- |
-   | **Detailed** | Each document that was created or changed in the period, with its party and amount. **Created By** and **Modified By** show the users |
-   | **Summary by DocType** | The number of new and changed records for each type of document |
-   | **Summary by User** | The number of new and changed records for each user |
+   | **Detailed** | Each document that has its last change in the period, with its party and amount. **Created By** shows who created it. **Modified By** shows who changed it last |
+   | **Summary by DocType** | For each type of document, the number of new documents and the number of changes |
+   | **Summary by User** | For each user, the number of new documents and the number of changes |
 
 3. In **Select Day**, select the period.
 4. To see only 1 type of document, select it in **DocType**.
 
-![Audit Trail report with 3 invoices, the date and time of the last change and the users](./assets/audit_trail_report.png)
+![Audit Trail report of Sales Invoices with the time of the last change, the party, the amount and the users](./assets/audit_trail_report.png)
 
-If you select a **User** in the **Detailed** report, it shows only the documents that this user created. To find the changes of 1 user, use **Summary by User**.
+If you select a **User** in the **Detailed** report, it shows only the documents that this user created. To count the changes of 1 user, use **Summary by User**.
 
-To see what changed in a document, open the document. The activity at the bottom shows the old value and the new value of each change.
+To see what changed in a document, open the document. The activity at the bottom shows the old value and the new value of each change. If a change has more than 3 values, click it to see all of them.
 
 ## What the audit trail records
 
@@ -84,7 +84,7 @@ The audit trail is always on for [these documents](https://github.com/resilient-
 
 ## Add your own doctype to the audit trail {#adding-custom-doctypes}
 
-If you have a custom app, you can add its doctypes to the audit trail.
+If you have a custom app, you can add its doctypes to the audit trail. Each doctype needs a `company` field. Without it, the **Audit Trail** report shows an error.
 
 1. Open `hooks.py` in your custom app.
 2. Add this code. Replace "Custom Doctype Name" with the name of your doctype.
@@ -96,10 +96,10 @@ If you have a custom app, you can add its doctypes to the audit trail.
    ```
 
 3. Save the file.
-4. Migrate your site:
+4. Migrate your site. Replace `[site-name]` with the name of your site.
 
    ```sh
-   bench migrate
+   bench --site [site-name] migrate
    ```
 
 If the audit trail is on, you cannot turn off **Track Changes** for this doctype after the migration.
