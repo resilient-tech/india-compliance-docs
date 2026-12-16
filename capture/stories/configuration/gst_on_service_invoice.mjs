@@ -38,6 +38,15 @@ export default {
     await d.hold(700);
     d.end();
 
+    // The ring runs along the row's borders, so it clears the text of the header.
+    const gstRow = field("taxes").locator('.grid-row[data-idx="1"]').first();
+    const inRow = {
+      boundingBox: async () => {
+        const b = await gstRow.boundingBox();
+        return { ...b, y: b.y + 6, height: b.height - 12 };
+      },
+    };
+    // The small pad leaves out the row of fields above the template.
     await d.shot(
       "taxes",
       [
@@ -45,7 +54,7 @@ export default {
         field("taxes"),
         field("total_taxes_and_charges"),
       ],
-      { ring: field("taxes") },
+      { pad: 8, ring: inRow },
     );
     await tab("Address & Contact").click();
     await d.shot(
