@@ -138,12 +138,14 @@ An image is plain Markdown. If you add a caption in quotes, the image becomes a 
 A `.webm` file from the capture kit plays as a clip with controls. It starts when the reader scrolls to it. If the device of the reader is set to less motion, the clip does not start on its own.
 
 ```md
-![Opening invoice ticked Out of Scope of GST](./assets/out_of_scope_opening_entry.png "India Compliance ticks this box on each opening invoice.")
+![API section of GST Settings with Use API in Sandbox Mode? ticked](./assets/sandbox_on.png "The demo site for these pictures uses sandbox mode.")
 
-![IGST at 18% on a Sales Invoice to a customer in Karnataka](./assets/gst_on_sales_invoice.webm)
+![IGST at 18% on a Sales Invoice to a customer in Karnataka](./assets/gst_on_service_invoice.webm)
 ```
 
-![Opening invoice ticked Out of Scope of GST](./configuration/assets/out_of_scope_opening_entry.png "India Compliance ticks this box on each opening invoice.")
+![API section of GST Settings with Use API in Sandbox Mode? ticked](./developer-guide/assets/sandbox_on.png "The demo site for these pictures uses sandbox mode.")
+
+![IGST at 18% on a Sales Invoice to a customer in Karnataka](./configuration/assets/gst_on_service_invoice.webm)
 
 The text in square brackets is for a reader who cannot see the image. Write what the image proves, for example "Taxes table showing IGST at 18%".
 
@@ -185,7 +187,7 @@ Use tabs when there are 2 ways to do the same task, for example on 2 types of ho
 Open the dashboard of your site. On the **Apps** tab, install **India Compliance**.
 
 == Self-hosted
-Run `bench get-app india_compliance`. Then install the app on your site.
+Run `bench get-app --branch version-16 https://github.com/resilient-tech/india-compliance.git`. Then install the app on your site.
 :::
 ```
 
@@ -194,7 +196,7 @@ Run `bench get-app india_compliance`. Then install the app on your site.
 Open the dashboard of your site. On the **Apps** tab, install **India Compliance**.
 
 == Self-hosted
-Run `bench get-app india_compliance`. Then install the app on your site.
+Run `bench get-app --branch version-16 https://github.com/resilient-tech/india-compliance.git`. Then install the app on your site.
 :::
 
 If only a label is different between versions, write 1 sentence instead of tabs.
