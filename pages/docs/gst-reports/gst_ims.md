@@ -1,201 +1,141 @@
 ---
-description: Learn how to simplify Reconciliation Process with help of Invoice Management System.
+description: Accept, reject or keep pending the invoices your suppliers reported, from ERPNext, and upload your decisions to IMS on the GST Portal before you file GSTR-3B.
 
-og_title: GST Invoice Management System  - India Compliance App
+og_title: Accept or reject supplier invoices in IMS - India Compliance App
 og_url: https://docs.indiacompliance.app/docs/gst-reports/gst_ims
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "GST Invoice Management System  - India Compliance App"
-    description: "Learn how to simplify Reconciliation Process with help of Invoice Management System."
+    name: "Accept or reject supplier invoices in IMS - India Compliance App"
+    description: "Accept, reject or keep pending the invoices your suppliers reported, from ERPNext, and upload your decisions to IMS on the GST Portal before you file GSTR-3B."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/gst-reports/gst_ims"
 ---
 
-# Invoice Management System
+# Accept or reject supplier invoices in IMS
 
-The Invoice Management System (IMS) helps businesses efficiently manage transactions. It allows taxpayers to accept, reject, or
-mark transactions for later review, making the reconciliation process simpler and improving accounting accuracy.
+The GST Portal's Invoice Management System (IMS) lists the bills and credit notes suppliers report against your GSTIN, and what you accept becomes your <Term>ITC</Term>. India Compliance brings the list into ERPNext, matches it with your books and uploads your decisions.
 
-## GST Invoice Management System (IMS)
+Do this before you file each <Term>GSTR-3B</Term>.
 
-### Overview
-
-When a business purchases goods or services, it pays GST on those purchases. It can then claim Input Tax Credit (ITC) for the sales made from those goods or services. However, the buyer can only claim ITC if the supplier has filed the sale in their GSTR-1/1A/IFF. If the supplier fails to file GSTR-1 or reports incorrect information, the buyer may not be able to claim the credit.
-
-### Key Features
-
-- **Accurate ITC Claims**: Ensures only accurate and valid invoices are considered for ITC claims.
-- **Invoice Display**: Displays invoices that do not have reverse charges and are eligible for ITC, reported by your supplier in GSTR-1/1A/IFF.
-- **Action Options**: Allows you to accept, reject, or mark invoices as pending.
-
-### Workflow
-
-1. **Supplier Filing**:
-
-   - Only invoices filed by the supplier will be included in the ITC calculation.
-
-2. **Reconciliation**:
-
-   - Match inward supplies downloaded from the government portal to the purchases from the system to identify which invoices need to be accepted, rejected, or marked as pending.
-
-3. **Invoice Actions**:
-
-   - **Accept**: Includes the invoice in the ITC calculation.
-   - **Reject**: Excludes the invoice from the ITC calculation.
-   - **Pending**: Excludes the invoice from the ITC calculation but will remain in IMS.
-
-4. **Automatic Acceptance**:
-
-   - If no action is taken on an invoice, it will automatically be deemed accepted.
-   - A draft GSTR-2B will be generated, including only the accepted or no-action-taken invoices on the 14th of the following month.
-
-5. **Regenerate GSTR-2B**:
-
-   - After applying the actions in IMS, regenerate GSTR-2B to reflect the latest status of invoices.
-
-6. **Populate GSTR-3B**:
-
-   - Based on the regenerated GSTR-2B, GSTR-3B will be populated, which demonstrates how the IMS significantly enhances the efficiency and accuracy of the complete filing process.
-
-### Benefits
-
-- **Streamlined ITC Process**: The flow between GSTR-1/1A/IFF and GSTR-2B through the IMS helps streamline the process of claiming ITC while ensuring that all invoices are accurate.
-- **Flexibility**: Taxpayers can modify their actions on invoices until they file Form GSTR-3B for the month.
-
-> Note: Invoices that are not eligible for ITC, either because of the POS rule or Section 16(4) of the CGST Act, will not be displayed on IMS and will instead be directly displayed in the ITC Not Available section of GSTR-2B.
-
-## Download Invoices from GSTN
-
-To take action on invoices filed by your supplier, you first need to download those invoices from GSTN. Here’s how:
-
-- Go to **GST India > IMS**, or search for **GST Invoice Management System** in the awesomebar.
-
-- Click **Download Invoices**. Now, the invoices will be scheduled to be downloaded from GSTN, and you will be notified once the download is completed.
-
-- Click on **Show Invoices** and a summary of Inward Supplies will be displayed on the screen in the **Document View** Tab.
-
-![Download Invoices](./assets/download_button.png)
-
-## Review Transactions
-
-After the invoices reported by your supplier are downloaded from GSTN, they will be categorized under **Exact Match**, **Suggested Match**, **Mismatch**, **Manual Match**, **Only in 2A/2B**, or **Suggested Mark as Pending**. You can either accept, reject, or mark the transactions as pending after verifying them with the Purchase transactions. Here’s how:
-
-- Navigate to the **Match Summary** Tab where you can view the summary of invoices based on match status.
-
-- You can perform reconciliation through the **Document View** tab in the GST Invoice Management System. The reconciliation process here closely resembles the functionality of the Purchase Reconciliation Tool. For a detailed understanding, refer to [this guide](https://docs.indiacompliance.app/docs/purchase-reconciliation/reconciling_purchase#reconciliation).
-
-- You can also perform following actions on invoices:
-
-| Action    | Description                                                                                                      |
-| :-------- | :--------------------------------------------------------------------------------------------------------------- |
-| Accepted  | The invoices that are accepted will be included when generating GSTR-2B.                                         |
-| Rejected  | These invoices that will not be included when generating GSTR-2B.                                                |
-| Pending   | The invoices that are marked as pending will remain in the IMS and will not be included when generating GSTR-2B. |
-| No Action | These invoices will be deemed accepted at the time of generating GSTR-2B.                                        |
-
-- Navigate to the **Actions Summary** Tab where you can view the summary of invoices based on actions taken.
-
-- To correct the Bill No or Bill Date of a matched purchase with the values
-  reported by your supplier, use **Copy** in the detail view or
-  **Actions > Copy Data** for selected invoices. For details, refer to
-  [this section](https://docs.indiacompliance.app/docs/purchase-reconciliation/reconciling_purchase#copy-details-from-gstr2a-2b).
-
-![Apply Individual Action](./assets/apply_ims_action.gif)
-
-![Apply Bulk Action](./assets/apply_ims_bulk_action.gif)
-
-::: info
-
-1. You cannot **Accept** invoices where match status is **Only in 2A/2B**.
-2. When an invoice is unlinked and IMS action is **Accepted**, then IMS action will automatically revert to **No Action**.
-3. The **Suggested Mark as Pending** match status is applicable only to transactions where a match has been identified. This status indicates that the return was filed by the supplier in a previous periods (for which GSTR3B is being filed), while the corresponding purchase has been recorded in a subsequent period (hence ITC should be claimed in the subsequent period). Consequently, these transactions should be marked as **Pending**.
-   :::
-
-## Upload to GSTN
-
-The actions taken on the downloaded invoices need to be updated on the GSTN. Here’s how you can do it:
-
-- Click **Upload Invoices** in the top right. Now, the invoices will be scheduled to be uploaded to GSTN, and you will be notified once the upload is completed.
-
-- If any invoices fail to upload to GSTN, you can redownload and reupload them using the option provided in the dialog box.
-
-![Upload Error](./assets/ims_upload_error.gif)
-
-::: tip
-As a best practice, download invoices from GSTN before uploading to ensure data accuracy and maintain consistency.
+::: info Legal basis
+Section 16(2)(aa) of the CGST Act 2017: you claim ITC on a bill only once it shows in your <Term>GSTR-2B</Term>. Since 14 Oct 2024, your IMS actions decide which bills show there, if you're a regular or casual taxpayer ([GST Portal FAQ](https://tutorial.gst.gov.in/userguide/returns/FAQ_IMS_Dashboard.htm)). From the October 2025 return, a credit note can wait 1 tax period, and you declare how much ITC it reduces ([GSTN FAQ, 17 Oct 2025](https://tutorial.gst.gov.in/downloads/news/creative_faq_on_gstr9_for_24_25_dt_15_oct_25_v6_final.pdf)). Checked 16 Dec 2026.
 :::
 
-## Export Data
+![Accepting Frappe's bill, rejecting Fulwari's, keeping the laptops pending and uploading the decisions](./assets/gst_ims.webm "3 bills, 3 decisions. The credit note is already accepted: its case is below.")
 
-To export the **Document View** of the GST Invoice Management System, click the **Export** button
-at the top right corner.
+Suppliers reported 3 bills and a credit note to Resilient Tech for July 2026. Here's what it decides, and why:
 
-![Export Data](./assets/export_button.png)
+| July 2026 | GST | Decision | ITC in July |
+| --- | --- | --- | --- |
+| Frappe Cloud hosting from Frappe Technologies, ₹25,000 | IGST ₹4,500 | Accept: it matches the books | ₹4,500 |
+| Office chairs from Fulwari Furnishings, ₹40,000 | IGST ₹7,200 | Reject: nobody ordered them | None |
+| 2 laptops from Sonchafa Systems, ₹1,10,000 | IGST ₹19,800 | Pending: they arrive in August | None yet |
+| Credit note from Rangrez Design Studio, ₹10,000 | IGST ₹1,800 | Accept, reducing only the ₹1,080 claimed | ₹1,080 less |
 
-## FAQs
+That's ₹3,420 of ITC. Do nothing, and the portal counts **No Action** as accepted: July's ITC becomes ₹29,700, chairs and laptops included.
 
-### From which version is GST Invoice Management System supported?
+## Before you begin
 
-This feature is supported starting from **version-15** of the India Compliance App.
+Set up API access to the GST Portal once: see [Setting up Purchase Reconciliation Tool](/docs/purchase-reconciliation/purchase_reconciliation_setup).
 
-### When will the Invoice Management System be ready for use?
+## Download, decide and upload {#review-transactions}
 
-This feature has started functioning from the 14th of October 2024.
+:::: steps
 
-### How will my seller send me these invoices through IMS?
+### Download the list {#download-invoices-from-gstn}
 
-The moment your seller adds their invoices to the GSTR 1/IFF/1A, the records will be automatically populated in your IMS dashboard and will be ready for you to take action.
+Open **GST Invoice Management System**, set **GSTR-3B Period** to the return you'll file next and click **Download Invoices**. **Show Invoices** opens your last download again.
 
-### What actions can I take in the IMS and will my sender be able to see my action on their invoices?
+![GSTR-3B Period set to 072026, with Download Invoices at the top right](./assets/gst_ims_stills_download.png)
 
-You can accept, reject, or leave the invoice pending without taking any action. Yes, your seller will be able to see the actions you take on your invoice. You should also note that the pending records will be available for you to take actions in the future months.
+The list also holds bills you kept pending in earlier months. The period decides which GSTR-3B claims the bills you accept.
 
-### In what cases do my invoices get marked as accepted?
+### Decide on each document
 
-When you do not take any action on your invoices or the records sent by your seller, the invoices will be marked as accepted and will be added to your GSTR-2B. Your invoices will also be marked accepted when you do so.
+In **Document View**, click the eye on a row to see both sides, then pick the action from the cases below.
 
-### How long do I have before taking any action on the invoices?
+![Document View with Frappe as Exact Match, Sonchafa and Fulwari as Only in 2A/2B, and Rangrez as Mismatch](./assets/gst_ims_stills_list.png "Only Frappe's bill matches exactly. The other 3 need a look.")
 
-Your time to take action (accept, reject, or leave as is) starts from the time your supplier adds a record in GSTR 1/IFF/1A and ends before you file your GSTR-3B. If you don't take any action, the invoice will be marked as accepted and will be automatically sent to your GSTR-2B.
+To accept every exact match together, tick **Exact Match** in **Match Summary** and click **Actions > Accept**.
 
-### What happens if my supplier modifies the invoices after sending them to me?
+### Upload your decisions {#upload-to-gstn}
 
-If they make changes before GSTR-1, then the modified invoices will replace the originals without considering what action you performed on them. If they make changes to the invoices filed in GSTR-1 through GSTR-1A, even then the invoice will get populated in your IMS dashboard but the ITC will flow in your next month's GSTR-2B only.
+Started a few days ago? Download once more, so you don't miss new bills: the decisions you've made stay. Then click **Upload Invoices** and wait for "Uploaded Invoices Successfully".
 
-### When should I recompute GSTR 2B from the IMS dashboard?
+![2 documents Accepted, 1 Pending and 1 Rejected, with Upload Invoices at the top right](./assets/gst_ims_stills_upload.png)
 
-You need to recompute GSTR 2B if there are any changes in the actions performed on the records or, otherwise, if you take any action after the 14th of the month. If neither occurs, there will be no requirement for recomputation on your side.
+::: details GSTN Sync Required: An error occurred while uploading the data.
+**Why:** the portal didn't take one or more of your decisions. **Fix:** click **Sync and Reupload**. India Compliance downloads the list again, then uploads your decisions.
+:::
 
-### Which supplies are not processed through IMS and go directly to GSTR 3B?
+### Regenerate GSTR-2B if it's past the 14th
 
-Supplies that fall into the following categories will go directly to GSTR 3B:
+The portal makes July's GSTR-2B on 14 Aug from the decisions it has by then, if June's GSTR-3B is filed. Uploaded later? [Regenerate GSTR-2B](./gstr3b#regenerate) so it counts them.
 
-- Inward RCM supplies reported in Table 4B of IFF/GSTR 1 or GSTR 1A.
-- Supplies where ITC is not eligible due to section 16(4) of CGST Act or POS rules.
+::::
 
-### Can I make changes after my GSTR-3B?
+::: check
+July's GSTR-2B comes to ₹3,420 of ITC, and lists Fulwari's bill as rejected.
+:::
 
-No, IMS does not allow you to take actions on the invoices after you file your GSTR-3B for the same month.
+## Accept a bill that matches
 
-### How does the IMS function or what is the workflow of IMS?
+Accept Frappe's bill, and its ₹4,500 goes into July's GSTR-2B. India Compliance also sets the bill's [ITC Claim Period](./itc_claim_period) to July, so your GSTR-3B in ERPNext claims it too.
 
-All the outward supplies reported in GSTR 1, IFF, or 1A will appear in your IMS. You have three action options that you can make on the records:
+![Detail view of Frappe's bill FT/26-27/0298 with the same amounts in both columns, and Accept ringed](./assets/gst_ims_stills_accept.png)
 
-- **Accept**: When you accept a record, it will be added to the ITC Available section of GSTR 2B. The GST on these records will automatically populate in GSTR 3B as eligible ITC.
-- **Reject**: When you reject a record, it will fall into the ITC Rejected section of GSTR 2B. The ITC from these rejected records will not be added to GSTR 3B.
-- **Pending**: If you leave an invoice and it gets marked as "pending," it won't appear in GSTR 2B or GSTR 3B. These pending records will stay on the IMS dashboard until you accept or rejects them. However, you cannot mark certain types of records as pending.
+You can accept only what's in your books. Is the bill yours but still **Only in 2A/2B**? Click **Create** to book it, or **Link** it to the purchase invoice you have. If the amounts differ, [settle the mismatch](/docs/purchase-reconciliation/reconciling_purchase#when-the-amounts-differ) first.
 
-  These types of records include:
+## Reject a bill that isn't yours
 
-  - Original credit notes.
-  - Upward amendments of credit notes (no matter what action was taken on the original credit note).
-  - Downward amendments of credit notes if the original credit note was rejected.
-  - Downward amendments of invoices or debit notes if the original was accepted and GSTR 3B was already filed.
+Fulwari Furnishings typed the wrong GSTIN on its bill for chairs. Reject the bill, and its ₹7,200 stays out of July's ITC. Write to Fulwari too, so they correct the GSTIN in their next GSTR-1.
 
-For more FAQS, you can refer to the following links:
+![Detail view of Fulwari Furnishings' bill for ₹40,000 with no purchase beside it, and Reject ringed](./assets/gst_ims_stills_reject.png)
 
-- [Initial FAQs](https://tutorial.gst.gov.in/downloads/news/final_faqs_on_ims_22_09_2024.pdf)
-- [Additional FAQs](https://tutorial.gst.gov.in/downloads/news/final_faqs_on_ims_22_09_2024.pdf)
+Not sure a bill is wrong? Keep it pending. A rejected bill leaves IMS once you file that month's GSTR-3B, and you can claim it only after the supplier reports it again.
+
+## Keep a bill pending until you can claim it
+
+You get ITC only on goods you've received (Section 16(2)(b)), and Sonchafa Systems' laptops arrive in August. Mark the bill **Pending**. It waits in the list, and its ₹19,800 stays out of July's GSTR-2B.
+
+![Detail view of Sonchafa Systems' bill for ₹1,10,000 dated 30 Jul 2026, and Pending ringed](./assets/gst_ims_stills_pending.png)
+
+Once the laptops arrive, book the bill and accept it with **GSTR-3B Period** set to August. The last date to claim this one is 30 Nov 2027, or the day you file 2026-27's annual return if that's earlier.
+
+Already booked the bill? **Pending** and **Reject** also move its claim period to Deferred, so your GSTR-3B in ERPNext leaves it out. A bill you booked in a later month shows as **Suggested Mark as Pending**.
+
+## Accept a credit note, but reduce only the ITC you claimed
+
+In June, Rangrez Design Studio billed ₹10,000 for a brochure. Resilient Tech agreed to ₹6,000 and claimed IGST of ₹1,080. The job fell through in July: Resilient Tech booked a debit note for ₹6,000, but Rangrez reported a credit note for all ₹10,000. Accept it in full, and the portal takes back ₹1,800, which is ₹720 too much.
+
+So when a credit note's tax differs from your debit note's by more than ₹1, India Compliance asks how much ITC to reduce. Type the ₹1,080 you claimed, or 0 if you claimed none. Say why in **Remarks**, because the portal needs a reason for anything less than the full tax, and click **Confirm & Apply**. You get the same question on a bill the supplier amended.
+
+![Declare ITC Reduction for Rangrez's credit note, with Declared IGST at 1080 and a remark](./assets/gst_ims_stills_credit_note.png "B is the tax in your books, S is what Rangrez reported.")
+
+::: warning Type the amount yourself
+On a credit note, **Use books value (all)** and **Use supplier value (all)** both save 0, and the portal then takes back none of the ITC you claimed.
+:::
+
+Need time to check with the supplier? A credit note can stay pending for 1 more return: July's until 20 Sep 2026, when August's GSTR-3B is due. The same goes for an amendment that lowers a bill you've already claimed. After that, the portal counts them as accepted.
+
+Reject a credit note only if it isn't yours: the portal adds its tax back to what the supplier owes.
+
+::: details Some invoices are not allowed to be marked as Pending.
+**Why:** the portal has closed **Pending** for them, as it does once a credit note has waited its 1 return. **Fix:** accept or reject them.
+:::
+
+## Change a decision
+
+Pick another action and upload again, any time until you file that month's GSTR-3B.
+
+- **Undo Pending or Reject with Accept.** **No Action** leaves a booked bill's claim period at Deferred, so the portal counts its ITC and your GSTR-3B in ERPNext doesn't.
+- **Decide in one place.** Act on the portal on a bill that's already in your list, and the next download doesn't bring that action in. Your next upload then replaces it, even with **No Action**.
+
+## If a bill is missing or has a red dot
+
+- **Reverse charge bills** skip IMS and go straight to your GSTR-2B. So do bills whose ITC is barred by place of supply or the time limit.
+- **Bills of Entry** show only in IMS on the portal. Act on them there.
+- **A red dot beside GST Inward Supply** means the supplier hasn't filed that bill yet. You can decide now, but its ITC waits until they file. If they change the bill first, the portal clears your decision: download, check it and upload again.
