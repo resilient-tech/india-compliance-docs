@@ -57,18 +57,28 @@ export default {
     await d.wait(1500);
     await page.locator(".dt-row-0").first().waitFor();
     await d.wait(800);
-    // Wide enough that every voucher and heading reads in full, narrow enough for one still.
+    // Cess is removed, as from its column menu, so every other heading and value reads in full, with room for the ring.
     await page.evaluate(() => {
       const widths = {
-        voucher_type: 125, voucher_no: 150, posting_date: 100, igst_amount: 115,
-        cgst_amount: 95, sgst_amount: 102, cess_amount: 75, invoice_sub_category: 150,
+        voucher_type: 130, voucher_no: 135, posting_date: 120, igst_amount: 125,
+        cgst_amount: 108, sgst_amount: 118, invoice_sub_category: 140,
       };
-      frappe.query_report.columns.forEach((c) => (c.width = widths[c.fieldname] ?? c.width));
+      frappe.query_report.columns.forEach((c) => {
+        c.hidden = c.fieldname === "cess_amount";
+        c.width = widths[c.fieldname] ?? c.width;
+      });
       frappe.query_report.render_datatable();
     });
     await d.wait(500);
-    const header = (i) => page.locator(`.dt-cell--header.dt-cell--col-${i}`).first();
-    const total = page.locator(".dt-footer .dt-cell--col-4").first();
-    await d.shot("details", [header(0), d.field("month_or_quarter"), header(8), total], { ring: total });
+    const header = (col) => page.locator(`.dt-cell--header.dt-cell--col-${col}`).first();
+    // A total without its vertical padding, so the ring runs along the row's borders and clears the bill above.
+    const total = (col) => ({
+      boundingBox: async () => {
+        const b = await page.locator(`.dt-footer .dt-cell--col-${col}`).first().boundingBox();
+        return { ...b, y: b.y + 6, height: b.height - 12 };
+      },
+    });
+    // A tighter pad keeps the filter above out of the crop.
+    await d.shot("details", [header(0), header(7), total(7)], { pad: 8, ring: [total(1), total(7)] });
   },
 };

@@ -11,9 +11,9 @@ import glossary from '../.vitepress/theme/glossary.json'
 
 # Glossary
 
-Short meanings of the GST terms these docs use. A term with a dashed underline on any page opens the same meaning in place.
+This page is for writers. It lists the GST terms that these docs use, with a short meaning for each term. On a user page, a term has a dashed underline. The reader clicks the term to see the same meaning.
 
-This page is for writers. It shows when you run `yarn docs:dev`, and it is left out of the published site.
+You see this page only when you run `yarn docs:dev`. It is not on the published site. To add or change a term, edit `pages/.vitepress/theme/glossary.json`.
 
 <dl class="glossary">
   <template v-for="(term, key) in glossary" :key="key">

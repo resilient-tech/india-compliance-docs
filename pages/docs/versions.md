@@ -1,5 +1,5 @@
 ---
-description: Which versions of India Compliance these docs cover, and each place where version 15 looks or is named differently from version 16.
+description: The versions of India Compliance that these docs cover, and each feature that a version adds or removes.
 
 og_title: Versions - India Compliance Documentation
 og_url: https://docs.indiacompliance.app/docs/versions
@@ -16,9 +16,9 @@ const changed = [...new Set(data.map((change) => change.v))].sort((a, b) => b - 
 
 # Versions
 
-These docs describe version {{ latest }}. Version {{ older.join(' and version ') }} gets the same features, and each page tells you where a screen or a name differs there.
+These docs describe version {{ latest }}. Version {{ older.join(' and version ') }} gets the same new features. Below is what each version adds or removes.
 
-**Version 14 is no longer supported.** Upgrade to version {{ older.at(-1) }} or {{ latest }} to keep getting fixes and law changes.
+**Version 14 is no longer supported.** To get corrections and changes in the law, upgrade to version {{ older.at(-1) }} or {{ latest }}.
 
 <template v-for="v in changed" :key="v">
   <h2 :id="`v${v}`">Changed in version {{ v }}</h2>
@@ -29,4 +29,4 @@ These docs describe version {{ latest }}. Version {{ older.join(' and version ')
   </ul>
 </template>
 
-For every code change in a release, read the [release notes on GitHub](https://github.com/resilient-tech/india-compliance/releases).
+To see every change in a release, read the [release notes on GitHub](https://github.com/resilient-tech/india-compliance/releases).
