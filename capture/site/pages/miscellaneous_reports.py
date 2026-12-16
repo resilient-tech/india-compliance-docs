@@ -1,6 +1,6 @@
-"""gst-reports/miscellaneous_reports: Resilient Tech's May 2026, the only month this page creates documents in.
+"""gst-reports/miscellaneous_reports: Resilient Tech's May 2026, plus October and November from other pages.
 
-The other stills on the page read the November 2026 documents of the GSTR-3B page.
+Only May's documents are defined here. The GSTR-1 page defines October and the GSTR-3B page November, in the world.
 """
 
 import frappe
@@ -9,7 +9,16 @@ from erpnext.controllers.accounts_controller import get_taxes_and_charges
 from erpnext.controllers.subcontracting_controller import make_rm_stock_entry
 from erpnext.subcontracting.doctype.subcontracting_order.subcontracting_order import make_subcontracting_receipt
 from seed import ensure
-from worlds.resilient import ABBR, COMPANY, OOS_SUPPLIER, RECO_PARTIES, party, reco_parties
+from worlds.resilient import (
+    ABBR,
+    COMPANY,
+    OOS_SUPPLIER,
+    RECO_PARTIES,
+    gstr1_october,
+    gstr3b_november,
+    party,
+    reco_parties,
+)
 
 from india_compliance.gst_india.doctype.bill_of_entry.bill_of_entry import (
     make_bill_of_entry,
@@ -22,9 +31,9 @@ JOB_WORKER, CANCELLED = "Palash Prints LLP", "Utkarsh Stationers LLP"
 SUPPLIERS = [
     # (title, country, gst_category, line1, city, state, pincode, GSTIN record)
     (JOB_WORKER, "India", "Registered Regular", "8-2-293, Road No 12, Banjara Hills", "Hyderabad", "Telangana", "500034",
-     {"gstin": "36AASFP8573D2ZN", "status": "Active", "registration_date": "2019-04-12"}),
+     {"gstin": "36AASFP0000D1ZQ", "status": "Active", "registration_date": "2019-04-12"}),
     (CANCELLED, "India", "Registered Regular", "14, Kalbadevi Road", "Mumbai", "Maharashtra", "400002",
-     {"gstin": "27AAPFU0939F1ZV", "status": "Cancelled", "registration_date": "2018-07-02", "cancelled_date": "2026-08-31"}),
+     {"gstin": "27AAPFU0000F1ZJ", "status": "Cancelled", "registration_date": "2018-07-02", "cancelled_date": "2026-08-31"}),
     (OOS_SUPPLIER, "Singapore", "Overseas", "71 Ayer Rajah Crescent", "Singapore", "", "139951", {}),
 ]
 ITEMS = [
@@ -39,10 +48,47 @@ ITEMS = [
 ]
 
 
+def documents():
+    """Everything the story shows, so a new site gives the same stills."""
+    # With a worker running, a queued e-Invoice would change the statuses below after this returns.
+    automatic = frappe.db.get_single_value("GST Settings", "auto_generate_e_invoice")
+    frappe.db.set_single_value("GST Settings", "auto_generate_e_invoice", 0)
+    # These 2 also reset the return of their own page, so run each one only if its last document is missing.
+    if not frappe.db.exists("Sales Invoice", {"posting_date": "2026-10-27", "is_return": 1, "docstatus": 1}):
+        gstr1_october()
+    if not frappe.db.exists("Purchase Invoice", {"bill_no": "AFS/112", "docstatus": 1}):
+        gstr3b_november()
+    may()
+    frappe.db.set_single_value("GST Settings", "auto_generate_e_invoice", automatic)
+    api_requests()
+
+
+def api_requests():
+    """1 request for each sale in October, logged on the day of the sale. November has the usage of the account page."""
+    filters = {"posting_date": ("between", ("2026-10-01", "2026-10-31")), "docstatus": 1}
+    for sale in frappe.get_all("Sales Invoice", filters=filters, fields=["name", "posting_date"]):
+        creation = f"{sale.posting_date} 11:00:00"
+        if frappe.db.exists("Integration Request", {"reference_docname": sale.name, "creation": creation}):
+            continue
+
+        request = frappe.get_doc(
+            {
+                "doctype": "Integration Request",
+                "integration_request_service": "India Compliance API",
+                "status": "Completed",
+                "reference_doctype": "Sales Invoice",
+                "reference_docname": sale.name,
+            }
+        ).insert()
+        # The report goes by creation, and insert() sets it to now.
+        request.db_set("creation", creation, update_modified=False)
+
+
 def may():
     """May's sales, bills, imports and job work."""
     masters()
     sales()
+    e_invoice_statuses()
     purchases()
     job_work()
 
@@ -153,6 +199,16 @@ def sales():
 
     invoice("Sales Invoice", {"customer": "Tanvi Agro Foods LLP"}, "2026-05-27",
             {"item_code": "ERPNext Implementation", "rate": 100000}, "Output GST In-state").submit()
+
+
+def e_invoice_statuses():
+    """Malnad's e-Invoice is generated and Tanvi's failed."""
+    for customer, date, status in (
+        ("Malnad Silkweave Pvt Ltd", "2026-05-20", "Generated"),
+        ("Tanvi Agro Foods LLP", "2026-05-27", "Failed"),
+    ):
+        filters = {"customer": customer, "posting_date": date, "docstatus": 1}
+        frappe.db.set_value("Sales Invoice", filters, "einvoice_status", status)
 
 
 def purchases():

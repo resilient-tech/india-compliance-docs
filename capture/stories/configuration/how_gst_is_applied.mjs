@@ -4,14 +4,28 @@ export default {
   url: "/desk/gst-settings",
   prepare: null,
   async run(d) {
-    const { cell, page } = d;
+    const { page } = d;
     d.end();
+    // The form is then exactly one still wide next to its right sidebar, and tall enough for each still.
+    await page.setViewportSize({ width: 1285, height: 1100 });
 
     // Match the control on screen, not a hidden copy on another tab.
     const field = (name) =>
       page.locator(`.frappe-control[data-fieldname="${name}"]:visible`).first();
     const tab = (name) => page.getByRole("tab", { name, exact: true });
     const button = (name) => page.getByRole("button", { name }).first();
+    // Set the width of a table's columns, as a user drags them, so no name or heading is cut; 0 hides a column.
+    const columns = (table, widths) =>
+      page.evaluate(
+        ([table, widths]) => {
+          const { wrapper } = cur_frm.fields_dict[table].grid;
+          for (const [name, width] of Object.entries(widths)) {
+            const css = width ? { width, flex: `0 0 ${width}px` } : { display: "none" };
+            wrapper.find(`.grid-static-col[data-fieldname="${name}"]`).css(css);
+          }
+        },
+        [table, widths],
+      );
     // Leave unsaved forms without the "Leave site?" prompt.
     page.on("dialog", (dialog) => dialog.accept());
     const open = async (doctype, name = "") => {
@@ -22,63 +36,53 @@ export default {
 
     await tab("Accounts").click();
     await d.wait(600);
-    // Ring the Account Type column: the text names the 4 kinds of row.
-    const accountType = [
-      field("gst_accounts").locator('.grid-heading-row [data-fieldname="account_type"]').first(),
-      ...[1, 2, 3, 4].map((row) => cell("gst_accounts", row, "account_type")),
-    ];
-    await d.shot("accounts", [field("gst_accounts")], { ring: accountType });
+    // Every row is Resilient Tech's, and without that column each account name shows in full.
+    await columns("gst_accounts", { company: 0, account_type: 185 });
+    await d.shot("accounts", field("gst_accounts"));
 
     await open("sales-taxes-and-charges-template", "Output GST In-state - RT");
-    await d.shot("tax_templates", [field("title"), field("taxes")], {
-      ring: ["account_head", "rate"].map((f) => [1, 2].map((row) => cell("taxes", row, f))).flat(),
-    });
-
-    await open("company", "Resilient Tech");
-    await button("Manage").click();
-    // The menu lives in a shadow root, which role locators reach.
-    const menu = page.getByRole("menu").first();
-    await menu.waitFor();
-    await d.shot("create_tax_template", [button("Manage"), menu], {
-      ring: page.getByRole("menuitem", { name: "Create Tax Template" }),
-    });
-    await page.keyboard.press("Escape");
+    await columns("taxes", { account_head: 180 });
+    await d.shot("tax_templates", [field("title"), field("taxes")]);
 
     await open("item", "ERPNext Implementation");
     await tab("Tax").click();
     await d.wait(600);
-    await d.shot("item_taxes", [field("is_ineligible_for_itc"), field("taxes")], { ring: field("taxes") });
+    await columns("taxes", { minimum_net_rate: 155, maximum_net_rate: 155 });
+    await d.shot("item_taxes", [field("is_ineligible_for_itc"), field("taxes")]);
 
-    await open("item", "Frappe Cloud Hosting");
-    await tab("Tax").click();
-    await d.wait(600);
-    await d.shot("ineligible_itc", [field("is_ineligible_for_itc"), field("taxes")], {
-      ring: field("is_ineligible_for_itc"),
-    });
-
+    // The GST rate, then rows 1 to 3: CGST and SGST at half the rate, IGST at the full rate.
     await open("item-tax-template", "GST 18% - RT");
-    await d.shot("item_tax_template", [field("title"), field("gst_treatment"), field("gst_rate")], {
-      ring: field("gst_treatment"),
+    const line = (idx) => field("taxes").locator(`.grid-body .grid-row[data-idx="${idx}"]`).first();
+    // Without its vertical padding, so the ring clears the rows next to it.
+    const row = (idx) => ({
+      boundingBox: async () => {
+        const b = await line(idx).boundingBox();
+        return { ...b, y: b.y + 6, height: b.height - 12 };
+      },
     });
-    // Rows 1 to 3: CGST and SGST at half the rate, IGST at the full rate.
-    const rows = [1, 2, 3];
-    // The heading row centres the still on the table; a small pad stops at row 3.
-    const heading = field("taxes").locator(".grid-heading-row").first();
-    await d.shot("fetch_gst_accounts", [field("fetch_gst_accounts"), heading, cell("taxes", 3, "tax_rate")], {
-      ring: rows.map((r) => cell("taxes", r, "tax_rate")),
+    await d.shot("fetch_gst_accounts", [field("title"), field("gst_treatment"), field("gst_rate"), line(3)], {
+      ring: [row(1), row(3)],
       pad: 10,
     });
 
     await open("gst-hsn-code", "998314");
-    // A new template for the code; shown, not saved.
+    // The page title is then exactly one still wide, so the button fits in the still with the table.
+    await page.setViewportSize({ width: 1008, height: 1100 });
+    // A new template for the code; shown as if saved, never saved.
     await page.evaluate(() => {
       cur_frm.add_child("taxes", { item_tax_template: "GST 18% - RT" });
       cur_frm.refresh_field("taxes");
+      cur_frm.page.clear_indicator();
     });
     await d.wait(600);
-    // The Update Taxes for Items button sits too far right to share a 960 px still with the table.
-    await d.shot("hsn_code", [field("taxes")], {
-      ring: cell("taxes", 1, "item_tax_template"),
-    });
+    await columns("taxes", { item_tax_template: 140, tax_category: 115, valid_from: 110, minimum_net_rate: 155 });
+    // 3 px in from the button's edge, so the ring clears the button next to it.
+    const update = {
+      boundingBox: async () => {
+        const b = await button("Update Taxes for Items").boundingBox();
+        return { x: b.x + 3, y: b.y + 3, width: b.width - 6, height: b.height - 6 };
+      },
+    };
+    await d.shot("hsn_code", [page.locator(".page-head:visible").first(), field("taxes")], { ring: update });
   },
 };
