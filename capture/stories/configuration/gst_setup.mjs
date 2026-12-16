@@ -6,10 +6,32 @@ export default {
   async run(d) {
     const { page } = d;
     d.end();
+    // A new form has no right sidebar, so it is then exactly one still wide, and tall enough for the still.
+    await page.setViewportSize({ width: 1008, height: 1400 });
 
     // Match the control on screen, not a hidden copy on another tab.
     const field = (name) =>
       page.locator(`.frappe-control[data-fieldname="${name}"]:visible`).first();
+    // Full width of the form from `top` to `last`, so no still cuts a word at its edge.
+    const part = (top, last) => ({
+      elementHandle: () => top.elementHandle(),
+      boundingBox: async () => {
+        const form = page.locator(".form-section:visible").first();
+        const [{ x, width }, a, b] = await Promise.all([form, top, last].map((l) => l.boundingBox()));
+        return { x, width, y: a.y, height: b.y + b.height - a.y };
+      },
+    });
+    const section = (name) => page.locator(".form-section:visible", { has: field(name) }).first();
+    // A table row without its vertical padding, so the ring clears the rows next to it.
+    const row = (table, idx) => {
+      const line = field(table).locator(`.grid-body .grid-row[data-idx="${idx}"]`).first();
+      return {
+        boundingBox: async () => {
+          const b = await line.boundingBox();
+          return { ...b, y: b.y + 6, height: b.height - 12 };
+        },
+      };
+    };
     const tab = (name) => page.getByRole("tab", { name, exact: true });
     // Leave unsaved forms without the "Leave site?" prompt.
     page.on("dialog", (dialog) => dialog.accept());
@@ -27,43 +49,42 @@ export default {
     });
     await page.waitForFunction("cur_frm.doc.total_taxes_and_charges === 18000");
     await d.wait(800);
-    // Customer to taxes is taller than the 720 px viewport.
-    await page.setViewportSize({ width: 1280, height: 1300 });
-    await d.wait(500);
-    await d.shot("invoice", [field("customer"), field("taxes")], { ring: field("taxes") });
-    await page.setViewportSize({ width: 1280, height: 720 });
-
-    await open("company", "Resilient Tech");
-    await d.shot("company", [field("gstin"), field("pan"), field("gst_category")], {
-      ring: field("gst_category"),
+    // Widen the column, as a user drags it, so each account name shows in full.
+    await page.evaluate(() => {
+      const { wrapper } = cur_frm.fields_dict.taxes.grid;
+      wrapper.find('.grid-static-col[data-fieldname="account_head"]').css({ width: 180, flex: "0 0 180px" });
     });
+    // A small pad, here and below, keeps the edge of the part above out of the still.
+    await d.shot("invoice", part(section("customer"), field("taxes")), {
+      ring: [row("taxes", 1), row("taxes", 2)],
+      pad: 8,
+    });
+
+    // The forms below have that sidebar, so the same width of form needs a wider page.
+    await page.setViewportSize({ width: 1285, height: 1400 });
+    await open("company", "Resilient Tech");
+    const company = await page.evaluate("cur_frm.doc.name");
+    await d.shot("company", part(section("gstin"), field("pan")), { pad: 12 });
 
     await tab("Print Options").click();
     await d.wait(600);
-    await d.shot("print_options", [
-      field("show_physical_signature"),
-      field("bank_details_for_printing"),
-      field("registration_details_for_printing"),
-    ]);
+    await d.shot("print_options", part(field("show_physical_signature"), field("registration_details_for_printing")));
 
     await open("item", "ERPNext Implementation");
-    await d.shot("item", [field("item_group"), field("gst_hsn_code")], {
-      ring: field("gst_hsn_code"),
-    });
+    await d.shot("item", part(field("item_name"), field("gst_hsn_code")), { ring: field("gst_hsn_code") });
 
-    await open("address", "Tanvi Agro Foods LLP-Billing");
-    await d.shot("address", [field("city"), field("state"), field("gstin"), field("gst_category")], {
-      ring: field("gstin"),
-    });
+    // The address of the company, then the address of the customer on the invoice above.
+    for (const [shot, name] of [["company_address", company], ["address", "Tanvi Agro Foods LLP"]]) {
+      await open("address", `${name}-Billing`);
+      await d.shot(shot, part(field("city"), field("gst_state")), { ring: field("gstin"), pad: 12 });
+    }
 
     await open("gst-settings");
     // Resilient Tech bills a client in London; shown ticked, not saved.
     await page.evaluate(() => cur_frm.set_value("enable_overseas_transactions", 1));
     await d.wait(800);
-    await d.shot(
-      "settings",
-      [field("hsn_wise_tax_breakup"), field("enable_rcm_for_unregistered_supplier"), field("require_supplier_invoice_no")],
-      { ring: field("enable_overseas_transactions") },
-    );
+    await d.shot("settings", part(field("hsn_wise_tax_breakup"), field("require_supplier_invoice_no")), {
+      ring: field("enable_overseas_transactions"),
+    });
   },
 };

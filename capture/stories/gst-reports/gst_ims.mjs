@@ -1,4 +1,4 @@
-// Resilient Tech decides on July 2026's 3 bills in IMS: accept, reject, pending, then upload.
+// Resilient Tech takes action on July 2026's 3 bills in IMS: accept, reject, pending, then upload.
 export default {
   world: "resilient",
   url: "/desk/gst-invoice-management-system",
@@ -23,7 +23,7 @@ export default {
     await reply("(download|save|reset)_invoices", null);
     await reply("check_action_status", { status_cd: "P" });
 
-    await d.step("Pick July, then download from the portal");
+    await d.step("Select July, then download the list");
     await page.evaluate((period) => cur_frm.set_value("period", period), data.period);
     await d.focus(field("period"), { zoom: 1.5 });
     await d.click(button(page, "Download Invoices"));
@@ -36,12 +36,12 @@ export default {
     await page.waitForFunction(() => cur_frm.doc.data_state === "available");
     await d.wait(400);
 
-    await d.step("3 bills still need a decision");
+    await d.step("3 invoices still have No Action");
     await d.click(tab("Document View"));
     await focusRow("Sonchafa");
     await d.hold(1000);
 
-    await d.step("Frappe's bill matches the books: Accept");
+    await d.step("Frappe's invoice matches the books: Accept");
     await act("Frappe", "Accept");
     await focusRow("Frappe");
     await d.hold(800);
@@ -56,7 +56,7 @@ export default {
     await focusRow("Sonchafa");
     await d.hold(800);
 
-    await d.step("Upload the decisions to the GST Portal");
+    await d.step("Upload the actions to the GST Portal");
     // The app waits 2 s before it asks the portal how each upload went.
     await page.evaluate(() => (cur_frm.ims_actions.RETRY_INTERVALS = [300]));
     await d.click(button(page, "Upload Invoices"));

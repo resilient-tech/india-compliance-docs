@@ -1,40 +1,154 @@
 ---
-description: What India Compliance API credits cost, which actions use them and how long they last, with steps to sign up, buy credits, get invoice copies and check your balance.
+description: Open an India Compliance Account, buy API credits and check your balance. See what credits cost, which actions use them and how long they are valid.
 
-og_title : India Compliance account and API credits - Price, Usage and Validity
+og_title : Open an India Compliance Account and buy API credits
 og_url : https://docs.indiacompliance.app/docs/getting-started/india_compliance_account
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "India Compliance account and API credits - Price, Usage and Validity"
-    description: "What India Compliance API credits cost, which actions use them and how long they last, with steps to sign up, buy credits, get invoice copies and check your balance."
+    name: "Open an India Compliance Account and buy API credits"
+    description: "Open an India Compliance Account, buy API credits and check your balance. See what credits cost, which actions use them and how long they are valid."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/getting-started/india_compliance_account"
 ---
 
-# India Compliance account
+# Open an India Compliance Account and buy API credits {#india-compliance-account}
 
-API credits pay for what India Compliance sends to the government portals for you: e-Invoices, e-Waybills, returns and GSTIN checks. The app itself is free. A credit costs ₹0.50 plus GST, and less as you buy more.
+The India Compliance app is free. API credits pay for the requests that it sends to the government portals, for example to generate an e-Invoice or to file a return.
 
-Is your site hosted outside Frappe Cloud? Open an account, try it with free credits, then buy what you need.
+The first 10,000 credits cost ₹0.50 each plus GST. [Credits after that cost less](#pricing). You can start with a [free trial](#free-trial).
 
-Seeing **API Credits Exhausted**? Here's [what to do if you run out](#api-credits-exhausted).
+::: tip If your site is on Frappe Cloud
+[Frappe Cloud](https://frappecloud.com/dashboard/signup?referrer=99df7a8f) includes API access, so you do not need an account or credits. Go to [e-Invoice and e-Waybill setup](../ewaybill-and-einvoice/gst_settings#gsp-credentials).
 
-::: tip On Frappe Cloud? You're already set
-API access comes with your [Frappe Cloud](https://frappecloud.com/dashboard/signup?referrer=99df7a8f) site, so there's no account to open and no credits to buy. That's also why your search may not show **India Compliance Account**. Go straight to [setting up e-Invoice and e-Waybill](../ewaybill-and-einvoice/gst_settings#gsp-credentials).
-
-Already logged in to an account of your own? [Log out of it](#api-credits-exhausted), or your site keeps using its credits.
+If your site is logged in to an India Compliance Account, [log out of it](#api-credits-exhausted). If you do not, your site uses the credits of that account.
 :::
 
-![Resilient Tech checking its balance of 1,240 credits, then pricing 20,000 more](./assets/india_compliance_account.webm "20,000 credits come to ₹9,000, or ₹10,620 with GST.")
+## Open your account {#account-creation}
+
+You need the System Manager role. 1 account is enough for all the companies and GSTINs on your site.
+
+::: steps
+
+### Sign up
+
+Search for **India Compliance Account** and open it. Enter your email and GSTIN. Then click **Start Free Trial**.
+
+![Sign-up form with accounts@example.com, Resilient Tech's GSTIN and the Start Free Trial button](./assets/india_compliance_account_signup.png)
+
+- Use an email that your accounts team can always open. The account has no password. Each time you log in, you get a link at this email.
+- If the button shows **Signup**, your GSTIN does not qualify for the free trial. Click **Signup** to open the account without free credits.
+
+### Verify your email
+
+Open the email from India Compliance and click the button in it. Then go back to your site and click **Refresh**. Your account opens.
+
+![Verify your email screen for accounts@example.com, with Change Email and Refresh](./assets/india_compliance_account_verify.png)
+
+:::
+
+If you have a second site, open **India Compliance Account** there. Click **Login** and enter the same email. The 2 sites then use the same credits.
+
+### Free trial {#free-trial}
+
+The free trial gives you 500 credits for 3 months. It starts when you verify your email.
+
+### Connect to the government portals
+
+Tick **Enable API Features** in **GST Settings** and save. Then add your login for each portal:
+
+- For e-Invoice and e-Waybill, [add your API user](../ewaybill-and-einvoice/gst_settings#gsp-credentials).
+- For returns, complete the [GST Returns API setup](../purchase-reconciliation/purchase_reconciliation_setup).
+
+## Buy credits {#purchase-credits}
+
+![Resilient Tech checking its balance of 1,240 credits, then calculating the price of 20,000 more](./assets/india_compliance_account.webm "The example on this page is Resilient Tech's order of 20,000 credits.")
+
+::: steps
+
+### Calculate the price
+
+In **India Compliance Account**, click **Purchase Credits**. Enter the number of credits and click **Calculate**.
+
+![Calculator for 20,000 credits: net amount ₹9,000, GST ₹1,620 and amount payable ₹10,620](./assets/india_compliance_account_price.png)
+
+- The smallest order is 1,000 credits, for ₹590 with GST. You can buy only in multiples of 1,000.
+- Credits are non-refundable. If you are not sure [how many you need](#estimate-credits), buy a small number first.
+
+### Check the billing details
+
+Click **Proceed to Payment**. **Billing Details** shows the name, address and GSTIN for your invoice. If they are wrong, click **Edit** next to **Billing Details**. Correct them and click **Save** before you pay.
+
+![Edit Billing Address with Resilient Tech's GSTIN, name and address](./assets/india_compliance_account_billing.png)
+
+### Pay
+
+Pay by card, net banking, UPI or a payment app.
+
+:::
+
+::: check
+Your account shows the new credits. You get the invoice at your registered email.
+:::
+
+If you cannot use any of these ways to pay, write to [api-support@indiacompliance.app](mailto:api-support@indiacompliance.app) before you order.
+
+### Get a copy of an invoice {#invoice-copies}
+
+1. In **India Compliance Account**, click **Invoice History**.
+2. Select the dates and click **Get Invoice History**.
+3. Click **Get Invoice** next to the invoice. India Compliance sends it to the address in **Email**.
+
+![Invoice History with the January 2026 invoice for 20,000 credits, ₹10,620, and Get Invoice next to it](./assets/india_compliance_account_invoices.png)
+
+## Check your balance {#balance}
+
+Open **India Compliance Account**. It shows the credits that you have left and the date they expire. The balance is not live. It is the balance at the time in **Last Updated On**.
+
+![India Compliance Account with 1,240 available credits, valid up to 14 Jan 2027](./assets/india_compliance_account_balance.png)
+
+### See where your credits went
+
+1. Open the **India Compliance API Usage** report.
+2. Select the dates. The report does not include the day in **To**. For November, select 1 Nov in **From** and 1 Dec in **To**.
+3. Add the counts. Leave out the rows that end in **auth** or **authenticate**. These are sign-ins, and sign-ins are free.
+
+![India Compliance API Usage for November 2026, with 1,580 e-Invoice requests and 118 sign-ins](./assets/india_compliance_account_usage.png)
+
+In November, Resilient Tech sent 1,818 requests. 118 of them were sign-ins, so it used 1,700 credits.
+
+To see the requests of today, open the report tomorrow.
+
+## If something goes wrong
+
+### API Credits Exhausted {#api-credits-exhausted}
+
+**Why:** "Your India Compliance API credits have exhausted" means that the account your site is logged in to has no credits left. You can still submit invoices, but their e-Invoice status is **Failed**.
+
+**Fix:**
+
+- If your site is not on Frappe Cloud, [buy credits](#purchase-credits).
+- If your site is on Frappe Cloud, open **India Compliance Account** and click **Logout** under **Actions**. Your site then uses the API access that Frappe Cloud includes.
+
+Then select the failed invoices in the Sales Invoice list and click **Actions > Enqueue Bulk e-Invoice Generation**.
+
+### The search does not show India Compliance Account
+
+**Why:** your site is on Frappe Cloud, or you do not have the System Manager role.
+
+**Fix:** if your site is on Frappe Cloud, you do not need an account. If not, ask your administrator for the System Manager role.
+
+### The GSTIN on the invoice for your credits is wrong
+
+**Fix:** write to [api-support@indiacompliance.app](mailto:api-support@indiacompliance.app). For the next order, correct the GSTIN in **Billing Details** before you pay.
 
 ## What credits cost {#pricing}
 
-The price falls in steps, and each step's price covers only the credits inside it. Here's how Resilient Tech's order of 20,000 adds up:
+The price has 3 steps. Each price applies only to the credits in its step. This is the price of 20,000 credits:
 
-| Credits | Price each | In an order of 20,000 |
+| Credits | Price of 1 credit | In an order of 20,000 |
 | --- | --- | --- |
 | First 10,000 | ₹0.50 | 10,000 credits, ₹5,000 |
 | Next 40,000 | ₹0.40 | 10,000 credits, ₹4,000 |
@@ -43,127 +157,61 @@ The price falls in steps, and each step's price covers only the credits inside i
 | GST at 18% | | ₹1,620 |
 | **Amount payable** | | **₹10,620** |
 
-The smallest order is 1,000 credits, which is ₹590 with GST. You buy in multiples of 1,000.
+### How many credits you need {#estimate-credits}
 
-Not sure how many you need? Start with your invoices: 1,500 e-Invoices a month is 18,000 credits a year, or 36,000 if each goes out with an e-Waybill. [You can halve that](#use-fewer-credits) if you don't print e-Waybills from ERPNext. Then add your returns from the table below. Credits are non-refundable, so if you're unsure, buy a small lot first.
+1. Count your e-Invoices. If you generate 1,500 e-Invoices a month, you need 18,000 credits a year.
+2. Count your e-Waybills. If each of these e-Invoices has an e-Waybill, you need 36,000 credits a year in total. If you do not print e-Waybills from ERPNext, [you can halve this](#use-fewer-credits).
+3. Add the credits for your returns from the table below.
 
 ## What uses a credit {#credits}
 
-Every request to a government portal is 1 credit. Signing in to a portal is free.
+Each request to a government portal uses 1 credit. Sign-in is free.
 
 | What you do | Credits |
 | --- | --- |
 | Generate an e-Invoice | 1 |
-| Generate an e-Invoice with its e-Waybill | 2: one generates both, the other fetches the e-Waybill's details |
-| Generate an e-Waybill on its own | 2: one generates it, the other fetches its details |
-| Update a vehicle or transporter, or extend an e-Waybill | 2: one sends the change, the other fetches the new details |
+| Generate an e-Invoice with its e-Waybill | 2 (1 to generate both, 1 to fetch the e-Waybill details) |
+| Generate an e-Waybill on its own | 2 (1 to generate it, 1 to fetch its details) |
+| Update a vehicle or transporter, or extend an e-Waybill | 2 (1 to send the change, 1 to fetch the new details) |
 | Cancel an e-Invoice or an e-Waybill | 1 each |
-| Fill in a party's name and address from their GSTIN | 1 |
-| Download a month's GSTR-2B | 1, or more for a large one |
-| Download your IMS invoices | 6, one for each type of document |
-| Download a month's GSTR-2A | 11, one for each section |
-| Compare a month's GSTR-1 with the portal | Up to 12, one for each section |
-| Upload GSTR-1 and get it ready to file | 5 or more, as it checks back until the portal is done |
+| Fill in the name and address of a party from its GSTIN | 1 |
+| Download GSTR-2B for a month | 1, or more if it is large |
+| Download your invoices from IMS | 6 (1 for each type of document) |
+| Download GSTR-2A for a month | 11 (1 for each section) |
+| Compare GSTR-1 for a month with the GST Portal | Up to 12 (1 for each section) |
+| Upload GSTR-1 and get it ready to file | 5 or more, because India Compliance checks again until the GST Portal is done |
 
-Returns take a few more than this. India Compliance also checks what you've filed and how often you file, and the portal hands over a large return in parts.
+Returns use a few more credits than this table shows:
+
+- India Compliance also checks which returns you filed, and if you file every month or every quarter.
+- The GST Portal sends a large return in parts. Each part is 1 request.
 
 ## Use fewer credits {#use-fewer-credits}
 
-Three things in **GST Settings** use credits without a click. Turn off what you don't need.
+3 features in **GST Settings** use credits automatically. Turn off the ones that you do not need.
 
-**e-Waybill details.** India Compliance fetches these to print the e-Waybill and attach its PDF to the invoice. Do you rarely print e-Waybills from ERPNext? Untick **Attach e-Waybill Print After Generation** first, then **Fetch e-Waybill Data After Generation**, and save. Each e-Waybill then takes 1 credit less, and its details are fetched only when you ask for them, such as when you print it. An extension you schedule still takes 2.
+### Fetch e-Waybill details only when you need them
 
-![GST Settings with Attach e-Waybill Print After Generation and Fetch e-Waybill Data After Generation unticked](./assets/api_credits_stills_e_waybill.png "Untick both: while Attach is ticked, saving turns Fetch back on.")
+After you generate an e-Waybill, India Compliance fetches its details. It uses them to print the e-Waybill and to attach the PDF to the invoice. If you do not print e-Waybills from ERPNext often, turn this off:
 
-**GSTIN checks.** With **Refresh and Validate GSTIN Status in Transactions** on, a party's GSTIN is checked the first time you pick them in a document, and again once that check is 30 days old. To check less often, raise **GSTIN Status Refresh Interval (In Days)**.
+1. Untick **Attach e-Waybill Print After Generation**.
+2. Untick **Fetch e-Waybill Data After Generation**.
+3. Click **Save**.
 
-**Auto Reconciliation.** On the days you picked, [it downloads](../purchase-reconciliation/auto_reconcile) the GSTR-2A and GSTR-2B months you don't have yet.
+![GST Settings with Attach e-Waybill Print After Generation and Fetch e-Waybill Data After Generation unticked](./assets/api_credits_stills_e_waybill.png)
 
-## If you run out: API Credits Exhausted {#api-credits-exhausted}
+Each e-Waybill then uses 1 credit less. India Compliance fetches the details only when you ask for them, for example when you print the e-Waybill. If you schedule an extension, it still uses 2 credits.
 
-**Why:** "Your India Compliance API credits have exhausted" means the account your site is logged in to has no credits left. Your invoices still submit, but with the e-Invoice status **Failed**.
+### Check GSTINs less often
 
-**Fix:** it depends on where your site is hosted.
+If **Refresh and Validate GSTIN Status in Transactions** is ticked, India Compliance checks the GSTIN of a party the first time you select the party in a document. When you select the party later, it checks the GSTIN again only if the last check is 30 days old or more. To check less often, increase **GSTIN Status Refresh Interval (In Days)**.
 
-- **Outside Frappe Cloud:** [buy credits](#purchase-credits). Then select the failed invoices in the Sales Invoice list and click **Actions > Enqueue Bulk e-Invoice Generation**.
-- **On Frappe Cloud:** your site is logged in to its own account, and uses that before the access included with Frappe Cloud. Open **India Compliance Account** and click **Logout**. Then generate the e-Invoice again.
+### Turn off Auto Reconciliation
 
-![Logout at the end of the Actions list in India Compliance Account](./assets/india_compliance_account_logout.png)
-
-## Open your account {#account-creation}
-
-A single account covers every company and GSTIN on your site. You need the System Manager role to open it.
-
-::: steps
-
-### Sign up
-
-Search for **India Compliance Account** and enter your email and GSTIN. There's no password: each time you log in, we mail a link to this address, so use one your accounts team can always open.
-
-![Sign-up form with accounts@example.com, Resilient Tech's GSTIN and the Start Free Trial button](./assets/india_compliance_account_signup.png)
-
-### Verify your email
-
-Click the button in the mail we send you, then come back and click **Refresh**. Your account opens.
-
-![Verify your email screen for accounts@example.com, with Change Email and Refresh](./assets/india_compliance_account_verify.png)
-
-### Add your portal login
-
-Turn on **Enable API Features** in **GST Settings**, then [add your API user for e-Invoice and e-Waybill](../ewaybill-and-einvoice/gst_settings#gsp-credentials) or [for returns](../purchase-reconciliation/purchase_reconciliation_setup).
-
-:::
-
-Have a second site? Log in there with the same email, and both sites use the same credits.
-
-### Free trial {#free-trial}
-
-A new account gets 500 free credits, valid for 3 months. They start once you verify your email. The button tells you if your GSTIN qualifies: it says **Start Free Trial** if so, and **Signup** if not.
-
-## Buy credits {#purchase-credits}
-
-::: steps
-
-### Enter how many
-
-In **India Compliance Account**, click **Purchase Credits**. Type the number and click **Calculate** to see the price with GST.
-
-![Calculator for 20,000 credits: net amount ₹9,000, GST ₹1,620 and amount payable ₹10,620](./assets/india_compliance_account_price.png)
-
-### Check who the invoice goes to
-
-Click **Proceed to Payment**. Your billing name, address and GSTIN show above the order. If the GSTIN is wrong, click **Edit** and change it before you pay.
-
-![Edit Billing Address with Resilient Tech's GSTIN, name and address](./assets/india_compliance_account_billing.png)
-
-### Pay
-
-Pay by card, net banking, UPI or a payment app. Your account shows the new credits, and the invoice comes to your registered email.
-
-:::
-
-If none of these ways to pay works for you, write to [api-support@indiacompliance.app](mailto:api-support@indiacompliance.app) before you order.
-
-### Get a copy of an invoice {#invoice-copies}
-
-Click **Invoice History** in your account, pick the dates and click **Get Invoice History**. **Get Invoice** mails you that invoice, at the address in **Email**.
-
-![Invoice History listing the January 2026 invoice for 20,000 credits, ₹10,620, with Get Invoice beside it](./assets/india_compliance_account_invoices.png)
-
-To correct the GSTIN on an invoice you already have, write to [api-support@indiacompliance.app](mailto:api-support@indiacompliance.app).
+On the days that you select, [Auto Reconciliation](../purchase-reconciliation/auto_reconcile) downloads the months of GSTR-2A and GSTR-2B that you do not have yet. If you do not need it, untick **Enable Auto Reconciliation** on the **Purchase Reconciliation** tab.
 
 ## How long credits last {#validity}
 
-Credits last 12 months. Buy again before they expire, and the ones you haven't used are extended too.
+Credits are valid for 12 months. If you buy again before they expire, India Compliance also extends the credits that you have left.
 
-Resilient Tech has 1,240 credits that expire on 14 Jan 2027. It buys 20,000 more in December, so it keeps the 1,240.
-
-## Check your balance {#balance}
-
-Your account shows the credits you have left and the date they expire. The balance isn't live: it's as of the time in **Last Updated On**.
-
-![India Compliance Account showing 1,240 available credits, valid up to 14 Jan 2027](./assets/india_compliance_account_balance.png)
-
-To see where your credits went, open the **India Compliance API Usage** report. Leave out the rows ending in **auth** or **authenticate**: those are sign-ins. Resilient Tech sent 1,818 requests in November. Take away the 118 sign-ins, and 1,700 are left.
-
-![India Compliance API Usage for November 2026, with 1,580 e-Invoice requests and 118 sign-ins](./assets/india_compliance_account_usage.png "The report stops where the To date begins: pick 1 Dec to include 30 Nov, and look for today's requests tomorrow.")
+Resilient Tech has 1,240 credits that expire on 14 Jan 2027. It buys 20,000 more in December 2026, so it keeps the 1,240.

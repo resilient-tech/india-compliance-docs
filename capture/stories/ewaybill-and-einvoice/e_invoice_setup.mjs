@@ -6,6 +6,8 @@ export default {
   async run(d) {
     const { field, cell, page } = d;
     const tab = (name) => page.getByRole("tab", { name, exact: true });
+    // The demo site runs in sandbox mode; a reader's site never shows this note.
+    await page.addStyleTag({ content: "[data-fieldname=irn] .help-box, .ic-sandbox-mode { display: none !important }" });
 
     await d.step("Bill a client in Mysuru ₹1,00,000");
     await d.hold(600);
@@ -48,12 +50,10 @@ export default {
     await d.hold(500);
     d.end();
 
-    await d.shot("irn", [field("customer"), field("irn")], { ring: field("irn") });
-
     await page.goto(page.url().replace(/\/desk\/.*/, "/desk/gst-settings"));
     await d.ready();
     await tab("Credentials").click();
     await d.wait(800);
-    await d.shot("credentials", field("credentials"), { ring: cell("credentials", 1, "service") });
+    await d.shot("credentials", field("credentials"));
   },
 };
