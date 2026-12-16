@@ -68,6 +68,15 @@ export default {
     await closeDialog().catch(() => {});
 
     await settle();
+    await openDetail("Rangrez");
+    await dialog.locator('[data-copy-field="bill_no"]').check();
+    // Off the table: a hovered row greys its text.
+    await page.mouse.move(0, 0);
+    await d.wait(400);
+    // Shown, never clicked: Copy would end the mismatch this still needs on the next run.
+    await d.shot("copy", dialog, { ring: button(dialog, "Copy") });
+    await closeDialog();
+
     await tab("Supplier View").click();
     await d.wait(600);
     await row("supplier_data", "Rudra").locator(".btn.mail").click();

@@ -26,7 +26,7 @@ Section 16(2)(aa) of the CGST Act 2017, in force from 1 Jan 2022 by [Notificatio
 
 ![Generating September's reconciliation, accepting the exact match and marking the rent mismatch Pending](./assets/reconciling_purchase.webm "Frappe's bill matches, so Resilient Tech accepts it. The rent bill waits for the landlord's correction.")
 
-Resilient Tech booked 3 bills in September, and its 2B for September has 3 rows. Frappe's ₹25,000 hosting bill, with IGST ₹4,500, is the only one that matches. The rest each need a decision: a rent bill that differs, a housekeeping bill the supplier hasn't reported, and conference passes nobody booked.
+Resilient Tech booked 4 bills in September, and its 2B for September has 4 rows. Frappe's ₹25,000 hosting bill, with IGST ₹4,500, is the only one that matches exactly. The rest each need a decision: a brochure bill with its number cut short, a rent bill that differs, a housekeeping bill the supplier hasn't reported, and conference passes nobody booked.
 
 ## Before you begin
 
@@ -49,7 +49,7 @@ No API access? Download the 2B JSON from the GST Portal, click **Upload 2A/2B** 
 
 Set **Period** to **Custom**, from 1 Sep to 30 Sep, and click **Generate**. The tool pairs 2B rows with your purchase invoices, and **Match Summary** counts them by status.
 
-![Match Summary for September with 1 Exact Match, 1 Mismatch, 1 Only in 2A/2B and 1 Only in Books](./assets/reconciling_purchase_stills_match_summary.png "1 pair matches, and each of the other 3 rows is a case below.")
+![Match Summary for September with 1 Exact Match, 1 Suggested Match, 1 Mismatch, 1 Only in 2A/2B and 1 Only in Books](./assets/reconciling_purchase_stills_match_summary.png "1 pair matches exactly, and each of the other 4 rows is a case below.")
 
 ### Act on each status
 
@@ -63,7 +63,7 @@ Frappe's bill number and every amount agree with 2B, so it's an **Exact Match**.
 
 ![Detail view of Frappe's bill with the same bill number, IGST ₹4,500 and taxable value ₹25,000 on both sides](./assets/reconciling_purchase_stills_exact_match.png)
 
-A **Suggested Match** is nearly there: the bill number is close, or an amount differs by ₹1 or less. Open it and check before you accept.
+A **Suggested Match** is nearly there: the bill number is close, or an amount differs by ₹1 or less. Open it and check before you accept. For Rangrez Design Studio's brochure bill, [copy the bill number from 2B](#copy-details-from-gstr2a-2b) first.
 
 To accept a whole status at once, tick it in **Match Summary** and click **Actions > Accept**. Accept works only on pairs: tick a row with one side missing, and the tool skips it and says "Accept applies only to matched rows".
 
@@ -113,7 +113,13 @@ Click the eye on the row, then pick what fits:
 
 ## Copy the bill number and date from 2B {#copy-details-from-gstr2a-2b}
 
-When a pair differs only in the bill number or date you typed, open it, tick the values and click **Copy**. India Compliance writes the supplier's values into your purchase invoice. For many pairs at once, tick them and click **Actions > Copy Data**.
+Rangrez Design Studio billed Resilient Tech ₹15,000 for brochure design, with IGST ₹2,700: a total of ₹17,700. Accounts typed the bill number as 318, but 2B has RDS/26-27/0318. The date and amounts agree, so it's a **Suggested Match**.
+
+When a pair differs only in the bill number or date you typed, copy the supplier's values into your purchase invoice. Click the eye on the row, tick the values and click **Copy**. Then click **Accept**.
+
+![Detail view of Rangrez Design Studio's bill with Bill No ticked, 318 struck out and RDS/26-27/0318 in its place](./assets/reconciling_purchase_stills_copy.png "Copy replaces 318 with the number Rangrez reported.")
+
+For many pairs at once, tick them and click **Actions > Copy Data**, then **Apply**.
 
 ## Which bills the tool compares {#understaning-which-documents-shall-be-considered-for-reconciliation}
 

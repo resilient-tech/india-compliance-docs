@@ -26,7 +26,7 @@ export default {
     await page.waitForFunction(() => cur_frm.doc.data_state === "available");
     await d.wait(600);
 
-    await d.step("1 bill matches, 3 need a look");
+    await d.step("1 exact match, 4 need a look");
     await d.focus(field("summary_data"), { zoom: 1.5 });
     await d.hold(1600);
 

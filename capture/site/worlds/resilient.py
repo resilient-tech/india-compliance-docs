@@ -173,14 +173,19 @@ RECO_PARTIES = [
     ("Atulya Spaces LLP", "24AANFA2641L1ZF", "7th Floor, Sarabhai Campus, Gorwa Road", "Vadodara", "Gujarat", "390023"),
     ("Rudra Facility Services Pvt Ltd", "24AABCR6898M1ZN", "22, Nizampura Main Road", "Vadodara", "Gujarat", "390002"),
     ("Ishaara Events Pvt Ltd", "29AAACI1195H2ZH", "14, Cunningham Road", "Bengaluru", "Karnataka", "560052"),
+    ("Rangrez Design Studio Pvt Ltd", "29AABCR1718E1ZL", "9, 80 Feet Road, Koramangala", "Bengaluru", "Karnataka", "560034"),
 ]
-RECO_ITEMS = [("Office Rent", "997212"), ("Housekeeping", "998533"), ("Conference Pass", "998596")]
-# (supplier, bill no, bill date, item, books: taxable value, 2B: taxable value or None if the supplier hasn't filed)
+RECO_ITEMS = [("Office Rent", "997212"), ("Housekeeping", "998533"), ("Conference Pass", "998596"),
+              ("Brochure Design", "998391")]
+# (supplier, bill no in books, bill date, item, books: taxable value, 2B: taxable value or None if the supplier hasn't filed)
 RECO_BILLS = [
     ("Frappe Technologies Pvt Ltd", "FT/26-27/0412", "2026-09-12", "Frappe Cloud Hosting", 25000, 25000),
     ("Atulya Spaces LLP", "AS/26-27/006", "2026-09-01", "Office Rent", 60000, 50000),
     ("Rudra Facility Services Pvt Ltd", "RFS/2627/0231", "2026-09-30", "Housekeeping", 18000, None),
+    ("Rangrez Design Studio Pvt Ltd", "318", "2026-09-18", "Brochure Design", 15000, 15000),
 ]
+# Accounts typed only the last digits of Rangrez's bill number; everything else agrees with 2B.
+RECO_2B_BILL_NO = {"318": "RDS/26-27/0318"}
 # 2B only: an employee booked conference passes on the company GSTIN and never sent the bill to accounts.
 RECO_UNBOOKED = ("Ishaara Events Pvt Ltd", "IE/26-27/0784", "2026-09-10", 20000)
 
@@ -300,7 +305,7 @@ def reconcile_september():
     for supplier, bill_no, bill_date, item_code, booked, reported in RECO_BILLS:
         reco_purchase(supplier, bill_no, bill_date, item_code, booked)
         if reported:
-            suppliers.setdefault(supplier, []).append((bill_no, bill_date, reported))
+            suppliers.setdefault(supplier, []).append((RECO_2B_BILL_NO.get(bill_no, bill_no), bill_date, reported))
 
     supplier, bill_no, bill_date, reported = RECO_UNBOOKED
     suppliers.setdefault(supplier, []).append((bill_no, bill_date, reported))
