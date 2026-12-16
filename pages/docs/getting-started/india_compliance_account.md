@@ -69,15 +69,15 @@ Returns take a few more than this. India Compliance also checks what you've file
 
 ## Use fewer credits {#use-fewer-credits}
 
-Two things in **GST Settings** use credits without a click. Turn off what you don't need.
+Three things in **GST Settings** use credits without a click. Turn off what you don't need.
 
-**e-Waybill details.** India Compliance fetches these to print the e-Waybill and attach its PDF to the invoice. Do you rarely print e-Waybills from ERPNext? Untick **Attach e-Waybill Print After Generation** first, then **Fetch e-Waybill Data After Generation**, and save. Each e-Waybill then takes 1 credit less, and its details are fetched only when you print or attach it.
+**e-Waybill details.** India Compliance fetches these to print the e-Waybill and attach its PDF to the invoice. Do you rarely print e-Waybills from ERPNext? Untick **Attach e-Waybill Print After Generation** first, then **Fetch e-Waybill Data After Generation**, and save. Each e-Waybill then takes 1 credit less, and its details are fetched only when you ask for them, such as when you print it. An extension you schedule still takes 2.
 
 ![GST Settings with Attach e-Waybill Print After Generation and Fetch e-Waybill Data After Generation unticked](./assets/api_credits_stills_e_waybill.png "Untick both: while Attach is ticked, saving turns Fetch back on.")
 
 **GSTIN checks.** With **Refresh and Validate GSTIN Status in Transactions** on, a party's GSTIN is checked the first time you pick them in a document, and again once that check is 30 days old. To check less often, raise **GSTIN Status Refresh Interval (In Days)**.
 
-[Auto Reconciliation](../purchase-reconciliation/auto_reconcile) uses credits on its own too: on the days you picked, it downloads the GSTR-2A and GSTR-2B months you don't have yet.
+**Auto Reconciliation.** On the days you picked, [it downloads](../purchase-reconciliation/auto_reconcile) the GSTR-2A and GSTR-2B months you don't have yet.
 
 ## If you run out: API Credits Exhausted {#api-credits-exhausted}
 
