@@ -31,45 +31,19 @@ In the **HTML** of the print format, paste this code where you want the QR code:
  "e-Invoice Log", doc.irn, ("invoice_data", "signed_qr_code"), as_dict=True
 ) %}
 
+{% if e_invoice_log.signed_qr_code %}
 {%- set invoice_data = dict(json.loads(e_invoice_log.invoice_data)) -%}
 
 <img src="data:image/png;base64,{{ get_qr_code(e_invoice_log.signed_qr_code, scale=2) }}" class="qrcode">
 {% endif %}
+{% endif %}
 ```
 
-The QR code shows only on an invoice that has an <Term>IRN</Term>. `invoice_data` has the other details of the e-Invoice, for example `AckNo`.
+The QR code shows only on an invoice that has an <Term>IRN</Term>. If you used **Mark as Generated** for the e-Invoice, ERPNext does not have its QR code.
 
-For a full example, see the [HTML of the e-Invoice print format](https://github.com/resilient-tech/india-compliance/blob/version-16/india_compliance/gst_india/print_format/e_invoice/e_invoice.html).
+`invoice_data` has the other details of the e-Invoice, for example `AckNo`. For a full example, see the [HTML of the e-Invoice print format](https://github.com/resilient-tech/india-compliance/blob/version-16/india_compliance/gst_india/print_format/e_invoice/e_invoice.html).
 
 ## Add it in the print format builder {#standard-print-format}
-
-::: steps
-
-### Create a Web Template
-
-1. Open the **Web Template** list and click **Add Web Template**.
-2. Enter `e-Invoice QR Code` as the name.
-3. In **Type**, select **Component**.
-4. In **Module**, select **Printing**.
-5. In **Template**, paste this code:
-
-   ```html
-   <img src="data:image/png;base64,{{ get_qr_code(qr_text, scale=2) }}" class="qrcode">
-   ```
-
-### Add a field to the Web Template
-
-1. In the **Fields** table, add a row with these values:
-
-   | Label | Fieldname | Fieldtype |
-   | --- | --- | --- |
-   | QR Text | `qr_text` | Text |
-
-2. Click **Save**.
-
-![Fields table of the Web Template with QR Text, qr_text and Text](./assets/web_template_fields.png)
-
-### Add the QR code to the print format
 
 1. Open your print format and click **Edit Format**.
 2. Drag **Custom HTML** to the place where you want the QR code.
@@ -77,22 +51,13 @@ For a full example, see the [HTML of the e-Invoice print format](https://github.
 
    ```html
    {% if doc.irn %}
-   {% set e_invoice_log = frappe.db.get_value(
-    "e-Invoice Log", doc.irn, ("invoice_data", "signed_qr_code"), as_dict=True
-   ) %}
-
-   {%- set invoice_data = dict(json.loads(e_invoice_log.invoice_data)) -%}
-
-    {{ web_block('e-Invoice QR Code', values={'qr_text': e_invoice_log.signed_qr_code }) }}
+   {% set qr_text = frappe.db.get_value("e-Invoice Log", doc.irn, "signed_qr_code") %}
+   {% if qr_text %}
+   {{ web_block('e-Invoice QR', values={'e_invoice_qr_text': qr_text}) }}
+   {% endif %}
    {% endif %}
    ```
 
-4. Save the print format.
+4. Click **Update**. Then click **Save**.
 
-![Print format builder with the QR code in a Custom HTML block](./assets/customise_print_format.png)
-
-:::
-
-::: warning Use the same name
-The name in `web_block` needs to be exactly the same as the name of your Web Template, with the same capital letters.
-:::
+`e-Invoice QR` is a Web Template that comes with India Compliance. You do not need to create one.

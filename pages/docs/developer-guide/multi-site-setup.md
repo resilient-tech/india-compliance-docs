@@ -55,7 +55,7 @@ If a client site is already logged in to its own account, it continues to use th
 
 ### Turn off the account page
 
-In the bench directory, run this command for each client site. It turns off the **India Compliance Account** page.
+In the bench directory, run this command for each client site. Replace `[site-name-here]` with the name of the site. It turns off the **India Compliance Account** page.
 
 ```sh
 bench --site [site-name-here] execute india_compliance.install.disable_ic_account_page
@@ -65,7 +65,7 @@ If you install India Compliance on a new site after you set the API secret, you 
 
 ### Check the setup
 
-Open **GST Settings** on a client site. If you see **Enable API Features**, the setup works.
+Open **GST Settings** on a client site. If you see **Enable API Features**, the setup works. Tick it and click **Save**, so that the site can use the API.
 
 :::
 

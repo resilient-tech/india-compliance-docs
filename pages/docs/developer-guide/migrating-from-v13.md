@@ -31,7 +31,7 @@ When you install India Compliance, it moves your GST data to the new fields. If 
 
 **GST Settings** has new features and a new layout. Check each setting again. The [GST setup](../configuration/gst_setup) and the [e-Invoice and e-Waybill setup](../ewaybill-and-einvoice/gst_settings) explain the settings.
 
-![gst-settings](./assets/gst_settings.gif)
+![GST Settings with the tabs General, Accounts, Purchase Reconciliation and Credentials](./assets/migrating_from_v13_settings.png)
 
 ## Check your company
 
@@ -51,7 +51,9 @@ In version 13, your GST accounts looked like this:
 2. Create new accounts for input tax. Add them in a row with the type **Input**.
 3. Create new accounts for reverse charge. Add them in a row with the type **Purchase Reverse Charge**.
 
-![Accounts in GST Settings with a row each for Input, Output and Reverse Charge](./assets/new_settings.png "Purchase Reverse Charge had the name Reverse Charge when we took this picture.")
+You need a row with the type **Sales Reverse Charge** only if you make sales under reverse charge.
+
+![Accounts tab of GST Settings with a separate row for each account type](./assets/migrating_from_v13_accounts.png)
 
 If you want to see the net GST balance in 1 account, create a Journal Entry. Move the balance to the input GST account. The final balance is the GST that you need to pay.
 
@@ -61,7 +63,7 @@ In version 13, your GST accounts looked like this:
 
 ![GST Accounts in version 13 with a row for 5% and a row for 9%](./assets/multiple_account.png)
 
-1. Merge the accounts of the same type into 1 account. For example, merge "Output CGST 5%" and "Output CGST 9%" into "Output CGST". To merge an account, open it and click **Actions > Merge Account**.
+1. Merge the accounts of the same type into 1 account. For example, merge "Output Tax CGST 5%" and "Output Tax CGST 9%" into "Output Tax CGST". To merge an account, open it and click **Actions > Merge Account**.
 2. Do the same for SGST and IGST.
 3. If you have separate input accounts, merge them in the same way.
 4. In **GST Settings**, select the merged accounts in the row of their type.

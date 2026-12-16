@@ -29,7 +29,7 @@ If all the items with an HSN code are exempted, change them together:
 3. Click **Save**.
 4. Click **Update Taxes for Items**, then click **Yes**. This replaces the taxes of all the items with this HSN code.
 
-![GST HSN Code with the Exempted template in Taxes and the Update Taxes for Items button](./assets/migration_guide_update_taxes.png)
+![GST HSN Code with the Exempted template in Taxes and the Update Taxes for Items button](./assets/migration_guide_hsn_code.png)
 
 If only some of the items are exempted, open each item. On its **Tax** tab, select the **Exempted** item tax template in the **Taxes** table.
 
