@@ -21,34 +21,45 @@ India Compliance doesn't generate GSTR-9, but its reports hold the figures. Keep
 GSTR-9 for FY 2025-26 is due by 31 December 2026.
 
 ::: info Legal basis
-Section 44 of the CGST Act and Rule 80 of the CGST Rules: every normal taxpayer files GSTR-9 for each GSTIN by 31 December after the year ends ([GST Portal FAQ](https://tutorial.gst.gov.in/userguide/returns/FAQs_gstr9.htm)). You're exempt if your aggregate turnover for the year is up to ₹2 crore ([Notification 15/2025-Central Tax](https://taxinformation.cbic.gov.in/view-pdf/1010465/ENG/Notifications)). Table numbers follow the form for FY 2025-26, with the changes in Notifications [13/2025](https://taxinformation.cbic.gov.in/view-pdf/1010462/ENG/Notifications) and [05/2026](https://tutorial.gst.gov.in/einvoice/files/Notification_No._05_2026.pdf). Checked 16 Dec 2026.
+Section 44 of the CGST Act and Rule 80 of the CGST Rules: every normal taxpayer files GSTR-9 for each GSTIN by 31 December after the year ends ([GST Portal FAQ](https://tutorial.gst.gov.in/userguide/returns/FAQs_gstr9.htm)). You're exempt if your turnover for the year, across all your GSTINs, is up to ₹2 crore ([Notification 15/2025-Central Tax](https://taxinformation.cbic.gov.in/view-pdf/1010465/ENG/Notifications)). Table numbers follow the form for FY 2025-26, with the changes in Notifications [13/2025](https://taxinformation.cbic.gov.in/view-pdf/1010462/ENG/Notifications) and [05/2026](https://tutorial.gst.gov.in/einvoice/files/Notification_No._05_2026.pdf). Where the form leaves a case open, this page follows [GSTN's FAQ](https://tutorial.gst.gov.in/downloads/news/combined_faq_on_gstr_9_and_9c_17122025.pdf). Checked 16 Dec 2026.
 :::
 
 ## Which report fills each table {#which-report-fills-which-table}
 
-| GSTR-9 | What goes in it | Report, and what to pick in it |
+| Row | What goes in it | Report, and what to pick in it |
 | --- | --- | --- |
-| 4A | Sales to unregistered buyers, less their notes | GST Sales Register: **B2C (Large)** and **B2C (Others)** |
+| 4A | Sales to unregistered buyers, less their notes | GST Sales Register: **B2C (Large)** and **B2C (Others)**, [less B2CL notes](#notes) |
 | 4B | Sales to registered buyers | GST Sales Register: **B2B Regular** |
-| 4C, 5A | Exports with tax, and without | GST Sales Register: **Export With Payment of Tax**, **Export Without Payment of Tax** |
-| 4D, 5B | SEZ sales with tax, and without | GST Sales Register: **SEZ With Payment of Tax**, **SEZ Without Payment of Tax** |
+| 4C | Exports with tax | GST Sales Register: **Export With Payment of Tax** |
+| 4D | SEZ sales with tax | GST Sales Register: **SEZ With Payment of Tax** |
 | 4E | Deemed exports | GST Sales Register: **Deemed Exports** |
 | 4F | Advances you paid tax on, not invoiced by 31 March | GST Advance Detail: [GST not yet adjusted](#advances) |
-| 4G | Purchases under reverse charge | GST Tax Rate-wise Summary: **Purchase Reverse Charge** |
-| 4I, 4J, 5H, 5I | Credit notes and debit notes | GST Sales Register: [split them by sale](#notes) |
+| 4G | Purchases under reverse charge | GST Tax Rate-wise Summary: [**Purchase Reverse Charge**](#reverse-charge) |
+| 4I, 4J | Credit and debit notes on 4B to 4E | GST Sales Register: [split them by sale](#notes) |
+| 4K, 4L | Amendments to 4B to 4E | Your [GSTR-1s](./gstr1) |
+| 5A | Exports without tax | GST Sales Register: **Export Without Payment of Tax** |
+| 5B | SEZ sales without tax | GST Sales Register: **SEZ Without Payment of Tax** |
 | 5C | Sales where the buyer pays the tax | GST Sales Register: **B2B Reverse Charge** |
 | 5C1 | Sales where the e-commerce operator pays the tax | GST Sales Register: **Liable to pay tax u/s 9(5)** |
-| 5D, 5E, 5F | Exempted, nil-rated and non-GST sales | GST Tax Rate-wise Summary: **Sales Invoice** |
+| 5D, 5E, 5F | Exempted, nil-rated and non-GST sales | GST Tax Rate-wise Summary: [**Sales Invoice**](#exempt-sales) |
+| 5H, 5I | Credit and debit notes on 5A to 5C | GST Sales Register: [split them by sale](#notes) |
+| 5J, 5K | Amendments to 5A and 5B | Your GSTR-1s |
 | 6A1 | ITC on last year's bills, claimed this year | GST Purchase Register: [bills from before 1 April 2025](#last-years-itc) |
 | 6B to 6G | ITC on this year's bills | Summary of ITC Availed: [rows A to F](#table-6) |
-| 6H | ITC you reversed, then reclaimed | GST Purchase Register: **Reclaim of ITC Reversal** |
+| 6H | ITC you reversed, then reclaimed | GST Purchase Register: [**Reclaim of ITC Reversal**](#reclaimed) |
 | 7A to 7H | ITC you reversed | GST Purchase Register: [split by reason](#table-7) |
-| 8C, 8H1, 12, 13 | This year's ITC, claimed or reversed after 31 March | GST Purchase Register: [April to October 2026](#after-march) |
-| 8G | IGST paid on imported goods | Bill of Entry Summary: the IGST account's column |
-| 17 | Sales by HSN code | HSN-wise-summary of outward supplies |
-| 18, optional | Purchases by HSN code | HSN-wise-summary of inward supplies |
+| 8C | This year's ITC, first claimed after 31 March | GST Purchase Register: [April to October 2026](#after-march) |
+| 8E, 8F | ITC you didn't claim, and ITC you can't | [Purchase Reconciliation Tool](#table-8) |
+| 8G | IGST paid on imported goods | Bill of Entry Summary: [the IGST column](#table-8) |
+| 8H1 | ITC on this year's imports, claimed after 31 March | GST Purchase Register: [April to October 2026](#after-march) |
+| 10, 11 | This year's sales, added or reduced after 31 March | [GSTR-1s for April to October 2026](#tables-9-to-11) |
+| 12, 13 | This year's ITC, reversed or claimed after 31 March | GST Purchase Register: [April to October 2026](#after-march) |
+| 17 | Sales by HSN code | [HSN-wise-summary of outward supplies](#hsn-wise-summary-of-outward-and-inward-supplies) |
+| 18, optional | Purchases by HSN code | [HSN-wise-summary of inward supplies](#hsn-wise-summary-of-outward-and-inward-supplies) |
 
-The GST Portal fills in tables 4, 5, 6A, 8A and 9 from the returns you filed. Check those against the reports, and enter the rest. Amendments (4K, 4L, 5J, 5K) come from your GSTR-1s. Tables 6K to 6M, 14 and 19 come from your own records, and so do 15 and 16, which are optional for FY 2025-26.
+The GST Portal fills in tables 4, 5, 6A, 8A and 9 from your GSTR-1s, GSTR-3Bs and GSTR-2Bs. Check those against the reports, and enter the rest. It also works out the totals, and the late fee in 19 if you file after the due date.
+
+No report covers 4G1 (for e-commerce operators), 6K to 6M, 14, 15 and 16. You can skip 15 and 16 for FY 2025-26.
 
 ## Set every report the same way {#filters}
 
@@ -66,31 +77,31 @@ The pictures below show demo companies' 2026-27.
 
 Open the [GST Sales Register](./miscellaneous_reports#gst-sales-register-report) and set **Summary By** to **Overview**. Here, the ₹17,76,050 of B2B sales goes in 4B, the ₹1,80,000 SEZ sale in 4D, and the ₹2,20,000 export without tax in 5A.
 
-### Advances {#advances}
+### 4F: advances {#advances}
 
-![GST Advance Detail for a full year with 2 advances, ₹1,60,000 paid, GST of ₹28,800 and nothing allocated](./assets/gstr9_advance_detail.png "Neither advance is invoiced yet, so both go in 4F.")
+![GST Advance Detail for a full year with Show Summary ticked: Malnad Silkweave's advance, with GST Paid ₹18,000 and GST Allocated ₹9,000](./assets/gstr9_advance_detail.png "₹9,000 of this GST isn't on an invoice yet, so it goes in 4F.")
 
-In GST Advance Detail, tick **Show For Period** to get the **From Date**, and **Show Summary** for one row per advance. Skip rows with no **GST Paid**: those advances came in before April. For the rest, the tax in 4F is **GST Paid** less **GST Allocated**. For the taxable value, divide that tax by the GST rate: here, ₹28,800 at 18% is ₹1,60,000. Don't take it from **Paid Amount**, which can include the GST.
+In GST Advance Detail, tick **Show For Period** to get the **From Date**, and **Show Summary** for one row per advance. Skip rows with no **GST Paid**: those advances came in before April. For the rest, the tax in 4F is **GST Paid** less **GST Allocated**. For the taxable value, divide that tax by the GST rate: here, ₹9,000 at 18% is ₹50,000. Don't work it out from **Paid Amount**, which can include the GST, as it does here.
 
 This report has no GSTIN filter. If your company has more than one, open each Payment Entry to see whose advance it is.
 
-### Purchases under reverse charge {#reverse-charge}
+### 4G: purchases under reverse charge {#reverse-charge}
 
 ![GST Tax Rate-wise Summary of purchases under reverse charge: ₹40,000 at 18%, with IGST ₹7,200](./assets/gstr9_reverse_charge.png "The total goes in 4G: ₹40,000, with IGST ₹7,200.")
 
 4G sits with your sales because you pay this tax yourself. In GST Tax Rate-wise Summary, set **Voucher Type** to **Purchase Reverse Charge**. Services you import count too: the ₹40,000 here is Resilient Tech's cloud backup, billed from San Francisco.
 
-### Split credit and debit notes {#notes}
+### 4I, 4J, 5H, 5I: credit and debit notes {#notes}
 
 ![GST Sales Register by item, with a Credit/Debit Notes (Registered) row whose Invoice Type is Regular B2B](./assets/gstr9_note_type.png "This credit note was for a B2B sale, so it goes in 4I, with IGST ₹3,600.")
 
-Where a note goes depends on the sale behind it. Set **Summary By** to **Summary by Item**, pick the notes in **Invoice Category**, and read **Invoice Type**. Enter a credit note without its minus sign.
+Where a note goes depends on the sale behind it. Set **Summary By** to **Summary by Item**, pick **Credit/Debit Notes (Registered)** in **Invoice Category**, and read **Invoice Type**. Then do the same for **Credit/Debit Notes (Unregistered)**, which holds exports and large B2C sales. Enter a credit note without its minus sign.
 
 1. **Regular B2B**, **SEZ supplies with payment**, **Deemed Exp** or **EXPWP**: 4I for a credit note, 4J for a debit note.
 2. **SEZ supplies without payment**, **EXPWOP**, or any note with **Is Reverse Charge** ticked: 5H for a credit note, 5I for a debit note. The form also lets you net these off 5A to 5C.
-3. **B2CL**: net it off 4A. Notes on your smaller B2C sales are already netted in **B2C (Others)**.
+3. **B2CL**: take a credit note off 4A, and add a debit note to it. Notes on your smaller B2C sales are already netted in **B2C (Others)**.
 
-### Exempted, nil-rated and non-GST sales {#exempt-sales}
+### 5D, 5E, 5F: exempted, nil-rated and non-GST sales {#exempt-sales}
 
 ![GST Tax Rate-wise Summary of sales with 18%, Zero-Rated and Exempted rows, totalling ₹24,84,550](./assets/gstr9_tax_rate_wise_summary.png "The ₹45,000 of exempted sales goes in 5D.")
 
@@ -104,17 +115,19 @@ Start by comparing 6A with **ITC Available** in the [GST Purchase Register](./mi
 
 Summary of ITC Availed has GSTR-9's own rows, one letter behind. It reads the split from your items: **Is Fixed Asset** makes it capital goods, a code starting with 99 makes it an input service, and the rest are inputs. Capital goods need their own line in the form. In 6B to 6D, you can enter input services with inputs.
 
-Got bills restricted by place of supply? This report counts them, though you can't claim them. The GST Purchase Register shows their tax in **ITC restricted due to PoS rules**: take it off 6B.
+Stayed at a hotel in another state? You can't claim that CGST and SGST, and your GSTR-3B doesn't, but this report counts it. Open the GST Purchase Register's **Overview** and take the tax in **ITC restricted due to PoS rules** off 6B, or off 6C or 6D if the bill is under reverse charge.
 
-### Take out last year's ITC {#last-years-itc}
+### 6A1: last year's ITC {#last-years-itc}
 
 ![GST Purchase Register by invoice, with each bill's Posting Date, oldest first](./assets/gstr9_by_invoice.png "The oldest bill here is from May, so this company has nothing to take out.")
 
 A March 2025 bill you claimed in April 2025 is in this year's GSTR-3B, so it's in 6A. Its ITC belongs to last year, so it goes in 6A1 and comes off 6B to 6G.
 
-Find these bills in the GST Purchase Register, with **Summary By** set to **Summary by Invoice**. The oldest come first in each group. Check the bills posted in April to October 2025 as well: if **Supplier Invoice Date** on the Purchase Invoice is before 1 April 2025, it's last year's too.
+Find these bills in the GST Purchase Register, with **Summary By** set to **Summary by Invoice**. The oldest come first in each group. Count a bill once, under its ITC group such as **All Other ITC**: one with blocked ITC shows again as a reversal. Check the bills posted in April to October 2025 as well: if **Supplier Invoice Date** on the Purchase Invoice is before 1 April 2025, it's last year's too.
 
-### Add what you reclaimed {#reclaimed}
+For reverse charge, including services you import, go by **Posting Date** alone. The year you pay that tax decides, and India Compliance puts it in the month you post the bill. So a March 2025 bill posted in April 2025 stays in this year's 4G and in 6C, 6D or 6F.
+
+### 6H: ITC you reclaimed {#reclaimed}
 
 ITC you reversed and claimed back in the year goes in 6H: the **Reclaim of ITC Reversal** row of the GST Purchase Register. A reclaim of ITC you reversed in an earlier year goes in 6H only if you reversed it under Rule 37 or 37A, for a bill you hadn't paid or a supplier who hadn't filed GSTR-3B. Any other goes in 6A1.
 
@@ -130,26 +143,42 @@ The report has 2 rows for reversals, and GSTR-9 wants one for each reason. Set *
 
 ![GST Purchase Register by invoice, filtered to reversals under Rules 42 and 43 and Section 17(5), showing a Purchase Invoice](./assets/gstr9_reversal.png "This one is a Purchase Invoice, so its tax goes in 7E.")
 
-1. **As per rules 42 & 43 of CGST Rules and section 17(5):** a Purchase Invoice or Bill of Entry goes in 7E, as ITC that Section 17(5) blocks. A Journal Entry goes in 7C for inputs and input services (Rule 42), or 7D for capital goods (Rule 43).
-2. **Others:** open the Journal Entry for its reason. A bill unpaid for 180 days goes in 7A, a supplier who didn't file GSTR-3B in 7A1, a bank's 50% reversal in 7A2, and any other reason in 7H.
+A Purchase Invoice, Bill of Entry or ISD Recipient Invoice goes in 7E: ITC that Section 17(5) blocks. For a Journal Entry, open it and go by its reason:
+
+| Why you reversed it | Row |
+| --- | --- |
+| You hadn't paid the bill in 180 days (Rule 37) | 7A |
+| The supplier didn't file GSTR-3B (Rule 37A) | 7A1 |
+| You're a bank that claims 50% (Rule 38) | 7A2 |
+| An ISD took credit back (Rule 39) | 7B |
+| Inputs or services used for exempt sales (Rule 42) | 7C |
+| Capital goods used for exempt sales (Rule 43) | 7D |
+| Any other reason | 7H |
 
 Leave out reversals of last year's ITC: table 7 takes this year's only.
 
-## Tables 8, 12 and 13: ITC after 31 March {#after-march}
+## Tables 8C, 8H1, 12 and 13: ITC after 31 March {#after-march}
 
 Some of this year's ITC reached your GSTR-3B only in the next year. Run the GST Purchase Register once more, with **Summary by Invoice** and the dates 01-04-2026 to 31-10-2026. October's is the last GSTR-3B that counts, filed by 30 November.
 
-Take only what belongs to 2025-26:
+Take only what belongs to 2025-26: bills posted by 31 March 2026, bills whose **Supplier Invoice Date** is by then, and Journal Entries for either.
 
-1. **All Other ITC**, without its Journal Entries: 8C, and again in 13.
-2. **Import Of Goods:** 8H1, and again in 13.
-3. **ITC on Reverse Charge**, **Import Of Service** and **Input Service Distributor**: 13 only.
-4. **As per rules 42 & 43 of CGST Rules and section 17(5)** and **Others**: 12.
-5. **Reclaim of ITC Reversal**: 13. Leave out reclaims under Rule 37 or 37A: those wait for next year's 6H.
+| Invoice Sub Category | Goes in |
+| --- | --- |
+| **All Other ITC**, without its Journal Entries | 8C and 13 |
+| **Import Of Goods** | 8H1 and 13 |
+| **ITC on Reverse Charge**, **Import Of Service** | 13, only if posted by 31 March 2026 |
+| **Input Service Distributor** | 13 |
+| **As per rules 42 & 43 of CGST Rules and section 17(5)**, **Others** | 12 |
+| **Reclaim of ITC Reversal** | 13, except under Rule 37 or 37A: that waits for next year's 6H |
+
+Those Journal Entries are your reclaims. They show again under **Reclaim of ITC Reversal**, so count them there.
+
+## The rest of table 8 {#table-8}
 
 ![Bill of Entry Summary for a full year, with Input Tax IGST totalling ₹16,200](./assets/gstr9_bill_of_entry.png "IGST paid on imports, for 8G: ₹16,200.")
 
-For 8G, run Bill of Entry Summary for 2025-26 and take the IGST column. It covers every GSTIN of your company. The portal fills in 8B from 6B, and 8H from 6E.
+For 8G, run Bill of Entry Summary for 2025-26 and take the IGST column. It covers every GSTIN of your company: if you have more than one, open each Bill of Entry to see whose it is. The portal fills in 8B from 6B, and 8H from 6E.
 
 8D is the gap between your GSTR-2B and what you claimed. The [Purchase Reconciliation Tool](/docs/purchase-reconciliation/reconciling_purchase) shows the bills behind it: enter what you didn't claim in 8E, and what you can't claim in 8F.
 

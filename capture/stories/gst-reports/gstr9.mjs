@@ -48,6 +48,18 @@ export default {
       ring: [footer(1), footer(6)],
     });
 
+    await report(
+      "GST Advance Detail",
+      { from_date: year[0], to_date: year[1], show_for_period: 1, show_summary: 1 },
+      {
+        payment_entry: 160, customer: 130, customer_name: 155, paid_amount: 115, allocated_amount: 125,
+        gst_paid: 100, gst_allocated: 110,
+      },
+    );
+    await d.shot("advance_detail", [header(0), field("company"), field("show_summary"), header(7), footer(7)], {
+      ring: [header(6), footer(7)],
+    });
+
     const notes = "Credit/Debit Notes (Registered)";
     await report(
       "GST Sales Register",
