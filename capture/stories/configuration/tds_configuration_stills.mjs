@@ -27,8 +27,8 @@ export default {
     };
 
     await open("tax-withholding-category", "Payment to Contractors (Individual / HUF) - Individual");
-    // Its last line would show half cut under the title.
-    await page.addStyleTag({ content: "[data-fieldname=disable_transaction_threshold] .help-box{visibility:hidden}" });
+    // The field above the section would show half cut under the title.
+    await page.addStyleTag({ content: "[data-fieldname=disable_transaction_threshold]{visibility:hidden}" });
     await d.shot("category", [field("tds_section"), field("rates"), head], { ring: text(row("rates")) });
 
     await open("supplier", "Chirag Chauhan");
@@ -41,13 +41,15 @@ export default {
 
     await open("purchase-invoice", secondBill, 1000);
     await d.shot("over_threshold", [field("items"), field("taxes"), head], { ring: text(row("taxes")) });
+    // A shorter page can scroll the totals above the table out of sight.
+    await page.setViewportSize({ width: 1008, height: 720 });
     await page.evaluate(() => cur_frm.fields_dict.section_tax_withholding_entry.collapse(false));
     await d.wait(600);
     await d.shot("entries", [field("tax_withholding_entries"), head], { ring: text(row("tax_withholding_entries", 2)) });
 
     // `columns` is the fields to show and their share of the width, so the table ends on a whole column.
     const report = async (shot, name, columns) => {
-      const query = "from_date=2026-08-01&to_date=2026-08-31&party_type=Supplier&party=Chirag%20Chauhan";
+      const query = "from_date=2026-08-01&to_date=2026-08-31";
       await page.setViewportSize({ width: 1020, height: 1000 });
       await page.goto(new URL(`/desk/query-report/${encodeURIComponent(name)}?${query}`, page.url()).href);
       await d.ready();

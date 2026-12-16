@@ -93,8 +93,12 @@ In version 16 onwards, **Tax Withholding Entries** on the same invoice shows the
 - After the first TDS, India Compliance deducts TDS on every bill of the year, even on a small one.
 - If 1 bill is ₹30,000 or more, its TDS also includes the earlier bills of the year. For example, if the 2nd bill is ₹40,000, its TDS is ₹650. This is 1% of both bills.
 - If a bill is exactly ₹30,000, or the total is exactly ₹1,00,000, ERPNext deducts TDS. The law asks for TDS only above these amounts.
-- If another supplier has the same PAN, the TDS on their earlier bills is on their own next bill (version 16 onwards).
+- If another supplier has the same PAN, this bill does not include the TDS on their earlier bills. India Compliance deducts it from their own next bill (version 16 onwards).
 - If the bill has GST, the TDS is on the amount before GST.
+
+### Submit the bill
+
+Click **Submit**. India Compliance counts only submitted bills in the total of the year.
 
 :::
 

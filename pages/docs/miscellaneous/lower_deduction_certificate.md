@@ -34,7 +34,7 @@ While the certificate is valid, you must deduct TDS at its rate. If it is a nil 
 
 ![Chirag Chauhan's certificate at 0.5% with a limit of ₹1,00,000, valid from 20 Aug 2026 to 31 Mar 2027](./assets/lower_deduction_certificate_record.png)
 
-This is the certificate of Chirag Chauhan, a contractor with a normal rate of 1%. It allows 0.5% on bills of up to ₹1,00,000, from 20 Aug 2026 to 31 Mar 2027.
+This is the certificate of Chirag Chauhan, a contractor with a normal rate of 1%. It allows 0.5% on a total of ₹1,00,000, from 20 Aug 2026 to 31 Mar 2027.
 
 ## Enter the bills {#using-lower-deduction-certificate}
 
