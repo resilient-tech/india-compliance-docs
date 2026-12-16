@@ -71,7 +71,7 @@ When a business purchases goods or services, it pays GST on those purchases. It 
 
 To take action on invoices filed by your supplier, you first need to download those invoices from GSTN. Here’s how:
 
-- Go to **GST India > IMS** (under **Accounting** before version 16), or search for **GST Invoice Management System** in the awesomebar.
+- Go to **GST India > IMS**, or search for **GST Invoice Management System** in the awesomebar.
 
 - Click **Download Invoices**. Now, the invoices will be scheduled to be downloaded from GSTN, and you will be notified once the download is completed.
 

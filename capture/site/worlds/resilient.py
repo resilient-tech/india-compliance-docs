@@ -8,6 +8,9 @@ import frappe
 from frappe.utils import getdate, today
 from seed import ensure
 
+from india_compliance.gst_india.constants.custom_fields import E_INVOICE_FIELDS, E_WAYBILL_FIELDS
+from india_compliance.utils.custom_fields import toggle_custom_fields
+
 COMPANY = "Resilient Tech LLP"
 ABBR = "RTL"
 
@@ -97,6 +100,24 @@ def records():
             "enable_overseas_transactions": 1,
         },
     )
+    # set_single_value skips GST Settings' on_update, which shows the e-Invoice and e-Waybill fields on forms.
+    toggle_custom_fields(E_INVOICE_FIELDS, True)
+    toggle_custom_fields(E_WAYBILL_FIELDS, True)
+    settings = frappe.get_doc("GST Settings")
+    if not settings.credentials:
+        # Sandbox ignores these; the Credentials tab shows what a reader fills in. Not a real login.
+        settings.append(
+            "credentials",
+            {
+                "company": COMPANY,
+                "gstin": ADDRESSES[0][2],
+                "service": "e-Waybill / e-Invoice",
+                "username": "API_RESILIENT",
+                "password": "demo-only",
+            },
+        )
+        settings.save()
+
     for title, doctype, gstin, gst_category, line1, city, state, pincode, country in ADDRESSES:
         is_company = doctype == "Company"
         if gstin:

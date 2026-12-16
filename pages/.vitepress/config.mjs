@@ -208,6 +208,7 @@ function sidebarDocs() {
             collapsible: true,
             items: [
                 { text: "GST setup", link: "/docs/configuration/gst_setup" },
+                { text: "How GST is picked", link: "/docs/configuration/how_gst_is_applied" },
                 { text: "e-Invoice and e-Waybill setup", link: "/docs/ewaybill-and-einvoice/gst_settings" },
                 { text: "GST Returns API setup", link: "/docs/purchase-reconciliation/purchase_reconciliation_setup" },
                 { text: "TDS setup", link: "/docs/configuration/tds_configuration" },
@@ -256,6 +257,15 @@ function sidebarDocs() {
                 { text: "GSTIN verification", link: "/docs/miscellaneous/gstin_verification" },
                 { text: "Audit trail", link: "/docs/miscellaneous/audit_trail" },
                 { text: "e-Invoice and e-Waybill FAQs", link: "/docs/ewaybill-and-einvoice/faqs" },
+            ]
+        },
+        {
+            text: "Troubleshooting",
+            collapsible: true,
+            collapsed: true,
+            items: [
+                { text: "e-Invoice and e-Waybill errors", link: "/docs/ewaybill-and-einvoice/troubleshooting" },
+                { text: "GST returns errors", link: "/docs/gst-reports/troubleshooting" },
             ]
         },
         {

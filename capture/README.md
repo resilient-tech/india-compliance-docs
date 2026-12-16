@@ -76,7 +76,7 @@ The director `d` has these steps. A target is a CSS selector or a Playwright loc
 | `d.click(target)`, `d.move(target)` | Glides the cursor to the target, then clicks; `move` only glides. |
 | `d.type(text)`, `d.replace(text)` | Types like a person; `replace` selects the field's text first. |
 | `d.pick(text)` | Clicks the dropdown option holding the text. |
-| `d.shot(shot, targets, { ring, pad })` | Saves `<name>_<shot>.png` around the targets, with a green ring on `ring`. |
+| `d.shot(shot, targets, { ring, pad })` | Saves `<name>_<shot>.png` around the targets, with a green ring around `ring`: one target, or several ringed together. |
 | `d.end()` | Ends the video. Take stills after it. |
 | `d.field(fieldname)`, `d.cell(table, row, fieldname)` | Finds a form field, or a child-table cell (rows count from 1). |
 | `d.caption(text)`, `d.zoom(target, max)`, `d.zoomOut()` | Caption or camera alone, without the waits `step` and `focus` add. |
@@ -108,7 +108,7 @@ A world is one company setup with its parties and items, on its own site: `captu
 - **Zoom** 1.5x to 1.8x onto the field in use, easing over 0.6 s. Hold once the result shows.
 - **Cursor** 52 px tall at 1080p, gliding in 0.35 to 0.9 s. Each click shows a green ripple for 0.5 s.
 - **Captions** one per step, at most 42 characters, naming the outcome: "Buyer is in Karnataka, so IGST 5% applies". Inter SemiBold, 40 px at 1080p, white on a dark pill, bottom centre.
-- **Ring** 3 px in docs green `#18794e`, on the part the text names. For a framed still: `python capture/lib/render.py --frame-image in.png out.png`.
+- **Ring** 3 px in docs green `#18794e`, on the part the text names, never the whole still. For a framed still: `python capture/lib/render.py --frame-image in.png out.png`.
 - **Length** 10 to 30 s per video, 2 to 4 s per step. Open on the screen the user starts from; end on the result.
 - **Video, never GIF.** The ffmpeg that `playwright-core` installs encodes the WebM, so every machine writes the same file. The 32 s sample is 4.3 MB.
 

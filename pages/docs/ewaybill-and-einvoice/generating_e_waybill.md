@@ -81,7 +81,7 @@ Use this feature to update the vehicle information (say, vehicle number) to your
 ![Update Vehicle Info](./assets/update_vehicle_info.gif)
 
 ## Extend e-Waybill Validity
-The validity of e-Waybill can be extended between 8 hours before expiry time and 8 hours after expiry time. Before this window opens, click **Schedule** in the dialog, and India Compliance extends the e-Waybill after it expires. If a GST Transporter ID other than your company GSTIN is set, the transporter must extend the e-Waybill.
+You can extend an e-Waybill from 8 hours before it expires until 8 hours after. Before that window opens, click **Schedule** in the dialog, and India Compliance extends it once it expires. If the GST Transporter ID isn't your company GSTIN, the transporter must extend it.
 From the e-Waybill menu, Click on "Extend Validity". In the dialog box, enter the required details, specify the reason for the extensions and click Extend to extend the validity of the e-Waybill.
 
 1. click on "Extend Validity"
@@ -108,12 +108,12 @@ You can print e-waybill in two formats similar to the e-Waybill portal:
 </div>
 
 ## Attach e-Waybill
-It is a manual trigger to attach an e-Waybill to the document. A new attachment will replace the old attachment if present.
+Use this to attach the e-Waybill to the document by hand. A new attachment replaces the old one.
 
-Set one print format from the options above as the default for the e-Waybill Log, and it will be automatically selected when you attach it to the document. You can also create a new print format from scratch and use it as the default.
+Set one of the print formats above as the default for the e-Waybill Log, and India Compliance uses it each time you attach. You can also build your own print format and make it the default.
 
 ## Cancel e-Waybill
-You can cancel the e-Waybill within 24 hours of its generation.  
+Cancel an e-Waybill within 24 hours of generating it.  
 From the e-Waybill menu, Cancel e-Waybill. In the cancellation dialog, Specify the reason for cancelling and click cancel to cancel the e-Waybill.
 >*While you cancel the e-Waybill, the attachment of the old e-Waybill, shall be removed.*
     
@@ -182,7 +182,7 @@ The following Stock Entry purposes are supported, based on your role:
 - **Subcontracting Delivery** *(you are the job worker)* — You deliver the finished goods back to your customer.
 - **Return Raw Material to Customer** *(you are the job worker)* — You return the unused raw materials provided by your customer.
 
-**Subcontracting Delivery** and **Return Raw Material to Customer** are supported from version 16 onwards.
+**Subcontracting Delivery** and **Return Raw Material to Customer** work from version 16 onwards.
 
 When you act as the job worker, the **Subcontracting Delivery** and **Return Raw Material to Customer** Stock Entries are created from the **Subcontracting Inward Order**. India Compliance fills the *Bill From* (your Company) and *Bill To* (your Customer) addresses from this order, and you can change them if needed.
 

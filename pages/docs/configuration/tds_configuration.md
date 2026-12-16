@@ -17,7 +17,7 @@ structured_data:
 
 # TDS Configuration
 
-India Compliance creates the TDS categories, rates and payable account for your company, and deducts TDS on a purchase once the supplier crosses the threshold.
+India Compliance sets up your TDS categories, rates and payable account. Book a contractor's bill, and it deducts TDS once they cross the threshold.
 
 ::: info Legal basis
 Income Tax Act 2025, with section codes from the Income-tax Rules 2026. Applies to every deductor, for payments from FY 2026-27. Checked 15 Dec 2026.
@@ -29,28 +29,28 @@ A new company in India gets 127 Tax Withholding Categories with the rates for FY
 
 ![Tax Withholding Categories created for a new company](./assets/tds_defaults.png)
 
-A category you created before FY 2026-27 keeps its old section, such as 194J, next to the new one.
+Categories you made before FY 2026-27 keep their old section, such as 194J, next to the new one.
 
 ![A Tax Withholding Category with its rates and thresholds](./assets/creating_tax_witholding_category.png)
 
 ## TDS Payable account
 
-India Compliance creates a **TDS Payable** account for your company and sets it on each category. To use another account, change it in the category's **Account Details**.
+Each category points to a **TDS Payable** account that India Compliance creates for your company. To use another, change it in the category's **Account Details**.
 
 ![TDS Payable account set on a Tax Withholding Category](./assets/tds_default_company_account.png)
 
 ## Apply TDS to a supplier
 
-1. Set the supplier's **PAN**.
-2. Set its **Tax Withholding Category**.
+1. On the contractor's Supplier, set their **PAN**.
+2. Pick their **Tax Withholding Category**.
 
 ![Tax Withholding Category set on a Supplier](./assets/configure_tds_in_party.png)
 
 Suppliers that share a PAN share one threshold.
 
-## TDS in a Purchase Invoice
+## Deduct TDS on a purchase {#tds-in-a-purchase-invoice}
 
-Check **Consider for Tax Withholding** on the Purchase Invoice (**Apply Tax Withholding Amount** before version 16). Once the supplier crosses the threshold, saving the invoice adds the TDS to **Purchase Taxes and Charges**.
+Tick **Consider for Tax Withholding** on the contractor's Purchase Invoice (**Apply Tax Withholding Amount** before version 16) and save. TDS shows in **Purchase Taxes and Charges** once they cross the threshold, and not before.
 
 ![TDS added to the taxes of a Purchase Invoice](./assets/apply_tds_in_transactions.png)
 

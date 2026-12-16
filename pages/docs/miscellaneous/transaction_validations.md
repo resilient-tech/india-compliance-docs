@@ -24,7 +24,7 @@ India Compliance ensures all fields are valid before submitting the data.
 Mode Of Transport, Transporter Name or ID is entered or not; all the fields in address like state number, and pin code, are present.
 
 ## Pincode
-When you save an Address in India, India Compliance checks the postal code. It must have 6 digits and cannot start with 0. Its first 3 digits must match the state, as per the e-Invoice Master Codes.
+Save an Address in India, and India Compliance checks its postal code: 6 digits, not starting with 0, and the first 3 matching the state in the e-Invoice Master Codes.
 
 ## HSN Code
 According to the GST Law, your itemized invoices must contain the HSN Code related to that item. India Compliance checks the validity of the HSN Code and ensures correct HSN with minimum code digit is present.
@@ -37,10 +37,10 @@ India Compliance allows an update only within the validity period, and a cancell
 
 ## e-Waybill Applicability
 There are some cases where the e-Waybill is not applicable.API checks for applicability before making a request.
-e-Waybill is not generated when all items have service HSN codes. For a Sales or Purchase Invoice with no taxable item, the e-Waybill is generated as a Bill of Supply.
+India Compliance doesn't generate an e-Waybill when every item has a service HSN code. For a Sales or Purchase Invoice with no taxable item, it generates the e-Waybill as a Bill of Supply.
 
 ## Duplicate IRN
-If a taxpayer has already generated an IRN for a particular invoice number, then an IRN cannot be generated again on the same invoice number. India Compliance fetches the existing IRN and updates it on the invoice when the buyer GSTIN and invoice amount match. If they differ, you see an error with the steps to correct it.
+Once you've generated an IRN for an invoice number, you can't generate another on the same number. India Compliance fetches the existing IRN and updates it on the invoice when the buyer GSTIN and invoice amount match. If they differ, you'll see an error with the steps to correct it.
 
 ## Proper GST Account
 Proper routing of GST Transactions to valid GST Accounts is very important.

@@ -19,7 +19,7 @@ structured_data:
 
 Run your purchase reconciliation process on Auto-Pilot with Auto Reconciliation feature. With e-Invoicing, invoices are auto-populated in GSTR-2A of the buyer in real-time. 
 
-This feature is designed to automate the reconciliation process by fetching GSTR-2A and GSTR-2B data from the GST Portal and reconciling it with your purchase invoices on a periodic basis.
+India Compliance downloads GSTR-2A and GSTR-2B from the GST Portal on the days you pick, and reconciles them with your purchase invoices.
 
 With this feature, you can:
 - Save time and effort by automating the reconciliation process
@@ -34,21 +34,21 @@ With this simple steps you can enable auto reconciliation for your site.
 <Steps>
 <Step title="Enable Auto Reconciliation">
 
-Go to GST Settings and enable **Enable Auto Reconciliation** from the **Purchase Reconciliation** tab.
+In GST Settings, open the **Purchase Reconciliation** tab and tick **Enable Auto Reconciliation**.
 </Step>
 <Step title="Setup Number of Months">
 
-Set **Inward Supply Period in months**. This is the number of months for which the system will download GSTR-2A and GSTR-2B automatically. So if you set it to 2, the system will download them for the current and previous month.
+Set **Inward Supply Period in months**: how many months of GSTR-2A and GSTR-2B India Compliance downloads each time. Set it to 2 for the current and previous month.
 
 ![Auto Reconciliation Settings](./assets/auto_reconciliation_settings.png)
 </Step>
 <Step title="Setup Auto Reconciliation Days">
 
-Under **Auto Reconciliation Days**, check the days of the week to run on. On each of these days, the system downloads GSTR-2A and GSTR-2B at 2 AM and reconciles them with your purchases at 4 AM. Check Tuesday, and your reconciliation is ready every Tuesday morning, in time for a Tuesday payment run.
+Under **Auto Reconciliation Days**, check the days of the week to run on. On each of these days, India Compliance downloads GSTR-2A and GSTR-2B at 2 AM and reconciles them with your purchases at 4 AM. Check Tuesday, and your reconciliation is ready every Tuesday morning, in time for a Tuesday payment run.
 </Step>
 <Step title="Authenticate with OTPs">
 
-Authenticate all your GSTINs once manually. For this, you can go to Purchase Reconciliation Tool and download GSTR-2A / 2B for all GSTINs. You will be prompted to authenticate with OTPs for each GSTIN. You'll need to do this every 30 days after your session expires. The system downloads data only for GSTINs with an active login.
+Authenticate all your GSTINs once manually. For this, you can go to Purchase Reconciliation Tool and download GSTR-2A / 2B for all GSTINs. You will be prompted to authenticate with OTPs for each GSTIN. You'll need to do this every 30 days after your session expires. India Compliance downloads only for GSTINs with an active login.
 
 ![Authenticate with OTPs](./assets/authenticate_with_otps.png)
 </Step>
