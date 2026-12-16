@@ -29,7 +29,7 @@ The cause and the fix are right under it.
 ### Your India Compliance API credits have exhausted
 
 **Why:** The India Compliance account this site is logged in to has no API credits left.
-**Fix:** Buy credits for that account. See [India Compliance account](../getting-started/india_compliance_account).
+**Fix:** Buy credits for that account. On Frappe Cloud, log out of it instead, and your site uses the API access that comes with Frappe Cloud. See [API Credits Exhausted](../getting-started/india_compliance_account#api-credits-exhausted).
 
 ### Your India Compliance API key is invalid
 
