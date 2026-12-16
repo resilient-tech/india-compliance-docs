@@ -24,33 +24,35 @@ Before you begin, [install India Compliance](../getting-started/installation).
 
 ### Add the GSTIN of your company {#company-gstin}
 
-Press Ctrl+G, enter **Company**, and open your company. Enter its <Term>GSTIN</Term> in **GSTIN / UIN**. India Compliance fills in **PAN** and **GST Category**. Click **Save**.
+Press Ctrl+G, enter **Company**, and open your company. If **GSTIN / UIN** has your <Term>GSTIN</Term> from the setup wizard, go to the next step.
+
+If the field is empty, enter your GSTIN. India Compliance fills in **PAN** and **GST Category**. Click **Save**.
 
 ![Company with its GSTIN, and the PAN and GST Category from that GSTIN](./assets/gst_setup_company.png)
-
-If the GSTIN is there from the setup wizard, go to the next step.
 
 ### Add the address of your company {#company-gstin-and-address}
 
 Each transaction takes your GSTIN and your state from this address.
 
-In the **Address & Contact** section of the company, click **New Address**. Enter your GSTIN in **GSTIN / UIN**. In **State/Province**, select the state of that GSTIN. Click **Save**.
+In the **Address & Contact** section of the company, click **New Address**. Enter your address, and your GSTIN in **GSTIN / UIN**. In **State/Province**, select the state of that GSTIN. Click **Save**.
 
 If the address is there already, check these 2 fields.
 
-<!-- Capture gst_setup, then show the still: ![Address of Resilient Tech in Gujarat, with its GSTIN](./assets/gst_setup_company_address.png) -->
+![Address of Resilient Tech in Gujarat, with its GSTIN](./assets/gst_setup_company_address.png)
 
 If you have more than one GSTIN, add an address for each GSTIN.
 
 ### Add an HSN/SAC code to each item that you sell {#hsn-codes}
 
-Open the item. In **HSN/SAC**, enter the code or a word from its description. Then select the code. India Compliance has more than 18,000 codes.
+Open the item. In **HSN/SAC**, enter the code or a word from its description. Select the code and click **Save**. India Compliance has more than 18,000 codes.
 
 ![ERPNext Implementation item with SAC 998314](./assets/gst_setup_item.png)
 
 The code prints on the invoice, and GSTR-1 groups your sales by it. If many items have the same code, set it on their item group. An item without a code gets the code of its item group.
 
 India Compliance accepts codes of 6 or 8 digits. If your turnover in the previous financial year was ₹5 crore or less, 4 digits are enough. To use 4 digits, set **Minimum HSN/SAC Code Digits** to 4 in **GST Settings**.
+
+At this turnover, the law does not ask for a code on an invoice to a customer without a GSTIN. India Compliance still needs a code on every item that you sell.
 <small>Source: [Notification 78/2020-Central Tax, GST Council](https://gstcouncil.gov.in/sites/default/files/2024-05/notfctn-78-central-tax-english-2020.pdf)</small>
 
 ### Add the GSTIN of each customer and supplier {#customers-and-suppliers}

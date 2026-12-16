@@ -14,6 +14,18 @@ export default {
       page.locator(`.frappe-control[data-fieldname="${name}"]:visible`).first();
     const tab = (name) => page.getByRole("tab", { name, exact: true });
     const button = (name) => page.getByRole("button", { name }).first();
+    // Set the width of a table's columns, as a user drags them, so no name or heading is cut; 0 hides a column.
+    const columns = (table, widths) =>
+      page.evaluate(
+        ([table, widths]) => {
+          const { wrapper } = cur_frm.fields_dict[table].grid;
+          for (const [name, width] of Object.entries(widths)) {
+            const css = width ? { width, flex: `0 0 ${width}px` } : { display: "none" };
+            wrapper.find(`.grid-static-col[data-fieldname="${name}"]`).css(css);
+          }
+        },
+        [table, widths],
+      );
     // Leave unsaved forms without the "Leave site?" prompt.
     page.on("dialog", (dialog) => dialog.accept());
     const open = async (doctype, name = "") => {
@@ -24,14 +36,18 @@ export default {
 
     await tab("Accounts").click();
     await d.wait(600);
+    // Every row is Resilient Tech's, and without that column each account name shows in full.
+    await columns("gst_accounts", { company: 0, account_type: 185 });
     await d.shot("accounts", field("gst_accounts"));
 
     await open("sales-taxes-and-charges-template", "Output GST In-state - RT");
+    await columns("taxes", { account_head: 180 });
     await d.shot("tax_templates", [field("title"), field("taxes")]);
 
     await open("item", "ERPNext Implementation");
     await tab("Tax").click();
     await d.wait(600);
+    await columns("taxes", { minimum_net_rate: 155, maximum_net_rate: 155 });
     await d.shot("item_taxes", [field("is_ineligible_for_itc"), field("taxes")]);
 
     // The GST rate, then rows 1 to 3: CGST and SGST at half the rate, IGST at the full rate.
@@ -59,8 +75,14 @@ export default {
       cur_frm.page.clear_indicator();
     });
     await d.wait(600);
-    await d.shot("hsn_code", [page.locator(".page-head:visible").first(), field("taxes")], {
-      ring: button("Update Taxes for Items"),
-    });
+    await columns("taxes", { item_tax_template: 140, tax_category: 115, valid_from: 110, minimum_net_rate: 155 });
+    // 3 px in from the button's edge, so the ring clears the button next to it.
+    const update = {
+      boundingBox: async () => {
+        const b = await button("Update Taxes for Items").boundingBox();
+        return { x: b.x + 3, y: b.y + 3, width: b.width - 6, height: b.height - 6 };
+      },
+    };
+    await d.shot("hsn_code", [page.locator(".page-head:visible").first(), field("taxes")], { ring: update });
   },
 };

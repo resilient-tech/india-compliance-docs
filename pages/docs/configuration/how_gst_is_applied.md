@@ -20,7 +20,7 @@ On each transaction, India Compliance picks 3 things for you:
 
 | What it picks | Where it comes from |
 | --- | --- |
-| [CGST and SGST, or IGST](#tax-templates) | Your state and the place of supply |
+| [CGST and SGST, or IGST](#tax-templates) | The state of the seller and the place of supply |
 | [The GST rate](#item-tax-templates) | The item tax template of the item |
 | [The GST accounts](#gst-accounts) | The **Accounts** tab of **GST Settings** |
 
@@ -63,7 +63,7 @@ If you delete a tax template or a GST account by mistake, open the company. Clic
 
 ## The GST rate {#item-tax-templates}
 
-The rate comes from the item tax template of the item. If the item has none, it gets the rate of the tax template. That is the **Default GST Rate** that you select when you create the company. It is 18% if you do not change it.
+The rate comes from the item tax template of the item, or of its item group. If there is none, the item gets the rate of the tax template. That is the **Default GST Rate** that you select when you create the company. It is 18% if you do not change it.
 
 India Compliance creates item tax templates for 5%, 12%, 18% and 28%. It also creates one each for nil-rated, exempted and non-GST supplies. To set the rate of an item, open its **Tax** tab and add a template in the **Taxes** table.
 
@@ -89,7 +89,7 @@ The template also decides where the item goes in GSTR-1:
 ### Change the rate of an HSN code {#rate-change}
 
 1. Open the code in **GST HSN Code**. In the **Taxes** table, select the new item tax template. Click **Save**.
-2. Click **Update Taxes for Items**, then click **Yes**. India Compliance replaces the taxes of each item with this code.
+2. Click **Update Taxes for Items**, then click **Yes**. India Compliance replaces the taxes of all the items that have this code.
 
 ![GST HSN Code 998314 with GST 18% in the Taxes table](./assets/how_gst_is_applied_hsn_code.png)
 
@@ -99,7 +99,7 @@ If you cannot claim <Term>ITC</Term> on an item, tick **Is Ineligible for Input 
 
 ## The GST accounts {#gst-accounts}
 
-Each company has 4 rows on the **Accounts** tab of **GST Settings**:
+A new company has 4 rows on the **Accounts** tab of **GST Settings**:
 
 - **Input:** the GST that you pay on purchases.
 - **Output:** the GST that you charge on sales.
@@ -120,5 +120,5 @@ If you record GST refunds, add an **Output Refund** row. See [GST refund account
 ::: details Please make sure account tax rates are in sync with GST rate mentioned.
 **Why:** an account in the item tax template has a rate that does not match the **GST Rate**.
 
-**Fix:** the message shows the correct rate for each row. Enter that rate and save again.
+**Fix:** the message shows the correct rate for each row. Enter that rate and save again. If the old rate has a minus sign, keep the minus sign.
 :::

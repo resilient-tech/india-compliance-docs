@@ -133,12 +133,12 @@ Link only to an official site, such as the GST Portal, CBIC, the GST Council or 
 An image is plain Markdown. **Add a caption in quotes and it becomes a figure.** Write a caption only when it adds a fact. A `.webm` file from the capture kit plays as a clip: it starts when it scrolls into view, has controls, and stays still for readers who ask their device for less motion.
 
 ```md
-![Opening invoice ticked Out of Scope of GST](./assets/out_of_scope_opening_entry.png "India Compliance ticks the box on opening invoices for you.")
+![Opening invoice ticked Out of Scope of GST](./assets/out_of_scope_of_gst_opening.png "India Compliance ticks the box on opening invoices for you.")
 
 ![Adding GST to a Sales Invoice](./assets/gst_on_sales_invoice.webm "The buyer is in Karnataka, so IGST applies.")
 ```
 
-![Opening invoice ticked Out of Scope of GST](./configuration/assets/out_of_scope_opening_entry.png "India Compliance ticks the box on opening invoices for you.")
+![Opening invoice ticked Out of Scope of GST](./configuration/assets/out_of_scope_of_gst_opening.png "India Compliance ticks the box on opening invoices for you.")
 
 Write the text in square brackets for a reader who can't see the image: say what it proves, such as "Taxes table showing IGST at 18%".
 

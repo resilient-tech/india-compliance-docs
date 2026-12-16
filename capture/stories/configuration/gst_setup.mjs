@@ -6,8 +6,8 @@ export default {
   async run(d) {
     const { page } = d;
     d.end();
-    // The form is then exactly one still wide next to its right sidebar, and tall enough for each still.
-    await page.setViewportSize({ width: 1285, height: 1400 });
+    // A new form has no right sidebar, so it is then exactly one still wide, and tall enough for the still.
+    await page.setViewportSize({ width: 1008, height: 1400 });
 
     // Match the control on screen, not a hidden copy on another tab.
     const field = (name) =>
@@ -49,23 +49,34 @@ export default {
     });
     await page.waitForFunction("cur_frm.doc.total_taxes_and_charges === 18000");
     await d.wait(800);
-    await d.shot("invoice", part(section("customer"), field("taxes")), { ring: [row("taxes", 1), row("taxes", 2)] });
+    // Widen the column, as a user drags it, so each account name shows in full.
+    await page.evaluate(() => {
+      const { wrapper } = cur_frm.fields_dict.taxes.grid;
+      wrapper.find('.grid-static-col[data-fieldname="account_head"]').css({ width: 180, flex: "0 0 180px" });
+    });
+    // A small pad, here and below, keeps the edge of the part above out of the still.
+    await d.shot("invoice", part(section("customer"), field("taxes")), {
+      ring: [row("taxes", 1), row("taxes", 2)],
+      pad: 8,
+    });
 
+    // The forms below have that sidebar, so the same width of form needs a wider page.
+    await page.setViewportSize({ width: 1285, height: 1400 });
     await open("company", "Resilient Tech");
     const company = await page.evaluate("cur_frm.doc.name");
-    await d.shot("company", part(section("gstin"), field("pan")));
+    await d.shot("company", part(section("gstin"), field("pan")), { pad: 12 });
 
     await tab("Print Options").click();
     await d.wait(600);
     await d.shot("print_options", part(field("show_physical_signature"), field("registration_details_for_printing")));
 
     await open("item", "ERPNext Implementation");
-    await d.shot("item", part(section("gst_hsn_code"), field("gst_hsn_code")), { ring: field("gst_hsn_code") });
+    await d.shot("item", part(field("item_name"), field("gst_hsn_code")), { ring: field("gst_hsn_code") });
 
     // The address of the company, then the address of the customer on the invoice above.
     for (const [shot, name] of [["company_address", company], ["address", "Tanvi Agro Foods LLP"]]) {
       await open("address", `${name}-Billing`);
-      await d.shot(shot, part(field("city"), field("gst_state_number")), { ring: field("gstin") });
+      await d.shot(shot, part(field("city"), field("gst_state")), { ring: field("gstin"), pad: 12 });
     }
 
     await open("gst-settings");

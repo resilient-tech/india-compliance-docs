@@ -51,6 +51,7 @@ Do these in order:
 | Match your purchases with GSTR-2B before you claim <Term>ITC</Term> | [Reconcile purchases](../purchase-reconciliation/reconciling_purchase) |
 | Fill in the name and address of a customer or supplier from the GSTIN | [GSTIN verification](../miscellaneous/gstin_verification) |
 | Correct a GST error on an invoice | [GST errors on invoices](../miscellaneous/transaction_validations) |
+| See which features use paid API credits | [India Compliance account](./india_compliance_account) |
 | Find a report, for example missing e-Invoices or GST balances | [Find the right GST report](../gst-reports/miscellaneous_reports) |
 
 India Compliance uses the [Frappe Framework](https://github.com/frappe/frappe). Frappe makes ERPNext and the framework, and both are open source.
