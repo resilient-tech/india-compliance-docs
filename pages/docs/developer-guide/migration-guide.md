@@ -1,37 +1,45 @@
 ---
-description: Learn about changes in Item Tax Templates in India Compliance App versions 14.21.0 and 15.2.0. Understand breaking changes, deprecations, and recommended manual configuration updates.
+description: Check your item tax templates after you update India Compliance to version 14.21.0, 15.2.0 or later. Items that were nil-rated or exempted are now Nil-Rated.
 
-og_title : Item Tax Templates Changes
+og_title : Check your item tax templates after an update - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/developer-guide/migration-guide
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "Item Tax Templates Changes - India Compliance Documentation"
-    description: "Learn about changes in Item Tax Templates in India Compliance App versions 14.21.0 and 15.2.0. Understand breaking changes, deprecations, and recommended manual configuration updates."
+    name: "Check your item tax templates after an update - India Compliance Documentation"
+    description: "Check your item tax templates after you update India Compliance to version 14.21.0, 15.2.0 or later. Items that were nil-rated or exempted are now Nil-Rated."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/developer-guide/migration-guide"
 ---
 
-# Migration Guide
+# Check your item tax templates after an update
 
-## Item Tax Templates
+If you update India Compliance from a version before 14.21.0 or 15.2.0, the GST treatment moves from the item to its item tax template.
 
-> Applicable from v14.21.0 and v15.2.0
+India Compliance moves your items for you. It cannot know if an item was nil-rated or exempted, so it makes both **Nil-Rated**. If you have exempted items, change them to **Exempted**.
 
-Item Tax Templates have been enhanced to have a wider scope.
+## Change items to Exempted {#item-tax-templates}
 
-### Changes
+If all the items with an HSN code are exempted, change them together:
 
-Following breaking change is introduced to simplify setup, reduce errors, and better visibility in transactions.
+1. Open the **GST HSN Code**.
+2. In the **Taxes** table, select the **Exempted** item tax template.
+3. Click **Save**.
+4. Click **Update Taxes for Items**, then click **Yes**. This replaces the taxes of all the items with this HSN code.
 
-- Introduced <strong>GST Details</strong> in all transactions. [Learn more](../configuration/sales_transaction.md#gst-details)
-- Fields <strong>Deprecated</strong> from Item; `Is Nil Exempt` and `Is Non-GST`. Instead `GST Treatment` is introduced in Item Tax Templates. [Learn More](../configuration/how_gst_is_applied.md#item-tax-templates)
-- Splitting of `Is Nil Exempt` to `Nil-Rated` and `Exempted`
-- <strong>Patch</strong>: Items marked as `Is Nil Exempt` will be marked as `Nil-Rated` in Item Tax Templates. If this is not acceptable for a few items, you should manually update your configuration as required.
+![GST HSN Code with the Exempted template in Taxes and the Update Taxes for Items button](./assets/migration_guide_update_taxes.png)
 
-<strong>Best approach to manually update:</strong>
-Update HSN Taxes >> Update taxes for Items >> This will update item tax templates for your items.
+If only some of the items are exempted, open each item. On its **Tax** tab, select the **Exempted** item tax template in the **Taxes** table.
 
-![Update HSN Taxes](./assets/migration_guide_update_taxes.png)
+## What changed
+
+| Before | Now |
+| --- | --- |
+| **Is Nil Rated or Exempted** on the item | The item tax template **Nil-Rated** |
+| **Is Non GST** on the item | The item tax template **Non-GST** |
+
+- Each item tax template has a [**GST Treatment**](../configuration/how_gst_is_applied#item-tax-templates). **Nil-Rated** and **Exempted** are now separate.
+- Each transaction shows the [**GST Details**](../configuration/sales_transaction#gst-details) of its items.
+- Your old transactions with nil-rated or exempted items are now **Nil-Rated** too.

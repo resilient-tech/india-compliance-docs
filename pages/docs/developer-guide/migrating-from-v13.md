@@ -1,151 +1,100 @@
 ---
-description: Learn to migrate from ERPNext V13 to V14, emphasizing India Compliance App changes. Follow step-by-step guidance on migrating GST settings, company setup, GST accounts, party and address doctypes, and e-Invoice updates.
+description: Migrate an Indian company from ERPNext version 13. Install India Compliance, then check your GST accounts, parties, addresses and e-Invoice settings.
 
-og_title : Migrating from ERPNext Version 13 to Version 14
+og_title : Migrate from ERPNext version 13 - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/developer-guide/migrating-from-v13
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "Migrating from ERPNext Version 13 to Version 14 - India Compliance Documentation"
-    description: "Learn to migrate from ERPNext V13 to V14, emphasizing India Compliance App changes. Follow step-by-step guidance on migrating GST settings, company setup, GST accounts, party and address doctypes, and e-Invoice updates."
+    name: "Migrate from ERPNext version 13 - India Compliance Documentation"
+    description: "Migrate an Indian company from ERPNext version 13. Install India Compliance, then check your GST accounts, parties, addresses and e-Invoice settings."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/developer-guide/migrating-from-v13"
 ---
 
-# Migrating from ERPNext Version 13
+# Migrate from ERPNext version 13
 
-Migrations are never easy, with a lot of uncertainties attached to them.
+ERPNext version 14 does not have the features for India. They are now in a separate app, India Compliance.
 
-To simplify this, we have a guide for changes we have made to version 13 and how you can tackle them.
+When you install India Compliance, it moves your GST data to the new fields. If the correct value is not clear, it does not change your data. Do the checks on this page before you use the site.
 
-This guide is particular to changes with the India Compliance App.
+## Upgrade and install
 
-::: info
-We have appropriate patches to ensure a smooth migration, but there can be some ambiguity, which we have not touched. Make sure you have got all this right before you start using your systems.
-:::
+1. Upgrade your ERPNext site from version 13 to version 14.
+2. [Install India Compliance with the Bench CLI](../getting-started/installation#manual). Use the `version-14` branch.
+3. Do all the checks below.
+4. Upgrade to version 15 or 16. [Version 14 is no longer supported](../versions).
 
-## First Steps
+## Check GST Settings
 
-First, you shall be required to upgrade your ERPNext site from version 13 to version 14.
-
-::: warning
-India-specific features have been removed from ERPNext, and you shall be required to install the new app, India Compliance.
-:::
-
-Once done, you must add the India Compliance App and install it with the [manual installation steps](../getting-started/installation#manual).
-
-Now we shall cover changes to specific features below.
-
-## GST Settings
-
-There has been a complete revamp of GST Settings and its features. Kindly review them individually once again and check if the configurations work as you expect.
-
-For more details, refer to the GST settings documentation.
+**GST Settings** has new features and a new layout. Check each setting again. The [GST setup](../configuration/gst_setup) and the [e-Invoice and e-Waybill setup](../ewaybill-and-einvoice/gst_settings) explain the settings.
 
 ![gst-settings](./assets/gst_settings.gif)
 
-## Company Setup
+## Check your company
 
-It is newly introduced to v14. You may please refer to the documentation here and make necessary changes if needed.
+Open your company and each of its addresses. Check that **GSTIN / UIN** and **GST Category** have a value. India Compliance uses them to check each transaction.
 
-Please check that GSTIN and GST Category are present in the company and address doctypes. It will ensure appropriate validations apply at the transaction level.
+## Check your GST accounts {#gst-accounts}
 
-## GST Accounts
+In version 13, a company could have any number of GST accounts. Now a company has only 1 row for each **Account Type** in **GST Settings**, on the **Accounts** tab. You can use an account in only 1 row.
 
-There is a slight change in how this works in v14 instead of v13. We have brought standardisation in implementing Tax Accounts for organisations of all sizes. You may refer to the documentation here and make appropriate changes.
+### If you use the same accounts for input and output tax {#same-accounts}
 
-**How is it different from v13?**
+In version 13, your GST accounts looked like this:
 
-- With v13, there were no restrictions on how many accounts you could have for one company.
-- With v14, you should have one and only one GST account of a specific type for a company.
-- They are now better defined with version 14.
+![GST Accounts in version 13 with 1 row for CGST, SGST and IGST](./assets/single_account.png)
 
-With this standardisation, you will see a lot of improvements in validations and how taxes are implemented in v14.
+1. Keep these accounts in the row with the type **Output**.
+2. Create new accounts for input tax. Add them in a row with the type **Input**.
+3. Create new accounts for reverse charge. Add them in a row with the type **Purchase Reverse Charge**.
 
-**Scenario 1:** You are using a single GST Account for Input and Output Tax
+![Accounts in GST Settings with a row each for Input, Output and Reverse Charge](./assets/new_settings.png "Purchase Reverse Charge had the name Reverse Charge when we took this picture.")
 
-While using the India Compliance app it is mandatory to set up separate accounts for each type so in case you are migrating from version 13 to version 14 you can update your accounts as follows.
+If you want to see the net GST balance in 1 account, create a Journal Entry. Move the balance to the input GST account. The final balance is the GST that you need to pay.
 
-You can use your current GST Accounts with the type "Output" and make new accounts for types "Input" and "Reverse Charge". Your new GST Settings should look as follows in this case.
+### If you use different accounts for each rate or state {#accounts-by-rate}
 
-![single-account](./assets/single_account.png)
+In version 13, your GST accounts looked like this:
 
-Now in case you still want to see the net GST Balance in one single account a journal entry can be posted to move the balance to Input GST Account and the final balance will give you the payable GST.
+![GST Accounts in version 13 with a row for 5% and a row for 9%](./assets/multiple_account.png)
 
-![new-settings](./assets/new_settings.png)
+1. Merge the accounts of the same type into 1 account. For example, merge "Output CGST 5%" and "Output CGST 9%" into "Output CGST". To merge an account, open it and click **Actions > Merge Account**.
+2. Do the same for SGST and IGST.
+3. If you have separate input accounts, merge them in the same way.
+4. In **GST Settings**, select the merged accounts in the row of their type.
 
-**Scenario 2:** You are using multiple GST Accounts by tax rate or state
+If you use the same accounts for input and output tax, merge them first. Then [create the new accounts](#same-accounts).
 
-![multipe-account](./assets/multiple_account.png)
+## Check your customers, suppliers and addresses
 
-All your GST Accounts will have to be merged into a single account, in case you are already using separate input and output accounts, merge the accounts for each type and update the GST Accounts against each type.
+Each customer, supplier and address now has a **GSTIN / UIN** and a **GST Category**. If a party has no GSTIN, keep the field empty. Do not enter "URP" or "NA".
 
-The "Output CGST 5%" and "Output CGST 9%" accounts will be merged into a single account "Output CGST", The same goes for SGST and IGST accounts
+India Compliance fills in these fields when you install it, but some can stay empty. If they stay empty, your transactions can fail. To find the empty fields, open the Customer, Supplier and Address lists and use these filters:
 
-In case you are using multiple accounts for rates or any other reason but the same account for type "Input"(Purchase) and "Output"(Sales) then follow the process mentioned in Scenario 1 post merging all the accounts.
+| Find | Filters |
+| --- | --- |
+| No GST category | **GST Category** is not set |
+| No GSTIN for a registered party | **GST Category** not in Unregistered, Overseas, and **GSTIN / UIN** is not set |
 
-## Party and Address Doctypes
+In the Address list, also filter for addresses that have a link to a Customer, Supplier or Company.
 
-There has been a change in how GST details are saved in the party and address doctypes. Also, there is a slight difference in how they are auto-populated. You may refer to the documentation here and make appropriate changes.
+## Know the new fields in transactions
 
-**How is it different from v13?**
+All sales and purchase documents now have the same GST fields.
 
-- You now have GST Category and GSTIN for Address and Party Doctypes (Customer and Supplier). This is to ensure completeness of information, default behaviour and valid transactions.
-- "URP" / "NA" is no longer acceptable for empty or No GSTIN. Just keep it blank.
-- Improved validations to ensure you get it right.
+- The fields that you fill in are now above the GST section.
+- **GST Category** is now next to the GSTIN.
+- **Is Reverse Charge** and **Is Export With Payment of GST** are now check boxes.
 
-**What care is needed post-migration?**
+## Check e-Invoice
 
-We do have a patch to ensure this works, but it doesn't work where there is ambiguity or maybe your existing database is not complete.
-Just filter out for following in Customer / Supplier / Address doctypes and fix them.
-
-- GST Category *is* not set.
-- GST Category *not in* Unregistered, Overseas and GSTIN *is* not set.
-- For addresses, you can have an additional filter. Check for the link doctype *is in* Customer, Supplier, Company.
-
-All this is to ensure you have GSTIN and GST Category appropriately set for your parties and their addresses. It will ensure smoother transactions (without validation failures) in the future.
-
-## Fields restructuring
-
-With v14, there is consistency with the fields available in Transaction DocTypes throughout sales and purchase cycles.
-
-- There are minor changes with the placements of the fields and their types.
-- Fields that may need user inputs have been brought up from the GST Section below.
-- *Is Reverse Charge* and *Is Export with Payment of Tax* is now a checkbox.
-- *GST Category* is now closer to GSTIN.
-
-## Major refactor for e-Invoice
-
-There has been a major refactor and change in the e-Invoice implementation. It is to make it more consistent, efficient, cleaner and wholesome with many fixes. You can go through detailed documentation on how it works here.
-
-The following changes may need to be incorporated into the e-Invoice implementation for your site.
-
-### E Invoice Settings
-
-It has been deprecated. These have been moved to GST Settings. Make sure you have the correct configurations migrated.
-
-### E Invoice Request Log
-
-It has been migrated to Integration Request.
-
-### e-Invoice Fields Restructuring
-
-Sales Invoice is now much lighter with fewer and most necessary e-Invoice fields.
-
-Fields like Acknowledgement No and Date and other relevant fields have been moved to e-Invoice Log, which is linked to the Sales Invoice.
-
-### e-Invoice QR and Print Format
-
-e-Invoice QR was getting attached to the Sales Invoice, which was unnecessary and could cause problems. If you use one, you must fix your custom print format, and you can check the newer implementation [here](./e_invoice_qr.md).
-
-## Doctypes and Reports Deprecated
-
-::: danger
-Following reports and doctypes have been deprecated starting v14
-:::
-
-- E-Invoice Settings (Moved to GST Settings)
-- E-Invoice Request Log (Migrated to Integration Request)
-- Report Eway Bill
+| In version 13 | Now | What to do |
+| --- | --- | --- |
+| E Invoice Settings | In **GST Settings** | Check the settings, then tick **Enable e-Invoicing** |
+| E Invoice Request Log | In **Integration Request** | Nothing |
+| Acknowledgement number, acknowledgement date and other e-Invoice fields on the Sales Invoice | In **e-Invoice Log**, with a link from the Sales Invoice | If your own reports or print formats use these fields, get them from **e-Invoice Log** |
+| QR code attached to the Sales Invoice | Not attached | If you have your own print format, [add the QR code to it](./e_invoice_qr) |
+| Report Eway Bill | Removed | Use the [e-Waybill features](../ewaybill-and-einvoice/generating_e_waybill) |

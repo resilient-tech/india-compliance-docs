@@ -1,60 +1,81 @@
 ---
-description: Learn to set up and use the India Compliance sandbox. Enable sandbox mode, test e-Waybill and e-Invoice features, and explore limitations in the environment.
+description: Test e-Invoice and e-Waybill in the India Compliance sandbox. Turn it on in GST Settings, and see what works and what does not.
 
-og_title : Sandbox for India Compliance - Documentation
+og_title : Test in the sandbox - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/developer-guide/sandbox
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "Sandbox for India Compliance - Documentation"
-    description: "Learn to set up and use the India Compliance sandbox. Enable sandbox mode, test e-Waybill and e-Invoice features, and explore limitations in the environment."
+    name: "Test in the sandbox - India Compliance Documentation"
+    description: "Test e-Invoice and e-Waybill in the India Compliance sandbox. Turn it on in GST Settings, and see what works and what does not."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/developer-guide/sandbox"
 ---
 
-# Sandbox for India Compliance
+# Test in the sandbox
 
-## How to set up sandbox?
+The sandbox is a test environment for e-Invoice and e-Waybill. Your tests do not change your data on the government portals, and they do not use API credits.
 
-Sandbox comes pre-configured with credentials. Sandbox can be enabled from your site configuration as below.
+## Before you begin
 
-- Enable `Use API in Sandbox Mode?` from GST Settings.
+- Log in to your [India Compliance Account](../getting-started/india_compliance_account).
 
-- You must be logged in to your India Compliance Account to use the sandbox. However, any use of API calls for sandbox will not be billed.
+You do not need an API user for the e-Waybill portal. The sandbox has its own.
 
-![Sandbox Mode](./assets/sandbox_mode.png)
+## Turn on the sandbox
 
-::: info
+1. Open **GST Settings**.
+2. In the **API** section, tick **Enable API Features**.
+3. Tick **Use API in Sandbox Mode?**.
+4. Click **Save**.
 
-`ic_api_sandbox_mode`config is now deprecated and setting this config will no longer have any effect.
-Your existing settings in site_config.json will be ported to the new API section in GST Settings.
+![GST Settings with Use API in Sandbox Mode? ticked](./assets/sandbox_mode.png)
 
+After your tests, untick **Use API in Sandbox Mode?**. Your site then uses the live portals.
+
+::: info If you used `ic_api_sandbox_mode`
+The `ic_api_sandbox_mode` key in `site_config.json` has no effect now. When you update India Compliance, it turns on **Use API in Sandbox Mode?** for a site that had this key on.
 :::
 
-## Sandbox for e-Waybill
+## Test e-Waybills
 
-A lot of functionality has been developed around e-Waybill, and you may test it out in the Sandbox mode as you like with the following restrictions (for sandbox only):
+You can generate, print, attach, update, extend and cancel an e-Waybill. There are 2 differences from the live portal:
 
-- Although the distance is auto-populated for live APIs, it's not the same for the sandbox. So you may need to give a dummy distance between 1 to 4000 km.
-- Use `05AAACG2140A1ZL` as transporter GSTIN if required.
-- You can use all other functionality, including print, attach, update, extend or cancel to test the APIs.
+- The sandbox does not calculate the distance. Enter a distance from 1 km to 3,999 km.
+- If you need a transporter GSTIN, enter `05AAACG2140A1ZL`.
 
-## Sandbox for e-Invoice
+## Test e-Invoices
 
-You can test e-Invoice and its interaction with e-Waybill with the following restrictions (for sandbox only):
+You can generate and cancel an e-Invoice, with or without its e-Waybill.
 
-- You shall not be able to print or attach an e-Waybill print. This is not possible as APIs are different with different user credentials.
-- You will not be able to update the transporter or vehicle information from the sandbox.
-- Other than this, you can test the generation or cancellation of e-Invoice & e-Waybills.
+If you generate the e-Waybill together with the e-Invoice, you cannot do these tasks in the sandbox:
 
-## Sandbox for GST Returns
+- Print or attach the e-Waybill
+- Update the transporter or the vehicle
 
-GST Returns APIs don't work in sandbox mode: downloading GSTR-2A and GSTR-2B, IMS, GSTR-1 upload and filing, and **Regenerate 2B**. Each shows the error "Sandbox mode not supported for Returns API".
+The sandbox uses different users for e-Invoice and for e-Waybill.
 
-Auto Reconciliation of purchases does not run in sandbox mode.
+## What does not work in the sandbox
 
-## Sandbox for Public APIs
+| Feature | In the sandbox |
+| --- | --- |
+| GSTR-2A, GSTR-2B and IMS | You cannot download or upload data, or use **Regenerate 2B** |
+| GSTR-1 | You cannot upload or file it. You can [download the JSON file](../gst-reports/gstr1#file-with-json) |
+| Auto reconciliation of purchases | It does not run |
+| Details of a party from its GSTIN | India Compliance does not [check the GSTIN](../miscellaneous/gstin_verification) or fill in the details |
 
-Please note that Public APIs are not supported in the sandbox mode.
+## If something goes wrong
+
+::: details Sandbox mode not supported for Returns API
+**Why:** you used a GST returns feature in the sandbox.
+
+**Fix:** untick **Use API in Sandbox Mode?** in **GST Settings**.
+:::
+
+::: details Autofill Party Information based on GSTIN is not supported in sandbox mode
+**Why:** the sandbox does not have the details of a GSTIN. This message also shows when you turn on the sandbox.
+
+**Fix:** enter the details of the party yourself. You can continue to use the sandbox.
+:::
