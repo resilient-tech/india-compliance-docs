@@ -1,16 +1,18 @@
-// Stills for "Fix GST errors on invoices": Resilient Tech's merchandise sale raises each message. No video.
+// Stills for "Fix GST errors on invoices": the GST on Resilient Tech's T-shirts, put right. No video.
 export default {
   world: "resilient",
   url: "/desk/sales-invoice",
   prepare: "gst_errors.june",
-  async run(d, drafts) {
+  async run(d, invoice) {
     const { cell, page } = d;
     d.end();
+    // The form is then exactly one still wide, so no still cuts a word at its edge, and tall enough for both tables.
+    await page.setViewportSize({ width: 1008, height: 1100 });
 
     // Match the control on screen, not a hidden copy on another tab.
     const field = (name) =>
       page.locator(`.frappe-control[data-fieldname="${name}"]:visible`).first();
-    const dialog = page.locator(".modal.show .modal-content").last();
+    const visible = (selector) => page.locator(`${selector}:visible`).first();
     // Leave unsaved forms without the "Leave site?" prompt.
     page.on("dialog", (prompt) => prompt.accept());
     const open = async (doctype, name = "") => {
@@ -20,44 +22,41 @@ export default {
       // The "Saved" toast and the back-to-top button would sit over the form.
       await page.addStyleTag({ content: "#alert-container,.scroll-to-top{display:none!important}" });
     };
-    // Save the form, then take its message with the part of the form it is about right below it.
-    const message = async (shot, ...about) => {
-      await page.evaluate(() => {
-        cur_frm.dirty();
-        cur_frm.save().catch(() => {});
-      });
-      await dialog.waitFor();
-      await d.wait(1200);
-      const { y, height } = await dialog.boundingBox();
-      await d.shot(shot, [...about.map(field), dialog], { pad: 28, top: y + height + 24 });
-    };
-    const amounts = [1, 2].map((row) => cell("taxes", row, "tax_amount"));
+    // A table cell or row without its vertical padding, so the ring runs along the row's borders and clears the rows next to it.
+    const text = (target) => ({
+      boundingBox: async () => {
+        const b = await target.boundingBox();
+        return { ...b, y: b.y + 6, height: b.height - 12 };
+      },
+    });
+    const taxRow = (n) => text(field("taxes").locator(`.grid-row[data-idx="${n}"]`).first());
 
-    // 1. The T-shirts are billed at 18% because their row has no item tax template.
-    await open("sales-invoice", drafts.tshirt);
-    // Right under the form's tabs, so both tables fit on the screen.
-    await d.shot("wrong_amount", [field("items"), amounts[1]], { ring: amounts, top: 96, pad: 12 });
+    // The T-shirts are billed at 18% because their row has no item tax template.
+    await open("sales-invoice", invoice);
+    await d.shot("wrong_amount", [field("items"), field("taxes")], { ring: [taxRow(1), taxRow(2)], top: 120 });
+    // As wide as a still, so no word of the form behind it shows at the edges.
+    await page.setViewportSize({ width: 1280, height: 1100 });
+    await page.addStyleTag({
+      content: ".grid-row-open .form-in-grid{width:960px!important;max-width:none!important}",
+    });
     await page.evaluate(() => cur_frm.fields_dict.items.grid.grid_rows[0].toggle_view(true));
     await d.wait(1200);
-    const rowForm = page.locator(".form-in-grid:visible").first();
+    const rowForm = visible(".form-in-grid");
     const inRow = (name) => rowForm.locator(`.frappe-control[data-fieldname="${name}"]`).first();
     await inRow("gst_treatment").scrollIntoViewIfNeeded();
     await d.wait(500);
     await d.shot("row", [inRow("rate"), inRow("is_free_item"), inRow("gst_treatment")], {
       ring: inRow("item_tax_template"),
     });
+    await page.setViewportSize({ width: 1008, height: 1100 });
 
-    // Picked in the row: the amounts drop to 5%, and the Tax Rate column stays at 9%.
-    await open("sales-invoice", drafts.tshirt);
+    // The template picked in the row, then freight above the GST rows, with both GST rows on its total.
+    await open("sales-invoice", invoice);
     await page.evaluate(() => {
       const row = cur_frm.doc.items[0];
       return frappe.model.set_value(row.doctype, row.name, "item_tax_template", "GST 5% - RTL");
     });
     await page.waitForFunction("cur_frm.doc.total_taxes_and_charges === 2000");
-    await d.wait(800);
-    await d.shot("fixed", [field("taxes")], { ring: amounts });
-
-    // Freight above the GST rows, with both GST rows on its total.
     await page.evaluate(async () => {
       const rows = cur_frm.doc.taxes.map(({ account_head, description, rate }) => ({ account_head, description, rate }));
       cur_frm.clear_table("taxes");
@@ -73,67 +72,26 @@ export default {
     });
     await page.waitForFunction("cur_frm.doc.grand_total === 43050");
     await d.wait(800);
-    await d.shot("freight", [field("taxes")], { ring: [2, 3].map((row) => cell("taxes", row, "charge_type")) });
+    await d.shot("freight", field("taxes"), { ring: [taxRow(2), taxRow(3)] });
 
     await open("item", "Event T-Shirt");
     await page.getByRole("tab", { name: "Tax", exact: true }).click();
     await d.wait(600);
     await d.shot("item_taxes", [field("is_ineligible_for_itc"), field("taxes")], {
-      ring: cell("taxes", 1, "tax_category"),
+      ring: text(cell("taxes", 1, "tax_category")),
     });
 
-    // 2. The hoodies' own 5% template has no CGST or SGST account.
-    await open("sales-invoice", drafts.hoodie);
-    await message("missing_account", "taxes");
+    // This 5% template has no CGST or SGST account.
     await open("item-tax-template", "GST 5% Apparel - RTL");
-    await d.shot("fetch_accounts", [field("title"), field("fetch_gst_accounts"), field("taxes")], {
+    await d.shot("fetch_accounts", [visible(".page-head"), field("fetch_gst_accounts"), field("taxes")], {
       ring: field("fetch_gst_accounts").locator("button"),
     });
-
-    // This one never saves, so it starts from a new form.
-    await open("sales-invoice", "new");
-    await page.evaluate(async () => {
-      await cur_frm.set_value("customer", "Tanvi Agro Foods LLP");
-      await frappe.after_ajax();
-      const row = cur_frm.doc.items[0];
-      for (const [key, value] of Object.entries({ item_code: "ERPNext User Guide", qty: 20, rate: 500 })) {
-        await frappe.model.set_value(row.doctype, row.name, key, value);
-        await frappe.after_ajax();
-      }
-    });
-    await page.waitForFunction("cur_frm.doc.taxes.length === 2 && cur_frm.doc.total === 10000");
-    await d.ready();
-    await message("non_taxable", "items");
-
-    // 3. The wrong template, then the wrong account.
-    await open("sales-invoice", drafts.mysuru);
-    await page.evaluate(() => cur_frm.set_value("taxes_and_charges", "Output GST In-state - RTL"));
-    await page.waitForFunction("cur_frm.doc.taxes.length === 2");
-    await d.wait(800);
-    await message("inter_state", "taxes_and_charges", "taxes");
-
-    await open("purchase-invoice", drafts.frappe);
-    await page.evaluate(() => {
-      const row = cur_frm.doc.taxes[0];
-      return frappe.model.set_value(row.doctype, row.name, "account_head", "Output Tax IGST - RTL");
-    });
-    await d.wait(800);
-    await message("invalid_account", "taxes");
-
-    // 4. A 4-digit SAC, and the banner on naming series.
-    await open("sales-invoice", drafts.hsn);
-    await message("hsn", "items");
 
     await open("document-naming-settings");
     await page.evaluate(() => cur_frm.set_value("transaction_type", "Sales Invoice"));
     await page.locator(".section-head", { hasText: "Setup Series for transactions" }).click();
     await d.wait(1200);
-    // The banner spans the page, too wide for a still, so its link and the title set the frame.
-    await d.shot("naming_series", [
-      page.locator(".page-head .title-area:visible").first(),
-      page.getByRole("link", { name: "Know more" }).first(),
-      field("transaction_type"),
-      field("naming_series_options"),
-    ]);
+    // Down to the end of the series list and of the help next to it, so no line of text is cut.
+    await d.shot("naming_series", [visible(".page-head"), field("naming_series_options"), field("help_html")]);
   },
 };
