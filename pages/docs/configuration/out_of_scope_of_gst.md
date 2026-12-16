@@ -22,11 +22,20 @@ Tick **Out of Scope of GST** on a sales or purchase transaction to keep GST off 
 
 ## When to tick it yourself
 
-Tick it for a supply GST doesn't cover. Say you buy goods from a supplier abroad and sell them to a customer abroad, and the goods never enter India.
+Tick it for a supply GST doesn't cover. Say Resilient Tech buys 10 barcode scanners from Lumenport Devices in Singapore and sells them to Harbourline Logistics in London for ₹25,000. The scanners ship straight to London and never enter India.
 
-Tick it on both the Purchase Invoice and the Sales Invoice. The purchase then needs no Bill of Entry and claims no ITC, and the sale isn't reported as an export.
+![Ticking Out of Scope of GST on a Sales Invoice clears its IGST, and saving shows the reason](./assets/out_of_scope_of_gst.webm "The ₹4,500 of IGST comes off, so the invoice total drops from ₹29,500 to ₹25,000.")
 
-![Ticking Out of Scope of GST on a Sales Invoice and saving it](./assets/out_of_scope_of_gst.gif)
+On the Sales Invoice:
+
+1. Tick **Out of Scope of GST**. The GST rows and the tax template clear.
+2. Click **Save**. The reason, **Marked by User**, shows under the checkbox.
+
+The sale isn't reported as an export.
+
+Tick it on the Purchase Invoice too. The purchase then needs no Bill of Entry and claims no ITC.
+
+![Purchase Invoice from Lumenport Devices with Out of Scope of GST ticked](./assets/out_of_scope_of_gst_purchase.png)
 
 ## When it's ticked for you {#when-it-is-ticked-for-you}
 
