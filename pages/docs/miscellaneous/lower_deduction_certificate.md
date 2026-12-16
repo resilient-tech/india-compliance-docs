@@ -1,5 +1,5 @@
 ---
-description: Record a supplier's lower or nil TDS certificate in ERPNext. India Compliance deducts TDS at the certificate's rate until its limit is used up, then goes back to the normal rate.
+description: Record a supplier's lower or nil TDS certificate in ERPNext. India Compliance deducts TDS at the rate of the certificate until its limit is used up, then at the normal rate.
 
 og_title : Use a lower deduction certificate - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/miscellaneous/lower_deduction_certificate
@@ -8,7 +8,7 @@ structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
     name: "Use a lower deduction certificate - India Compliance Documentation"
-    description: "Record a supplier's lower or nil TDS certificate in ERPNext. India Compliance deducts TDS at the certificate's rate until its limit is used up, then goes back to the normal rate."
+    description: "Record a supplier's lower or nil TDS certificate in ERPNext. India Compliance deducts TDS at the rate of the certificate until its limit is used up, then at the normal rate."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/miscellaneous/lower_deduction_certificate"
@@ -16,55 +16,64 @@ structured_data:
 
 # Use a lower deduction certificate
 
-A supplier gives you a certificate for TDS at a lower rate, or none at all. Record it once. India Compliance deducts at that rate on the bills it covers, and goes back to the normal rate when the limit runs out.
+A supplier can get a certificate from the Income Tax Department for TDS at a lower rate, or for no TDS. Record it one time. India Compliance then deducts TDS at the rate of the certificate until its limit is used up.
 
-::: info Legal basis
-Section 395(1) of the [Income Tax Act 2025](https://egazette.gov.in/WriteReadData/2025/265620.pdf), in force from 1 Apr 2026, as amended by section 86 of the [Finance Act 2026](https://egazette.gov.in/WriteReadData/2026/271439.pdf). The supplier applies to the Income Tax Department for the certificate. While it's valid, whoever pays them deducts at its rate, or doesn't deduct if it says nil. Checked 16 Dec 2026.
-:::
-
-Chirag Chauhan is wiring Resilient Tech's new office, and his bills [already carry TDS at 1%](../configuration/tds_configuration#tds-in-a-purchase-invoice). His certificate allows 0.5% on up to ₹1,00,000, from 20 Aug 2026 to 31 Mar 2027.
-
-| Chirag's bill | Amount | Under the certificate | TDS |
-| --- | --- | --- | --- |
-| 24 Aug 2026 | ₹40,000 | All of it | [₹200](#use-in-purchase-invoice) |
-| 31 Aug 2026 | ₹80,000 | ₹60,000, and the limit is used up | [₹500](#when-the-limit-runs-out) |
+While the certificate is valid, you must deduct TDS at its rate. If it is a nil certificate, do not deduct TDS.
+<small>Source: [Section 395, Income Tax Department](https://www.incometaxindia.gov.in/w/section-395-6)</small>
 
 ## Before you begin {#prerequisites}
 
-The supplier needs a **PAN** and a **Tax Withholding Category**: see [Set up the supplier](../configuration/tds_configuration#apply-tds-to-a-supplier).
+- [Set up the supplier](../configuration/tds_configuration#apply-tds-to-a-supplier) with a **PAN** and a **Tax Withholding Category**.
 
 ## Record the certificate {#how-to-create-a-lower-deduction-certificate}
 
-Open a new **Lower Deduction Certificate** and copy the details from Chirag's. Pick the same **Tax Withholding Category** as on his Supplier, or the certificate won't apply to his bills. For a nil certificate, the rate is 0.
+1. Open a new **Lower Deduction Certificate**.
+2. Select the same **Tax Withholding Category** as on the Supplier. If it is different, India Compliance does not use the certificate.
+3. Enter the other details from the certificate. If it is a nil certificate, enter 0 in **Rate Of TDS As Per Certificate**.
+4. Click **Save**.
 
-![Chirag's certificate at 0.5% with a limit of ₹1,00,000, valid from 20 Aug 2026 to 31 Mar 2027](./assets/lower_deduction_certificate_record.png)
+![Chirag Chauhan's certificate at 0.5% with a limit of ₹1,00,000, valid from 20 Aug 2026 to 31 Mar 2027](./assets/lower_deduction_certificate_record.png)
+
+This is the certificate of Chirag Chauhan, a contractor with a normal rate of 1%. It allows 0.5% on a total of ₹1,00,000, from 20 Aug 2026 to 31 Mar 2027.
+
+## Enter the bills {#using-lower-deduction-certificate}
+
+[Enter each bill](../configuration/tds_configuration#tds-in-a-purchase-invoice) as a Purchase Invoice. India Compliance finds the certificate by the PAN of the supplier.
+
+| Bill | Amount | At 0.5% | At 1% | TDS | You pay |
+| --- | --- | --- | --- | --- | --- |
+| 24 Aug 2026 | ₹40,000 | ₹40,000 | None | ₹200 | ₹39,800 |
+| 31 Aug 2026 | ₹80,000 | ₹60,000 | ₹20,000 | ₹500 | ₹79,500 |
+
+### If the bill is within the limit {#use-in-purchase-invoice}
+
+India Compliance deducts TDS at the rate of the certificate. On the 1st bill, the TDS is ₹200. At the normal rate, it would be ₹400. After this bill, ₹60,000 of the limit is left.
+
+![Chirag Chauhan's ₹40,000 bill with ₹200 deducted to TDS Payable, leaving ₹39,800](./assets/lower_deduction_certificate_inside_limit.png)
+
+- The **Posting Date** of the bill that deducts the TDS decides the rate. Chirag Chauhan's bills before 20 Aug 2026 keep the rate of 1%.
+- If 2 suppliers have the same PAN, they share the certificate and its limit.
+
+### If the bill is more than the limit left {#when-the-limit-runs-out}
+
+India Compliance divides the bill into 2 parts. On the 2nd bill, the TDS is 0.5% of ₹60,000, which is ₹300, and 1% of ₹20,000, which is ₹200.
+
+In version 16 onwards, **Tax Withholding Entries** on the invoice shows the 2 parts.
+
+![Tax Withholding Entries with ₹300 on ₹60,000 at 0.5% and ₹200 on ₹20,000 at 1%](./assets/lower_deduction_certificate_split.png)
+
+The next bill has TDS at 1%.
+
+## If something goes wrong
 
 ::: details Valid From date not in Fiscal Year …
-**Why:** the certificate starts outside the **Fiscal Year** you picked. **Valid Up To** has the same message. **Fix:** pick the year that covers both dates.
+**Why:** the certificate starts outside the **Fiscal Year** that you selected. **Valid Up To** has the same message.
+
+**Fix:** select the fiscal year that includes both dates.
 :::
 
 ::: details There is already a valid Lower Deduction Certificate … for Supplier … against category … for this time period.
-**Why:** a supplier has one certificate at a time for a category. **Fix:** open the one in the message. If yours is a new certificate, start it the day after the old one ends.
+**Why:** a supplier can have only 1 certificate at a time for a category.
+
+**Fix:** open the certificate in the message. If yours is a new certificate, start it the day after the old one ends.
 :::
-
-## Book their bills {#using-lower-deduction-certificate}
-
-### While there's limit left {#use-in-purchase-invoice}
-
-Book Chirag's ₹40,000 bill of 24 Aug the way you always do. India Compliance finds the certificate by his PAN and deducts ₹200, where 1% would have been ₹400. You pay him ₹39,800, and ₹60,000 of the limit is left.
-
-![Chirag's ₹40,000 bill with ₹200 deducted to TDS Payable, leaving ₹39,800](./assets/lower_deduction_certificate_inside_limit.png)
-
-The certificate goes by the **Posting Date** of the bill that deducts the TDS, so Chirag's bills from before 20 Aug keep their 1%. If another of your suppliers has Chirag's PAN, they share his certificate and its limit.
-
-### When the limit runs out {#when-the-limit-runs-out}
-
-A week later Chirag bills ₹80,000, more than the ₹60,000 that's left. TDS is ₹500, and you pay him ₹79,500.
-
-![Chirag's ₹80,000 bill with ₹500 deducted to TDS Payable, leaving ₹79,500](./assets/lower_deduction_certificate_over_limit.png)
-
-India Compliance has split the bill for you: 0.5% on ₹60,000 is ₹300, and 1% on the other ₹20,000 is ₹200. **Tax Withholding Entries** on the invoice shows the 2 parts (version 16 onwards).
-
-![Tax Withholding Entries with ₹60,000 at 0.5% and ₹20,000 at 1%](./assets/lower_deduction_certificate_split.png)
-
-His next bill is back to 1%.

@@ -28,8 +28,9 @@ const server = {
   "account.get_billing_details": {
     billing_gstin: GSTIN,
     business_name: "Resilient Tech",
-    address_line1: "101, Deepam Signature, Jetalpur Road",
-    address_line2: "Alkapuri",
+    // Short enough for the dialog's field, so no word is cut.
+    address_line1: "101, Deepam Signature",
+    address_line2: "Jetalpur Road, Alkapuri",
     city: "Vadodara",
     state: "Gujarat",
     country: "India",
@@ -71,6 +72,15 @@ export default {
     const text = (t) => account.getByText(t, { exact: true }).first();
     const card = (n) => account.locator(".card").nth(n);
     const dialog = page.locator(".modal.show .modal-content").last();
+    // The page behind a dialog is wider than a still; hide it, so no word is cut. The next goto brings it back.
+    const hidePage = () => page.addStyleTag({ content: ".india-compliance-account { visibility: hidden }" });
+    // A table row without its vertical padding, so the ring runs along the borders and clears the rows next to it.
+    const inside = (row) => ({
+      boundingBox: async () => {
+        const b = await row.boundingBox();
+        return { ...b, y: b.y + 6, height: b.height - 12 };
+      },
+    });
 
     await d.step("Open India Compliance Account");
     await page.evaluate(() => frappe.set_route("india-compliance-account"));
@@ -87,7 +97,7 @@ export default {
     await credits.waitFor();
     await d.wait(700);
 
-    await d.step("Type 20,000, then click Calculate");
+    await d.step("Enter 20,000, then click Calculate");
     await d.focus(card(0), { zoom: 1.4 });
     await d.click(credits);
     await d.replace("20000");
@@ -121,6 +131,7 @@ export default {
     await d.wait(800);
     await account.locator(".billing-details a", { hasText: "Edit" }).click();
     await dialog.waitFor();
+    await hidePage();
     await d.wait(800);
     await d.shot("billing", dialog, { ring: dialog.locator('[data-fieldname="billing_gstin"]').first() });
     await page.keyboard.press("Escape");
@@ -128,15 +139,13 @@ export default {
     await page.goto(new URL("/desk/india-compliance-account", page.url()).href);
     await text("Available Credits").waitFor();
     await d.ready();
-    await d.shot("balance", [card(0), card(1)], {
-      ring: [card(0).locator(".subscription-details-item").first(), card(0).locator(".subscription-details-item").last()],
-    });
-    await d.shot("logout", [card(0), card(1)], { ring: text("Logout") });
+    await d.shot("balance", [card(0), card(1)], { ring: card(0).locator(".last-updated-text") });
 
     await text("Invoice History").click();
     await dialog.waitFor();
     await dialog.locator("button", { hasText: "Get Invoice History" }).click();
     await dialog.locator(".get-invoice").waitFor();
+    await hidePage();
     await d.wait(800);
     await d.shot("invoices", dialog, { ring: dialog.locator(".get-invoice") });
 
@@ -149,11 +158,11 @@ export default {
     const trial = text("Start Free Trial");
     await trial.waitFor();
     await page.evaluate(() => document.activeElement.blur());
-    await d.shot("signup", [account.locator(".marketing-info"), account.locator(".auth-form")], { ring: trial });
+    await d.shot("signup", [account.locator(".marketing-info"), account.locator(".auth-form")]);
     await trial.click();
     await text("Refresh").waitFor();
     await d.wait(1000);
-    await d.shot("verify", [account.locator(".mail-box-img"), text("Refresh")], { ring: text("Refresh") });
+    await d.shot("verify", [account.locator(".mail-box-img"), text("Refresh")]);
 
     const report = "/desk/query-report/India Compliance API Usage";
     await page.goto(new URL(`${report}?from_date=2026-11-01&to_date=2026-12-01&report_by=Endpoint`, page.url()).href);
@@ -161,6 +170,8 @@ export default {
     const row = (text) => page.locator(".dt-scrollable .dt-row", { hasText: text }).first();
     await row("/auth").waitFor();
     await d.wait(1000);
-    await d.shot("usage", [filter("from_date"), filter("report_by"), row("/commonapi"), row("/cancel")], { ring: row("/auth") });
+    await d.shot("usage", [filter("from_date"), filter("report_by"), row("/commonapi"), row("/cancel")], {
+      ring: inside(row("/auth")),
+    });
   },
 };
