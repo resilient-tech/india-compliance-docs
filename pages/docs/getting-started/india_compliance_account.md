@@ -45,16 +45,18 @@ The price falls in steps, and each step's price covers only the credits inside i
 
 The smallest order is 1,000 credits, which is ₹590 with GST. You buy in multiples of 1,000.
 
-Not sure how many you need? Start with your e-Invoices, at 1 credit each: 1,500 invoices a month is 18,000 credits a year. Then add your returns from the table below. Credits are non-refundable, so if you're unsure, buy a small lot first.
+Not sure how many you need? Start with your invoices: 1,500 e-Invoices a month is 18,000 credits a year, or 36,000 if each goes out with an e-Waybill. [You can halve that](#use-fewer-credits) if you don't print e-Waybills from ERPNext. Then add your returns from the table below. Credits are non-refundable, so if you're unsure, buy a small lot first.
 
 ## What uses a credit {#credits}
 
-1 credit is 1 request to a government portal, and signing in to a portal is free. An e-Invoice uses 1 credit, even when its e-Waybill is generated with it.
+Every request to a government portal is 1 credit. Signing in to a portal is free.
 
-Here's how many requests India Compliance sends for other work:
-
-| What you do | Requests |
+| What you do | Credits |
 | --- | --- |
+| Generate an e-Invoice | 1 |
+| Generate an e-Invoice with its e-Waybill | 2: one generates both, the other fetches the e-Waybill's details |
+| Generate an e-Waybill on its own | 2: one generates it, the other fetches its details |
+| Update a vehicle or transporter, or extend an e-Waybill | 2: one sends the change, the other fetches the new details |
 | Cancel an e-Invoice or an e-Waybill | 1 each |
 | Fill in a party's name and address from their GSTIN | 1 |
 | Download a month's GSTR-2B | 1, or more for a large one |
@@ -65,10 +67,17 @@ Here's how many requests India Compliance sends for other work:
 
 Returns take a few more than this. India Compliance also checks what you've filed and how often you file, and the portal hands over a large return in parts.
 
-Some requests go out without a click, so they can surprise you:
+## Use fewer credits {#use-fewer-credits}
 
-- **GSTIN checks.** With **Refresh and Validate GSTIN Status in Transactions** on, a party's GSTIN is checked the first time you pick them in a document, and again once that check is 30 days old. You can change the 30 days in **GST Settings**.
-- **GSTR-2A and GSTR-2B.** [Auto Reconciliation](../purchase-reconciliation/auto_reconcile) downloads the months you don't have yet, on the days you picked.
+Two things in **GST Settings** use credits without a click. Turn off what you don't need.
+
+**e-Waybill details.** India Compliance fetches these to print the e-Waybill and attach its PDF to the invoice. Do you rarely print e-Waybills from ERPNext? Untick **Attach e-Waybill Print After Generation** first, then **Fetch e-Waybill Data After Generation**, and save. Each e-Waybill then takes 1 credit less, and its details are fetched only when you print or attach it.
+
+![GST Settings with Attach e-Waybill Print After Generation and Fetch e-Waybill Data After Generation unticked](./assets/api_credits_stills_e_waybill.png "Untick both: while Attach is ticked, saving turns Fetch back on.")
+
+**GSTIN checks.** With **Refresh and Validate GSTIN Status in Transactions** on, a party's GSTIN is checked the first time you pick them in a document, and again once that check is 30 days old. To check less often, raise **GSTIN Status Refresh Interval (In Days)**.
+
+[Auto Reconciliation](../purchase-reconciliation/auto_reconcile) uses credits on its own too: on the days you picked, it downloads the GSTR-2A and GSTR-2B months you don't have yet.
 
 ## If you run out: API Credits Exhausted {#api-credits-exhausted}
 
@@ -133,7 +142,7 @@ Pay by card, net banking, UPI or a payment app. Your account shows the new credi
 
 :::
 
-Want to pay by NEFT, deduct TDS or get a formal quotation first? The payment screen can't do these, so write to [api-support@indiacompliance.app](mailto:api-support@indiacompliance.app) before you pay.
+If none of these ways to pay works for you, write to [api-support@indiacompliance.app](mailto:api-support@indiacompliance.app) before you order.
 
 ### Get a copy of an invoice {#invoice-copies}
 
