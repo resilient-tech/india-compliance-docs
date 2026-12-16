@@ -51,12 +51,12 @@ export default {
       ring: text(row("Import of services")),
     });
 
-    const bill = async (shot, name, period) => {
+    // A shorter page scrolls the closed sections above GST Details out of the still.
+    await page.setViewportSize({ width: 1008, height: 720 });
+    const bill = async (shot, name) => {
       await page.goto(page.url().replace(/\/desk\/.*/, `/desk/purchase-invoice/${name}`));
       await d.ready();
       await hideSidebar();
-      // Shown, never saved: the Update button stays unclicked.
-      if (period) await page.evaluate((p) => cur_frm.set_value("itc_claim_period", p), period);
       // Opens the More Info tab without focus, so the field has no blue ring of its own; its highlight goes after 2 s.
       await page.evaluate(() => cur_frm.scroll_to_field("itc_claim_period", false));
       await d.wait(2500);
@@ -66,6 +66,5 @@ export default {
     };
     await bill("claim_period", bills.frappe);
     await bill("deferred", bills.deferred);
-    await bill("rcm", bills.import, "122026");
   },
 };

@@ -74,7 +74,7 @@ If you cannot explain an amount, [find its bills](#gstr-3b-details-report).
 
 Open the GSTR-3B of the period on the GST Portal. The GST Portal takes your sales from GSTR-1, and most of your ITC from <Term>GSTR-2B</Term>. Compare its amounts with yours:
 
-- If your sales in Table 3.1 are different, you added, changed or cancelled an invoice after you filed GSTR-1. Correct it in GSTR-1A on the GST Portal. The GST Portal then updates its GSTR-3B.
+- If your sales in Table 3.1 are different, you added, changed or cancelled an invoice after you filed GSTR-1. Correct it in GSTR-1A on the GST Portal, and file GSTR-1A. The GST Portal then updates its GSTR-3B.
 - If you deferred a bill that is in GSTR-2B, your ITC in Table 4 is lower than on the GST Portal.
 - If you import services, the GST Portal does not show them, because they are not in GSTR-2B. For Resilient Tech, the bill from Cirrusfield Cloud Inc is missing in 3.1(d) and 4(A)(2).
 
@@ -95,7 +95,7 @@ Click **Download**, then click **JSON**, **Excel** or **PDF**. The Excel file is
 :::
 
 ::: check
-The GSTR-3B on the GST Portal has the same amounts as yours. For Resilient Tech, 3.1(a) has ₹1,60,000 with GST of ₹28,800, and 4(C) has IGST ₹11,700.
+The GSTR-3B on the GST Portal has the same amounts as yours.
 :::
 
 ## If something goes wrong
@@ -109,11 +109,11 @@ The GSTR-3B on the GST Portal has the same amounts as yours. For Resilient Tech,
 ## Change GSTR-3B before you file {#regenerate}
 
 - If you change an invoice, a bill or an [ITC claim period](./itc_claim_period) after you generate GSTR-3B, open the GSTR-3B of the period. Then click **Regenerate**.
-- If you change an action in IMS after the GST Portal makes your GSTR-2B, click **Regenerate 2B**. The GST Portal makes GSTR-2B for the period again, with the new actions. You need [API access](../purchase-reconciliation/purchase_reconciliation_setup) for this. Then click **Regenerate**.
+- If you upload an action from IMS after the GST Portal makes your GSTR-2B, click **Regenerate 2B**. The GST Portal makes GSTR-2B for the period again, with the new actions. You need [API access](../purchase-reconciliation/purchase_reconciliation_setup) for this. Then click **Regenerate**.
 
 ## Find the row of a document {#where-each-figure-comes-from}
 
-India Compliance counts a bill in its [ITC claim period](./itc_claim_period). To count bills by posting date, select **Posting Date** in **Filter By**. Sales and the tax in 3.1(d) always use the posting date.
+India Compliance counts a bill in its [ITC claim period](./itc_claim_period). To count bills by posting date, select **Posting Date** in **Filter By**. Sales, Journal Entries and the tax in 3.1(d) always use the posting date.
 
 This table shows where you find other documents in GSTR-3B:
 

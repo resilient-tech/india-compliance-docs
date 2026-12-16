@@ -57,11 +57,11 @@ export default {
     await d.wait(1500);
     await page.locator(".dt-row-0").first().waitFor();
     await d.wait(800);
-    // Cess is removed, as from its column menu, so every other heading and value reads in full in one still.
+    // Cess is removed, as from its column menu, so every other heading and value reads in full, with room for the ring.
     await page.evaluate(() => {
       const widths = {
-        voucher_type: 140, voucher_no: 140, posting_date: 120, igst_amount: 130,
-        cgst_amount: 115, sgst_amount: 125, invoice_sub_category: 140,
+        voucher_type: 130, voucher_no: 135, posting_date: 120, igst_amount: 125,
+        cgst_amount: 108, sgst_amount: 118, invoice_sub_category: 140,
       };
       frappe.query_report.columns.forEach((c) => {
         c.hidden = c.fieldname === "cess_amount";
@@ -78,6 +78,7 @@ export default {
         return { ...b, y: b.y + 6, height: b.height - 12 };
       },
     });
-    await d.shot("details", [header(0), header(7), total(7)], { ring: [total(1), total(7)] });
+    // A tighter pad keeps the filter above out of the crop.
+    await d.shot("details", [header(0), header(7), total(7)], { pad: 8, ring: [total(1), total(7)] });
   },
 };

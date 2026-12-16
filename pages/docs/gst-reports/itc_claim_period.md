@@ -59,9 +59,7 @@ Anand Facility Services files GSTR-1 every quarter. Resilient Tech gets a bill f
 
 In November, Resilient Tech gets a bill from Cirrusfield Cloud Inc in the USA. The bill is under <Term k="rcm">reverse charge</Term>, for ₹40,000 with IGST ₹7,200. The GSTR-3B of November shows the ₹7,200 in 2 rows: 3.1(d) for the tax you owe, and 4(A)(2) for the ITC.
 
-If you want to claim the ITC only after you pay the tax, change **ITC Claim Period** to `122026` and click **Update**.
-
-![Bill from Cirrusfield Cloud Inc with ITC Claim Period 122026](./assets/gstr3b_stills_rcm.png)
+If you want to claim the ITC only after you pay the tax, [change the ITC claim period](#change-the-itc-claim-period) to `122026`.
 
 The tax stays in the month of the posting date:
 
