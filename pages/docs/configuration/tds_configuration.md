@@ -20,7 +20,7 @@ structured_data:
 India Compliance sets up your TDS categories, rates and payable account. Book a contractor's bill, and it deducts TDS once they cross the threshold.
 
 ::: info Legal basis
-Income Tax Act 2025, with section codes from the Income-tax Rules 2026. Applies to every deductor, for payments from FY 2026-27. Checked 15 Dec 2026.
+Income Tax Act 2025, with section codes from the Income-tax Rules 2026. Applies to every deductor, for payments from FY 2026-27.
 :::
 
 ## Tax withholding categories

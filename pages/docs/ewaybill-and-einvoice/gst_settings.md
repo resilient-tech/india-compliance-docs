@@ -23,7 +23,7 @@ structured_data:
 Submit an invoice in ERPNext and India Compliance gets its IRN and e-Waybill from the government portals. Set it up once, when your company starts issuing e-invoices or moving goods under an e-Waybill.
 
 ::: info Legal basis
-Rule 138(1), CGST Rules 2017: a registered person who moves goods of consignment value over ₹50,000 needs an e-Waybill. Rule 138(9): an e-Waybill can be cancelled within 24 hours of generating it. Checked 15 Dec 2026.
+Rule 138(1), CGST Rules 2017: a registered person who moves goods of consignment value over ₹50,000 needs an e-Waybill. Rule 138(9): an e-Waybill can be cancelled within 24 hours of generating it.
 :::
 
 ![Submitting a Sales Invoice and getting its IRN](./assets/e_invoice_setup.webm "Resilient Tech submits a ₹1,18,000 invoice and the IRN arrives on it.")

@@ -1,5 +1,5 @@
 ---
-description: The blocks a writer can use on an India Compliance docs page (steps, callouts, figures, clips, accordions, tabs, cards, badges and glossary terms), with what to type for each.
+description: The blocks a writer can use on an India Compliance docs page (steps, callouts, source lines, figures, clips, accordions, tabs, cards, badges and glossary terms), with what to type for each.
 
 og_title: Blocks for docs pages - India Compliance Documentation
 og_url: https://docs.indiacompliance.app/docs/blocks
@@ -17,6 +17,7 @@ This page is for writers. It shows when you run `yarn docs:dev`, and it is left 
 | --- | --- |
 | [Steps](#steps) | A task done in order |
 | [Callouts](#callouts) | The one thing a reader must not miss |
+| [Source line](#source-line) | The official page behind a rule of law |
 | [Figure and clip](#figure-and-clip) | Showing the screen, still or moving |
 | [Accordion](#accordion) | Questions and errors most readers skip |
 | [Tabs](#tabs) | The same task done 2 ways |
@@ -113,9 +114,23 @@ A `danger` block looks like this.
 The invoice shows an IRN and a QR code.
 :::
 
+## Source line
+
+For the official page behind a rule of law. Write the rule in plain words, and put `<small>` on the next line with no blank line between them.
+
+```md
+If you file every month, the due date is the 11th of the next month.
+<small>Source: [Form GSTR-1 FAQs, GST Portal](https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm)</small>
+```
+
+If you file every month, the due date is the 11th of the next month.
+<small>Source: [Form GSTR-1 FAQs, GST Portal](https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm)</small>
+
+Link only to an official site, such as the GST Portal, CBIC, the GST Council or the Income Tax Department.
+
 ## Figure and clip
 
-An image is plain Markdown. **Add a caption in quotes and it becomes a figure.** A `.webm` file from the capture kit plays as a clip: it starts when it scrolls into view, has controls, and stays still for readers who ask their device for less motion.
+An image is plain Markdown. **Add a caption in quotes and it becomes a figure.** Write a caption only when it adds a fact. A `.webm` file from the capture kit plays as a clip: it starts when it scrolls into view, has controls, and stays still for readers who ask their device for less motion.
 
 ```md
 ![Opening invoice ticked Out of Scope of GST](./assets/out_of_scope_opening_entry.png "India Compliance ticks the box on opening invoices for you.")
