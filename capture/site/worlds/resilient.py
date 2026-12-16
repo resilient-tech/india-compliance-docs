@@ -302,3 +302,175 @@ def gstr1_october_portal():
     # A real filing leaves an ARN, which hides Mark as Unfiled; the form never shows it.
     data["filed"] = state("Filed", upload, acknowledgement_number="AA2410260512345")
     return data
+
+
+# --- purchase-reconciliation/reconciling_purchase: September 2026 purchases and their GSTR-2B ---
+# Sandbox refuses the Returns API, so the 2B goes in through save_gstr_2b, the code a real download runs.
+# Every document here is dated in September 2026, the only period this page's story uses.
+
+RECO_PERIOD = "092026"
+RECO_PARTIES = [
+    # (title, gstin, line1, city, state, pincode)
+    ("Atulya Spaces LLP", "24AANFA2641L1ZF", "7th Floor, Sarabhai Campus, Gorwa Road", "Vadodara", "Gujarat", "390023"),
+    ("Rudra Facility Services Pvt Ltd", "24AABCR6898M1ZN", "22, Nizampura Main Road", "Vadodara", "Gujarat", "390002"),
+    ("Ishaara Events Pvt Ltd", "29AAACI1195H2ZH", "14, Cunningham Road", "Bengaluru", "Karnataka", "560052"),
+    ("Rangrez Design Studio Pvt Ltd", "29AABCR1718E1ZL", "9, 80 Feet Road, Koramangala", "Bengaluru", "Karnataka", "560034"),
+]
+RECO_ITEMS = [("Office Rent", "997212"), ("Housekeeping", "998533"), ("Conference Pass", "998596"),
+              ("Brochure Design", "998391")]
+# (supplier, bill no in books, bill date, item, books: taxable value, 2B: taxable value or None if the supplier hasn't filed)
+RECO_BILLS = [
+    ("Frappe Technologies Pvt Ltd", "FT/26-27/0412", "2026-09-12", "Frappe Cloud Hosting", 25000, 25000),
+    ("Atulya Spaces LLP", "AS/26-27/006", "2026-09-01", "Office Rent", 60000, 50000),
+    ("Rudra Facility Services Pvt Ltd", "RFS/2627/0231", "2026-09-30", "Housekeeping", 18000, None),
+    ("Rangrez Design Studio Pvt Ltd", "318", "2026-09-18", "Brochure Design", 15000, 15000),
+]
+# Accounts typed only the last digits of Rangrez's bill number; everything else agrees with 2B.
+RECO_2B_BILL_NO = {"318": "RDS/26-27/0318"}
+# 2B only: an employee booked conference passes on the company GSTIN and never sent the bill to accounts.
+RECO_UNBOOKED = ("Ishaara Events Pvt Ltd", "IE/26-27/0784", "2026-09-10", 20000)
+
+
+def reco_parties():
+    for title, gstin, line1, city, state, pincode in RECO_PARTIES:
+        ensure(gstin, {"doctype": "GSTIN", "gstin": gstin, "status": "Active"})
+        ensure(title, party(title, "Supplier", gstin, "Registered Regular", "India"))
+        ensure(
+            {"address_title": title},
+            {
+                "doctype": "Address",
+                "address_title": title,
+                "address_type": "Billing",
+                "address_line1": line1,
+                "city": city,
+                "state": state,
+                "pincode": pincode,
+                "country": "India",
+                "gstin": gstin,
+                "gst_category": "Registered Regular",
+                "is_primary_address": 1,
+                "links": [{"link_doctype": "Supplier", "link_name": title}],
+            },
+        )
+
+    # The mail icon in Supplier View writes to the supplier's primary contact; Rudra is the one Resilient Tech chases.
+    ensure(
+        "Billing-Rudra Facility Services Pvt Ltd",
+        {
+            "doctype": "Contact",
+            "first_name": "Billing",
+            "is_primary_contact": 1,
+            "email_ids": [{"email_id": "billing@rudrafacility.example", "is_primary": 1}],
+            "links": [{"link_doctype": "Supplier", "link_name": "Rudra Facility Services Pvt Ltd"}],
+        },
+    )
+
+    for item_code, sac in RECO_ITEMS:
+        ensure(
+            item_code,
+            {
+                "doctype": "Item",
+                "item_code": item_code,
+                "item_group": "Services",
+                "stock_uom": "Nos",
+                "gst_hsn_code": sac,
+                "is_stock_item": 0,
+                "taxes": [{"item_tax_template": f"GST 18% - {ABBR}"}],
+            },
+        )
+
+
+def reco_purchase(supplier, bill_no, bill_date, item_code, taxable_value):
+    """Submit the bill once; on a re-run, put it back to unreconciled."""
+    if name := frappe.db.get_value("Purchase Invoice", {"supplier": supplier, "bill_no": bill_no, "docstatus": 1}):
+        frappe.db.set_value("Purchase Invoice", name, "reconciliation_status", "Unreconciled")
+        return
+
+    accounts = frappe.get_all(
+        "GST Account",
+        filters={"parenttype": "GST Settings", "company": COMPANY, "account_type": "Input"},
+        fields=["cgst_account", "sgst_account", "igst_account"],
+    )[0]
+    in_state = frappe.db.get_value("Supplier", supplier, "gstin")[:2] == ADDRESSES[0][2][:2]
+    heads = [accounts.cgst_account, accounts.sgst_account] if in_state else [accounts.igst_account]
+    pi = frappe.get_doc(
+        {
+            "doctype": "Purchase Invoice",
+            "company": COMPANY,
+            "supplier": supplier,
+            "supplier_address": f"{supplier}-Billing",
+            "billing_address": f"{COMPANY}-Billing",
+            "shipping_address": f"{COMPANY}-Billing",
+            "set_posting_time": 1,
+            "posting_date": bill_date,
+            "due_date": bill_date,
+            "bill_no": bill_no,
+            "bill_date": bill_date,
+            "items": [{"item_code": item_code, "qty": 1, "rate": taxable_value}],
+            "taxes": [
+                {"charge_type": "On Net Total", "account_head": head, "description": head.rsplit(" - ", 1)[0],
+                 "rate": 18 / len(heads)}
+                for head in heads
+            ],
+        }
+    )
+    pi.insert()
+    pi.submit()
+
+
+def reco_2b_invoice(bill_no, bill_date, taxable_value, in_state):
+    tax = taxable_value * 18 / 100
+    amounts = {"txval": taxable_value, "igst": 0 if in_state else tax, "cgst": tax / 2 if in_state else 0,
+               "sgst": tax / 2 if in_state else 0, "cess": 0}
+    return {
+        "inum": bill_no,
+        "typ": "R",
+        "dt": frappe.utils.formatdate(bill_date, "dd-mm-yyyy"),
+        "val": taxable_value + tax,
+        "pos": ADDRESSES[0][2][:2],
+        "rev": "N",
+        "itcavl": "Y",
+        "items": [{"num": 1, "rt": 18, **amounts}],
+        **amounts,
+    }
+
+
+def reconcile_september():
+    """Book September's bills, save the 2B the portal would return for them, and clear any earlier match."""
+    from india_compliance.gst_india.utils.gstr_2 import save_gstr_2b
+
+    reco_parties()
+    company_gstin = ADDRESSES[0][2]
+    suppliers = {}
+
+    for supplier, bill_no, bill_date, item_code, booked, reported in RECO_BILLS:
+        reco_purchase(supplier, bill_no, bill_date, item_code, booked)
+        if reported:
+            suppliers.setdefault(supplier, []).append((RECO_2B_BILL_NO.get(bill_no, bill_no), bill_date, reported))
+
+    supplier, bill_no, bill_date, reported = RECO_UNBOOKED
+    suppliers.setdefault(supplier, []).append((bill_no, bill_date, reported))
+
+    b2b = []
+    for supplier, bills in suppliers.items():
+        gstin = frappe.db.get_value("Supplier", supplier, "gstin")
+        b2b.append(
+            {
+                "ctin": gstin,
+                "trdnm": supplier,
+                "supfildt": "11-10-2026",
+                "supprd": RECO_PERIOD,
+                "inv": [reco_2b_invoice(*bill, gstin[:2] == company_gstin[:2]) for bill in bills],
+            }
+        )
+
+    data = {"gstin": company_gstin, "rtnprd": RECO_PERIOD, "version": "1.0", "gendt": "14-10-2026",
+            "docdata": {"b2b": b2b}}
+    save_gstr_2b(company_gstin, RECO_PERIOD, frappe._dict(data=frappe._dict(data)))
+
+    # Start each recording from a fresh, unreconciled month.
+    frappe.db.set_value(
+        "GST Inward Supply",
+        {"company_gstin": company_gstin, "return_period_2b": RECO_PERIOD},
+        {"match_status": "", "link_doctype": "", "link_name": "", "action": "No Action"},
+    )
