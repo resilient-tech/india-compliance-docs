@@ -5,6 +5,8 @@ export default {
   url: "/desk/gstr-1",
   prepare: "gstr1_october_portal",
   async run(d, data) {
+    // render.py needs at least 1 s of video, even for a stills-only story.
+    await d.wait(1000);
     d.end();
     const { field, page } = d;
     const visible = (selector, text) => page.locator(`${selector}:visible`, text ? { hasText: text } : {}).first();
