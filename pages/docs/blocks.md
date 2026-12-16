@@ -1,5 +1,5 @@
 ---
-description: The blocks a writer can use on an India Compliance docs page (steps, callouts, source lines, figures, clips, accordions, tabs, cards, badges and glossary terms), with what to type for each.
+description: The blocks a writer can use on an India Compliance docs page (steps, callouts, source lines, figures, clips, accordions, tabs, cards, badges and glossary terms), with what to type for each block.
 
 og_title: Blocks for docs pages - India Compliance Documentation
 og_url: https://docs.indiacompliance.app/docs/blocks
@@ -7,43 +7,43 @@ og_url: https://docs.indiacompliance.app/docs/blocks
 
 # Blocks for docs pages
 
-Type these in Markdown to get steps, callouts, tabs and the other blocks on this site. Each section shows what to type, then what the reader sees.
+This page is for writers. It shows each block that you can type in Markdown: first what you type, then what the reader sees.
 
-This page is for writers. It shows when you run `yarn docs:dev`, and it is left out of the published site.
+You see this page only when you run `yarn docs:dev`. It is not on the published site.
 
-**Each block has one job.** Pick the block by the job, and use plain text when none fits.
+Each block has 1 job. Select the block for the job. If no block fits, use plain text.
 
 | Block | Use it for |
 | --- | --- |
 | [Steps](#steps) | A task done in order |
-| [Callouts](#callouts) | The one thing a reader must not miss |
+| [Callouts](#callouts) | The 1 thing that the reader needs to see |
 | [Source line](#source-line) | The official page behind a rule of law |
 | [Figure and clip](#figure-and-clip) | Showing the screen, still or moving |
-| [Accordion](#accordion) | Questions and errors most readers skip |
-| [Tabs](#tabs) | The same task done 2 ways |
+| [Accordion](#accordion) | Questions and errors that only some readers need |
+| [Tabs](#tabs) | 2 ways to do the same task |
 | [Cards](#cards) | Links to what comes next |
 | [Badge](#badge) | The version a feature starts from |
-| [Glossary term](#glossary-term) | A GST term, the first time it shows on a page |
-| [Version notes](#version-notes) | What differs between versions |
+| [Glossary term](#glossary-term) | A GST term, the first time that you use it on a page |
+| [Version notes](#version-notes) | What a version adds or removes |
 
 ## Steps
 
-For a task done in order. Each `###` heading is one step, with its own number and its own link.
+Use steps for a task that the reader does in order. Each `###` heading is 1 step, with its own number and its own link.
 
 ````md
 ::: steps
 
 ### Open a new Sales Invoice
 
-Go to **Accounting > Sales Invoice** and click **Add Sales Invoice**.
+Open the **Sales Invoice** list and click **Add Sales Invoice**.
 
-### Pick the customer
+### Select the customer
 
-Choose the customer. The place of supply fills in from their address.
+In **Customer**, select the customer. India Compliance gets the **Place of Supply** from the address of the customer.
 
-### Save
+### Save the invoice
 
-Click **Save**. The taxes table now shows IGST at 18%.
+Click **Save**. The taxes table shows IGST at 18%.
 
 :::
 ````
@@ -52,41 +52,40 @@ Click **Save**. The taxes table now shows IGST at 18%.
 
 ### Open a new Sales Invoice
 
-Go to **Accounting > Sales Invoice** and click **Add Sales Invoice**.
+Open the **Sales Invoice** list and click **Add Sales Invoice**.
 
-### Pick the customer
+### Select the customer
 
-Choose the customer. The place of supply fills in from their address.
+In **Customer**, select the customer. India Compliance gets the **Place of Supply** from the address of the customer.
 
-### Save
+### Save the invoice
 
-Click **Save**. The taxes table now shows IGST at 18%.
+Click **Save**. The taxes table shows IGST at 18%.
 
 :::
 
-Write one action per step, and put the result in the same step.
+Write 1 action in a step. Put the result in the same step.
 
 ## Callouts
 
-Each kind has one meaning. Use 2 at most on a page: a page full of callouts has none.
+Each type has 1 meaning. Use at most 2 on a page. If a page has many callouts, the reader skips them all.
 
 | Type | Means |
 | --- | --- |
 | `tip` | A shortcut or a better way |
-| `info` | Background that helps, and that the task works without |
+| `info` | Information that helps, but that the task does not need |
 | `warning` | A limit, or something that can go wrong |
-| `danger` | Something that can't be undone |
-| `check` | What you see when the task has worked |
+| `danger` | Something that you cannot undo |
+| `check` | What the reader sees when the task is complete |
 
 ```md
-::: tip Bill once, tax twice
-Resilient Tech bills ₹1,00,000 for implementation. A customer in Gujarat pays
-CGST ₹9,000 and SGST ₹9,000. A customer in Karnataka pays IGST ₹18,000.
+::: tip Select many invoices
+To generate many e-Invoices together, select the invoices in the list.
 :::
 
-::: warning 24 hours to cancel
-You can cancel an e-invoice within 24 hours of generating it. After that,
-issue a credit note.
+::: warning You can cancel only within 24 hours
+You can cancel an e-Invoice within 24 hours of generating it. After that,
+create a credit note.
 :::
 
 ::: check
@@ -94,16 +93,16 @@ The invoice shows an IRN and a QR code.
 :::
 ```
 
-::: tip Bill once, tax twice
-Resilient Tech bills ₹1,00,000 for implementation. A customer in Gujarat pays CGST ₹9,000 and SGST ₹9,000. A customer in Karnataka pays IGST ₹18,000.
+::: tip Select many invoices
+To generate many e-Invoices together, select the invoices in the list.
 :::
 
 ::: info
 A plain `info` block looks like this.
 :::
 
-::: warning 24 hours to cancel
-You can cancel an e-invoice within 24 hours of generating it. After that, issue a credit note.
+::: warning You can cancel only within 24 hours
+You can cancel an e-Invoice within 24 hours of generating it. After that, create a credit note.
 :::
 
 ::: danger
@@ -116,7 +115,7 @@ The invoice shows an IRN and a QR code.
 
 ## Source line
 
-For the official page behind a rule of law. Write the rule in plain words, and put `<small>` on the next line with no blank line between them.
+Use a source line for a rule of law. Write the rule in plain words. Put `<small>` on the next line, with no blank line between them.
 
 ```md
 If you file every month, the due date is the 11th of the next month.
@@ -126,73 +125,85 @@ If you file every month, the due date is the 11th of the next month.
 If you file every month, the due date is the 11th of the next month.
 <small>Source: [Form GSTR-1 FAQs, GST Portal](https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm)</small>
 
-Link only to an official site, such as the GST Portal, CBIC, the GST Council or the Income Tax Department.
+Keep these rules:
+
+- Link only to an official site, for example the GST Portal, CBIC, the GST Council or the Income Tax Department.
+- Put the section, the rule and the notification number in the link text, not in the sentence.
+- Do not write the date on which you checked the rule.
 
 ## Figure and clip
 
-An image is plain Markdown. **Add a caption in quotes and it becomes a figure.** Write a caption only when it adds a fact. A `.webm` file from the capture kit plays as a clip: it starts when it scrolls into view, has controls, and stays still for readers who ask their device for less motion.
+An image is plain Markdown. If you add a caption in quotes, the image becomes a figure. Write a caption only for a fact that the text and the picture do not give.
+
+A `.webm` file from the capture kit plays as a clip with controls. It starts when the reader scrolls to it. If the device of the reader is set to less motion, the clip does not start on its own.
 
 ```md
-![Opening invoice ticked Out of Scope of GST](./assets/out_of_scope_opening_entry.png "India Compliance ticks the box on opening invoices for you.")
+![API section of GST Settings with Use API in Sandbox Mode? ticked](./assets/sandbox_on.png "The demo site for these pictures uses sandbox mode.")
 
-![Adding GST to a Sales Invoice](./assets/gst_on_sales_invoice.webm "The buyer is in Karnataka, so IGST applies.")
+![IGST at 18% on a Sales Invoice to a customer in Karnataka](./assets/gst_on_service_invoice.webm)
 ```
 
-![Opening invoice ticked Out of Scope of GST](./configuration/assets/out_of_scope_opening_entry.png "India Compliance ticks the box on opening invoices for you.")
+![API section of GST Settings with Use API in Sandbox Mode? ticked](./developer-guide/assets/sandbox_on.png "The demo site for these pictures uses sandbox mode.")
 
-Write the text in square brackets for a reader who can't see the image: say what it proves, such as "Taxes table showing IGST at 18%".
+![IGST at 18% on a Sales Invoice to a customer in Karnataka](./configuration/assets/gst_on_service_invoice.webm)
+
+The text in square brackets is for a reader who cannot see the image. Write what the image proves, for example "Taxes table showing IGST at 18%".
 
 ## Accordion
 
-For questions and errors that most readers skip. Blocks that follow each other join into one group.
+Use an accordion for questions and errors that only some readers need. Accordions that follow each other become 1 group.
 
 ```md
-::: details Why did the e-invoice portal reject my invoice?
-The portal names the field in its message. Fix that field and generate again.
+::: details e-Invoice can only be cancelled upto 24 hours after it is generated
+**Why:** you generated the e-Invoice more than 24 hours ago.
+
+**Fix:** create a credit note.
 :::
 
-::: details Can I generate an e-invoice for a past date?
-The portal accepts an invoice dated within its reporting time limit.
+::: details Can I generate an e-Invoice for a past date?
+Yes, if the date is within the reporting time limit of the e-invoice portal.
 :::
 ```
 
-::: details Why did the e-invoice portal reject my invoice?
-The portal names the field in its message. Fix that field and generate again.
+::: details e-Invoice can only be cancelled upto 24 hours after it is generated
+**Why:** you generated the e-Invoice more than 24 hours ago.
+
+**Fix:** create a credit note.
 :::
 
-::: details Can I generate an e-invoice for a past date?
-The portal accepts an invoice dated within its reporting time limit.
+::: details Can I generate an e-Invoice for a past date?
+Yes, if the date is within the reporting time limit of the e-invoice portal.
 :::
 
-For an error, use the exact message as the title. Readers paste error text into search.
+For an error, use the exact message as the title. Readers copy the message and search for it.
 
 ## Tabs
 
-For the same task done 2 ways, such as on 2 versions or 2 kinds of hosting. Give tab groups the same `key` and a reader's pick carries across the site.
+Use tabs when there are 2 ways to do the same task, for example on 2 types of hosting. If tab groups have the same `key`, the site remembers which tab the reader selected.
 
 ```md
 :::tabs key:hosting
 == Frappe Cloud
-Open your site's dashboard and install **India Compliance** from the Apps tab.
+Open the dashboard of your site. On the **Apps** tab, install **India Compliance**.
 
 == Self-hosted
-Run `bench get-app india_compliance`, then install it on your site.
+Run `bench get-app --branch version-16 https://github.com/resilient-tech/india-compliance.git`. Then install the app on your site.
 :::
 ```
 
 :::tabs key:hosting
 == Frappe Cloud
-Open your site's dashboard and install **India Compliance** from the Apps tab.
+Open the dashboard of your site. On the **Apps** tab, install **India Compliance**.
 
 == Self-hosted
-Run `bench get-app india_compliance`, then install it on your site.
+Run `bench get-app --branch version-16 https://github.com/resilient-tech/india-compliance.git`. Then install the app on your site.
 :::
 
-When only a label differs between versions, write one sentence instead of tabs.
+If only a label is different between versions, write 1 sentence instead of tabs.
 
 ## Cards
 
-For links to what comes next, at the end of a page or on a section's first page. Write a list of links, each with one line below it.
+Use cards for links to the next task, at the end of a page or on the first page of a section. Write a list of links, with 1 line below each link.
 
 ```md
 ::: cards
@@ -200,7 +211,7 @@ For links to what comes next, at the end of a page or on a section's first page.
 - [Installation](/docs/getting-started/installation)
   Add India Compliance to your site.
 - [Out of Scope of GST](/docs/configuration/out_of_scope_of_gst)
-  Keep a transaction out of GST and out of your returns.
+  Remove a transaction from GST and from your returns.
 
 :::
 ```
@@ -210,13 +221,13 @@ For links to what comes next, at the end of a page or on a section's first page.
 - [Installation](/docs/getting-started/installation)
   Add India Compliance to your site.
 - [Out of Scope of GST](/docs/configuration/out_of_scope_of_gst)
-  Keep a transaction out of GST and out of your returns.
+  Remove a transaction from GST and from your returns.
 
 :::
 
 ## Badge
 
-For the version a feature starts from. Put it after the heading.
+Use a badge for the version that a feature starts from. Put it after the heading.
 
 ```md
 ### Invoice Management System <Badge type="info" text="v15+" />
@@ -226,19 +237,21 @@ For the version a feature starts from. Put it after the heading.
 
 ## Glossary term
 
-For a GST term, the first time it shows on a page. The reader clicks or taps it to see the meaning.
+Use this for a GST term, the first time that you use the term on a page. The reader clicks the term to see its meaning.
 
 ```md
-Claim <Term>ITC</Term> only on invoices that show in your <Term k="gstr-2b">2B</Term>.
+You can claim <Term>ITC</Term> only on the invoices in your <Term>GSTR-2B</Term>.
 ```
 
-Claim <Term>ITC</Term> only on invoices that show in your <Term k="gstr-2b">2B</Term>.
+You can claim <Term>ITC</Term> only on the invoices in your <Term>GSTR-2B</Term>.
 
-The meanings live in `pages/.vitepress/theme/glossary.json`, and the [glossary](/docs/glossary) page lists them all. Add a term there before you use it.
+If the word on the page is different from the term in the glossary, add the term as `k`: `<Term k="rcm">reverse charge</Term>`.
+
+The meanings are in `pages/.vitepress/theme/glossary.json`. Add a term there before you use it. Write each meaning in 1 or 2 short sentences. The [glossary](/docs/glossary) page shows all the terms.
 
 ## Version notes
 
-These docs describe the latest version. New features reach every supported version together, so most pages need no note. **Say what differs in the page's frontmatter.** The note shows above the page's title and on the [Versions](/docs/versions) page.
+These docs are for the latest version. All supported versions get new features together, so most pages need no note. If a version adds or removes something, write it in the frontmatter of the page. The note shows above the title of the page and on the [Versions](/docs/versions) page.
 
 ```yaml
 ---
@@ -246,13 +259,13 @@ These docs describe the latest version. New features reach every supported versi
 # Remove the line on release day.
 unreleased: true
 
-# A feature this version adds or removes. One line, plain words.
+# A feature that this version adds or removes. 1 line, in plain words.
 changes:
   - v: 16
     text: e-Waybill from Asset Movement.
 ---
 ```
 
-See an `unreleased` page at [Out of Scope of GST](/docs/configuration/out_of_scope_of_gst), and a `changes` note at [GSTR-1](/docs/gst-reports/gstr1).
+For an example of `unreleased`, see [Out of Scope of GST](/docs/configuration/out_of_scope_of_gst). For an example of `changes`, see [GSTR-1](/docs/gst-reports/gstr1).
 
-Note only what a version adds or removes, next to the step it changes: "Asset Movement (version 16 onwards)". Skip where a screen sits or how it looks on each version: readers find any screen from the search bar.
+In the text, write the version next to the step that it changes: "Asset Movement (version 16 onwards)". Do not write where a screen is or how it looks on each version. Readers can find any screen from the search bar.
