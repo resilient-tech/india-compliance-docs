@@ -76,7 +76,7 @@ The director `d` has these steps. A target is a CSS selector or a Playwright loc
 | `d.click(target)`, `d.move(target)` | Glides the cursor to the target, then clicks; `move` only glides. |
 | `d.type(text)`, `d.replace(text)` | Types like a person; `replace` selects the field's text first. |
 | `d.pick(text)` | Clicks the dropdown option holding the text. |
-| `d.shot(shot, targets, { ring, pad })` | Saves `<name>_<shot>.png` around the targets, with a green ring around `ring`: one target, or several ringed together. |
+| `d.shot(shot, targets, { ring, pad, top })` | Saves `<name>_<shot>.png` around the targets, with a green ring around `ring`: one target, or several ringed together. `top` is where the first target lands, 150 px down by default: raise it to clear a message. |
 | `d.end()` | Ends the video. Take stills after it. A story that starts with it saves stills only. |
 | `d.field(fieldname)`, `d.cell(table, row, fieldname)` | Finds a form field, or a child-table cell (rows count from 1). |
 | `d.caption(text)`, `d.zoom(target, max)`, `d.zoomOut()` | Caption or camera alone, without the waits `step` and `focus` add. |
