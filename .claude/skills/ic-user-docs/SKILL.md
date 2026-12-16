@@ -41,7 +41,7 @@ sees the result, and finishes the task on this page.**
 9. **The law is a small source line.** Write the rule that matters in plain
    words. Put the link to the official page under it in `<small>`.
 10. **Our own data only.** The repo is public: Resilient Tech and Frappe appear
-    as themselves, every other party is a made-up name with a test GSTIN, and
+    as themselves, every other party has a made-up name and a made-up GSTIN, and
     nothing comes from a client's site.
 11. **Versions by feature.** Say only what a version adds or removes: "version
     16 onwards". Readers find any screen from the search bar (Ctrl+G).
