@@ -96,7 +96,7 @@ def records():
             "enable_e_invoice": 1,
             "e_invoice_applicable_from": f"{fy_start_year()}-04-01",
             "enable_e_waybill": 1,
-            # The client in London needs it; GSTR-1 shows the export.
+            # Exports to the client in London (GSTR-1) and Cirrusfield's bills from San Francisco (GSTR-3B).
             "enable_overseas_transactions": 1,
         },
     )
@@ -163,145 +163,6 @@ def records():
             {"item_code": item_code, "price_list": "Standard Selling"},
             {"doctype": "Item Price", "item_code": item_code, "price_list": "Standard Selling", "price_list_rate": rate},
         )
-
-
-# --- GSTR-1 page (gst-reports/gstr1): Resilient Tech's October 2026 sales and their GSTR-1. ---
-
-GSTR1_MONTH, GSTR1_YEAR = "October", "2026"
-GSTR1_LOG = f"GSTR1-102026-{ADDRESSES[0][2]}"
-# template name -> its rows; a server-side insert doesn't copy a template's rows in
-GSTR1_TAXES = {
-    f"Output GST Out-state - {ABBR}": [("IGST", 18)],
-    f"Output GST In-state - {ABBR}": [("CGST", 9), ("SGST", 9)],
-}
-
-
-def gstr1_sale(customer, item_code, rate, posting_date, template=None, return_against=None):
-    """Submit a sale once; a credit note when return_against is given."""
-    filters = {"customer": customer, "posting_date": posting_date, "docstatus": 1}
-    if name := frappe.db.get_value("Sales Invoice", filters):
-        return name
-
-    doc = frappe.get_doc(
-        {
-            "doctype": "Sales Invoice",
-            "company": COMPANY,
-            "customer": customer,
-            "posting_date": posting_date,
-            "set_posting_time": 1,
-            "due_date": posting_date,
-            "is_return": int(bool(return_against)),
-            "return_against": return_against,
-            "taxes_and_charges": template,
-            "taxes": [
-                {
-                    "charge_type": "On Net Total",
-                    "account_head": f"Output Tax {tax} - {ABBR}",
-                    "description": tax,
-                    "rate": tax_rate,
-                }
-                for tax, tax_rate in GSTR1_TAXES.get(template, [])
-            ],
-            "items": [{"item_code": item_code, "qty": -1 if return_against else 1, "rate": rate}],
-        }
-    )
-    doc.insert()
-    doc.submit()
-    return doc.name
-
-
-def gstr1_october():
-    """October's sales, with GSTR-1 generated from them; sandbox can't fetch portal data, so the books side is all."""
-    from india_compliance.gst_india.doctype.gst_return_log.gst_return_log import get_gst_return_log
-
-    out_state, in_state = list(GSTR1_TAXES)
-    karnataka = gstr1_sale("Malnad Silkweave Pvt Ltd", "ERPNext Implementation", 100000, "2026-10-06", out_state)
-    gstr1_sale("Tanvi Agro Foods LLP", "ERPNext Implementation", 100000, "2026-10-09", in_state)
-    gstr1_sale("Harbourline Logistics Ltd", "Annual Support", 60000, "2026-10-15")
-    gstr1_sale("Malnad Silkweave Pvt Ltd", "ERPNext Implementation", 20000, "2026-10-27", out_state, karnataka)
-
-    log = get_gst_return_log(GSTR1_LOG, company=COMPANY, filing_preference="Monthly")
-    log.remove_json_for("books")
-    log.db_set({"filing_status": "Not Filed", "filing_preference": "Monthly", "is_latest_data": 1})
-    log.generate_gstr1_data(
-        frappe._dict(
-            company=COMPANY,
-            company_gstin=log.gstin,
-            month_or_quarter=GSTR1_MONTH,
-            year=GSTR1_YEAR,
-            filing_preference="Monthly",
-        )
-    )
-    log.db_set({"generation_status": "Generated", "is_latest_data": 1})
-
-    # The summary the portal returns after Proceed to File; the File dialog reads its totals.
-    b2b = {"ttl_rec": 2, "ttl_val": 236000, "ttl_tax": 200000, "ttl_igst": 18000, "ttl_cgst": 9000, "ttl_sgst": 9000}
-    export = {"ttl_rec": 1, "ttl_val": 60000, "ttl_tax": 60000, "ttl_igst": 0, "ttl_cgst": 0, "ttl_sgst": 0}
-    credit_note = {"ttl_rec": 1, "ttl_val": -23600, "ttl_tax": -20000, "ttl_igst": -3600, "ttl_cgst": 0, "ttl_sgst": 0}
-    log.remove_json_for("authenticated_summary")
-    log.update_json_for(
-        "authenticated_summary",
-        {
-            "ret_period": "102026",
-            "isnil": "N",
-            "sec_sum": [
-                {"sec_nm": "B2B", **b2b},
-                {"sec_nm": "B2B_4A", **b2b},
-                {"sec_nm": "EXP", **export, "sub_sections": [{"typ": "EXPWOP", **export}]},
-                {"sec_nm": "CDNR", **credit_note},
-            ],
-        },
-    )
-    return {"log": GSTR1_LOG, "month": GSTR1_MONTH, "year": GSTR1_YEAR, "karnataka": karnataka}
-
-
-def gstr1_october_portal():
-    """The data the GSTR-1 form gets with the API on, one per state, built from what the portal would send back."""
-    from india_compliance.gst_india.doctype.gstr_1.gstr_1_export import get_gstr_1_json
-    from india_compliance.gst_india.utils.gstr_1 import RawField as raw
-    from india_compliance.gst_india.utils.gstr_1.gstr_1_json_map import convert_to_internal_data_format
-
-    data = gstr1_october()
-    log = frappe.get_doc("GST Return Log", GSTR1_LOG)
-    # Compare in memory, so the stored books stay as the video left them.
-    log.update_json_for = lambda *args, **kwargs: None
-    filters = frappe._dict(company=COMPANY, month_or_quarter=GSTR1_MONTH, year=GSTR1_YEAR)
-
-    # What India Compliance uploads; the portal sends the same payload back.
-    upload = get_gstr_1_json(log.gstin, GSTR1_YEAR, GSTR1_MONTH)["data"]
-    by_buyer = {group[raw.CUST_GSTIN]: group for group in upload["b2b"]}
-    mysuru, ahmedabad = by_buyer[ADDRESSES[3][2]], by_buyer[ADDRESSES[2][2]]
-
-    def state(status, portal, **extra):
-        log.filing_status = status
-        books = log.get_json_for("books")
-        gov = convert_to_internal_data_format(portal)
-        gov_field = "filed" if status == "Filed" else "unfiled"
-        out = {
-            "status": status,
-            "filing_preference": "Monthly",
-            "reconcile": log.normalize_data(log.get_reconcile_gstr1_data(gov, books)),
-            gov_field: log.normalize_data(gov),
-            "books": log.normalize_data(books),
-            **extra,
-        }
-        log.summarize_data(out, filters)
-        return out
-
-    # The e-invoice system has passed the Mysuru invoice to GSTR-1; nothing is uploaded yet.
-    data["unfiled"] = state("Not Filed", {"b2b": [mysuru]})
-    # The portal's error for a test GSTIN, as on the old docs page.
-    rejected = {**ahmedabad, raw.ERROR_CD: "RT028", raw.ERROR_MSG: "GSTIN is invalid. Enter valid GSTIN"}
-    data["errors"] = state(
-        "Not Filed",
-        {"b2b": [mysuru]},
-        errors={"status_cd": "PE", "error_report": convert_to_internal_data_format({"b2b": [rejected]}, True)},
-    )
-    data["uploaded"] = state("Uploaded", upload)
-    data["ready"] = state("Ready to File", upload)
-    # A real filing leaves an ARN, which hides Mark as Unfiled; the form never shows it.
-    data["filed"] = state("Filed", upload, acknowledgement_number="AA2410260512345")
-    return data
 
 
 # --- purchase-reconciliation/reconciling_purchase: September 2026 purchases and their GSTR-2B ---
@@ -474,3 +335,257 @@ def reconcile_september():
         {"company_gstin": company_gstin, "return_period_2b": RECO_PERIOD},
         {"match_status": "", "link_doctype": "", "link_name": "", "action": "No Action"},
     )
+
+
+# GSTR-3B page (gst-reports/gstr3b): Resilient Tech's November 2026. This page creates documents in that month only.
+
+GSTR3B_SUPPLIER = ("Anand Facility Services", "24AANFA2641L1ZF", "7, Sampatrao Colony, R C Dutt Road", "Vadodara", "390007")
+GSTR3B_ITEMS = [("Office Housekeeping", "998533"), ("Cloud Backup Storage", "998315")]
+
+
+def gstr3b_november():
+    """2 sales and 3 bills in November 2026, and no GSTR-3B for the month yet. Returns the bills' names."""
+    title, gstin, line1, city, pincode = GSTR3B_SUPPLIER
+    ensure(gstin, {"doctype": "GSTIN", "gstin": gstin, "status": "Active"})
+    ensure(title, party(title, "Supplier", gstin, "Registered Regular", "India"))
+    ensure(
+        {"address_title": title},
+        {
+            "doctype": "Address",
+            "address_title": title,
+            "address_type": "Billing",
+            "address_line1": line1,
+            "city": city,
+            "state": "Gujarat",
+            "pincode": pincode,
+            "country": "India",
+            "gstin": gstin,
+            "gst_category": "Registered Regular",
+            "is_primary_address": 1,
+            "links": [{"link_doctype": "Supplier", "link_name": title}],
+        },
+    )
+    for item_code, sac in GSTR3B_ITEMS:
+        ensure(
+            item_code,
+            {
+                "doctype": "Item",
+                "item_code": item_code,
+                "item_group": "Services",
+                "stock_uom": "Nos",
+                "gst_hsn_code": sac,
+                "is_stock_item": 0,
+                "is_sales_item": 0,
+                "taxes": [{"item_tax_template": f"GST 18% - {ABBR}"}],
+            },
+        )
+    # Food for the team is blocked credit under Section 17(5)(b), so the item is marked ineligible.
+    ensure(
+        "Team Lunch",
+        {
+            "doctype": "Item",
+            "item_code": "Team Lunch",
+            "item_group": "Services",
+            "stock_uom": "Nos",
+            "gst_hsn_code": "996331",
+            "is_stock_item": 0,
+            "is_sales_item": 0,
+            "is_ineligible_for_itc": 1,
+        },
+    )
+
+    for customer, date, item_code, rate, template in (
+        ("Tanvi Agro Foods LLP", "2026-11-06", "ERPNext Implementation", 100000, "Output GST In-state"),
+        ("Malnad Silkweave Pvt Ltd", "2026-11-18", "Annual Support", 60000, "Output GST Out-state"),
+    ):
+        if not frappe.db.exists("Sales Invoice", {"customer": customer, "posting_date": date, "docstatus": 1}):
+            _gstr3b_invoice("Sales Invoice", {"customer": customer}, date, item_code, rate, template)
+
+    bills = {}
+    for key, supplier, bill_no, date, item_code, rate, template, extra in (
+        ("frappe", "Frappe Technologies Pvt Ltd", "FC-2611-0412", "2026-11-03", "Frappe Cloud Hosting", 25000,
+         "Input GST Out-state", {}),
+        ("import", "Cirrusfield Cloud Inc", "CF-88231", "2026-11-10", "Cloud Backup Storage", 40000,
+         "Input GST RCM Out-state", {"is_reverse_charge": 1}),
+        # Anand files GSTR-1 quarterly, so this bill misses November's GSTR-2B.
+        ("deferred", title, "AFS/112", "2026-11-24", "Office Housekeeping", 10000,
+         "Input GST In-state", {"itc_claim_period": "Deferred"}),
+    ):
+        bills[key] = frappe.db.get_value(
+            "Purchase Invoice", {"supplier": supplier, "bill_no": bill_no, "docstatus": 1}
+        ) or _gstr3b_invoice(
+            "Purchase Invoice",
+            {"supplier": supplier, "bill_no": bill_no, "bill_date": date, **extra},
+            date,
+            item_code,
+            rate,
+            template,
+        )
+
+    # The video clicks Generate on a new report, and a second report for the month is refused.
+    report = f"GSTR3B-November-2026-{ADDRESSES[0][2]}"
+    if frappe.db.exists("GSTR 3B Report", report):
+        frappe.delete_doc("GSTR 3B Report", report, force=True)
+
+    return bills
+
+
+def _gstr3b_invoice(doctype, fields, date, item_code, rate, template):
+    from erpnext.controllers.accounts_controller import get_taxes_and_charges
+
+    side = "Sales" if doctype == "Sales Invoice" else "Purchase"
+    doc = frappe.get_doc(
+        {
+            "doctype": doctype,
+            "company": COMPANY,
+            "set_posting_time": 1,
+            "posting_date": date,
+            "due_date": date,
+            **fields,
+            "items": [{"item_code": item_code, "qty": 1, "rate": rate}],
+            "taxes_and_charges": f"{template} - {ABBR}",
+        }
+    )
+    doc.set("taxes", get_taxes_and_charges(f"{side} Taxes and Charges Template", doc.taxes_and_charges))
+    doc.insert()
+    doc.submit()
+    return doc.name
+
+
+# --- GSTR-1 page (gst-reports/gstr1): Resilient Tech's October 2026 sales and their GSTR-1. ---
+
+GSTR1_MONTH, GSTR1_YEAR = "October", "2026"
+GSTR1_LOG = f"GSTR1-102026-{ADDRESSES[0][2]}"
+# template name -> its rows; a server-side insert doesn't copy a template's rows in
+GSTR1_TAXES = {
+    f"Output GST Out-state - {ABBR}": [("IGST", 18)],
+    f"Output GST In-state - {ABBR}": [("CGST", 9), ("SGST", 9)],
+}
+
+
+def gstr1_sale(customer, item_code, rate, posting_date, template=None, return_against=None):
+    """Submit a sale once; a credit note when return_against is given."""
+    filters = {"customer": customer, "posting_date": posting_date, "docstatus": 1}
+    if name := frappe.db.get_value("Sales Invoice", filters):
+        return name
+
+    doc = frappe.get_doc(
+        {
+            "doctype": "Sales Invoice",
+            "company": COMPANY,
+            "customer": customer,
+            "posting_date": posting_date,
+            "set_posting_time": 1,
+            "due_date": posting_date,
+            "is_return": int(bool(return_against)),
+            "return_against": return_against,
+            "taxes_and_charges": template,
+            "taxes": [
+                {
+                    "charge_type": "On Net Total",
+                    "account_head": f"Output Tax {tax} - {ABBR}",
+                    "description": tax,
+                    "rate": tax_rate,
+                }
+                for tax, tax_rate in GSTR1_TAXES.get(template, [])
+            ],
+            "items": [{"item_code": item_code, "qty": -1 if return_against else 1, "rate": rate}],
+        }
+    )
+    doc.insert()
+    doc.submit()
+    return doc.name
+
+
+def gstr1_october():
+    """October's sales, with GSTR-1 generated from them; sandbox can't fetch portal data, so the books side is all."""
+    from india_compliance.gst_india.doctype.gst_return_log.gst_return_log import get_gst_return_log
+
+    out_state, in_state = list(GSTR1_TAXES)
+    karnataka = gstr1_sale("Malnad Silkweave Pvt Ltd", "ERPNext Implementation", 100000, "2026-10-06", out_state)
+    gstr1_sale("Tanvi Agro Foods LLP", "ERPNext Implementation", 100000, "2026-10-09", in_state)
+    gstr1_sale("Harbourline Logistics Ltd", "Annual Support", 60000, "2026-10-15")
+    gstr1_sale("Malnad Silkweave Pvt Ltd", "ERPNext Implementation", 20000, "2026-10-27", out_state, karnataka)
+
+    log = get_gst_return_log(GSTR1_LOG, company=COMPANY, filing_preference="Monthly")
+    log.remove_json_for("books")
+    log.db_set({"filing_status": "Not Filed", "filing_preference": "Monthly", "is_latest_data": 1})
+    log.generate_gstr1_data(
+        frappe._dict(
+            company=COMPANY,
+            company_gstin=log.gstin,
+            month_or_quarter=GSTR1_MONTH,
+            year=GSTR1_YEAR,
+            filing_preference="Monthly",
+        )
+    )
+    log.db_set({"generation_status": "Generated", "is_latest_data": 1})
+
+    # The summary the portal returns after Proceed to File; the File dialog reads its totals.
+    b2b = {"ttl_rec": 2, "ttl_val": 236000, "ttl_tax": 200000, "ttl_igst": 18000, "ttl_cgst": 9000, "ttl_sgst": 9000}
+    export = {"ttl_rec": 1, "ttl_val": 60000, "ttl_tax": 60000, "ttl_igst": 0, "ttl_cgst": 0, "ttl_sgst": 0}
+    credit_note = {"ttl_rec": 1, "ttl_val": -23600, "ttl_tax": -20000, "ttl_igst": -3600, "ttl_cgst": 0, "ttl_sgst": 0}
+    log.remove_json_for("authenticated_summary")
+    log.update_json_for(
+        "authenticated_summary",
+        {
+            "ret_period": "102026",
+            "isnil": "N",
+            "sec_sum": [
+                {"sec_nm": "B2B", **b2b},
+                {"sec_nm": "B2B_4A", **b2b},
+                {"sec_nm": "EXP", **export, "sub_sections": [{"typ": "EXPWOP", **export}]},
+                {"sec_nm": "CDNR", **credit_note},
+            ],
+        },
+    )
+    return {"log": GSTR1_LOG, "month": GSTR1_MONTH, "year": GSTR1_YEAR, "karnataka": karnataka}
+
+
+def gstr1_october_portal():
+    """The data the GSTR-1 form gets with the API on, one per state, built from what the portal would send back."""
+    from india_compliance.gst_india.doctype.gstr_1.gstr_1_export import get_gstr_1_json
+    from india_compliance.gst_india.utils.gstr_1 import RawField as raw
+    from india_compliance.gst_india.utils.gstr_1.gstr_1_json_map import convert_to_internal_data_format
+
+    data = gstr1_october()
+    log = frappe.get_doc("GST Return Log", GSTR1_LOG)
+    # Compare in memory, so the stored books stay as the video left them.
+    log.update_json_for = lambda *args, **kwargs: None
+    filters = frappe._dict(company=COMPANY, month_or_quarter=GSTR1_MONTH, year=GSTR1_YEAR)
+
+    # What India Compliance uploads; the portal sends the same payload back.
+    upload = get_gstr_1_json(log.gstin, GSTR1_YEAR, GSTR1_MONTH)["data"]
+    by_buyer = {group[raw.CUST_GSTIN]: group for group in upload["b2b"]}
+    mysuru, ahmedabad = by_buyer[ADDRESSES[3][2]], by_buyer[ADDRESSES[2][2]]
+
+    def state(status, portal, **extra):
+        log.filing_status = status
+        books = log.get_json_for("books")
+        gov = convert_to_internal_data_format(portal)
+        gov_field = "filed" if status == "Filed" else "unfiled"
+        out = {
+            "status": status,
+            "filing_preference": "Monthly",
+            "reconcile": log.normalize_data(log.get_reconcile_gstr1_data(gov, books)),
+            gov_field: log.normalize_data(gov),
+            "books": log.normalize_data(books),
+            **extra,
+        }
+        log.summarize_data(out, filters)
+        return out
+
+    # The e-invoice system has passed the Mysuru invoice to GSTR-1; nothing is uploaded yet.
+    data["unfiled"] = state("Not Filed", {"b2b": [mysuru]})
+    # The portal's error for a test GSTIN, as on the old docs page.
+    rejected = {**ahmedabad, raw.ERROR_CD: "RT028", raw.ERROR_MSG: "GSTIN is invalid. Enter valid GSTIN"}
+    data["errors"] = state(
+        "Not Filed",
+        {"b2b": [mysuru]},
+        errors={"status_cd": "PE", "error_report": convert_to_internal_data_format({"b2b": [rejected]}, True)},
+    )
+    data["uploaded"] = state("Uploaded", upload)
+    data["ready"] = state("Ready to File", upload)
+    # A real filing leaves an ARN, which hides Mark as Unfiled; the form never shows it.
+    data["filed"] = state("Filed", upload, acknowledgement_number="AA2410260512345")
+    return data
