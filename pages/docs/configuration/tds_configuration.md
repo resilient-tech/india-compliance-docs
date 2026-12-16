@@ -1,18 +1,18 @@
 ---
-description: Set up TDS in ERPNext with India Compliance. Pick a supplier's Tax Withholding Category, book their bills, and TDS is deducted from the bill that crosses the threshold.
+description: Deduct TDS in ERPNext with India Compliance. Select a Tax Withholding Category for each supplier, and India Compliance deducts the TDS when their bills cross the threshold.
 
 og_title : Deduct TDS on purchases - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/configuration/tds_configuration
 
 changes:
   - v: 16
-    text: Tax Withholding Entries on a Purchase Invoice list each bill its TDS covers, with the amount.
+    text: Tax Withholding Entries on a Purchase Invoice show the TDS of each bill.
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
     name: "Deduct TDS on purchases - India Compliance Documentation"
-    description: "Set up TDS in ERPNext with India Compliance. Pick a supplier's Tax Withholding Category, book their bills, and TDS is deducted from the bill that crosses the threshold."
+    description: "Deduct TDS in ERPNext with India Compliance. Select a Tax Withholding Category for each supplier, and India Compliance deducts the TDS when their bills cross the threshold."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/configuration/tds_configuration"
@@ -20,97 +20,110 @@ structured_data:
 
 # Deduct TDS on purchases
 
-Tell India Compliance which kind of payment a supplier gets, and it deducts the right TDS on their bills, starting with the one that crosses the threshold. The sections, rates and thresholds for the year are already in.
+India Compliance deducts TDS when you enter the bill of a supplier. It already has the TDS rates and thresholds of the year.
 
-You set this up once for each supplier you deduct TDS from.
+You must deduct TDS from a contractor resident in India if 1 bill is more than ₹30,000. You must also deduct it if their bills of the year are more than ₹1,00,000. If you are an individual or HUF, this applies only if your turnover last year was more than ₹1 crore, or ₹50 lakh in a profession.
+<small>Source: [Section 393](https://www.incometaxindia.gov.in/w/section-393-5) and [Section 402](https://www.incometaxindia.gov.in/w/section-402-6), Income Tax Department</small>
 
-::: info Legal basis
-Section 393(1) of the [Income Tax Act 2025](https://egazette.gov.in/WriteReadData/2025/265620.pdf), in force from 1 Apr 2026. Companies, firms (LLPs included), trusts, societies and government bodies deduct TDS when they credit or pay a resident contractor, whichever comes first. So does an individual or HUF whose turnover last year was over ₹1 crore, or ₹50 lakh in a profession. Table Sl. No. 6(i) sets 1% for an individual or HUF and 2% for anyone else, once a single sum is over ₹30,000 or the year's total is over ₹1,00,000.
-:::
-
-![Booking Chirag's ₹95,000 bill, and TDS of ₹1,200 filling in on save](./assets/tds_configuration.webm "Chirag's bills reach ₹1,20,000 this year, so TDS covers both of them.")
-
-In August 2026, Chirag Chauhan wires Resilient Tech's new office. He's an individual contractor, so his TDS is 1%. It starts once a single bill reaches ₹30,000, or his bills for the year reach ₹1,00,000. The Act starts only above these limits, so on a bill of exactly ₹30,000 you'll see TDS it doesn't ask for.
-
-| Chirag's bill | Amount | Billed this year | TDS |
-| --- | --- | --- | --- |
-| 3 Aug 2026 | ₹25,000 | ₹25,000 | None, [under both limits](#below-the-threshold) |
-| 17 Aug 2026 | ₹95,000 | ₹1,20,000 | [₹1,200](#tds-in-a-purchase-invoice), 1% of both bills |
+![Entering Chirag Chauhan's ₹95,000 bill, and TDS of ₹1,200 filling in on save](./assets/tds_configuration.webm "The example on this page is Chirag Chauhan, an individual contractor who wires the new office of Resilient Tech.")
 
 ## Set up the supplier {#apply-tds-to-a-supplier}
 
+Do this one time for each supplier.
+
 ::: steps
 
-### Find their category {#tax-withholding-categories}
+### Find the category {#tax-withholding-categories}
 
-A **Tax Withholding Category** is named after the payment and who gets it. Chirag's is **Payment to Contractors (Individual / HUF) - Individual**.
+Open the **Tax Withholding Category** list. The name of each category shows the type of payment and the type of supplier. For a contractor, use one of these:
 
-![Contractor category for individuals with section 393(1), a rate of 1 and thresholds of ₹1,00,000 and ₹30,000](./assets/tds_configuration_stills_category.png)
+| Contractor | Tax Withholding Category | TDS |
+| --- | --- | --- |
+| Individual or HUF | Payment to Contractors (Individual / HUF) - Individual | 1% |
+| Company, firm or any other | Payment to Contractors (Others) - Company | 2% |
+| Individual or HUF, without a PAN | Payment to Contractors (Individual / HUF) - No PAN / Invalid PAN | 20% |
+| Company, firm or any other, without a PAN | Payment to Contractors (Others) - No PAN / Invalid PAN | 20% |
 
-- **The contractor is a company or a firm?** Use **Payment to Contractors (Others) - Company**, at 2%.
-- **They haven't given you a PAN?** Use the **No PAN / Invalid PAN** category for the same payment, at 20%.
-- **Your site has older ones, such as TDS - 194C - Individual?** Keep using them. India Compliance has added the new section and this year's rates.
+![Contractor category for individuals with a rate of 1% and thresholds of ₹1,00,000 and ₹30,000](./assets/tds_configuration_stills_category.png)
 
-### Set it on the supplier
+If your site has older categories, such as **TDS - 194C - Individual**, continue to use them. India Compliance has added the new section and the rates of this year to them.
 
-On Chirag's Supplier, fill in **PAN** and **Tax Withholding Category**. The threshold is counted by PAN, so 2 suppliers with the same PAN share one.
+### Set the category on the supplier
 
-![Chirag's Supplier with PAN AQTPC8950E and the contractor category for individuals](./assets/tds_configuration_stills_supplier.png)
+Open the **Tax** tab of the Supplier. Enter the **PAN** and select the **Tax Withholding Category**.
+
+![Tax tab of Chirag Chauhan with his PAN and the contractor category for individuals](./assets/tds_configuration_stills_supplier.png)
+
+- If 2 suppliers have the same PAN, they share the thresholds.
+- If the supplier has a certificate for a lower rate, [record the lower deduction certificate](../miscellaneous/lower_deduction_certificate) too.
 
 :::
 
-## When a bill stays under the threshold {#below-the-threshold}
+## Enter a bill {#tds-in-a-purchase-invoice}
 
-Pick Chirag on a new **Purchase Invoice**, and **Consider for Tax Withholding** (**Apply Tax Withholding Amount** before version 16) is ticked for you.
+::: steps
 
-![Chirag's bill of 3 Aug 2026 with Consider for Tax Withholding ticked](./assets/tds_configuration_stills_tick.png)
+### Select the supplier
 
-Enter the 1st bill, ₹25,000, and save. There's no TDS yet, so you owe him all of it.
+Open a new **Purchase Invoice** and select the supplier. India Compliance ticks **Consider for Tax Withholding** for you. Before version 16, this box is **Apply Tax Withholding Amount**.
 
-![Chirag's ₹25,000 bill with no taxes and a grand total of ₹25,000](./assets/tds_configuration_stills_below_threshold.png)
+![Chirag Chauhan's bill of 3 Aug 2026 with Consider for Tax Withholding ticked](./assets/tds_configuration_stills_tick.png)
 
-Leave the box ticked all the same. It's how this bill counts towards his ₹1,00,000.
+Keep the box ticked, also when there is no TDS yet. The bill then counts in the total of the year.
 
-## When a bill crosses the threshold {#tds-in-a-purchase-invoice}
+### Save the bill and check the TDS
 
-Two weeks later Chirag bills ₹95,000, and his total for the year reaches ₹1,20,000. Save the bill, and TDS of ₹1,200 shows in **Purchase Taxes and Charges**. You pay him ₹93,800.
+Enter the items and click **Save**. If the bill crosses a threshold, India Compliance adds the TDS to **Purchase Taxes and Charges**.
 
-![Chirag's ₹95,000 bill with ₹1,200 deducted to TDS Payable, leaving ₹93,800](./assets/tds_configuration_stills_over_threshold.png)
+![Chirag Chauhan's ₹95,000 bill with ₹1,200 deducted to TDS Payable, leaving ₹93,800](./assets/tds_configuration_stills_over_threshold.png)
 
-Why ₹1,200 and not ₹950? The 1st bill went through without TDS, so this one picks up its ₹250 too. **Tax Withholding Entries**, further down the invoice, shows both (version 16 onwards).
+Chirag Chauhan has 2 bills in August 2026:
 
-![Tax Withholding Entries with ₹950 on the ₹95,000 bill and ₹250 on the ₹25,000 bill](./assets/tds_configuration_stills_entries.png)
+| Bill | Amount | Total of the year | TDS | You pay |
+| --- | --- | --- | --- | --- |
+| 3 Aug 2026 | ₹25,000 | ₹25,000 | None | ₹25,000 |
+| 17 Aug 2026 | ₹95,000 | ₹1,20,000 | ₹1,200 | ₹93,800 |
 
-From here on, each bill of his this year carries 1%, however small.
+The 1st bill is under both thresholds, so it has no TDS. The 2nd bill crosses the threshold of ₹1,00,000. Its TDS is 1% of both bills.
 
-- **A bill of ₹30,000 or more, with the year still under ₹1,00,000?** It picks up the earlier bills too. Had Chirag's 2nd bill been ₹40,000, its TDS would be ₹650, 1% of both bills.
-- **Another supplier shares his PAN?** TDS on that supplier's earlier bills comes with their own next bill, not his (version 16 onwards).
-- **The supplier charges GST?** TDS is on the amount before GST.
+In version 16 onwards, **Tax Withholding Entries** on the same invoice shows the TDS of each bill.
+
+![Tax Withholding Entries with ₹950 for the ₹95,000 bill and ₹250 for the ₹25,000 bill](./assets/tds_configuration_stills_entries.png)
+
+- After the first TDS, India Compliance deducts TDS on every bill of the year, even on a small one.
+- If 1 bill is ₹30,000 or more, its TDS also includes the earlier bills of the year. For example, if the 2nd bill is ₹40,000, its TDS is ₹650. This is 1% of both bills.
+- If a bill is exactly ₹30,000, or the total is exactly ₹1,00,000, ERPNext deducts TDS. The law asks for TDS only above these amounts.
+- If another supplier has the same PAN, the TDS on their earlier bills is on their own next bill (version 16 onwards).
+- If the bill has GST, the TDS is on the amount before GST.
+
+:::
+
+## Check the TDS of the month {#reports}
+
+1. Open **Tax Withholding Details-India** and select the dates of the month. It shows the TDS on each bill, with the section and the PAN for your TDS return.
+
+   ![Tax Withholding Details-India for August 2026 with ₹950 and ₹250 on the 2 bills, a total of ₹1,200](./assets/tds_configuration_stills_details.png)
+
+2. Open **TDS Computation Summary-India** for the same dates. It shows the total for each supplier and category. This is the TDS to deposit for the month.
+
+   ![TDS Computation Summary-India for August 2026 with bills of ₹1,20,000 and TDS of ₹1,200](./assets/tds_configuration_stills_summary.png)
+
+## If something goes wrong
 
 ::: details No Tax Withholding data found for the current posting date.
-**Why:** the category has no rate for the bill's posting date, such as a date before 1 Apr 2026. **Fix:** check the date. If it's right, add a row for that year under **Rates** in the category.
+**Why:** the category has no rate for the posting date of the bill, for example a date before 1 Apr 2026.
+
+**Fix:** check the **Posting Date**. If it is correct, open the category and add a row for that year under **Rates**.
 :::
 
 ::: details No Tax withholding account set for Company … in Tax Withholding Category …
-**Why:** the category doesn't know which account holds this company's TDS. **Fix:** add the company and its **TDS Payable** account under **Accounts** in the category.
+**Why:** the category has no TDS account for this company.
+
+**Fix:** open the category. Under **Accounts**, add the company and its **TDS Payable** account.
 :::
 
-## Where the TDS waits {#tds-payable-account}
+## Change the TDS account {#tds-payable-account}
 
-Until you deposit it, the TDS sits in **TDS Payable**. India Compliance creates that account for your company and sets it on each category. Prefer another account? Change it in the category.
+India Compliance creates a **TDS Payable** account for your company and sets it on each category. The TDS stays in this account until you deposit it.
 
-![TDS Payable set as Resilient Tech's account on the contractor category](./assets/tds_configuration_stills_account.png)
-
-## Check what you deducted {#reports}
-
-**Tax Withholding Details-India** lists the TDS bill by bill.
-
-![Tax Withholding Details-India for August with ₹950 and ₹250 on Chirag's 2 bills, a total of ₹1,200](./assets/tds_configuration_stills_details.png)
-
-The section and PAN your TDS return asks for are in the columns to the left of these.
-
-**TDS Computation Summary-India** adds it up for each supplier and category, so you know what to deposit for the month.
-
-![TDS Computation Summary-India for August with ₹1,20,000 of Chirag's bills and ₹1,200 of TDS](./assets/tds_configuration_stills_summary.png)
-
-Has your contractor brought a certificate for a lower rate? See [Use a lower deduction certificate](../miscellaneous/lower_deduction_certificate).
+To use another account, open the category and change the account under **Accounts**.

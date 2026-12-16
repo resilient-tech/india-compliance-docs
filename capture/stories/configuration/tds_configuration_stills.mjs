@@ -1,4 +1,4 @@
-// Stills for tds_configuration.md: one per step or case, on the same August 2026 bills as the video.
+// Stills for tds_configuration.md: one per step or report, on the same August 2026 bills as the video.
 export default {
   world: "resilient",
   url: "/desk/tax-withholding-category",
@@ -6,80 +6,75 @@ export default {
   async run(d, [firstBill, secondBill]) {
     d.end();
     const { field, page } = d;
-    const open = async (doctype, name) => {
+    // It spans the form's full width, and names the document on every scroll position.
+    const head = page.locator(".page-head:visible").first();
+    const row = (table, n = 1) => field(table).locator(".grid-body .grid-row").nth(n - 1);
+    // A table row without its vertical padding, so the ring runs along its borders and clears the rows next to it.
+    const text = (target) => ({
+      boundingBox: async () => {
+        const b = await target.boundingBox();
+        return { ...b, y: b.y + 6, height: b.height - 12 };
+      },
+    });
+    // Without its right sidebar, the form at 1008 px is exactly one still wide, so no still cuts a word at its edge.
+    const open = async (doctype, name, height = 720) => {
+      await page.setViewportSize({ width: 1008, height });
       await page.goto(new URL(`/desk/${doctype}/${encodeURIComponent(name)}`, page.url()).href);
       await page.waitForFunction((name) => window.cur_frm?.doc?.name === name, name);
+      await page.addStyleTag({ content: ".layout-side-section{display:none!important}" });
       await d.ready();
-    };
-    const resize = async (height) => {
-      await page.setViewportSize({ width: 1280, height });
       await d.wait(600);
     };
-    // The sticky title names the supplier on every scroll position.
-    const title = page.locator(".page-head:visible .navbar-breadcrumbs ol").first();
-    const firstRow = (table) => field(table).locator(".grid-body .grid-row").first();
 
     await open("tax-withholding-category", "Payment to Contractors (Individual / HUF) - Individual");
     // Its last line would show half cut under the title.
     await page.addStyleTag({ content: "[data-fieldname=disable_transaction_threshold] .help-box{visibility:hidden}" });
-    await d.shot("category", [field("entity_type").locator(".select-icon"), field("tds_section"), field("rates"), title], { ring: firstRow("rates") });
-    // Without the title: the rates above it are already in the category still.
-    const heading = page.locator(".section-head:visible", { hasText: "Account Details" });
-    await d.shot("account", [field("accounts"), heading], { ring: firstRow("accounts"), pad: 12 });
+    await d.shot("category", [field("tds_section"), field("rates"), head], { ring: text(row("rates")) });
 
     await open("supplier", "Chirag Chauhan");
     await page.getByRole("tab", { name: "Tax", exact: true }).click();
     await d.wait(600);
-    await d.shot("supplier", [field("gst_category"), field("tax_withholding_category"), title], { ring: field("tax_withholding_category") });
+    await d.shot("supplier", [field("gst_category"), field("tax_withholding_category"), head], { ring: field("tax_withholding_category") });
 
     await open("purchase-invoice", firstBill);
-    await d.shot("tick", [field("supplier"), field("apply_tds"), title], { ring: field("apply_tds") });
-    await resize(1000);
-    await d.shot("below_threshold", [field("items"), field("grand_total"), title], { ring: field("grand_total") });
-    await resize(720);
+    await d.shot("tick", [field("supplier"), field("apply_tds"), head], { ring: field("apply_tds") });
 
-    await open("purchase-invoice", secondBill);
-    await resize(1000);
-    await d.shot("over_threshold", [field("items"), field("taxes"), title], { ring: firstRow("taxes") });
-    await resize(720);
+    await open("purchase-invoice", secondBill, 1000);
+    await d.shot("over_threshold", [field("items"), field("taxes"), head], { ring: text(row("taxes")) });
     await page.evaluate(() => cur_frm.fields_dict.section_tax_withholding_entry.collapse(false));
     await d.wait(600);
-    await d.shot("entries", [field("tax_withholding_entries"), title], {
-      ring: field("tax_withholding_entries").locator(".grid-body .grid-row").nth(1),
-    });
+    await d.shot("entries", [field("tax_withholding_entries"), head], { ring: text(row("tax_withholding_entries", 2)) });
 
-    // Scrolled right, as a reader would, to the bill and its TDS: all the columns don't fit a 960 px still.
-    const report = async (name, widths) => {
+    // `columns` is the fields to show and their share of the width, so the table ends on a whole column.
+    const report = async (shot, name, columns) => {
       const query = "from_date=2026-08-01&to_date=2026-08-31&party_type=Supplier&party=Chirag%20Chauhan";
+      await page.setViewportSize({ width: 1020, height: 1000 });
       await page.goto(new URL(`/desk/query-report/${encodeURIComponent(name)}?${query}`, page.url()).href);
       await d.ready();
       await page.locator(".dt-row-0").first().waitFor();
-      const [first, last] = await page.evaluate((widths) => {
+      await page.evaluate((columns) => {
         const { query_report } = frappe;
-        query_report.columns.forEach((c) => (c.width = widths[c.fieldname] ?? c.width));
+        const total = Object.values(columns).reduce((sum, width) => sum + width);
+        query_report.columns.forEach((c) => {
+          c.hidden = !(c.fieldname in columns);
+          c.width = Math.floor((columns[c.fieldname] * 900) / total);
+        });
         query_report.render_datatable();
-        const at = (fieldname) => query_report.columns.findIndex((c) => c.fieldname === fieldname) + 1;
-        return [at("party"), at("tax_amount")];
-      }, widths);
-      await d.wait(800);
-      const header = page.locator(`.dt-cell--header.dt-cell--col-${first}`).first();
-      await page.evaluate((first) => {
-        const at = (i) => document.querySelector(`.dt-cell--header.dt-cell--col-${i}`).getBoundingClientRect();
-        document.querySelector(".dt-scrollable").scrollLeft = at(first).left - at(0).right;
-      }, first);
-      await d.wait(600);
+      }, columns);
       // Off the filters: a hovered one shows a tooltip.
-      await page.mouse.move(640, 700);
-      await d.wait(400);
-      return { header, total: page.locator(`.dt-footer .dt-cell--col-${last}`).first() };
+      await page.mouse.move(640, 900);
+      await d.wait(800);
+      const last = Object.keys(columns).length;
+      const header = (col) => page.locator(`.dt-cell--header.dt-cell--col-${col}`).first();
+      const total = (col) => page.locator(`.dt-footer .dt-cell--col-${col}`).first();
+      const title = page.locator(".page-head:visible .title-area").first();
+      await d.shot(shot, [title, header(0), header(last), total(last)], { pad: 12, ring: [text(total(0)), text(total(last))] });
     };
-    const details = await report("Tax Withholding Details-India", {
-      party: 140, party_entity_type: 95, supplier_invoice_no: 165, supplier_invoice_date: 160, rate: 105, total_amount: 135, tax_amount: 110,
+    await report("details", "Tax Withholding Details-India", {
+      tds_section: 285, tax_id: 110, party: 125, supplier_invoice_no: 145, total_amount: 130, tax_amount: 105,
     });
-    await d.shot("details", [details.header, details.total, title], { ring: details.total });
-    const summary = await report("TDS Computation Summary-India", {
-      party: 130, party_name: 130, party_entity_type: 110, tax_withholding_category: 200, rate: 105, total_amount: 160, tax_amount: 110,
+    await report("summary", "TDS Computation Summary-India", {
+      party: 130, tax_withholding_category: 375, rate: 95, total_amount: 180, tax_amount: 120,
     });
-    await d.shot("summary", [summary.header, summary.total, field("from_date")], { ring: summary.total });
   },
 };
