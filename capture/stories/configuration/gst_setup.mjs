@@ -33,7 +33,7 @@ export default {
     await d.shot("invoice", [field("customer"), field("taxes")], { ring: field("taxes") });
     await page.setViewportSize({ width: 1280, height: 720 });
 
-    await open("company", "Resilient Tech LLP");
+    await open("company", "Resilient Tech");
     await d.shot("company", [field("gstin"), field("pan"), field("gst_category")], {
       ring: field("gst_category"),
     });
