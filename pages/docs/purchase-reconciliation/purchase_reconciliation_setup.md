@@ -1,56 +1,89 @@
 ---
-description: Learn how to set up the Purchase Reconciliation Tool in ERPNext.
+description: Set up the GST Returns API for GSTR-1, IMS and purchase reconciliation in ERPNext. Turn on API access on the GST Portal, then add your GST Portal username in GST Settings.
 
-og_title : Setting up Purchase Reconciliation Tool
+og_title : Set up the GST Returns API - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/purchase-reconciliation/purchase_reconciliation_setup
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "Setting up Purchase Reconciliation Tool"
-    description: "Learn how to set up the Purchase Reconciliation Tool in ERPNext."
+    name: "Set up the GST Returns API - India Compliance Documentation"
+    description: "Set up the GST Returns API for GSTR-1, IMS and purchase reconciliation in ERPNext. Turn on API access on the GST Portal, then add your GST Portal username in GST Settings."
 
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/purchase-reconciliation/purchase_reconciliation_setup"
 ---
 
+# Set up the GST Returns API
 
-# Setting up Purchase Reconciliation Tool
+India Compliance uses the GST Returns API to send data to the GST Portal and to get data from it. You need this setup for GSTR-1, GSTR-3B, IMS and purchase reconciliation. If you have more than one GSTIN, do both steps for each GSTIN.
 
-## Configuration on GST Portal
+## Before you begin
 
-We need to enable API access from GST Portal.
+- Sign up for an [India Compliance Account](../getting-started/india_compliance_account). If your site is on Frappe Cloud, you do not need one.
+- Keep your GST Portal username and password ready.
 
-<Steps>
-<Step title="Log in to GST Portal">
+## Steps
 
-Go to gst.gov.in and login to your GST Account.
-</Step>
-<Step title="Manage API Access">
+::: steps
 
-Click on `My Profile` and then `Manage API Access`.
-</Step>
-<Step title="Enable API Request">
+### Turn on API access on the GST Portal {#configuration-on-gst-portal}
 
-Click on `Yes`, specify the duration for which you wish to keep session active and click on `Confirm`.
-</Step>
-</Steps>
+1. Log in to the [GST Portal](https://www.gst.gov.in/).
+2. Click your name at the top right, then click **My Profile**.
+3. Under **Quick Links**, click **Manage API Access**.
+4. For **Enable API Request**, select **Yes**.
+5. In **Duration**, select **30 days**. The GST Portal allows API access for this period.
+6. Click **Confirm**.
 
-::: tip
-Keep the session active for a longer duration (30 days) to avoid frequent OTP authentications. This will be helpful for auto reconciliation feature.
+![GST Portal with My Profile in the user menu and Manage API Access under Quick Links](./assets/enable_api_access.png)
+
+### Add your GST Portal username in GST Settings {#update-credentials-in-erp}
+
+1. In ERPNext, open **GST Settings**. If **Enable API Features** is not ticked, tick it.
+2. Open the **Credentials** tab and add a row with these values:
+
+   | Field | Value |
+   | --- | --- |
+   | **Company** | The company that has this GSTIN |
+   | **Service** | **Returns** |
+   | **GSTIN** | The GSTIN from step 1 |
+   | **Username** | The username that you use to log in to the GST Portal |
+   | **Password** | Keep it empty |
+
+3. Click **Save**.
+
+![Credentials tab in GST Settings with a row for the service Returns and an empty password](./assets/gst_settings_for_returns_credentials.png)
+
+Do not use your e-Invoice and e-Waybill username here. You do not have to create a new user for the GST Returns API.
+
 :::
 
-![Enable API Access](./assets/enable_api_access.png)
+::: check
+The setup is complete. The first time you use the GST Returns API, India Compliance asks for an OTP. The GST Portal sends it to the registered mobile number and email of the GSTIN. Enter the OTP and click **Submit**. If the login ends, India Compliance asks for a new OTP.
+:::
 
-## Update Credentials in ERP
+## What you can do now
 
-Setup the credentials in GST Settings for the GST Returns API. 
+- [Prepare and file GSTR-1](../gst-reports/gstr1). Tick **Enable GSTR-1 API Features** in **GST Settings** first.
+- [Reconcile purchases with GSTR-2B](./reconciling_purchase).
+- [Reconcile purchases automatically](./auto_reconcile) on the days that you select.
+- [Accept or reject supplier invoices in IMS](../gst-reports/gst_ims).
+- [Prepare GSTR-3B](../gst-reports/gstr3b).
 
-Unlike with e-Invoice and e-Waybill, the GST Returns API authenticates with OTP and **does not** require a password. You also need not create a new user for this. 
+## If something goes wrong
 
-You must use the same username that you use to log into the GST Portal at gst.gov.in.
+::: details API access is not available or user expiry Duration is less than or equal to auth token expiry duration
+**Why:** API access is off for the GSTIN, or its **Duration** is over. This message also shows if the **Returns** row has your e-Invoice username.
 
-![GST Settings for Returns Credentials](./assets/gst_settings_for_returns_credentials.png)
+**Fix:** do [step 1](#configuration-on-gst-portal) again. Then check the **Username** in the **Returns** row.
+:::
 
-With this, you are ready to use the Purchase Reconciliation Tool.
+::: details Sandbox mode not supported for Returns API
+**Why:** **Use API in Sandbox Mode?** is ticked in **GST Settings**. The GST Returns API does not work in sandbox mode.
+
+**Fix:** untick **Use API in Sandbox Mode?** and click **Save**. Your e-Invoices and e-Waybills then go to the live portals too.
+:::
+
+For other messages, see [Fix GST returns errors](../gst-reports/troubleshooting).
