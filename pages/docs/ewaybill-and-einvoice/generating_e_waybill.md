@@ -107,11 +107,11 @@ There are 2 print formats. **e-Waybill Detailed** also shows each item and the t
 
 <div style="display: flex; gap:5px;">
   <div width="50%" style="text-align:center; margin:5px;">
-    <img src="./assets/e_waybill_menu_print.png" alt="e-Waybill print format with the QR code, Part A and Part B"  style="border-radius:8px; height:100%;">
+    <img src="./assets/e_waybill_simplified.png" alt="e-Waybill print format with the QR code, Part A and Part B"  style="border-radius:8px; height:100%;">
     <strong>e-Waybill</strong>
   </div>
   <div width="50%" style="text-align:center; margin:5px;">
-    <img src="./assets/e_waybill_menu_print_detailed.png" alt="e-Waybill Detailed print format with the addresses, each item and its tax rate"  style="border-radius:8px; height:100%;">
+    <img src="./assets/e_waybill_detailed.png" alt="e-Waybill Detailed print format with the addresses, each item and its tax rate"  style="border-radius:8px; height:100%;">
     <strong>e-Waybill Detailed</strong>
   </div>
 </div>
