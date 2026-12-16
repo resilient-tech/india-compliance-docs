@@ -5,43 +5,50 @@ description: Write, trim or restructure an India Compliance user docs page. Use 
 
 # User docs
 
-**A busy accountant reads 2 lines, sees the result, and finishes the task on
-this page.**
+**A busy accountant, often with English as a second language, reads 2 lines,
+sees the result, and finishes the task on this page.**
 
 `reference.md` has the page templates, the story, the voice and the word list.
 `pages/docs/blocks.md` shows every block and how to type it.
 
 ## Principles
 
-1. **Answer first.** Line 1 says what the feature does for the reader. Line 2
-   says when they need it.
-2. **One page, one job.** Pick the page type and start from its template.
-   What the reader does and how India Compliance works go on separate pages:
-   what the app does on its own gets 1 line and a link. Extend the page that
-   owns a topic, and link to it from everywhere else.
-3. **Picture first.** Readers look at the image, then read. Open with the
-   video or the finished document, and give every step or case that names a
-   screen a still of it. The text next to a picture talks about what it shows,
-   with the same party and numbers. Steps are numbered, one action each.
-4. **Tell it as a story.** One example runs through the page and its video:
+1. **First action on the first screen.** Before step 1, write only what the
+   page does, when the reader needs it (a due date, a limit), the video or the
+   finished document, and the prerequisites. A prerequisite is 1 line with 1
+   link to the page that sets it up.
+2. **One page, one job.** Pick the page type and start from its template. What
+   the reader does and how India Compliance works go on separate pages. Extend
+   the page that owns a topic, and link to it from everywhere else.
+3. **Write in Simplified Technical English (ASD-STE100).** Write short, direct
+   sentences with 1 idea each. Put the condition first, then the action: "If
+   the status is **Uploaded**, click **Proceed to File**."
+4. **One name for one thing.** Use the name on the screen, on the whole page,
+   for labels, statuses and customers.
+5. **A step is 1 thing the reader does.** Everyone does every numbered step, in
+   order. Explanation goes inside the step it explains. A case goes where it
+   changes the action: a quarterly filer reads about the quarter at the
+   **Month/Quarter** field. An error goes under "If something goes wrong".
+6. **Say it once, and only if the reader needs it.** Pick the best place for
+   each fact: text, picture, caption or table. Leave out what the app checks,
+   what the screen shows and what every accountant knows.
+7. **A picture earns its place.** Every numbered step that names a screen has a
+   still. Anywhere else, use one when the reader must recognise a screen, find
+   something hard to find, or compare numbers. The text and the picture show
+   the same party and numbers.
+8. **Tell it as a story.** One example runs through the page and its video:
    Resilient Tech's own month, with Frappe as a supplier. Every number adds up.
-5. **Cases over fields.** Write the 2 or 3 situations a user meets and what
-   they do in each. Leave out what the screen already shows.
-6. **Sound like a colleague at the reader's desk.** Talk to 1 person about
-   their case, warm and exact. Put each error next to the step that raises it,
-   with its cause and fix.
-7. **Cite the law that drives a feature** in a Legal basis block after line 2:
-   the provision, who it applies to, from when, and the date you checked it.
-8. **Our own data only.** The repo is public: Resilient Tech and Frappe appear
-   as themselves, every other party is a made-up name with a test GSTIN, and
-   nothing comes from a client's site.
-9. **Versions by feature.** Say only what a version adds or removes: "version
-   16 onwards". Skip where a screen sits or how it looks on each version:
-   readers find any screen from the search bar (Ctrl+G).
+9. **The law is a small source line.** Write the rule that matters in plain
+   words. Put the link to the official page under it in `<small>`.
+10. **Our own data only.** The repo is public: Resilient Tech and Frappe appear
+    as themselves, every other party is a made-up name with a test GSTIN, and
+    nothing comes from a client's site.
+11. **Versions by feature.** Say only what a version adds or removes: "version
+    16 onwards". Readers find any screen from the search bar (Ctrl+G).
 
 ## Check
 
-In 30 seconds, reading only the headings and pictures, you know what to do,
-in order. Then: lines 1 and 2 say what and when, the first visual shows the
-result, one number adds up, one paragraph read aloud sounds like a person
-talking, and `yarn docs:lint` is clean.
+In 30 seconds, reading only the headings and pictures, you know what to do, in
+order. Then read the page from the top as a new user: the first action is on
+the first screen, each sentence has 1 meaning, each step has 1 action, and the
+numbers add up. `yarn docs:lint` is clean.
