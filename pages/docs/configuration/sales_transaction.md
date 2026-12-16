@@ -73,9 +73,9 @@ The title of the print is "Tax Invoice". If you need other words, such as "Origi
 
 ## See the GST of one item {#gst-details}
 
-Open the row of the item. The **GST Details** section shows the rate and the amount of each type of GST.
+Save the invoice, then open the row of the item. The **GST Details** section shows the rate and the amount of each type of GST.
 
-![GST Details section of an item with CGST and SGST of ₹9 each at 9%](./assets/item_gst_details.png)
+![GST Details section of ERPNext Implementation with IGST of ₹18,000 at 18%](./assets/gst_on_service_invoice_item.png)
 
 India Compliance saves these amounts in the invoice, and your GST returns use them. If you change your GST accounts later, the GST on old invoices does not change.
 
