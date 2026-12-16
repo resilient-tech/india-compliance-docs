@@ -15,6 +15,8 @@ export default {
     await d.hold(300);
     await d.focus(field("month_or_quarter"), { zoom: 1.6 });
     await d.move(field("month_or_quarter").locator("select"));
+    // The form defaults to this year; the world's sales are in data.year.
+    await page.evaluate((y) => cur_frm.set_value("year", y), data.year);
     await field("month_or_quarter").locator("select").selectOption(data.month);
     await page.waitForFunction("cur_frm.doc.filing_preference === 'Monthly'");
     await d.hold(400);

@@ -50,6 +50,8 @@ export default {
 
     // --- Books, as in the video: sandbox, no API ---
     await page.waitForFunction("cur_frm?.__setup_complete && cur_frm.doc.company_gstin");
+    // The form defaults to this year; the world's sales are in data.year.
+    await page.evaluate((y) => cur_frm.set_value("year", y), data.year);
     await field("month_or_quarter").locator("select").selectOption(data.month);
     await page.waitForFunction("cur_frm.doc.filing_preference === 'Monthly'");
     await visible(".page-actions .primary-action").click();
@@ -96,7 +98,7 @@ export default {
     await page.evaluate((period) => {
       const filters = { company_gstin: cur_frm.doc.company_gstin, period };
       frappe.realtime.socket.listeners("is_not_latest_gstr1_data").forEach((f) => f({ filters }));
-    }, "102026");
+    }, `${String(new Date(`${data.month} 1`).getMonth() + 1).padStart(2, "0")}${data.year}`);
     await visible(".form-message.orange").waitFor();
     await d.wait(400);
     await d.shot("changed", [visible(".page-head .title-area"), field("month_or_quarter")]);
