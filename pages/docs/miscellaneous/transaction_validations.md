@@ -65,7 +65,7 @@ The GST on the T-shirts changes to ₹2,000. Check the **Amount** in the taxes t
 
 You do not need a tax category to separate in-state and out-state supplies. India Compliance uses the **Place of Supply** for that. If the invoice has a tax category that you do not need, clear it on the invoice, on the customer or supplier, and on their address. If you need the tax category, add a row with it under **Taxes** on the item.
 
-### Item Row #1: GST Account Output Tax CGST - RTL is missing in Item Tax Template GST 5% Apparel - RTL {#missing-gst-account}
+### Item Row #1: GST Account Output Tax CGST - RT is missing in Item Tax Template GST 5% Apparel - RT {#missing-gst-account}
 
 **Why:** The item tax template has no rate for a GST account on the invoice. For that account, the item gets the rate of the invoice's own tax template. You can still save the invoice, but its GST is wrong.
 
@@ -149,7 +149,7 @@ If the invoice is a hotel bill from another state, set **Place of Supply** to th
 
 **Fix:** If the **Place of Supply** is right, select the in-state tax template. If it is wrong, correct the address of the customer or supplier. Then select the customer or supplier on the invoice again.
 
-### Row #1: Output Tax IGST - RTL is not a valid GST account for this transaction
+### Row #1: Output Tax IGST - RT is not a valid GST account for this transaction
 
 **Why:** A sale uses your output accounts, and a purchase uses your input accounts. This row has an account of the other type. For example, a Purchase Invoice from Frappe Technologies Pvt Ltd has the IGST account for sales.
 

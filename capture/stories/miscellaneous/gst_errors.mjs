@@ -54,7 +54,7 @@ export default {
     await open("sales-invoice", invoice);
     await page.evaluate(() => {
       const row = cur_frm.doc.items[0];
-      return frappe.model.set_value(row.doctype, row.name, "item_tax_template", "GST 5% - RTL");
+      return frappe.model.set_value(row.doctype, row.name, "item_tax_template", "GST 5% - RT");
     });
     await page.waitForFunction("cur_frm.doc.total_taxes_and_charges === 2000");
     await page.evaluate(async () => {
@@ -62,7 +62,7 @@ export default {
       cur_frm.clear_table("taxes");
       cur_frm.add_child("taxes", {
         charge_type: "Actual",
-        account_head: "Freight and Forwarding Charges - RTL",
+        account_head: "Freight and Forwarding Charges - RT",
         description: "Freight and Forwarding Charges",
         tax_amount: 1000,
       });
@@ -82,7 +82,7 @@ export default {
     });
 
     // This 5% template has no CGST or SGST account.
-    await open("item-tax-template", "GST 5% Apparel - RTL");
+    await open("item-tax-template", "GST 5% Apparel - RT");
     await d.shot("fetch_accounts", [visible(".page-head"), field("fetch_gst_accounts"), field("taxes")], {
       ring: field("fetch_gst_accounts").locator("button"),
     });
