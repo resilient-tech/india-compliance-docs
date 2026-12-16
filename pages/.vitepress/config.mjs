@@ -236,6 +236,7 @@ function sidebarDocs() {
                 { text: "GSTR-1", link: "/docs/gst-reports/gstr1" },
                 { text: "GSTR-3B", link: "/docs/gst-reports/gstr3b" },
                 { text: "ITC claim period", link: "/docs/gst-reports/itc_claim_period" },
+                { text: "GSTR-9", link: "/docs/gst-reports/gstr9" },
             ]
         },
         {
