@@ -7,20 +7,37 @@ export default {
   async run(d, data) {
     d.end();
     const { field, page } = d;
+    // The form is then exactly one still wide, so no still cuts a word at its edge, and tall enough never to scroll.
+    await page.setViewportSize({ width: 1008, height: 1100 });
     const visible = (selector, text) => page.locator(`${selector}:visible`, text ? { hasText: text } : {}).first();
     const pane = (selector, text) => visible(`.gst-return-tabs .tab-pane.active ${selector}`, text);
     const cell = (col, row) => pane(`.dt-cell--${col}-${row}`);
-    const header = (text) => pane(".dt-row-header .dt-cell--header", text);
+    const total = (col) => pane(`.dt-row-totalRow .dt-cell--col-${col}`);
     const tab = (name) => visible(`.gst-return-tabs [data-fieldname="${name}_tab"]`);
     const tabButton = (label) => visible(`.gst-return-tabs button[data-label="${encodeURIComponent(label)}"]`);
     const action = (label) => page.locator(".page-head:visible .page-actions").getByRole("button", { name: label, exact: true }).first();
     const status = (text) => page.locator(".page-head:visible").getByText(text, { exact: true }).first();
+    const dialog = visible(".modal-dialog .modal-content");
+    // Each spans the form's full width.
+    const head = visible(".page-head");
+    const tabs = visible(".gst-return-tabs .form-tabs-list");
+    // A table cell without its vertical padding, so the ring runs along the row's borders and clears the rows next to it.
+    const text = (cell) => ({
+      boundingBox: async () => {
+        const b = await cell.boundingBox();
+        return { ...b, y: b.y + 6, height: b.height - 12 };
+      },
+    });
 
-    // Narrow the summary's columns, as a user drags them, so IGST, CGST and SGST fit a 960 px still; the body
-    // style refresh also drops the blank rows Collapse All leaves.
+    // Narrow the columns, as a user drags them, so the table ends on a whole column; the body style refresh also
+    // drops the blank rows Collapse All leaves.
     const fit = () =>
       page.evaluate(() => {
-        const widths = { description: 280, total_taxable_value: 150, total_igst_amount: 120, total_cgst_amount: 120, total_sgst_amount: 120 };
+        const widths = {
+          description: 268, no_of_records: 104, total_taxable_value: 128, total_igst_amount: 118, total_cgst_amount: 118, total_sgst_amount: 118,
+          document_date: 110, document_number: 140, customer_gstin: 160, customer_name: 189, document_type: 120, reverse_charge: 137,
+          category: 120, error_code: 100, error_message: 338,
+        };
         for (const t of Object.values(cur_frm.gstr1.tabs)) {
           const dt = t.tabmanager?.datatable?.datatable;
           if (!dt || !t.tabmanager.wrapper.is(":visible")) continue;
@@ -34,12 +51,25 @@ export default {
           dt.style.setBodyStyle();
         }
       });
+    // Returns the button that closes the table, to end a still on.
+    const collapse = async () => {
+      await pane("button", "Collapse All").click();
+      await fit();
+      await d.wait(500);
+      return pane("button", "Expand All");
+    };
+
+    const api = (on) =>
+      page.evaluate((on) => {
+        Object.assign(gst_settings, { sandbox_mode: on ? 0 : 1, enable_gstr_1_api: on });
+        cur_frm.set_df_property("filing_preference", "read_only", on);
+        cur_frm.refresh();
+      }, on ? 1 : 0);
 
     // The form as the GSTR-1 API leaves it, for a state the portal would have produced.
     const show = async (state) => {
+      await api(true);
       await page.evaluate((s) => {
-        Object.assign(gst_settings, { sandbox_mode: 0, enable_gstr_1_api: 1 });
-        cur_frm.set_df_property("filing_preference", "read_only", 1);
         cur_frm.doc.__gst_data = s;
         cur_frm.trigger("load_gstr1_data");
       }, data[state]);
@@ -48,51 +78,57 @@ export default {
       await d.wait(1000);
     };
 
-    // --- Books, as in the video: sandbox, no API ---
     await page.waitForFunction("cur_frm?.__setup_complete && cur_frm.doc.company_gstin");
     // The form defaults to this year; the world's sales are in data.year.
     await page.evaluate((y) => cur_frm.set_value("year", y), data.year);
     await field("month_or_quarter").locator("select").selectOption(data.month);
     await page.waitForFunction("cur_frm.doc.filing_preference === 'Monthly'");
+    await api(true);
+    await d.wait(500);
+    await d.shot("month", [head, field("month_or_quarter")], { ring: field("month_or_quarter") });
+
+    // --- Without the API: sandbox, as in the video ---
+    await api(false);
     await visible(".page-actions .primary-action").click();
     await visible(".gst-ledger-difference").waitFor();
     await pane(".data-table").waitFor();
-    await d.wait(800);
-    await fit();
-    await d.wait(300);
-
-    await d.shot("books", [field("month_or_quarter"), header(""), header("SGST"), cell(1, 6)], {
-      pad: 8,
-      ring: [cell(1, 0), cell(1, 5)],
-    });
-
-    await visible("a.description", "B2B Regular").click();
-    await pane(".dt-cell__content", data.karnataka).waitFor();
-    await d.wait(500);
-    await d.shot("b2b", [tab("books"), header(""), header("Reverse Charge"), cell(6, 1)], {
-      ring: [cell(1, 0), cell(5, 1)],
-    });
-    await visible(".tab-back-button").click();
-    await d.wait(500);
-
-    await visible(".gst-return-tabs .tab-pane.active button", "Collapse All").click();
-    await fit();
-    await d.wait(500);
-    const cards = page.locator(".gst-ledger-difference .flex > div");
-    await d.shot("ledgers", [cards.nth(0), cards.nth(2), header(""), pane(".dt-row-totalRow .dt-cell--col-6")], {
-      pad: 40,
-      ring: [pane(".dt-row-totalRow .dt-cell--col-1"), pane(".dt-row-totalRow .dt-cell--col-6")],
-    });
-
     await tab("filed").click();
     await tabButton("Download JSON").click();
     await visible(".modal-dialog .modal-title", "Download JSON").waitFor();
     await d.wait(600);
-    await d.shot("json", visible(".modal-dialog .modal-content"), {
-      ring: visible('.modal-dialog [data-fieldname="sections"]'),
-    });
+    await d.shot("json", [head, dialog]);
     await page.keyboard.press("Escape");
     await d.wait(500);
+
+    // --- With the GSTR-1 API on ---
+    await show("unfiled");
+    await tab("books").click();
+    await fit();
+    await d.wait(500);
+    await d.shot("books", [head, cell(1, 6)], { pad: 4 });
+
+    await visible("a.description", "B2B Regular").click();
+    await pane(".dt-cell__content", data.karnataka).waitFor();
+    await fit();
+    await d.wait(500);
+    await d.shot("b2b", [tabs, cell(6, 1)]);
+    await visible(".tab-back-button").click();
+    await d.wait(500);
+
+    await d.shot("ledgers", [tabs, visible(".gst-ledger-difference"), await collapse()], {
+      pad: 8,
+      ring: [text(total(0)), text(total(6))],
+    });
+
+    await tab("reconcile").click();
+    await pane(".tab-title-text", "Books vs Unfiled").waitFor();
+    await d.wait(800);
+    await d.shot("reconcile", [tabs, await collapse()], { pad: 8, ring: [text(cell(0, 0)), text(cell(6, 4))] });
+
+    await tab("filed").click();
+    await d.wait(500);
+    await fit();
+    await d.shot("mark_filed", [tabs, pane(".dt-header")], { pad: 2, ring: tabButton("Mark as Filed") });
 
     // Submitting an October invoice now would send this note from the server; deliver it without one.
     await page.evaluate((period) => {
@@ -101,83 +137,43 @@ export default {
     }, `${String(new Date(`${data.month} 1`).getMonth() + 1).padStart(2, "0")}${data.year}`);
     await visible(".form-message.orange").waitFor();
     await d.wait(400);
-    await d.shot("changed", [visible(".page-head .title-area"), field("month_or_quarter")]);
+    await d.shot("changed", [head, field("month_or_quarter")]);
     await page.evaluate(() => cur_frm.set_intro(""));
-
-    // --- With the GSTR-1 API on ---
-    await show("unfiled");
-    await tab("unfiled").click();
-    await visible("a.description", "B2B Regular").click();
-    await pane(".dt-cell__content", data.karnataka).waitFor();
-    await d.wait(500);
-    await d.shot("unfiled", [tab("books"), header(""), header("Reverse Charge"), cell(6, 0)], {
-      ring: [cell(1, 0), cell(5, 0)],
-    });
-    await visible(".tab-back-button").click();
-    await d.wait(500);
-
-    await tab("reconcile").click();
-    await pane(".tab-title-text", "Books vs Unfiled").waitFor();
-    await d.wait(800);
-    await pane("button", "Collapse All").click();
-    await fit();
-    await d.wait(400);
-    await d.shot("reconcile", [tab("books"), header(""), header("SGST"), pane(".dt-row-totalRow .dt-cell--col-6")], {
-      ring: [cell(1, 0), cell(6, 4)],
-    });
-
-    await tab("filed").click();
-    await d.wait(500);
-    await d.shot("mark_filed", [tabButton("Mark as Filed"), tab("filed")], {
-      ring: tabButton("Mark as Filed"),
-    });
 
     await show("errors");
     await tab("errors").click();
+    await fit();
     await d.wait(600);
-    await d.shot("errors", [tab("books"), header(""), header("Party GSTIN"), cell(5, 0)], {
-      ring: [cell(1, 0), cell(5, 0)],
-    });
+    await d.shot("errors", [tabs, cell(5, 0)], { ring: [text(cell(0, 0)), text(cell(5, 0))] });
 
     await show("ready");
-    await d.shot("ready", [visible(".page-head .title-area"), field("month_or_quarter"), tab("filed")], {
-      ring: status("Ready to File"),
-    });
-    await d.shot("back", [action("Reset"), action("File"), field("filing_preference")], {
-      ring: action("Back to Upload"),
-    });
+    await d.shot("ready", [head, tab("filed")], { ring: status("Ready to File") });
     // Only the confirmation: Escape cancels, so nothing reaches the portal.
     await action("Reset").click();
     await visible(".modal-dialog .modal-content", "reset").waitFor();
     await d.wait(600);
-    await d.shot("reset", visible(".modal-dialog .modal-content"), { ring: visible(".modal-dialog .btn-modal-primary") });
+    await d.shot("reset", [head, dialog]);
     await page.keyboard.press("Escape");
     await d.wait(500);
 
     await show("uploaded");
-    await d.shot("uploaded", [action("Reset"), action("Proceed to File"), field("filing_preference")], {
-      ring: action("Proceed to File"),
-    });
+    await d.shot("uploaded", [head, field("month_or_quarter")], { ring: status("Uploaded") });
 
     await show("filed");
-    await d.shot("filed", [visible(".page-head .title-area"), field("month_or_quarter"), tab("filed")], {
-      ring: status("Filed"),
-    });
+    await d.shot("filed", [head, field("month_or_quarter")], { ring: status("Filed") });
 
+    // This form has a sidebar on the right, so the same width of form needs a wider page.
+    await page.setViewportSize({ width: 1285, height: 1100 });
     // Ticked to show the fields, never saved: the site stays in sandbox.
     await page.evaluate(() => frappe.set_route("Form", "GST Settings"));
     await page.waitForFunction("cur_frm?.doctype === 'GST Settings' && !!cur_frm.fields_dict.restrict_changes_after_gstr_1");
     await d.wait(800);
-    await page.evaluate(() => cur_frm.set_value("enable_gstr_1_api", 1));
-    await d.wait(800);
-    await d.shot("api", [field("enable_gstr_1_api"), field("restrict_changes_after_gstr_1")], {
-      ring: field("enable_gstr_1_api"),
-    });
     await page.evaluate(() =>
-      cur_frm.set_value({ restrict_changes_after_gstr_1: 1, role_allowed_to_modify: "Accounts Manager" }),
+      cur_frm.set_value({ enable_gstr_1_api: 1, restrict_changes_after_gstr_1: 1, role_allowed_to_modify: "Accounts Manager" }),
     );
     await d.wait(800);
-    await d.shot("lock", [field("restrict_changes_after_gstr_1"), field("role_allowed_to_modify"), field("enable_gstr_1_api")], {
+    await d.shot("lock", page.locator(".form-section:visible", { has: field("restrict_changes_after_gstr_1") }).first(), {
+      pad: 0,
       ring: [field("restrict_changes_after_gstr_1"), field("role_allowed_to_modify")],
     });
   },

@@ -19,7 +19,7 @@ Output lands in `capture/out/<section>/<name>/`:
 | `<name>_framed.webm` | With `--framed`: the video on a soft gradient, for the website hero or YouTube |
 | `frames/`, `timeline.json` | Raw recording; `capture/out/serve.log` holds the server log |
 
-**`--publish` copies `<name>.webm` and every `<name>_<shot>.png` into `pages/docs/<section>/assets/`.** Embed the video in the page like an image. The words in square brackets say what it proves, and the words in quotes show as its caption:
+**`--publish` copies `<name>.webm` and every `<name>_<shot>.png` into `pages/docs/<section>/assets/`.** Embed the video in the page like an image. The words in square brackets say what it proves. The words in quotes show as its caption: write one only for a fact that the page's text and the picture do not give.
 
 ```md
 ![IGST at 18% filling in on a Sales Invoice](./assets/<name>.webm "The buyer is in another state, so IGST fills in.")
@@ -101,15 +101,16 @@ A world is one company setup with its parties and items, on its own site: `captu
 | Output | Size |
 |---|---|
 | Docs video | 1920×1080 WebM (VP8) at 30 fps, from a 1280×720 browser at 2x |
-| Docs still | 1920 px wide (960 CSS px at 2x), height to fit, one green ring |
+| Docs still | 1920 px wide (960 CSS px at 2x), height to fit, at most one green ring |
 | Website hero, YouTube | `--framed`: 1920×1080, gradient, 7% padding, rounded corners, shadow |
 | LinkedIn, X, Reels | Borumi, reframed to 1:1, 4:5 or 9:16 |
 
-- **Every still is 960 CSS px wide**, so the UI shows at one size in the docs column. A form fits; the kit refuses a wider set of targets.
+- **Every still is 960 CSS px wide**, so the UI shows at one size in the docs column. The kit refuses a wider set of targets.
+- **Crop between words.** After `d.end()`, `d.page.setViewportSize({ width: 1008, height: 1100 })` makes a form exactly one still wide. Give a full-width part as a target, such as `.page-head`, and no word is cut at an edge. `stories/gst-reports/gstr1_stills.mjs` does this.
 - **Zoom** 1.5x to 1.8x onto the field in use, easing over 0.6 s. Hold once the result shows.
 - **Cursor** 52 px tall at 1080p, gliding in 0.35 to 0.9 s. Each click shows a green ripple for 0.5 s.
 - **Captions** one per step, at most 42 characters, naming the outcome: "Buyer is in Karnataka, so IGST 5% applies". Inter SemiBold, 40 px at 1080p, white on a dark pill, bottom centre.
-- **Ring** 3 px in docs green `#18794e`, on the part the text names, never the whole still. For a framed still: `python capture/lib/render.py --frame-image in.png out.png`.
+- **Ring** one 3 px line in docs green `#18794e`, 6 to 9 px outside its target, with no shadow. Ring what the reader would miss, and leave a lone primary button without one. The line must cross no text: for a table, ring whole rows, as the `text` helper in `gstr1_stills.mjs` does. For a framed still: `python capture/lib/render.py --frame-image in.png out.png`.
 - **Length** 10 to 30 s per video, 2 to 4 s per step. Open on the screen the user starts from; end on the result.
 - **Video, never GIF.** The ffmpeg that `playwright-core` installs encodes the WebM, so every machine writes the same file. The 32 s sample is 4.3 MB.
 

@@ -14,8 +14,11 @@ FILLER = (
 # ponytail: sentence-case headings are not checked, because DocType names are capitalised too.
 # Add the check once there is a list of product terms to exempt.
 RULES = [
-    (r"—", "em dash: use a comma, a colon or a full stop"),
+    (r"—", "em dash: use a full stop"),
     (rf"\b({FILLER})", "filler word: cut it or say the plain thing"),
+    (r"\b\w+(n['’]t|['’](ll|re|ve))\b", "contraction: write the words in full"),
+    (r"^::: *\w+ +legal basis", "Legal basis box: write the rule in plain words, then a <small> source line"),
+    (r"\bchecked \d{1,2} \w+ \d{4}", "checked date: cut it, git has it"),
     (r"!\[[^\]]*\]\([^)]*\.gif\b", "GIF embed: record a video with the capture kit"),
     (r"!\[\s*\]\(", "empty alt text: say what the image proves"),
     (r"!\[[a-z0-9]+([_-][a-z0-9]+)+\]\(", "alt text is a file name: say what the image proves"),
@@ -79,13 +82,14 @@ def demo():
     sample = Path(__file__).with_name("_lint_demo.md")
     sample.write_text(
         "---\ntitle: a — b\n---\n# Ok\n![a_b](x.gif)\n[here](./y) is seamless — really\n"
+        "::: info Legal basis\nIt isn't new. Checked 15 Dec 2026.\n:::\n"
         "```\n— in code\n```\n````md\n```\n— in a nested fence\n```\n````\n~~~\n— in tildes\n~~~\n"
     )
     try:
         found = [line for _, line in body(sample)]
         assert not [line for line in found if line.startswith(("title", "— in"))], "frontmatter and code are skipped"
         hits = {m for _, line in body(sample) for p, m in RULES if re.search(p, line, re.IGNORECASE)}
-        assert len(hits) == 5, hits
+        assert len(hits) == 8, hits
     finally:
         sample.unlink()
     print("demo ok")
