@@ -19,10 +19,12 @@ structured_data:
 If one office gets the bills for services that your other GSTINs use, that office must register as an <Term>ISD</Term>. It must distribute the <Term>ITC</Term> to them in the month that the ITC becomes available.
 <small>Source: [Section 20, CGST Act](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter5/section20_v1.00.html) and [Rule 39, CGST Rules](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter5/rule39_v1.00.html), CBIC</small>
 
+![The ISD address goes on a bill, then 3 branches get a share of its ITC by turnover](./assets/input_service_distribution.webm "In this example, Aarav Textiles Pvt Ltd gets a bill of ₹1,00,000 for advertising. The GST on it is CGST ₹9,000 and SGST ₹9,000.")
+
 ## Before you begin {#setting-up}
 
 - Add an address with the GSTIN of the ISD to your company. In **GST Category**, select **Input Service Distributor**.
-- In **GST Settings**, tick **Auto Create ISD Recipient Invoice for Intra-Company Distributions**.
+- In **GST Settings**, check that **Auto Create ISD Recipient Invoice for Intra-Company Distributions** is ticked.
 
 ## Distribute a bill to your branches {#distribution-from-purchase-invoice}
 
@@ -30,27 +32,44 @@ If one office gets the bills for services that your other GSTINs use, that offic
 
 ### Record the bill on the ISD address
 
-[Record the bill](./purchase_transaction#purchase-invoice) as a Purchase Invoice. On the **Address & Contact** tab, select the ISD address in **Select Billing Address**. Then submit the invoice. India Compliance ticks **Is ISD Applicable**.
+[Record the bill](./purchase_transaction#purchase-invoice) as a Purchase Invoice. On the **Address & Contact** tab, select the ISD address in **Select Billing Address**. Then submit the invoice.
 
-![Creating an ISD-applicable Purchase Invoice](./assets/isd_create_purchase_invoice.gif)
+<!-- Picture to record: Company Billing Address of the Purchase Invoice with the ISD Office selected (input_service_distribution_stills_address.png) -->
+
+India Compliance ticks **Is ISD Applicable** on the **Details** tab.
+
+<!-- Picture to record: Purchase Invoice from Kesariya Adworks Pvt Ltd with Is ISD Applicable ticked (input_service_distribution_stills_applicable.png) -->
 
 ### Open the list of branches
 
 On the submitted Purchase Invoice, click **Create > ISD Distribution Invoices**. The dialog lists the other addresses of your company.
 
+<!-- Picture to record: Dialog with the bill at the top and 4 addresses of Aarav Textiles in the list (input_service_distribution_stills_branches.png) -->
+
 Check the **Posting Date**. It cannot be before the date of the bill.
 
 ### Keep only the branches that used the service
 
-Delete the rows of the other addresses.
+Tick the rows of the other addresses. Then click **Delete row**.
+
+<!-- Picture to record: List of addresses with the row of Panipat ticked (input_service_distribution_stills_delete.png) -->
 
 ### Enter the turnover of each branch
 
 In **Turnover Amount (Prev. Yr.)**, enter the turnover of the branch in the previous financial year. India Compliance calculates the **Distribution Ratio (%)** from it. A branch with a turnover of 0 gets no invoice.
 
-In this recording, the branch in Mizoram has ₹1,500 of a total turnover of ₹5,500. So it gets 27.273% of the ITC.
+<!-- Picture to record: Turnover of 3 branches with the ratios 20, 30 and 50 (input_service_distribution_stills_turnover.png) -->
 
-![Distribute ITC to Recipient Branches dialog](./assets/isd_distribution_dialog.gif)
+The ISD office is in Gujarat. A branch in the same state gets CGST and SGST. A branch in another state gets the same amount as IGST.
+
+| Branch | Turnover | Share | ITC |
+| --- | --- | --- | --- |
+| Tiruppur, Tamil Nadu | ₹2,00,00,000 | 20% | IGST ₹3,600 |
+| Bhiwandi, Maharashtra | ₹3,00,00,000 | 30% | IGST ₹5,400 |
+| Aarav Textiles Pvt Ltd, Gujarat | ₹5,00,00,000 | 50% | CGST ₹4,500 + SGST ₹4,500 |
+| **Total** | ₹10,00,00,000 | 100% | ₹18,000 |
+
+If a branch had no turnover in that year, use the last quarter for which you know the turnover of all the branches.
 
 India Compliance saves the turnover. It fills the amount the next time.
 
@@ -58,18 +77,22 @@ India Compliance saves the turnover. It fills the amount the next time.
 
 Click **Create ISD Distribution Invoices**. Then click **View Invoices**. You get 1 draft for each branch.
 
+<!-- Picture to record: List of ISD Distribution Invoices with 3 drafts (input_service_distribution_stills_drafts.png) -->
+
 If the bill also has items that are ineligible for ITC, you get a second draft for them. The law requires you to distribute this ITC separately.
 
 ### Check and submit each draft
 
+Open the draft and check these parts:
+
 | Part of the invoice | What to check |
 | --- | --- |
 | **Source Invoices** | The share of the branch in each item of the bill |
-| **Taxes** | The ITC that leaves the ISD |
+| **Taxes** | The ITC that leaves the ISD. The bill has CGST and SGST, so these rows have them too. |
 | **Total Expense** | The cost that moves to the branch. If you want to distribute only the ITC, clear **Distribute Expense with ISD Credit** in **GST Settings**. |
 | **ISD Provisional Amount** | The amount that stays in the provisional account until the branch records its invoice |
 
-If the branch is in another state, it gets the CGST and SGST as IGST.
+<!-- Picture to record: Draft for Bhiwandi with IGST of ₹5,400 for the branch, and CGST and SGST of ₹2,700 each from the ISD (input_service_distribution_stills_draft.png) -->
 
 Then submit the draft. India Compliance creates and submits an ISD Recipient Invoice for the branch.
 
@@ -79,13 +102,13 @@ Then submit the draft. India Compliance creates and submits an ISD Recipient Inv
 The **Connections** tab shows the ISD Recipient Invoice of the branch. The ITC is in Table 4(A)(4) of the GSTR-3B of the branch.
 :::
 
+<!-- Picture to record: Connections tab of the invoice for Bhiwandi with 1 ISD Recipient Invoice (input_service_distribution_stills_connections.png) -->
+
 To check all distributions of the month for your GSTR-6, open the [ISD Invoice Register](../gst-reports/miscellaneous_reports#isd-invoice-register-report).
 
 ## Distribute a bill to 1 branch {#direct-invoice-creation}
 
-In this recording, the branch has ₹2,000 of a total turnover of ₹1,00,000. So it gets 2% of the ITC.
-
-![Creating an ISD Distribution Invoice directly](./assets/isd_direct_invoice_creation.gif)
+Use this to create the invoice of 1 branch yourself.
 
 1. Create a new **ISD Distribution Invoice**.
 2. In **Select Party Address (Recipient)**, select the address of the branch.
@@ -93,6 +116,8 @@ In this recording, the branch has ₹2,000 of a total turnover of ₹1,00,000. S
 4. In **Recipient Branch Turnover**, enter the turnover of the branch in the previous financial year. In **Total Turnover**, enter the total for all the branches that used the service.
 5. Check **Source Invoices** and **Taxes**.
 6. Click **Save**, then click **Submit**.
+
+<!-- Picture to record: ISD Distribution Invoice for Bhiwandi with a ratio of 60 and IGST of ₹4,320 (input_service_distribution_stills_direct.png) -->
 
 If the item is ineligible for ITC, tick **Is Ineligible for Input Tax Credit**. India Compliance then fills only the ineligible items of the bill.
 
@@ -109,14 +134,20 @@ For this, the branch needs an internal Customer or an internal Supplier that rep
 
 Use this if your branch is in this ERPNext but your ISD office is not.
 
-![Creating an ISD Recipient Invoice for an external company](./assets/isd_external_branch.gif)
+First, create a Supplier for the ISD office and tick **Is Internal Supplier**. Add an address with the GSTIN of the ISD, and select **Input Service Distributor** in **GST Category**.
 
 1. Create a new **ISD Recipient Invoice**. Keep **ISD Distribution Invoice Reference** empty.
-2. If the ISD office is an internal Supplier in ERPNext, tick **Is against Customer/Supplier** and select the **Party**.
-3. In **External ISD Invoice Number**, enter the number on the invoice from the ISD office.
-4. On the **Address** tab, select the address of the ISD office in **Select Party Address (Distributor)**.
+2. In **Select Company Address (Recipient)**, select the address of the branch.
+3. Tick **Is against Customer/Supplier**. In **Party**, select the Supplier of the ISD office.
+4. In **External ISD Invoice Number**, enter the number on the invoice from the ISD office.
 5. In **Source Invoices**, add a row for each item. Open the row. Enter the **Distributed Expense** and the GST, for example **Distributed IGST**. India Compliance fills **Taxes** from these rows.
-6. Click **Save**, then click **Submit**.
+
+   <!-- Picture to record: Open row with a Distributed Expense of ₹10,000 and a Distributed IGST of ₹1,800 (input_service_distribution_stills_external_row.png) -->
+
+6. On the **Address** tab, check the address of the ISD office in **Select Party Address (Distributor)**.
+7. Click **Save**, then click **Submit**.
+
+<!-- Picture to record: ISD Recipient Invoice for Tiruppur with the external number ISD/26-27/0041 and IGST of ₹1,800 (input_service_distribution_stills_external.png) -->
 
 ## Reverse a distribution {#credit-notes}
 
@@ -125,7 +156,7 @@ Use this if your branch is in this ERPNext but your ISD office is not.
 
 India Compliance creates the credit note of the branch in the same way as its first invoice. If it did not create the first one for you, open the submitted credit note and click **Create > ISD Recipient Invoice**.
 
-If the ISD office is outside this ERPNext, create a new **ISD Recipient Invoice** and tick **Is Credit Note**. Enter the amounts with a minus sign.
+If the ISD office is outside this ERPNext, [record its credit note](#external-company) as an ISD Recipient Invoice. Tick **Is Credit Note**, and enter the amounts with a minus sign.
 
 ## If something goes wrong
 
@@ -133,6 +164,12 @@ If the ISD office is outside this ERPNext, create a new **ISD Recipient Invoice*
 **Why:** the company has no account for the amount between the 2 invoices.
 
 **Fix:** open the **Accounts** tab of the company. Select the **Default ISD Provisional Account**.
+:::
+
+::: details ISD Invoice Number is required when no ISD Distribution Invoice is linked.
+**Why:** the field for the number is hidden until you tick **Is against Customer/Supplier**.
+
+**Fix:** tick **Is against Customer/Supplier** and select the **Party**. Then enter the **External ISD Invoice Number**.
 :::
 
 ::: details ISD Distribution Invoices is not in the Create menu
