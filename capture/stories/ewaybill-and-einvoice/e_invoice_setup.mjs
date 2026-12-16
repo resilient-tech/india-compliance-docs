@@ -6,6 +6,8 @@ export default {
   async run(d) {
     const { field, cell, page } = d;
     const tab = (name) => page.getByRole("tab", { name, exact: true });
+    // The demo site runs in sandbox mode; a reader's site never shows this note.
+    await page.addStyleTag({ content: "[data-fieldname=irn] .help-box, .ic-sandbox-mode { display: none !important }" });
 
     await d.step("Bill a client in Mysuru ₹1,00,000");
     await d.hold(600);

@@ -29,7 +29,7 @@ If [e-Invoicing applies to you](./gst_settings#e-invoice-settings), you must hav
 
 Submit the Sales Invoice. India Compliance gets the IRN and the QR code from the portal, and the IRN shows on the invoice.
 
-![Generating e-Invoice](./assets/generating_e_invoice.gif)
+![Sales Invoice to Malnad Silkweave Pvt Ltd submitted, then its IRN](./assets/e_invoice_setup.webm "Resilient Tech bills Malnad Silkweave Pvt Ltd ₹1,00,000 and IGST ₹18,000.")
 
 If an e-Waybill is due and the invoice has the transport details, India Compliance gets the e-Waybill at the same time. If some transport details are missing, [generate or update the e-Waybill](./generating_e_waybill) after the e-Invoice.
 
@@ -40,19 +40,23 @@ If the invoice has no IRN after you submit it, generate the e-Invoice from the m
 1. Open the submitted Sales Invoice.
 2. Click **e-Invoice > Generate**.
 
+<!-- Picture to record: e-Invoice menu of a Sales Invoice that has no IRN, with Generate at the top (e_invoice_menu_generate.png) -->
+
 If the menu has no **Generate**, click **e-Invoice > Applicability Status**. It shows why this invoice does not get an e-Invoice.
 
 ## Cancel an e-Invoice {#cancelling-e-invoice}
 
 You can cancel an e-Invoice within 24 hours of generating it.
 
+<!-- Picture to record: e-Invoice of a Sales Invoice cancelled, so the invoice has no IRN (e_invoice_menu.webm) -->
+
 1. On the Sales Invoice, click **e-Invoice > Cancel**.
 2. Select the **Reason**. If you select **Others**, enter a **Remark** too.
 3. Click **Cancel IRN**.
 
-If the invoice has an e-Waybill too, the button is **Cancel IRN, e-Waybill**. India Compliance then cancels both.
+<!-- Picture to record: Cancel e-Invoice dialog with the IRN and the reason Data Entry Mistake (e_invoice_menu_cancel.png) -->
 
-![Cancelling e-Invoice](./assets/cancelling_e_invoice.gif)
+If the invoice has an e-Waybill too, the button is **Cancel IRN, e-Waybill**. India Compliance then cancels both.
 
 ### After 24 hours {#cancel-after-24-hours}
 
@@ -77,7 +81,7 @@ A self-invoice is the invoice that you make for a purchase under reverse charge,
 - You buy from an unregistered supplier.
 - You import services.
 
-The e-Invoice portal accepts these e-Invoices from 15 Dec 2026.
+The e-Invoice portal accepts a self-invoice only if its date is 15 Dec 2026 or later.
 <small>Source: [Advisory on e-Invoicing for reverse charge, GST Portal](https://services.gst.gov.in/services/advisoryandreleases/read/688)</small>
 
 ### Which Purchase Invoices need an e-Invoice {#which-purchase-invoices-need-an-e-invoice}

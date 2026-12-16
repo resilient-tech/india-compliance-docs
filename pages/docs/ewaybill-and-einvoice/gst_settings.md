@@ -32,7 +32,7 @@ India Compliance can get the <Term>IRN</Term> and the <Term>e-Waybill</Term> fro
 
 ### Turn on the API features
 
-Open **GST Settings** and tick **Enable API Features**. The **Credentials** tab then shows.
+Open **GST Settings**. If **Enable API Features** is off, tick it and click **Save**. The **Credentials** tab then shows.
 
 ![Enable API Features ticked, with the Credentials tab next to Purchase Reconciliation](./assets/gst_settings_stills_api.png)
 
