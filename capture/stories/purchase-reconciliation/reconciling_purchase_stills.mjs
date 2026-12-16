@@ -4,6 +4,8 @@ export default {
   url: "/desk/purchase-reconciliation-tool",
   prepare: "reconcile_september",
   async run(d) {
+    // render.py needs at least 1 s of video, even for a stills-only story.
+    await d.wait(1000);
     d.end();
     const { field, page } = d;
     const tab = (name) => page.getByRole("tab", { name, exact: true });

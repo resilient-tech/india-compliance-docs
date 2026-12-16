@@ -16,7 +16,7 @@ structured_data:
 
 # Reconcile purchases with GSTR-2B
 
-The Purchase Reconciliation Tool sets your purchase invoices beside the bills your suppliers reported in <Term k="gstr-2b">GSTR-2B</Term>, and shows you which ones match. You claim <Term>ITC</Term> on those, and chase the rest.
+The Purchase Reconciliation Tool sets your purchase invoices beside the bills your suppliers reported in <Term k="gstr-2b">GSTR-2B</Term>, and shows you which ones match. You claim <Term>ITC</Term> on a match once 2B shows its **ITC Availability** as Yes, and chase the rest.
 
 Run it each month once 2B is out on the 14th, and before you file <Term k="gstr-3b">GSTR-3B</Term>.
 
