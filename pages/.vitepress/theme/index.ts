@@ -25,6 +25,8 @@ import 'uno.css';
 const reports = '/docs/gst-reports/miscellaneous_reports'
 const gstr3b = '/docs/gst-reports/gstr3b'
 const claimPeriod = '/docs/gst-reports/itc_claim_period'
+const setup = '/docs/configuration/gst_setup'
+const picks = '/docs/configuration/how_gst_is_applied'
 const movedAnchors: Record<string, string> = {
   '/docs/gst-reports/gstr3b#gst-balance-report': `${reports}#gst-balance-report`,
   // The old GST Reports page held 3 reports; its redirect lands on GSTR-3B.
@@ -44,6 +46,13 @@ const movedAnchors: Record<string, string> = {
   // Version 16 links to the reports by their new names; the headings still say Beta.
   [`${reports}#gst-sales-register-report`]: `${reports}#gst-sales-register-beta-report`,
   [`${reports}#gst-purchase-register-report`]: `${reports}#gst-purchase-register-beta-report`,
+  // GST setup keeps the steps; what India Compliance creates moved to its own page.
+  [`${setup}#gst-accounts`]: `${picks}#gst-accounts`,
+  [`${setup}#tax-templates`]: `${picks}#tax-templates`,
+  [`${setup}#item-tax-templates`]: `${picks}#item-tax-templates`,
+  // Headings of the page before its rewrite.
+  [`${setup}#setting-up`]: `${setup}#print-format`,
+  [`${setup}#update-company-and-masters`]: `${setup}#company-gstin-and-address`,
 }
 
 // Clips play only while on screen, and stay still for readers who ask for less motion.

@@ -16,7 +16,7 @@ const changed = [...new Set(data.map((change) => change.v))].sort((a, b) => b - 
 
 # Versions
 
-These docs describe version {{ latest }}. Version {{ older.join(' and version ') }} gets the same features, and where a screen or a name differs there, the page says so.
+These docs describe version {{ latest }}. Version {{ older.join(' and version ') }} gets the same features, and each page tells you where a screen or a name differs there.
 
 **Version 14 is no longer supported.** Upgrade to version {{ older.at(-1) }} or {{ latest }} to keep getting fixes and law changes.
 
