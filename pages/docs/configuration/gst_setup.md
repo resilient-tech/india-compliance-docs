@@ -1,167 +1,95 @@
 ---
-description: Learn how to configure GST in ERPNext with India Compliance, covering HSN Codes, Tax Accounts, Tax Templates, Item Tax Templates, Item Master, GST Accounts, and more.
+description: "Set up GST in ERPNext with India Compliance in 4 steps, once, before your first invoice: the company GSTIN and address, HSN/SAC codes on items, GSTINs on customers and suppliers, and the GST Settings your business needs."
 
-og_title : Configuring GST in ERPNext - India Compliance Documentation
+og_title : Set up GST in ERPNext - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/configuration/gst_setup
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "Configuring GST in ERPNext - India Compliance Documentation"
-    description: "Learn how to configure GST in ERPNext with India Compliance, covering HSN Codes, Tax Accounts, Tax Templates, Item Tax Templates, Item Master, GST Accounts, and more."
+    name: "Set up GST in ERPNext - India Compliance Documentation"
+    description: "Set up GST in ERPNext with India Compliance in 4 steps, once, before your first invoice: the company GSTIN and address, HSN/SAC codes on items, GSTINs on customers and suppliers, and the GST Settings your business needs."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/configuration/gst_setup"
 ---
 
-# Configuring GST in ERPNext
+# Set up GST
 
-As of 2017, India will fall under the new GST (Goods and Services Tax) regime and India Compliance makes it easy for users to track the details of its Suppliers and Customers across Invoices and make the required reports.
+India Compliance creates your GST accounts and tax templates on its own, so you only do these steps, once, before your first invoice. [How India Compliance picks GST](./how_gst_is_applied) shows what it created, and how to change it.
 
-**Following Points are to be considered for GST Setup in ERPNext.**
+:::: steps
 
-- ## HSN Codes
+### Add the company's GSTIN and address {#company-gstin-and-address}
 
-According to the GST Law, your itemised invoices must contain the HSN Code related to that Item. India Compliance comes pre-installed with all 12,000+ HSN Codes so that you can easily select the relevant HSN Code in your Item.
+Enter the company's <Term>GSTIN</Term> in the setup wizard, or later on the company. India Compliance fills **PAN** and **GST Category** from it.
 
-![HSN in Item](./assets/hsn_item.gif)
+![Company with its GSTIN, the PAN and GST Category filled from it](./assets/gst_setup_company.png)
 
-- ## Tax Accounts
+Every invoice takes your GSTIN from the company's address. If the setup wizard skipped it, add the address with the GSTIN and the **State/Province** it belongs to.
 
-With new installations, you get default GST Accounts created for your company.
+::: details First 2 digits of GSTIN should match with State Number
+**Why:** the address's state doesn't match the GSTIN's. **Fix:** pick the GSTIN's state. Resilient Tech's GSTIN starts with 24, so its address is in Gujarat.
+:::
 
-![GST Ledgers](./assets/gst_ledger.png)
+### Add an HSN/SAC code to each item you sell {#hsn-codes}
 
-- ## Tax Templates
+In the item's **HSN/SAC** field, type the code or a word from its description, and pick from the 18,000+ built-in codes.
 
-Default Sales and Purchase Tax Templates are pre-configured for your company.
+![ERPNext Implementation item with SAC 998314](./assets/gst_setup_item.png)
 
-![GST Tax Template](./assets/gst_tax_template.png)
+The code prints on the invoice and groups your sales in GSTR-1. An item with no code takes its item group's.
 
-- ## Item Tax Templates
+**Validate HSN/SAC Code in Sales Items and Transactions** in **GST Settings**, on by default, stops an item for sale without a code, and a sale whose code is shorter than **Minimum HSN/SAC Code Digits**: 6. Set it to 4 if last year's aggregate turnover was ₹5 crore or less.
 
-For different tax rates, you get item tax templates preconfigured for your company. These are useful where you wish to have different item tax rates configured other than the ones configured in default Sales and Purchase Tax Templates.
+::: info Legal basis
+Rule 46 of the CGST Rules 2017, with [Notification 78/2020-Central Tax](https://gstcouncil.gov.in/sites/default/files/2024-05/notfctn-78-central-tax-english-2020.pdf), for tax invoices from 1 Apr 2021: 4 digits of HSN up to ₹5 crore aggregate turnover in the previous financial year, 6 above it, and no code needed on an invoice to an unregistered buyer up to ₹5 crore. Checked 15 Dec 2026.
+:::
 
-![GST Item Tax Template](./assets/gst_item_tax_template.png)
+::: details HSN/SAC must exist and should be 6 or 8 digits long for the following row numbers
+**Why:** an item on the sale has no code, or a shorter one. **Fix:** set the code on the item row, or on the item for next time, and submit again.
+:::
 
-- ## Item Master
+### Add GSTINs to customers and suppliers {#customers-and-suppliers}
 
-You can configure HSN, Tax Template, etc for items from Item Master.
+Enter the GSTIN on each customer and supplier, and on their addresses. The state on the address decides the GST on each transaction.
 
-Item Taxes can be configured from the taxes tab as below. 
-- If the item is not eligible for claiming ITC, it can be configured from here and GST will be reversed for such item when a purchase is made.
-- Select the appropriate item tax template applicable for that item. This template is auto-set when creating transactions. Templates would differ for each company.
+![Address of Tanvi Agro Foods LLP in Ahmedabad, Gujarat, with its GSTIN](./assets/gst_setup_address.png)
 
-![GST Item Configuration](./assets/gst_item.png)
+[GSTIN verification](/docs/miscellaneous/gstin_verification) checks a GSTIN against the GST Portal.
 
-- ## GST Accounts
+### Turn on the GST Settings you need {#general-settings}
 
-Where GST Accounts are auto-created, their settings are automatically updated for your company in GST Settings. This will ensure GST Validations and appropriate GST Reports.
+On the **General** tab of **GST Settings**, turn on what your business does.
 
-![GST Settings for GST Account](./assets/gst_settings_accounts.png)
+![GST Settings General tab with Enable SEZ / Overseas Transactions ticked](./assets/gst_setup_settings.png "Resilient Tech has a client in London, so it turns on SEZ and overseas transactions.")
 
-> Where you wish to have different default settings, you must configure them manually at all the above places.
+| If you | Turn on |
+| --- | --- |
+| Export, import or sell to an SEZ unit | **Enable SEZ / Overseas Transactions** |
+| Have sales where your buyer pays the GST | **Enable Reverse Charge in Sales Transactions** |
+| Sell through an e-commerce operator | **Enable Sales through E-commerce Operators** |
+| Want each GST amount in whole rupees, on rupee invoices | **Round Off GST Values** |
+| Pay reverse charge on bills from unregistered suppliers | **Enable Reverse Charge for Purchase from Unregistered Supplier** |
 
-**GST Accounts form a very important part of GST Settings. Many validations and calculations are based on these settings.**
+Keep **Require Vendor Document Reference for GST Purchases or Receipts** on, so purchase reconciliation can match each registered supplier's bill by its **Supplier Invoice No**.
 
-- You should have 3 rows for each company in GST Accounts one for each Input, Output and Reverse Charge Accounts.
+::: details GST Category cannot be set to Overseas since it is disabled in GST Settings
+**Why:** **Enable SEZ / Overseas Transactions** is off. **Fix:** turn it on, then save the transaction again.
+:::
 
-- Specify individual CGST / SGST / IGST / Cess Accounts as created and applicable to you.
+### Optional: fill in the print options {#print-format}
 
-- Correct usage of accounts and taxes is validated based on these settings. Also, important calculations like taxable value or ITC Availability are calculated based on these settings.
+The **GST Tax Invoice** print format prints what you add on the company's **Print Options** tab. A **UPI ID** in **Bank Details** prints a QR code on unpaid invoices, and an MSME, LLPIN or LUT number in **Registration Details** prints beside your GSTIN.
 
-::: warning
- It is important to note that multiple GST accounts are not recommended and allow for simplicity. You can maintain only one GST Account for multiple tax rates or even for a Multi-GSTIN setup for your company. Further Analysis and breakup are easy to establish from the transactions without the need to maintain multiple accounts, hence this simplicity.
- :::
+![Company Print Options tab with Enable Physical Signature, Bank Details and Registration Details](./assets/gst_setup_print_options.png)
 
-## Print Format
+Tick **Enable Physical Signature** to leave room to sign. Without it, the invoice says no signature is required.
 
-This feature allows users to automatically create a print format for documents
-by entering required details.
+::::
 
-### Setting Up
+## Check it works {#check}
 
-Navigate to **Company > (Your Company Name) > Print Options**
+Make a Sales Invoice to a customer in your state, without picking a template or a rate. Resilient Tech bills Tanvi Agro Foods in Ahmedabad ₹1,00,000 for ERPNext implementation.
 
-- Enable or disable the physical signature option. If the physical signature is
-  disabled, the print format will display the Generated By information along
-  with the creator's GSTIN. When enabled, a physical signature must be affixed
-  manually on the document.
-
-- Attach the file for your company logo to be displayed on the print format.
-
-- **Bank Details**: Enter relevant information, including Account Number, Bank
-  Name, UPI ID, Branch, IFSC Code, and any other necessary banking details.
-
-- **Registration Details**: Input pertinent registration information such as
-  MSME Number, MSME Type, LLPIN, LUT Number, or any other related details.
-
-![Company Print Options](./assets/print_options_setup.png)
-
-- Once all details are entered, the print format is created and ready for
-  printing.
-
-![Company Print Format](./assets/print_format_after_setup.png)
-
-## Update Company and Masters
-
-GST Law requires that you maintain the GSTIN details for all your customers and suppliers. In India Compliance, GSTIN is linked to both **Address** and **Parties**.
-
-- ### Update GSTIN Information for your Company
-
-Update the GST Details to the company. GST Validations will apply to all transactions for your company based on the GST Category set for your company.
-
-Also, create or update your Company Address with appropriate GST Details.
-
-![Company GST Details](./assets/company_gst_details.gif)
-
-- ### Create/Update Customers and suppliers
-
-In a very similar manner create or update your customers and suppliers with GSTIN Details. Also, they need to be updated in the relevant addresses of the parties. Since GST is a destination-based tax, please make sure all Indian Customers and Suppliers have GST state (even the Unregistered ones).
-
-GST will be applied and validated to a specific transaction based on this master. GST Details will be first fetched from the Address. If the Address is not available in a transaction, it will be applied as per the Customer or Supplier.
-
-![Create Party Quick Entry](./assets/create_party_quick_entry.gif)
-
-- ### Taxes Configuration for Supplier
-
-In the case of a supplier, if the reverse charge is applicable for the supplier, you must check the checkbox for Reverse Charge Applicable. This will ensure that reverse charge is applied to all the transactions with this supplier. Also, you get an option to specify GST Transporter ID for the supplier. This will be fetched when you select the transporter and use it in e-Waybill Generation.
-
-- ### Tax Withholding Category for Customer/Supplier
-
-In scenarios where tax withholding is mandated for suppliers, it becomes imperative to accurately select the appropriate Tax Withholding Category. This will ensure that tax withholding is consistently applied to all the transactions involving the designated supplier. Similarly, in cases where TCS is applicable, the Tax Withholding Category must be chosen for the customer. Note that tax rate in the tax-withholding category can be negative if required for GST TDS in the Sales Invoice. All accounts that are used in tax-withholding categories will be ignored to calculate a taxable value for GST.
-
-![Tax Withholding Category for Customer/Supplier](./assets/supplier_with_tax_withholding.png)
-
-## General Settings
-
-- **View Tax Breakup Table Based On HSN Code**  
-    Tax Breakup Table in Sales Invoice or Purchase Invoice is generally available item-wise. If this is enabled, the tax breakup table shall be HSN Wise.
-
-    ![Sample GST Tax Invoice](./assets/sample_gst_tax_invoice.png)
-
-- **Enable Reverse Charge in Sales Transactions**
-    Enable this setting, if reverse charge is applicable on goods/services you sell.
-
-- **Enable SEZ/Overseas Transactions**
-    Enable this option if you engage in Import/Export transactions with SEZ/Overseas Entities. Certain fields or validations are simplified if it's not applicable to you.
-
-- **Round Off GST Values**  
-    Enabling this option will round off individual GST components in all the invoices.
-
-- **Require Supplier Invoice Number for GST Purchases**
-    By enabling this option, the Supplier Invoice Number will become mandatory for all purchases (except from unregistered suppliers). This enhancement will contribute to seamless purchase reconciliation processes.
-
-- **Validate HSN Code in Sales Item and Transactions**  
-    Enable this setting to make HSN/SAC mandatory for selling items. As per Central Tax Notification No. 78/2020, the HSN/SAC code must be specified in the Sales Invoice with a minimum of 4 or 6 digits (based on turnover).
-
-- **Minimum HSN/SAC Code Digits**
-    Validation for minimum HSN/SAC code digits can be set here based on your turnover.
-
-- **Enable Reverse Charge for Purchase from Unregistered Supplier**
-    Enable this option if you are making purchases from an unregistered supplier, and the reverse charge is applicable. This will automatically apply and enforce reverse charges on purchase transactions from unregistered suppliers.
-
-- **Invoice Value Threshold for Reverse Charge**
-    The reverse charge will be applicable only when the invoice value exceeds the specified threshold for purchases from Unregistered Suppliers.
-
-    ![GST Settings](./assets/gst_general_settings.png)
+![Sales Invoice to Tanvi Agro Foods LLP for ERPNext Implementation, with CGST and SGST at 9%](./assets/gst_setup_invoice.png "Both are in Gujarat, so CGST ₹9,000 and SGST ₹9,000 fill in, a total of ₹1,18,000.")

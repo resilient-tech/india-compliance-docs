@@ -54,8 +54,8 @@ To distribute credit to multiple recipients at once, follow the below steps:
 
 ![Distribute ITC to Recipient Branches dialog](./assets/isd_distribution_dialog.gif)
 
-Review each draft that is created. **Source Items** shows the item-wise split,
-**Taxes** shows the ITC reduced on the distributor side, **Distributed Expense**
+Review each draft the dialog creates. **Source Invoices** shows the item-wise split,
+**Taxes** shows the ITC reduced on the distributor side, **Total Expense**
 shows the expense being distributed, and **ISD Provisional Amount** shows the
 amount lying in the clearing account. Submit the invoice, and open the
 **Connections** tab to view the ISD Recipient Invoice.
@@ -64,7 +64,7 @@ The distribution ratio is calculated from **Turnover Records**, which are
 updated on every submission.
 
 ::: info
-For a Multi-Company setup, check **Is Against Party** in the dialog and select
+For a Multi-Company setup, check **Against Party** in the dialog and select
 the **Party Type**, **Party** (the internal Customer or Supplier) and the
 recipient address. The ISD Recipient Invoice is not created automatically here.
 Create it from **Create > ISD Recipient Invoice**, verify the prefilled values
@@ -76,11 +76,11 @@ and Submit.
 To distribute credit to a single recipient, follow the below steps:
 
 1. Create a new ISD Distribution Invoice.
-2. Add the Company, Distribution Address, Recipient Address and Posting Date.
-3. Select the Purchase Invoice. **Source Items** gets fetched automatically.
+2. Add the Company, **Select Company Address (Distributor)**, **Select Party Address (Recipient)** and Posting Date.
+3. Select the Purchase Invoice, and **Source Invoices** fills in.
 4. Add the **Recipient Branch Turnover** and the **Total Turnover**, which is
    the sum of the turnovers of all recipients.
-5. Review **Source Items**, and check **Taxes** for the impact on the
+5. Review **Source Invoices**, and check **Taxes** for the impact on the
    distributor and on the recipient.
 6. Save and Submit the Invoice.
 
@@ -91,7 +91,7 @@ Create ISD Recipient Invoice for Intra-Company Distributions** is enabled in GST
 Settings.
 
 ::: info
-For a Multi-Company setup, check **Is Against Party** and select the Customer or
+For a Multi-Company setup, check **Is against Customer/Supplier** and select the Customer or
 Supplier along with its address. Create the recipient side from **Create > ISD
 Recipient Invoice**.
 :::

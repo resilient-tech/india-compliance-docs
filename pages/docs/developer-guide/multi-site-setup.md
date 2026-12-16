@@ -2,7 +2,7 @@
 description: Learn how to setup same India Compliance Account in multiple sites.
 
 og_title : Setup Same India Compliance Account in Multiple Sites
-og_url : https://docs.indiacompliance.app/docs/developer-guide/e_invoice_qr
+og_url : https://docs.indiacompliance.app/docs/developer-guide/multi-site-setup
 
 structured_data:
   - "@context": "https://schema.org"
@@ -11,7 +11,7 @@ structured_data:
     description: "Learn how to setup same India Compliance Account in .multiple sites"
     mainEntityOfPage:
       "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/developer-guide/e_invoice_qr"
+      "@id": "https://docs.indiacompliance.app/docs/developer-guide/multi-site-setup"
 ---
 
 # Multi-Site Setup

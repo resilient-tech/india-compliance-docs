@@ -1,0 +1,33 @@
+# AGENTS.md
+
+User docs for India Compliance, published at docs.indiacompliance.app. Readers
+are accountants using ERPNext.
+
+## Commands
+
+- Preview: `yarn docs:dev`
+- Build check: `yarn docs:build`
+- Writing check, before a pull request: `yarn docs:lint`
+
+## Where things go
+
+- A page: `pages/docs/<section>/<page>.md`. Its images and videos: that
+  section's `assets/`.
+- Every new page gets a sidebar entry in `pages/.vitepress/config.mjs`.
+- A moved or deleted page gets a line in `pages/public/_redirects` in the same
+  pull request. `yarn docs:check` verifies it.
+- Pull request title: `docs(<section>): what changed`.
+
+## What the repo doesn't show
+
+- Screenshots and videos come from the recording sites that `capture/` builds.
+  The repo is public: Resilient Tech and Frappe appear as themselves, and
+  nothing comes from a client: no client GSTIN, PAN, name or invoice number.
+- Motion is a WebM clip from the capture kit, embedded like an image.
+
+## Skills
+
+- Writing, trimming or restructuring a page → `ic-user-docs`
+- Recording a video or taking a still → `ic-docs-capture`
+- Before a page's pull request → an agent that didn't write it reviews the page
+  against `ic-user-docs` and fixes what fails, with facts unchanged

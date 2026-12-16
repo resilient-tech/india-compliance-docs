@@ -15,42 +15,35 @@ structured_data:
 
 # Lower Deduction Certificate
 
-According to the tax withholding category, a person responsible for making payments is required to deduct tax at source at prescribed rates. Instead of receiving tax on your income from you at a later date, the government wants the payers to deduct tax beforehand and deposit it with the government. However, this scheme of deducting tax at source may cause issues for a few taxpayers who may not have taxable income for that fiscal year.
+Got a contractor's certificate for a lower or nil TDS rate? Record it, and you deduct TDS from their bills at that rate, not the rate in the Tax Withholding Category.
 
-Therefore, for such taxpayers, the government provides an option to obtain a certificate confirming either a lower rate or NIL rate of TDS compared to the rate specified in the tax withholding category.
+## Before you begin {#prerequisites}
 
-## Prerequisites
+Set these up first:
 
-Before creating and using a Lower Deduction Certificate, it is advised to create and study the following first:
+- The Supplier, with its **PAN**.
+- The Tax Withholding Category. See [TDS Configuration](../configuration/tds_configuration.md).
 
-- Supplier
-- Tax Withholding Category
+## Record the certificate {#how-to-create-a-lower-deduction-certificate}
 
-## How to create a Lower Deduction Certificate
+1. Go to the Lower Deduction Certificate list and click **New**.
+2. Copy in the certificate's details, rate and limit included.
+3. Save.
 
-- Go to the Lower Deduction Certificate list and click on New.
-- Enter the Certificate No.
-- Select the Section Code.
-- Enter the Fiscal Year.
-- Select the Supplier having a valid PAN number. PAN number will be auto-fetched on the selection of Supplier.
-- Enter Valid From and Valid Up To dates.
-- Enter the rate of TDS as per the certificate and the certificate limit.
-- Click on Save.
+![The certificate's supplier and validity](./assets/lower_deduction_certificate.png)
 
-![lower-deduction-certificate](./assets/lower_deduction_certificate.png)
+## Use the certificate {#using-lower-deduction-certificate}
 
-## Using Lower Deduction Certificate
+### On a Purchase Invoice {#use-in-purchase-invoice}
 
-### Use in Purchase Invoice
+Say the contractor's Tax Withholding Category has a rate of 5%, and their certificate allows 1%.
 
-In the following example, we have selected TDS category as 'TDS - 194D - Individual' which has a rate of 5%.
+![The category's rate and thresholds](./assets/tax_withholding_category.png)
 
-![tax-withholding-category](./assets/tax_withholding_category.png)
+Set the same Tax Withholding Category on the Supplier. On their Purchase Invoice, tick **Consider for Tax Withholding** (**Apply Tax Withholding Amount** before version 16).
 
-Set the Tax Withholding Category for the Supplier in the supplier master. Then upon selecting that Supplier, a checkbox will become visible in the Purchase Invoice to select whether to apply tax or not and the TDS category will be auto-fetched.
+![Supplier with the matching category](./assets/supplier_with_tax_withholding_category.png)
 
-![supplier-with-tax-withholding-category](./assets/supplier_with_tax_withholding_category.png)
+Book their ₹20,000 bill and save it. TDS of ₹200 lands in **Purchase Taxes and Charges**: 1%, the rate in the certificate, not 5%. The certificate applies until its limit is used up, on invoices dated within its validity, for every supplier with the same PAN.
 
-Let's create an invoice for 20,000. Saving the invoice automatically calculates tax and appends it in the Purchase Taxes and Charges table. Although the tax category assigned to the supplier has a tax rate of 5%, the prevailing tax rate is 1% which is mentioned in the Lower Deduction Certificate.
-
-![lower-tax-withholding-in-purchase-invoice](./assets/lower_tax_withholding_in_purchase_invoice.png)
+![TDS at the certificate's rate](./assets/lower_tax_withholding_in_purchase_invoice.png)

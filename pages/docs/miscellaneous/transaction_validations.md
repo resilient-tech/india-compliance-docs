@@ -15,8 +15,7 @@ structured_data:
 
 # Validations
 
-India Compliance comes with Powerful validations to ensure correct compliance.  
-All the validations are in accordance with the law and regularly updated.
+India Compliance checks each transaction against GST rules before you submit it.
 
 
 ## Missing Fields
@@ -25,7 +24,7 @@ India Compliance ensures all fields are valid before submitting the data.
 Mode Of Transport, Transporter Name or ID is entered or not; all the fields in address like state number, and pin code, are present.
 
 ## Pincode
-The master database of the e-invoicing system has a state master which validates the PIN codes against the states. If a particular PIN code does not exist, it will match the first three digits of the PIN code with the PIN code to the state mapping pattern as defined by the postal department. Only after proper validation, an IRN will be generated.
+Save an Address in India, and India Compliance checks its postal code: 6 digits, not starting with 0, and the first 3 matching the state in the e-Invoice Master Codes.
 
 ## HSN Code
 According to the GST Law, your itemized invoices must contain the HSN Code related to that item. India Compliance checks the validity of the HSN Code and ensures correct HSN with minimum code digit is present.
@@ -34,14 +33,14 @@ According to the GST Law, your itemized invoices must contain the HSN Code relat
 
 ## Validity of e-Waybill
 An e-way bill is valid for a particular period, which is based on the distance travelled by the goods. Validity is calculated from the date and time of generation of the e-way bill.
-API checks validity before cancelling or updating.
+India Compliance allows an update only within the validity period, and a cancellation only within 24 hours of generation.
 
 ## e-Waybill Applicability
 There are some cases where the e-Waybill is not applicable.API checks for applicability before making a request.
-For Non-GST-Items, e-waybills are not required. Warnings before generating e-Waybill for an invoice with Non-GST-Items.
+India Compliance doesn't generate an e-Waybill when every item has a service HSN code. For a Sales or Purchase Invoice with no taxable item, it generates the e-Waybill as a Bill of Supply.
 
 ## Duplicate IRN
-If a taxpayer has already generated an IRN for a particular invoice number, then an IRN cannot be generated again on the same invoice number.API automatically updates IRN if IRN is already generated.
+Once you've generated an IRN for an invoice number, you can't generate another on the same number. India Compliance fetches the existing IRN and updates it on the invoice when the buyer GSTIN and invoice amount match. If they differ, you'll see an error with the steps to correct it.
 
 ## Proper GST Account
 Proper routing of GST Transactions to valid GST Accounts is very important.
@@ -54,7 +53,7 @@ As per the provisions of GST, any document reported to GSTN or NIC should have a
 
 - Should be alphanumeric
 - It can contain dash (-) or slash (/)
-- It cannot start with a special character or zero
+- It must start with a letter or a digit
 - It should not exceed 16 characters
 
 However, if your series names are suffixed for amendments (eg: `SINV-222-1` with `-1` for amendment), you should restrict the naming to 14 characters.

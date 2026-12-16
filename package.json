@@ -9,7 +9,11 @@
     "scripts": {
         "docs:dev": "vitepress dev pages",
         "docs:build": "vitepress build pages",
-        "docs:serve": "vitepress serve pages"
+        "docs:serve": "vitepress serve pages",
+        "docs:check": "python3 scripts/check_urls.py origin/main",
+        "capture": "node capture/capture.mjs",
+        "capture:setup": "node capture/capture.mjs setup",
+        "docs:lint": "python3 scripts/lint_docs.py"
     },
     "keywords": [],
     "devDependencies": {
@@ -29,13 +33,17 @@
         "fs-extra": "^11.1.0",
         "gray-matter": "^4.0.3",
         "markdown-it": "^13.0.1",
+        "markdown-it-container": "^4.0.0",
+        "playwright-core": "1.61.1",
         "typescript": "^4.9.4",
         "unocss": "^0.48.0",
-        "vitepress": "^1.0.0-rc.35",
-        "vue": "^3.2.45"
+        "vitepress": "^1.6.4",
+        "vitepress-plugin-tabs": "^0.9.1",
+        "vue": "^3.5.13"
     },
     "dependencies": {
         "medium-zoom": "^1.0.6"
     },
+    "packageManager": "yarn@1.22.22",
     "repository": "https://github.com/resilient-tech/india-compliance-docs.git"
 }
