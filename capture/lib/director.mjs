@@ -49,6 +49,9 @@ export async function record({ base, sid, dir, name, story, data }) {
     let queue = Promise.resolve();
     const capture = (params) =>
       (queue = queue.then(() => cdp.send("Page.captureScreenshot", params)));
+    // A capture puts the old page size back when it ends, so a story's resize waits its turn too.
+    const resize = page.setViewportSize.bind(page);
+    page.setViewportSize = (size) => (queue = queue.then(() => resize(size)));
     const clip = { x: 0, y: 0, ...VIEWPORT, scale: DPR };
 
     // render.py crops and scales assuming 2x frames; a 1x or 4x frame would silently blur or misplace the camera.
@@ -248,13 +251,12 @@ function director(page, events, now, capture, still) {
             const r = Object.assign(document.createElement("div"), { id: "docs-ring" });
             Object.assign(r.style, {
               position: "fixed",
-              left: `${x - 6}px`,
-              top: `${y - 6}px`,
-              width: `${w + 12}px`,
-              height: `${h + 12}px`,
+              left: `${x - 9}px`,
+              top: `${y - 9}px`,
+              width: `${w + 18}px`,
+              height: `${h + 18}px`,
               border: "3px solid #18794e",
-              borderRadius: "10px",
-              boxShadow: "0 0 0 6px rgba(24,121,78,.15)",
+              borderRadius: "12px",
               zIndex: 9999,
               pointerEvents: "none",
             });
