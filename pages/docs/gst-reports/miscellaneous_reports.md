@@ -1,135 +1,204 @@
 ---
-description: Learn about additional reports in India Compliance App to help you with your GST compliance.
+description: Pick the India Compliance report that answers your GST question in ERPNext, from GSTR-1 totals and missing e-Invoices to ITC, GST balances and job work.
 
-og_title: Miscellaneous Reports - India Compliance App
+og_title: Find the right GST report - India Compliance App
 og_url: https://docs.indiacompliance.app/docs/gst-reports/miscellaneous_reports
 
 changes:
   - v: 16
-    text: The itemised GST Sales and Purchase Registers are removed.
+    text: GST Sales Register and GST Purchase Register are the reports that were in Beta. The older registers with those names, and the itemised ones, are removed.
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "Miscellaneous Reports - India Compliance App"
-    description: "Learn about additional reports in India Compliance App to help you with your GST compliance."
+    name: "Find the right GST report - India Compliance App"
+    description: "Pick the India Compliance report that answers your GST question in ERPNext, from GSTR-1 totals and missing e-Invoices to ITC, GST balances and job work."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/gst-reports/miscellaneous_reports"
 ---
 
-# Miscellaneous Reports
+# Find the right GST report
 
-Other useful reports in India Compliance App to help you with your GST
-compliance.
+Each India Compliance report answers one question about your GST. Find your question here, then type the report's name in the search bar (Ctrl+G) to open it.
 
-## GST Job Work Stock Movement Report
+| You want to know | Open |
+| --- | --- |
+| Which sales go in which GSTR-1 table? | [GST Sales Register](#gst-sales-register-report) |
+| Which e-Invoices are still missing? | [e-Invoice Summary](#e-invoice-summary) |
+| What did I sell under each HSN code? | [HSN-wise-summary of outward supplies](#hsn-wise-summary-of-outward-supplies) |
+| How much advance GST is left to adjust? | [GST Advance Detail](#gst-advance-detail) |
+| Which bills make up this month's ITC? | [GST Purchase Register](#gst-purchase-register-report) |
+| Which bills are behind my GSTR-3B? | [GSTR-3B Details](./gstr3b#gstr-3b-details-report) |
+| Is my ITC from goods or services? | [Summary of ITC Availed](#summary-of-itc-availed) |
+| What did I buy under each HSN code? | [HSN-wise-summary of inward supplies](#hsn-wise-summary-of-inward-supplies) |
+| Which expenses did my ITC come from? | [GST Account-wise Summary](#gst-account-wise-summary) |
+| What did customs charge on imports? | [Bill of Entry Summary](#bill-of-entry-summary) |
+| How much ITC did each branch get? | [ISD Invoice Register](#isd-invoice-register-report) |
+| How much GST do I owe on each GSTIN? | [GST Balance](#gst-balance-report) |
+| What did I buy or sell at each rate? | [GST Tax Rate-wise Summary](#gst-tax-rate-wise-summary) |
+| What went to and from a job worker? | [GST Job Work Stock Movement](#gst-job-work-stock-movement-report) |
+| Is a supplier's GSTIN cancelled? | [GSTIN Status](#gstin-status) |
+| What is using my API credits? | [India Compliance API Usage](#india-compliance-api-usage) |
+| How much TDS did I deduct? | [TDS reports](../configuration/tds_configuration) |
+| Who changed an entry, and when? | [Audit Trail](../miscellaneous/audit_trail#audit-trail-report) |
 
-The report provides detailed information on inputs, capital goods, or
-semi-finished goods sent to job workers, goods returned, and any inter-job
-worker transfers.
+Preparing GSTR-9? Set the dates to the whole financial year.
 
-To generate GST Job Work Stock Movement Report in ERPNext navigate to
+## Sales
 
-**Accounting > Goods and Services Tax (GST India) > GST Job Work Stock Movement
-Report**
+### GST Sales Register {#gst-sales-register-report}
 
-or simply search for GST Job Work Stock Movement Report in awesomebar.
+About to file <Term k="gstr-1">GSTR-1</Term>? See your sales the way the return sorts them: pick **Overview** in **Summary By**. In October, Resilient Tech billed ₹2,00,000 to registered customers and ₹60,000 to a client abroad, and gave back ₹20,000 on a credit note.
 
-- **Received back from Job Worker** category provides data on stock transfers
-  received from the job worker after the completion of subcontracted tasks.
+![GST Sales Register for October 2026 with 2 B2B invoices of ₹2,00,000, 1 export of ₹60,000 and 1 credit note of ₹20,000](./assets/miscellaneous_reports_sales_register.png)
 
-- **Sent for Job Work** category provides data on stock transfers sent to the
-  job worker for subcontracting.
+To see the invoices behind a row, switch to **Summary by Item** and pick the table in **Invoice Category**.
 
-![GST Job Work Stock Movement Report](./assets/gst_job_work_stock_movement_report.png)
+Is the total lower than in ERPNext's Sales Register? This report leaves out opening invoices, and invoices between branches on the same GSTIN.
 
-Refer [here](https://docs.indiacompliance.app/blog/posts/post5) for the detailed Subcontracting Workflow in ERPNext for Indian Compliance.
+### e-Invoice Summary
 
-### Export JSON Data
+Run it before you close a month, to catch invoices that never got an <Term>IRN</Term>. In November, Malnad Silkweave's invoice has one. Tanvi Agro Foods' invoice for ₹1,18,000 failed.
 
-To export JSON data, follow these steps:
+![e-Invoice Summary for November 2026 with Tanvi Agro Foods' invoice Failed and Malnad Silkweave's Generated](./assets/miscellaneous_reports_e_invoice.png)
 
-- Click the **Export JSON** button located at the top right corner of the screen to initiate the download.
- Your JSON data will be saved to your device.
-- Once downloaded, you can upload this JSON data to the government portal as required.
+Leave **e-Invoice Status** empty. A missing e-Invoice can be Pending, Failed or Auto-Retry, so picking 1 of them hides the others. For a failed one, [find its error and the fix](../ewaybill-and-einvoice/troubleshooting).
 
-![GST Job Work Stock Movement Report Export](./assets/gst_jobwork_stock_movement_export.png)
+An invoice isn't listed at all? Tick **Show Not Applicable**. It's there if it needs no e-Invoice, such as a sale to a customer with no GSTIN.
 
-## GST Balance Report
+### HSN-wise-summary of outward supplies
 
-The GST Balance Report provides the balance of GST Accounts for a given period.
-It also provides the balance summary for each GSTIN.
+Your sales by HSN code and GST rate, for any dates you pick. GSTR-1 already has this table for the month you're filing. Use the report for a quarter or a year, or click **Download JSON** to send the table to your consultant.
 
-To view GST balance report navigate to **Accounts > GST India > GST Balance**
+![HSN summary of November 2026 sales with ₹60,000 under 998313 and ₹1,00,000 under 998314, both B2B](./assets/miscellaneous_reports_hsn_outward.png)
 
-or simply search for GST Balance in awesomebar.
+GSTR-1 has asked for B2B and B2C separately since May 2025. Tick **Bifurcate HSN Summary** to split them: it's off when the report opens.
 
-![GST Balance Details Report](./assets/gst_balance_details_report.png)
+### GST Advance Detail
 
-![GST Balance Summary Report](./assets/gst_balance_summary_report.png)
+Took an advance and paid GST on it? Your later invoices use that GST up, and this report shows how much is left. Malnad Silkweave paid Resilient Tech ₹1,18,000 up front, with IGST ₹18,000 in it. The first invoice used ₹9,000, so ₹9,000 is still to adjust.
 
-::: info
-You may need to update GSTIN in documents where GST Number is not set.
-We have provided a tool to update GST Number in all documents. However, in a
-multi-company setup, you'll need to manually update for each document, as GSTIN
-cannot be determined.
+![GST Advance Detail with Malnad Silkweave's ₹1,18,000 advance, GST paid of ₹18,000 and GST allocated of ₹9,000](./assets/miscellaneous_reports_advances.png)
+
+Looking at a past month? Tick **Show For Period** and set **From Date**. Without it, you see only the advances with money left today, whatever **To Date** you pick.
+
+To record an advance, see [GST on advance payments](../configuration/other_transaction#gst-on-advanced-payments).
+
+## Purchases and ITC
+
+GST Purchase Register, Summary of ITC Availed and the inward HSN summary count a bill in its [ITC claim period](./itc_claim_period), not in the month you posted it. Resilient Tech posted a ₹10,000 housekeeping bill in November and deferred its <Term>ITC</Term>, so these reports leave it out of November. To see everything you booked in a month, set **Filter By** to **Posting Date**.
+
+### GST Purchase Register {#gst-purchase-register-report}
+
+Your ITC, in the rows of <Term k="gstr-3b">GSTR-3B</Term>'s Table 4. Pick **Overview** in **Summary By** before you file, and compare. November's net ITC is ₹11,700, the same as in [Resilient Tech's GSTR-3B](./gstr3b).
+
+![GST Purchase Register for November 2026 with IGST of ₹7,200 on import of service, ₹4,500 on all other ITC and ₹11,700 net](./assets/miscellaneous_reports_purchase_register.png)
+
+For the bills behind a row, switch to **Summary by Invoice**.
+
+Can't find a bill? Change **Sub Section**. Purchases from composition suppliers, and exempt, nil-rated or non-GST items, are in the second one.
+
+### Summary of ITC Availed
+
+Your ITC by where it came from: suppliers in India, reverse charge, imports or your <Term>ISD</Term>. It also splits inputs, capital goods and services, as GSTR-9 and auditors ask.
+
+![Summary of ITC Availed for May 2026 with CGST and SGST of ₹4,700 each on input services and IGST of ₹16,200 on import of goods](./assets/miscellaneous_reports_itc_availed.png)
+
+This is the GST on your bills, before any reversal. May's input services are ₹9,000 on office rent and ₹400 on a team lunch, and Resilient Tech can't claim the ₹400.
+
+### HSN-wise-summary of inward supplies
+
+Your purchases by HSN code and GST rate. Run it for the year when you prepare GSTR-9, or when an auditor asks what you bought.
+
+![HSN summary of May 2026 purchases with HSN 85183000 at ₹60,000 and IGST of ₹10,800](./assets/miscellaneous_reports_hsn_inward.png)
+
+An import shows at its Bill of Entry value, with customs duty in it. Resilient Tech's headsets, HSN 85183000, cost ₹50,000 on the supplier's bill and ₹60,000 here.
+
+### GST Account-wise Summary
+
+How much ITC each expense account carries, and how much of it you can claim. The columns are those of Table 14 in GSTR-9C.
+
+![GST Account-wise Summary for May 2026 with ₹9,000 of ITC on office rent and ₹400 on entertainment expenses, none of it eligible](./assets/miscellaneous_reports_account_wise.png)
+
+The report opens on **Sales**. Pick **Purchase** in **Voucher Type** to see your ITC.
+
+### Bill of Entry Summary
+
+What customs charged on each import, and whether you've booked the payment. In May, the headsets came in on Bill of Entry 4417205, and it's paid. The webcams' Bill of Entry, 4483912, has no journal entry yet, so ₹10,400 is still due.
+
+![Bill of Entry Summary for May 2026 with a payment journal entry for BOE 4417205 and none for BOE 4483912](./assets/miscellaneous_reports_bill_of_entry.png)
+
+An import still waiting for its Bill of Entry isn't here. The dates are Bill of Entry dates too, not those of the supplier's bill.
+
+### ISD Invoice Register {#isd-invoice-register-report}
+
+Does your head office get bills for services that all branches use? This report follows the ITC from those bills to each branch, for your GSTR-6. **Report View** has 3 stages: the bills, what you distributed, and what each branch received.
+
+![ISD Invoice Register listing each distribution by distributor and recipient GSTIN, with eligible and ineligible ITC on separate rows](./assets/isd_invoice_register_report.png)
+
+It goes by posting date. A branch that claims its ITC in a later month has it in that month's GSTR-3B. To set up and record distributions, see [Input Service Distributor](../configuration/input_service_distribution).
+
+## Balances and rates
+
+### GST Balance {#gst-balance-report}
+
+What you owe on each GSTIN, from your own ledger. Look here before you pay: tick **Show Summary**, and each GSTIN gets a column. A minus is GST you owe, and a plus is credit you hold. On 31 May, Resilient Tech owes ₹9,000: CGST ₹4,500 and SGST ₹4,500.
+
+![GST Balance summary on 31 May 2026 with a total of minus ₹9,000 for GSTIN 24ABGFR8461H1ZY](./assets/miscellaneous_reports_balance.png)
+
+Untick **Show Summary** to see a month's opening balance, entries and closing balance for each GST account.
+
+::: details Some transactions use GST accounts but have no Company GSTIN, so this report may be incorrect.
+**Why:** an entry in a GST account doesn't say which GSTIN it belongs to, so it's missing from the summary.
+**Fix:** click **Update GSTIN**. Open each voucher type it lists and set **Company GSTIN** on those entries. Then click **Update GSTIN** again, and **Execute Patch**.
+
+With 1 GSTIN, the patch fills in your journal entries for you. With several, it puts the same GSTIN on every journal entry you left blank, so set those first.
 :::
 
-## GST Sales Register Beta Report
+::: details From Date cannot be greater than To Date
+**Why:** the summary doesn't use **From Date**, but still checks it when you pick an older **To Date**.
+**Fix:** untick **Show Summary**, set both dates, then tick it again.
+:::
 
-The GST Sales Register Beta Report provides:
+### GST Tax Rate-wise Summary
 
-- An overview of all sales transactions made during a specified period.
-- Item-Wise summary of transactions.
-- HSN-Wise summary of transactions.
+How much you bought or sold at each GST rate. Run it when you check that the right rate went on your invoices, or when an auditor asks for turnover by rate.
 
-To view GST Sales Register Beta report navigate to **Accounts > GST India > GST
-Sales Register Beta**
+![GST Tax Rate-wise Summary of May 2026 purchases with ₹75,000 at 0%, ₹8,000 at 5% and ₹1,50,000 at 18%](./assets/miscellaneous_reports_tax_rate.png)
 
-or simply search for GST Sales Register Beta in awesomebar.
+Imports are in here twice. The ₹75,000 at 0% is what the supplier in Singapore billed, and the 18% row has the same goods from their Bills of Entry.
 
-![Sales Register Beta Overview](./assets/sales_register_beta_overview.png)
+Reverse charge isn't in this total. It has its own choices in **Voucher Type**.
 
-![Sales Register Beta Detail View](./assets/sales_register_beta_detail_view.png)
+## Job work
 
-## GST Purchase Register Beta Report
+### GST Job Work Stock Movement {#gst-job-work-stock-movement-report}
 
-The GST Purchase Register Report provides:
+Goods you sent to a job worker and goods that came back, as ITC-04 asks for them. Resilient Tech sent 200 T-shirts to Palash Prints for printing, and 180 are back.
 
-- An overview of all purchases made during a specified period.
-- A comprehensive summary based on various categories
-- A detailed breakdown of each transaction based on category.
+![Goods received back from Palash Prints in May 2026: 150 T-shirts against challan MAT-STE-00002, and 30 with no original challan](./assets/miscellaneous_reports_job_work.png)
 
-To view GST Purchase Register Beta report navigate to **Accounts > GST India >
-GST Purchase Register Beta**
+Switch between the 2 lists in **Invoice Category**. To file, pick your **Company GSTIN** and a whole quarter, half-year or year, then click **Export JSON**. The file has both lists, ready to upload on the GST Portal.
 
-or simply search for GST Purchase Register Beta in awesomebar.
+A receipt with no **Original Challan No**, like the last 30 T-shirts, is left out of the file. On the Subcontracting Receipt, click **Fetch Original Document Reference** before you submit.
 
-![Purchase Register Beta Overview](./assets/purchase_register_beta_overview.png)
+New to job work in ERPNext? Read [how subcontracting works](/blog/posts/post5).
 
-![Purchase Register Beta Detail View](./assets/purchase_register_beta_detail_view.png)
+## GSTINs and API requests
 
-## ISD Invoice Register Report
+### GSTIN Status
 
-The ISD Invoice Register Report provides a consolidated view of your **Input
-Service Distributor** activity, covering the common ITC available, distributed
-and received. The ISD can use it to fill the **GSTR-6** return.
+Every customer's and supplier's GSTIN, and whether it's still active. Pick **Cancelled** in **Status** once a quarter, to catch the ones that aren't. Utkarsh Stationers' GSTIN was cancelled on 31 Aug 2026.
 
-Use the **Report View** filter to switch between three views:
+![GSTIN Status filtered to Cancelled, listing Utkarsh Stationers LLP, cancelled on 31 Aug 2026](./assets/miscellaneous_reports_gstin_status.png)
 
-- **Purchase Invoice** — ISD-applicable purchase invoices and the ITC available
-  to distribute
-- **ISD Distribution Invoice** — available vs distributed ITC by each ISD
-  Distribution Invoice
-- **ISD Recipient Invoice** — tax received by each ISD Recipient Invoice
+The status is as old as **Last Updated** says. Click **Update** on a row to ask the GST Portal again.
 
-To view ISD Invoice Register report navigate to **Accounts > GST India > ISD
-Invoice Register**
+### India Compliance API Usage
 
-or simply search for ISD Invoice Register in awesomebar.
+Where your API requests go: by document, by date or by type of request. Open it when credits run out sooner than you expect. You need the System Manager role.
 
-![ISD Invoice Register](./assets/isd_invoice_register_report.png)
+![India Compliance API Usage by linked document, with 1 request for each invoice](./assets/miscellaneous_reports_api_usage.png)
 
-> The impact of ISD distribution is also reflected in **GSTR-3B** and the
-> **Purchase Reconciliation Tool**.
+ERPNext clears this log after 90 days unless you change **Log Settings**, so an older **From** date adds nothing. For the credits you have left, see [India Compliance Account](../getting-started/india_compliance_account#balance).

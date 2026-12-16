@@ -1,0 +1,267 @@
+"""gst-reports/miscellaneous_reports: Resilient Tech's May 2026, the only month this page creates documents in.
+
+The other stills on the page read the November 2026 documents of the GSTR-3B page.
+"""
+
+import frappe
+from erpnext.buying.doctype.purchase_order.mapper import make_subcontracting_order
+from erpnext.controllers.accounts_controller import get_taxes_and_charges
+from erpnext.controllers.subcontracting_controller import make_rm_stock_entry
+from erpnext.subcontracting.doctype.subcontracting_order.subcontracting_order import make_subcontracting_receipt
+from seed import ensure
+from worlds.resilient import ABBR, COMPANY, OOS_SUPPLIER, RECO_PARTIES, party, reco_parties
+
+from india_compliance.gst_india.doctype.bill_of_entry.bill_of_entry import (
+    make_bill_of_entry,
+    make_journal_entry_for_payment,
+)
+
+COMPANY_ADDRESS = f"{COMPANY}-Billing"
+RENT, PANTRY = RECO_PARTIES[0][0], RECO_PARTIES[1][0]
+JOB_WORKER, CANCELLED = "Palash Prints LLP", "Utkarsh Stationers LLP"
+SUPPLIERS = [
+    # (title, country, gst_category, line1, city, state, pincode, GSTIN record)
+    (JOB_WORKER, "India", "Registered Regular", "8-2-293, Road No 12, Banjara Hills", "Hyderabad", "Telangana", "500034",
+     {"gstin": "36AASFP8573D2ZN", "status": "Active", "registration_date": "2019-04-12"}),
+    (CANCELLED, "India", "Registered Regular", "14, Kalbadevi Road", "Mumbai", "Maharashtra", "400002",
+     {"gstin": "27AAPFU0939F1ZV", "status": "Cancelled", "registration_date": "2018-07-02", "cancelled_date": "2026-08-31"}),
+    (OOS_SUPPLIER, "Singapore", "Overseas", "71 Ayer Rajah Crescent", "Singapore", "", "139951", {}),
+]
+ITEMS = [
+    # (item_code, hsn, GST rate, extra)
+    ("Office Stationery", "48201090", 18, {}),
+    ("Team Lunch", "996331", 0, {"is_ineligible_for_itc": 1}),
+    ("Headset", "85183000", 18, {}),
+    ("Webcam", "85258900", 18, {}),
+    ("Plain T-Shirt", "61091000", 5, {"is_stock_item": 1}),
+    ("Printed T-Shirt", "61091000", 5, {"is_stock_item": 1, "is_sub_contracted_item": 1}),
+    ("T-Shirt Printing", "998821", 5, {}),
+]
+
+
+def may():
+    """May's sales, bills, imports and job work."""
+    masters()
+    sales()
+    purchases()
+    job_work()
+
+
+def masters():
+    reco_parties()
+    for title, country, gst_category, line1, city, state, pincode, gstin in SUPPLIERS:
+        if gstin:
+            ensure(gstin["gstin"], {"doctype": "GSTIN", **gstin})
+        ensure(title, party(title, "Supplier", gstin.get("gstin"), gst_category, country))
+        ensure(
+            {"address_title": title},
+            {
+                "doctype": "Address",
+                "address_title": title,
+                "address_type": "Billing",
+                "address_line1": line1,
+                "city": city,
+                "state": state,
+                "pincode": pincode,
+                "country": country,
+                "gstin": gstin.get("gstin"),
+                "gst_category": gst_category,
+                "is_primary_address": 1,
+                "links": [{"link_doctype": "Supplier", "link_name": title}],
+            },
+        )
+    for item_code, hsn, rate, extra in ITEMS:
+        ensure(
+            item_code,
+            {
+                "doctype": "Item",
+                "item_code": item_code,
+                "item_group": "Services" if hsn.startswith("99") else "Products",
+                "stock_uom": "Nos",
+                "gst_hsn_code": hsn,
+                "is_stock_item": 0,
+                "taxes": [{"item_tax_template": f"GST {rate}% - {ABBR}"}] if rate else [],
+                **extra,
+            },
+        )
+
+
+def invoice(doctype, fields, date, item, template=None):
+    """A saved draft with 1 item, and the taxes of its template."""
+    side = "Sales" if doctype == "Sales Invoice" else "Purchase"
+    template = template and f"{template} - {ABBR}"
+    return frappe.get_doc(
+        {
+            "doctype": doctype,
+            "company": COMPANY,
+            "set_posting_time": 1,
+            "posting_date": date,
+            "due_date": date,
+            "items": [{"qty": 1, **item}],
+            "taxes_and_charges": template,
+            "taxes": get_taxes_and_charges(f"{side} Taxes and Charges Template", template) if template else [],
+            **fields,
+        }
+    ).insert()
+
+
+def sales():
+    """Malnad pays ₹1,18,000 up front and its phase 1 invoice uses half; Tanvi is billed ₹1,18,000."""
+    if frappe.db.exists("Payment Entry", {"reference_no": "N126-0704418", "docstatus": 1}):
+        return
+
+    customer = "Malnad Silkweave Pvt Ltd"
+    advance = frappe.get_doc(
+        {
+            "doctype": "Payment Entry",
+            "payment_type": "Receive",
+            "company": COMPANY,
+            "company_address": COMPANY_ADDRESS,
+            "posting_date": "2026-05-06",
+            "party_type": "Customer",
+            "party": customer,
+            "customer_address": f"{customer}-Billing",
+            "paid_to": f"Cash - {ABBR}",
+            "paid_amount": 118000,
+            "reference_no": "N126-0704418",
+            "reference_date": "2026-05-06",
+            "taxes": [
+                {
+                    "charge_type": "On Paid Amount",
+                    "account_head": f"Output Tax IGST - {ABBR}",
+                    "description": "IGST",
+                    "rate": 18,
+                    "included_in_paid_amount": 1,
+                    "cost_center": f"Main - {ABBR}",
+                }
+            ],
+        }
+    )
+    advance.setup_party_account_field()
+    advance.set_missing_values()
+    advance.set_exchange_rate()
+    advance.received_amount = advance.paid_amount
+    advance.insert()
+    advance.submit()
+
+    phase_1 = invoice("Sales Invoice", {"customer": customer}, "2026-05-20",
+                      {"item_code": "ERPNext Implementation", "rate": 50000}, "Output GST Out-state")
+    phase_1.set_advances()
+    for row in phase_1.advances:
+        row.allocated_amount = phase_1.net_total if row.reference_name == advance.name else 0
+    phase_1.submit()
+
+    invoice("Sales Invoice", {"customer": "Tanvi Agro Foods LLP"}, "2026-05-27",
+            {"item_code": "ERPNext Implementation", "rate": 100000}, "Output GST In-state").submit()
+
+
+def purchases():
+    """Rent, stationery, a lunch with blocked ITC, and 2 imports: duty paid on the headsets, not on the webcams."""
+    for supplier, bill_no, date, item_code, rate, account, template, boe in (
+        (RENT, "AS/26-27/002", "2026-05-01", "Office Rent", 50000, "Office Rent", "Input GST In-state", None),
+        (CANCELLED, "US/0217", "2026-05-11", "Office Stationery", 10000, "Print and Stationery", "Input GST Out-state", None),
+        (PANTRY, "RFS/2627/0064", "2026-05-15", "Team Lunch", 8000, "Entertainment Expenses", "Input GST In-state", None),
+        (OOS_SUPPLIER, "LD-2207", "2026-05-08", "Headset", 50000, "Office Maintenance Expenses", None,
+         ("4417205", "2026-05-13", 10000, True)),
+        (OOS_SUPPLIER, "LD-2231", "2026-05-22", "Webcam", 25000, "Office Maintenance Expenses", None,
+         ("4483912", "2026-05-28", 5000, False)),
+    ):
+        if frappe.db.exists("Purchase Invoice", {"supplier": supplier, "bill_no": bill_no, "docstatus": 1}):
+            continue
+
+        item = {"item_code": item_code, "rate": rate, "expense_account": f"{account} - {ABBR}"}
+        if item_code == "Team Lunch":
+            item["item_tax_template"] = f"GST 5% - {ABBR}"
+        bill = invoice("Purchase Invoice", {"supplier": supplier, "bill_no": bill_no, "bill_date": date}, date, item, template)
+        bill.submit()
+        if boe:
+            bill_of_entry(bill.name, *boe)
+
+
+def bill_of_entry(bill, boe_no, date, customs_duty, paid):
+    boe = make_bill_of_entry(bill)
+    boe.update({"posting_date": date, "bill_of_entry_no": boe_no, "bill_of_entry_date": date})
+    boe.items[0].customs_duty = customs_duty
+    boe.insert()
+    boe.submit()
+    if paid:
+        payment = make_journal_entry_for_payment(boe.name)
+        payment.update({"posting_date": date, "cheque_no": boe_no, "cheque_date": date})
+        for row in payment.accounts:
+            row.account = row.account or f"Cash - {ABBR}"
+        payment.insert()
+        payment.submit()
+
+
+def job_work():
+    """200 T-shirts go to Palash Prints; 150 come back against their challan, then 30 with no challan picked."""
+    if frappe.db.exists("Subcontracting Receipt", {"supplier": JOB_WORKER, "docstatus": 1}):
+        return
+
+    stores, supplier_warehouse = f"Stores - {ABBR}", f"Work In Progress - {ABBR}"
+    plain, printed = "Plain T-Shirt", "Printed T-Shirt"
+    stock = frappe.get_doc(
+        {
+            "doctype": "Stock Entry",
+            "stock_entry_type": "Material Receipt",
+            "purpose": "Material Receipt",
+            "company": COMPANY,
+            "set_posting_time": 1,
+            "posting_date": "2026-05-02",
+            "items": [{"item_code": plain, "qty": 200, "basic_rate": 150, "t_warehouse": stores}],
+        }
+    ).insert()
+    stock.submit()
+
+    if not frappe.db.exists("BOM", {"item": printed, "docstatus": 1}):
+        frappe.get_doc(
+            {
+                "doctype": "BOM",
+                "item": printed,
+                "company": COMPANY,
+                "quantity": 1,
+                "is_default": 1,
+                "items": [{"item_code": plain, "qty": 1, "rate": 150, "source_warehouse": stores}],
+            }
+        ).insert().submit()
+
+    order = frappe.get_doc(
+        {
+            "doctype": "Purchase Order",
+            "company": COMPANY,
+            "supplier": JOB_WORKER,
+            "is_subcontracted": 1,
+            "transaction_date": "2026-05-04",
+            "schedule_date": "2026-05-29",
+            "supplier_warehouse": supplier_warehouse,
+            "items": [{"item_code": "T-Shirt Printing", "qty": 200, "rate": 40, "warehouse": stores,
+                       "fg_item": printed, "fg_item_qty": 200}],
+        }
+    ).insert()
+    order.submit()
+
+    sub_order = make_subcontracting_order(order.name)
+    sub_order.update({"transaction_date": "2026-05-04"})
+    for row in sub_order.items:
+        row.warehouse = stores
+    sub_order.insert()
+    sub_order.submit()
+
+    sent = frappe.get_doc(make_rm_stock_entry(sub_order.name))
+    sent.update({"set_posting_time": 1, "posting_date": "2026-05-06"})
+    for row in sent.items:
+        row.s_warehouse = row.s_warehouse or stores
+    sent.insert()
+    sent.submit()
+
+    for date, qty, challan, references in (
+        ("2026-05-21", 150, "PP/0118", [{"link_doctype": "Stock Entry", "link_name": sent.name}]),
+        ("2026-05-29", 30, "PP/0131", []),
+    ):
+        back = make_subcontracting_receipt(sub_order.name)
+        back.update({"set_posting_time": 1, "posting_date": date, "supplier_delivery_note": challan})
+        back.items[0].qty = back.items[0].received_qty = qty
+        for reference in references:
+            back.append("doc_references", reference)
+        back.insert()
+        back.submit()
