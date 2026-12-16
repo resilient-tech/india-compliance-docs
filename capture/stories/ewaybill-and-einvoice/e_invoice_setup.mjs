@@ -48,12 +48,10 @@ export default {
     await d.hold(500);
     d.end();
 
-    await d.shot("irn", [field("customer"), field("irn")], { ring: field("irn") });
-
     await page.goto(page.url().replace(/\/desk\/.*/, "/desk/gst-settings"));
     await d.ready();
     await tab("Credentials").click();
     await d.wait(800);
-    await d.shot("credentials", field("credentials"), { ring: cell("credentials", 1, "service") });
+    await d.shot("credentials", field("credentials"));
   },
 };
