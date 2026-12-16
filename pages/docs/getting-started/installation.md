@@ -1,42 +1,61 @@
 ---
-description: Learn how to install India Compliance on your Frappe site, whether self-hosted or on Frappe Cloud.
-og_title : Installation of India Compliance
+description: "Install India Compliance on Frappe Cloud, on your own server with Bench, or in a Docker image."
+og_title : Install India Compliance
 og_url : https://docs.indiacompliance.app/docs/getting-started/installation
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "HowTo"
-    name: "Installation of India Compliance"
-    description: "Step-by-step guide on installing India Compliance on your Frappe site."
+    name: "Install India Compliance"
+    description: "Install India Compliance on Frappe Cloud, on your own server with Bench, or in a Docker image."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/getting-started/installation"
 ---
 
-# Installation
+# Install India Compliance {#installation}
 
-## Frappe Cloud
+India Compliance is an app for ERPNext. The fastest way to try it is a new site on Frappe Cloud. If you host ERPNext on your own server, [install it with Bench](#manual) or [with Docker](#docker).
 
-The quickest way to try India Compliance is a new site on Frappe Cloud.
+## On Frappe Cloud {#frappe-cloud}
 
-- Simply signup with [Frappe Cloud](https://frappecloud.com/dashboard/signup?referrer=99df7a8f) for a free trial and create a new site.
-- Select Frappe version 16 (15 works too), then ERPNext and India Compliance from Apps to Install.
+For a new site:
 
-You can get started in a few minutes with a new site and a fresh install to try out the simple and cool features of the App.
+1. [Sign up for Frappe Cloud](https://frappecloud.com/dashboard/signup?referrer=99df7a8f). You get a free trial.
+2. Create a site. Select Frappe version 16 or 15.
+3. In the list of apps to install, select ERPNext and India Compliance.
 
-Need consultation/support in getting started. [Get help!](mailto:hello@indiacompliance.app)
+For a site that you have already:
 
-For Migration guide [Click Here](../developer-guide/migrating-from-v13.md)
-For Sandbox Configuration [Click Here](../developer-guide/sandbox.md)
+1. Open the dashboard of the site on Frappe Cloud. Open the **Apps** tab.
+2. Click **Install App**, then select India Compliance.
 
-## Docker
+If your site is on a private bench group, add India Compliance to the bench group first. See [Installing an app, Frappe Cloud](https://docs.frappe.io/cloud/installing-an-app).
 
-Use [this guide](https://github.com/frappe/frappe_docker/blob/main/docs/custom-apps.md) to deploy India Compliance by building your custom image.
+## On your own server {#manual}
 
-Sample Apps JSON
+You need a [Frappe site](https://docs.frappe.io/framework/user/en/installation) with ERPNext.
 
-```shell
-export APPS_JSON='[
+1. Download the app with Bench:
+
+   ```sh
+   bench get-app --branch version-16 https://github.com/resilient-tech/india-compliance.git
+   ```
+
+   Use the branch of your Frappe version: `version-16` or `version-15`. Without `--branch`, you get `develop`, which is not released.
+
+2. Install the app. Replace `[site name]` with the name of your site:
+
+   ```sh
+   bench --site [site name] install-app india_compliance
+   ```
+
+## With Docker {#docker}
+
+Build a Docker image that has India Compliance. Follow [Build Setup, Frappe Docker](https://github.com/frappe/frappe_docker/blob/main/docs/02-setup/02-build-setup.md), and use this `apps.json`:
+
+```json
+[
   {
     "url": "https://github.com/frappe/erpnext",
     "branch": "version-16"
@@ -45,24 +64,12 @@ export APPS_JSON='[
     "url": "https://github.com/resilient-tech/india-compliance",
     "branch": "version-16"
   }
-]'
-
-export APPS_JSON_BASE64=$(echo ${APPS_JSON} | base64 -w 0)
+]
 ```
 
-## Manual
+## After you install
 
-Once you've [set up a Frappe site](https://docs.frappe.io/framework/user/en/installation), install India Compliance:
-Download the App using the Bench CLI
-
-```sh
-bench get-app --branch version-16 https://github.com/resilient-tech/india-compliance.git
-```
-
-Use the branch that matches your Frappe version: `version-16` or `version-15`. Without `--branch`, you get `develop`, which is not released.
-
-Install the App on your site
-
-```sh
-bench --site [site name] install-app india_compliance
-```
+- To use India Compliance, [set up GST](../configuration/gst_setup).
+- To test with no effect on your data on the GST Portal, use the [sandbox](../developer-guide/sandbox.md).
+- If you come from ERPNext version 13, see [Migrating from v13](../developer-guide/migrating-from-v13.md).
+- For help, write to [hello@indiacompliance.app](mailto:hello@indiacompliance.app).

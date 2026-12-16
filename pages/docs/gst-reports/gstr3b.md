@@ -1,133 +1,140 @@
 ---
-description: Generate GSTR-3B in ERPNext with India Compliance, check each figure against the GST Portal's draft, and download it to file.
+description: Prepare GSTR-3B from your sales and purchases in ERPNext with India Compliance. Check each amount, compare it with the GST Portal, and file it there.
 
-og_title : GSTR-3B - India Compliance App
+og_title : Prepare and file GSTR-3B - India Compliance App
 og_url : https://docs.indiacompliance.app/docs/gst-reports/gstr3b
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "GSTR-3B - India Compliance App"
-    description: "Generate GSTR-3B in ERPNext with India Compliance, check each figure against the GST Portal's draft, and download it to file."
+    name: "Prepare and file GSTR-3B - India Compliance App"
+    description: "Prepare GSTR-3B from your sales and purchases in ERPNext with India Compliance. Check each amount, compare it with the GST Portal, and file it there."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/gst-reports/gstr3b"
 ---
 
-# GSTR-3B
+# Prepare and file GSTR-3B {#gstr-3b}
 
-India Compliance fills your GSTR-3B from your books: sales and the <Term k="rcm">reverse charge</Term> you owe in Table 3.1, <Term>ITC</Term> in Table 4. Generate it each month before you file, check it against the GST Portal's draft, then copy the figures across.
+India Compliance prepares your <Term k="gstr-3b">GSTR-3B</Term> from your sales and purchases in ERPNext. You compare it with the GST Portal and file it there.
 
-::: info Legal basis
-Every normal taxpayer files GSTR-3B under Section 39(1) of the CGST Act: by the 20th of the next month, or by the 22nd or 24th after the quarter for quarterly filers ([GST Portal FAQ](https://tutorial.gst.gov.in/userguide/returns/GSTR3B.htm)).
-:::
+If you file every month, the due date is the 20th of the next month. If you file every quarter, the due date is the 22nd or 24th of the month after the quarter. It depends on your state.
+<small>Source: [Form GSTR-3B FAQs, GST Portal](https://tutorial.gst.gov.in/userguide/returns/GSTR3B.htm)</small>
 
-![Generating Resilient Tech's November GSTR-3B and opening the Download menu](./assets/gstr3b.webm "Resilient Tech's November: ₹1,60,000 of sales in 3.1(a), reverse charge in 3.1(d), and ₹11,700 of ITC in Table 4.")
+![GSTR-3B for November generated from the books, with the sales in 3.1(a), the reverse charge in 3.1(d), the ITC in Table 4 and the Download menu](./assets/gstr3b.webm "The example on this page is the GSTR-3B of Resilient Tech for November 2026.")
 
-In November 2026, Resilient Tech billed 2 clients and booked 3 bills. Here's where each one lands:
+## Before you begin
 
-| November 2026 | Taxable value | GST | In GSTR-3B |
-| --- | --- | --- | --- |
-| Implementation for Tanvi Agro Foods, Ahmedabad | ₹1,00,000 | CGST ₹9,000, SGST ₹9,000 | 3.1(a) |
-| Annual support for Malnad Silkweave, Mysuru | ₹60,000 | IGST ₹10,800 | 3.1(a) |
-| Frappe Cloud hosting from Frappe Technologies, Mumbai | ₹25,000 | IGST ₹4,500 | 4(A)(5) |
-| Cloud backup from Cirrusfield Cloud, San Francisco, under reverse charge | ₹40,000 | IGST ₹7,200 | 3.1(d) and 4(A)(2) |
-| Office housekeeping from Anand Facility Services, Vadodara | ₹10,000 | CGST ₹900, SGST ₹900 | December: [its supplier files quarterly](./itc_claim_period#quarterly-purchase-invoice-with-itc-deferred-to-next-month) |
-
-So 3.1(a) shows ₹1,60,000 with GST of ₹28,800, and net ITC in 4(C) is IGST ₹11,700.
+- File [GSTR-1](./gstr1) for the period.
+- [Match your bills with GSTR-2B](../purchase-reconciliation/reconciling_purchase).
+- Accept or reject your bills in [IMS](./gst_ims).
 
 ## Generate, check and file {#gstr-3b-report}
 
 ::: steps
 
-### Open a new GSTR-3B
+### Select the period
 
-In the **GST India** workspace, open **GSTR-3B** and add a new report. India Compliance fills in your company's GSTIN and last month. Filing quarterly? Pick the quarter in **Month or Quarter**.
+Open **GSTR-3B** from the **GST India** workspace and click **Add GSTR 3B Report**. In **Month or Quarter**, select the month to file.
 
-![New GSTR-3B with Resilient Tech's GSTIN, 2026 and November filled in](./assets/gstr3b_stills_new.png)
+![New GSTR-3B with November selected in Month or Quarter](./assets/gstr3b_stills_new.png)
 
-### Generate
+- If you file every quarter, select the quarter, for example **Oct - Dec**.
+- If you have more than one GSTIN, select the **Company GSTIN** too. Each GSTIN has its own GSTR-3B.
 
-Click **Generate**, and India Compliance fills the GSTR-3B form from the period's submitted invoices.
+### Generate GSTR-3B
 
-![GSTR-3B form for GSTIN 24ABGFR8461H1ZY and period 112026, with Table 3.1 filled from November's invoices](./assets/gstr3b_stills_generated.png)
+Click **Generate**. India Compliance fills the tables of GSTR-3B from the submitted documents of the period.
 
-### Check it against the portal's draft {#check-before-you-file}
+![Table 3.1 for November 2026 with ₹1,60,000 in row (a) and ₹40,000 in row (d)](./assets/gstr3b_stills_generated.png)
 
-The GST Portal drafts Table 3.1 from the <Term k="gstr-1">GSTR-1</Term> you filed, and most of Table 4 from your <Term>GSTR-2B</Term>. Put the 2 side by side.
+If the period has thousands of invoices, tick **Enqueue Report** before you click **Generate**. The page loads again when GSTR-3B is ready.
 
-- **3.1(a) to (c) match your GSTR-1.** If they don't, an invoice was added, changed or cancelled after you filed it.
-- **Table 4 matches GSTR-2B, less the bills you deferred.** Match your bills in the [Purchase Reconciliation Tool](/docs/purchase-reconciliation/reconciling_purchase) and act on them in [IMS](./gst_ims) before you generate, so each claim period is right.
-- **Imports of services are yours to add.** They're not in GSTR-2B, so the portal's draft leaves out Cirrusfield's ₹7,200 in both 3.1(d) and 4(A)(2). You pay the 3.1(d) tax in cash, and the same ₹7,200 comes back as ITC.
+### Check the amounts
 
-  ![Table 4 with IGST ₹7,200 in 4(A)(2) and net ITC of ₹11,700 in 4(C)](./assets/gstr3b_stills_import.png)
+Compare Table 3.1 with your sales, and Table 4 with the <Term>ITC</Term> on your bills.
 
-A figure you can't explain? [Trace it to its bills](#gstr-3b-details-report).
+![Table 4 with IGST ₹7,200 for import of services, ₹4,500 for all other ITC and net ITC of ₹11,700](./assets/gstr3b_stills_import.png)
 
-### Download {#download}
+Resilient Tech has 2 invoices and 3 bills in November:
 
-Pick a format under **Download**. The Excel file is the GST Portal's GSTR-3B offline utility, with your figures in it.
+| Document | GSTR-3B row | Taxable value | GST |
+| --- | --- | --- | --- |
+| Invoice to Tanvi Agro Foods LLP | 3.1(a) | ₹1,00,000 | CGST ₹9,000 + SGST ₹9,000 |
+| Invoice to Malnad Silkweave Pvt Ltd | 3.1(a) | ₹60,000 | IGST ₹10,800 |
+| Bill from Cirrusfield Cloud Inc in the USA, under <Term k="rcm">reverse charge</Term> | 3.1(d) and 4(A)(2) | ₹40,000 | IGST ₹7,200 |
+| Bill from Frappe Technologies Pvt Ltd | 4(A)(5) | ₹25,000 | IGST ₹4,500 |
+| Bill from Anand Facility Services, a supplier that files every quarter | None. Its ITC is [deferred to December](./itc_claim_period#quarterly-purchase-invoice-with-itc-deferred-to-next-month). | ₹10,000 | CGST ₹900 + SGST ₹900 |
 
-![Download menu on November's GSTR-3B, offering JSON, Excel and PDF](./assets/gstr3b_stills_download.png)
+The total in 3.1(a) is ₹1,60,000, with GST of ₹28,800. The net ITC in 4(C) is IGST ₹11,700. The reverse charge of ₹7,200 shows in 2 rows: as tax you owe in 3.1(d), and as ITC in 4(A)(2).
+
+If you cannot explain an amount, [find its bills](#gstr-3b-details-report).
+
+### Compare with the GST Portal {#check-before-you-file}
+
+Open the GSTR-3B of the period on the GST Portal. The GST Portal takes your sales from GSTR-1, and most of your ITC from <Term>GSTR-2B</Term>. Compare its amounts with yours:
+
+- If your sales in Table 3.1 are different, you added, changed or cancelled an invoice after you filed GSTR-1. Correct it in GSTR-1A on the GST Portal, and file GSTR-1A. The GST Portal then updates its GSTR-3B.
+- If you deferred a bill that is in GSTR-2B, your ITC in Table 4 is lower than on the GST Portal.
+- If you import services, the GST Portal does not show them, because they are not in GSTR-2B. For Resilient Tech, the bill from Cirrusfield Cloud Inc is missing in 3.1(d) and 4(A)(2).
+
+<small>Source: [GSTR-1A FAQs](https://tutorial.gst.gov.in/userguide/returns/FAQs_Creation_of_Outward_Supplies_Return_in_GSTR-1A.htm) and [GSTR-2B FAQs](https://tutorial.gst.gov.in/userguide/returns/FAQ_gstr2b.htm), GST Portal</small>
+
+### Download GSTR-3B {#download}
+
+Click **Download**, then click **JSON**, **Excel** or **PDF**. The Excel file is the GSTR-3B offline utility of the GST Portal, with your amounts in it.
+
+![Download menu of the GSTR-3B for November with JSON, Excel and PDF](./assets/gstr3b_stills_download.png)
 
 ### File on the GST Portal
 
-Open November's GSTR-3B on the GST Portal and copy your figures across where they differ from the draft: for Resilient Tech, Cirrusfield's ₹7,200 in 3.1(d) and 4(A)(2). Then pay what's due and file.
+1. In the GSTR-3B on the GST Portal, enter the amounts that are missing or different. Resilient Tech enters the bill from Cirrusfield Cloud Inc: ₹40,000 with IGST ₹7,200 in 3.1(d), and IGST ₹7,200 in 4(A)(2).
+2. Pay the tax. You pay the tax in 3.1(d) in cash.
+3. File GSTR-3B.
 
 :::
 
 ::: check
-The portal's GSTR-3B for November shows the same figures as yours: ₹1,60,000 with GST of ₹28,800 in 3.1(a), and net ITC of IGST ₹11,700 in 4(C).
+The GSTR-3B on the GST Portal has the same amounts as yours.
 :::
+
+## If something goes wrong
 
 ::: details GSTR-3B Report for November 2026 already exists
-**Why:** this GSTIN already has a report for that month. **Fix:** open it from the link in the message and click **Regenerate**.
+**Why:** this GSTIN already has a GSTR-3B for the period.
+
+**Fix:** open it from the link in the message and click **Regenerate**.
 :::
 
-## Change it before you file {#regenerate}
+## Change GSTR-3B before you file {#regenerate}
 
-Booked a late bill, or changed a [claim period](./itc_claim_period)? Open the month's report and click **Regenerate**. India Compliance reads your books again. A month with thousands of invoices takes a while: tick **Enqueue Report** before you generate, and the page reloads once the form is ready.
+- If you change an invoice, a bill or an [ITC claim period](./itc_claim_period) after you generate GSTR-3B, open the GSTR-3B of the period. Then click **Regenerate**.
+- If you upload an action from IMS after the GST Portal makes your GSTR-2B, click **Regenerate 2B**. The GST Portal makes GSTR-2B for the period again, with the new actions. You need [API access](../purchase-reconciliation/purchase_reconciliation_setup) for this. Then click **Regenerate**.
 
-![Regenerate at the top right of November's GSTR-3B, with Enqueue Report under the year](./assets/gstr3b_stills_regenerate.png)
+## Find the row of a document {#where-each-figure-comes-from}
 
-Changed an IMS action after GSTR-2B came out? Click **Regenerate 2B** on your GSTR-3B, and the GST Portal rebuilds your GSTR-2B for the month with the new actions.
+India Compliance counts a bill in its [ITC claim period](./itc_claim_period). To count bills by posting date, select **Posting Date** in **Filter By**. Sales, Journal Entries and the tax in 3.1(d) always use the posting date.
 
-![Regenerate 2B next to Download at the top of November's GSTR-3B](./assets/gstr3b_stills_regenerate_2b.png)
+This table shows where you find other documents in GSTR-3B:
 
-## Where each figure comes from {#where-each-figure-comes-from}
+| Document | GSTR-3B row |
+| --- | --- |
+| Export, or sale to an SEZ | 3.1(b) |
+| Sale of a nil-rated or exempted item | 3.1(c). On the screen, this row also has the letter (b). |
+| Sale of a non-GST item | 3.1(e) |
+| Advance from a customer | 3.1(a), less the advances that you adjust against invoices |
+| Sale to an unregistered customer, a composition dealer or a UIN holder in another state | 3.1(a), and again in 3.2 for each state |
+| Purchase of a nil-rated, exempted or non-GST item | Table 5 |
+| Purchase from a composition dealer | Table 5 |
+| Bill for an item with **Is Ineligible for Input Tax Credit** ticked | 4(A), and again in 4(B) |
+| Journal Entry with the entry type **Reversal Of ITC** | 4(B) |
+| Journal Entry with the entry type **Reclaim of ITC Reversal** | 4(A)(5), and again in 4(D)(1) |
+| Bill with the place of supply in another state | 4(D)(2) |
 
-**Filter By** counts bills by their [ITC claim period](./itc_claim_period), the default, or their **Posting Date**. Sales, and the tax you owe under reverse charge in 3.1(d), always go by posting date.
+## Find the bills in an amount {#gstr-3b-details-report}
 
-- **Received an advance?** 3.1(a) adds its GST to your Sales Invoices, less advances you adjusted against invoices.
+Open the **GSTR-3B Details** report. Select the same period and **Filter By** as in your GSTR-3B. In **Sub Section**, select the table: 4 or 5. The report shows each bill in that table. For Table 4, **Eligibility for ITC** shows the row of the bill.
 
-  ![Row 3.1(a) of November's GSTR-3B: ₹1,60,000 taxable, IGST ₹10,800, CGST ₹9,000 and SGST ₹9,000](./assets/gstr3b_stills_advance.png)
+![GSTR-3B Details with the bills for ₹4,500 and ₹7,200, and the total IGST of ₹11,700](./assets/gstr3b_details.png)
 
-- **Sold to an unregistered buyer, a composition dealer or a UIN holder in another state?** The sale counts in 3.1(a), and 3.2 shows it again by state.
-
-  ![Table 3.2 with a row each for unregistered persons, composition dealers and UIN holders](./assets/gstr3b_stills_unregistered.png)
-
-- **Nil-rated, exempted or non-GST?** A sale with that item tax template lands in 3.1(c) or (e).
-
-  ![Nil-rated and exempted sales row in Table 3.1, with non-GST sales 2 rows below](./assets/gstr3b_stills_nil_sale.png)
-
-  A purchase of such items, or from a composition supplier, lands in Table 5.
-
-  ![Table 5 with a row for composition, exempt and nil-rated purchases and a row for non-GST purchases](./assets/gstr3b_stills_nil_purchase.png)
-
-- **Can't claim ITC on an item?** Items marked **Is Ineligible for Input Tax Credit**, like Resilient Tech's Team Lunch, show their GST in 4(A) and again in 4(B), with your **Reversal Of ITC** journal entries.
-
-  ![Team Lunch item with Is Ineligible for Input Tax Credit ticked on its Tax tab](./assets/gstr3b_stills_ineligible.png)
-
-- **Claiming back a reversal?** Your **Reclaim of ITC Reversal** journal entries land in 4(D)(1).
-
-  ![Journal Entry with Entry Type set to Reclaim of ITC Reversal](./assets/gstr3b_stills_reclaim.png)
-
-- **Place of supply in another state?** The bill lands in 4(D)(2).
-
-  ![Row 4(D)(2) of November's GSTR-3B, for ITC restricted by place of supply rules](./assets/gstr3b_stills_pos.png)
-
-## Trace a figure to its bills {#gstr-3b-details-report}
-
-Open the **GSTR-3B Details** report with the same month and **Filter By** as your GSTR-3B. Pick table 4 or 5 in **Sub Section**, and it lists every bill behind that table, with the row each one lands in. For sales in Table 3.1, check [GSTR-1](./gstr1).
-
-![GSTR-3B Details listing Frappe's and Cirrusfield's bills, with IGST totalling ₹11,700](./assets/gstr3b_details.png)
+For the sales in Table 3.1, check [GSTR-1](./gstr1).
