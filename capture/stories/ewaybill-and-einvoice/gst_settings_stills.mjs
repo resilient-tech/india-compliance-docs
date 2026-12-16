@@ -45,7 +45,7 @@ export default {
     await page.evaluate(() => {
       cur_frm.set_value("apply_e_invoice_only_for_selected_companies", 1);
       cur_frm.add_child("e_invoice_applicable_companies", {
-        company: "Resilient Tech LLP",
+        company: "Resilient Tech",
         applicable_from: cur_frm.doc.e_invoice_applicable_from,
       });
       cur_frm.refresh_field("e_invoice_applicable_companies");
