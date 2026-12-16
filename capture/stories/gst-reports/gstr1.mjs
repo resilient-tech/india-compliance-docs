@@ -1,16 +1,38 @@
-// Resilient Tech prepares its October 2026 GSTR-1 from books: check the totals, an invoice list, then the JSON to file.
+// Resilient Tech prepares its October 2026 GSTR-1 from books: check the totals, upload, then file with an OTP.
+// Sandbox refuses the Returns API, so the browser answers the portal's calls from the world: gstr1_october_portal.
 export default {
   world: "resilient",
   url: "/desk/gstr-1",
-  prepare: "gstr1_october",
+  prepare: "gstr1_october_portal",
   async run(d, data) {
     const { field, page } = d;
     const visible = (selector, text) => page.locator(`${selector}:visible`, text ? { hasText: text } : {}).first();
     const primary = () => visible(".page-actions .primary-action");
-    const tabButton = (label) => visible(`.gst-return-tabs button[data-label="${encodeURIComponent(label)}"]`);
     const books = () => visible(".gst-return-tabs .tab-pane.active .data-table");
 
     await page.waitForFunction("cur_frm?.__setup_complete && cur_frm.doc.company_gstin");
+    // Show the buttons a production site shows, and answer for the portal; nothing reaches it.
+    const { company_gstin } = await page.evaluate(() => cur_frm.doc);
+    const portal = { company_gstin, month_or_quarter: data.month, year: String(data.year), status_cd: "P" };
+    const answers = {
+      generate_gstr1: data.unfiled,
+      upload_gstr1: null,
+      upload: portal,
+      proceed_to_file_gstr1: null,
+      proceed_to_file: { ...portal, filing_status: "Ready to File" },
+    };
+    await page.route(/run_doc_method|perform_gstr1_action|check_action_status|generate_evc_otp/, (route) => {
+      const body = route.request().postDataJSON();
+      const call = body.action ?? body.method;
+      if (call === "get_amendment_data") return route.continue();
+      if (!(call in answers)) return route.abort();
+      return route.fulfill({ json: { message: answers[call] } });
+    });
+    await page.evaluate(() => {
+      Object.assign(gst_settings, { sandbox_mode: 0, enable_gstr_1_api: 1 });
+      cur_frm.set_df_property("filing_preference", "read_only", 1);
+    });
+
     await d.step("Generate October's GSTR-1 from your books");
     await d.hold(300);
     await d.focus(field("month_or_quarter"), { zoom: 1.6 });
@@ -34,47 +56,34 @@ export default {
     await d.move(visible(".gst-return-tabs .dt-cell__content", "Total Liability"));
     await d.hold(1800);
 
-    await d.step("2 B2B invoices, to Karnataka and Gujarat");
-    await d.click(visible("a.description", "B2B Regular"));
-    await visible(".gst-return-tabs .dt-cell__content", data.karnataka).waitFor();
-    await d.focus(books(), { zoom: 1.3 });
-    await d.hold(2000);
+    // App bug: Proceed to File empties the File tab's table until the next Generate. Keep its rows.
+    await page.evaluate(() => (cur_frm.gstr1.refresh_no_data_message = () => {}));
+    await d.step("Upload sends what the portal lacks");
+    await d.click(primary().filter({ hasText: "Upload" }));
+    await page.waitForFunction("cur_frm.gstr1.status === 'Ready to File'");
 
-    await d.step("The File tab holds what you'll file");
-    await d.click(visible(".tab-back-button"));
-    await d.click(visible('.gst-return-tabs [data-fieldname="filed_tab"]'));
-    await visible(".tab-title-text", "Summary of Draft GSTR-1").waitFor();
-    await d.focus(visible(".gst-return-tabs .tab-pane.active"), { zoom: 1.3 });
-    await d.hold(1500);
+    await d.step("Portal matches your books: Ready to File");
+    await d.zoom(visible(".page-head .title-area"), 1.5);
+    await d.hold(2300);
 
-    await d.step("Download the JSON for the GST Portal");
-    await d.click(tabButton("Download JSON"));
-    await visible(".modal-dialog .modal-title", "Download JSON").waitFor();
+    await d.step("Check the liability, then file with an OTP");
+    // The upload's alert would cover Get OTP.
+    await page.evaluate(() => $(".es-toast__close").click());
+    await d.click(primary().filter({ hasText: "File" }));
+    const liability = visible('.modal-dialog [data-fieldname="liability_breakup_html"] table');
+    await liability.waitFor();
     await d.wait(500);
-    await d.focus(visible(".modal-dialog"), { zoom: 1.4 });
+    await d.focus(visible(".modal-dialog .modal-content"), { zoom: 1.4 });
     await d.move(visible(".modal-dialog .btn-modal-primary"));
-    await d.hold(1800);
+    await d.hold(2200);
 
     await d.step(null);
     await d.hold(500);
     d.end();
-    await page.keyboard.press("Escape");
 
-    // Filing needs the GSTR-1 API, which sandbox refuses: mark the return Ready to File, as Proceed to File
-    // would, and show the buttons a production site shows. Nothing reaches the portal.
-    await page.evaluate((log) => frappe.db.set_value("GST Return Log", log, "filing_status", "Ready to File"), data.log);
-    await page.evaluate(() => Object.assign(gst_settings, { sandbox_mode: 0, enable_gstr_1_api: 1 }));
-    await page.evaluate(() => cur_frm.gstr1.gstr1_action.generate_gstr1_data());
-    await page.waitForFunction("cur_frm.gstr1.status === 'Ready to File'");
-    await page.evaluate(() => cur_frm.refresh());
-    await primary().filter({ hasText: "File" }).click();
-    await visible('.modal-dialog [data-fieldname="liability_breakup_html"] table').waitFor();
+    // Off the button, so the still shows it at rest. Get OTP is never clicked.
+    await page.mouse.move(5, 400);
     await d.wait(600);
-    await d.shot("file", visible(".modal-dialog .modal-content"), {
-      ring: visible('.modal-dialog [data-fieldname="liability_breakup_html"] table'),
-    });
-
-    await page.keyboard.press("Escape");
-    await page.evaluate((log) => frappe.db.set_value("GST Return Log", log, "filing_status", "Not Filed"), data.log);
+    await d.shot("file", visible(".modal-dialog .modal-content"), { ring: liability });
   },
 };

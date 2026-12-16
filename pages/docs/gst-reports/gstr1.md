@@ -26,7 +26,7 @@ India Compliance builds your <Term k="gstr-1">GSTR-1</Term> from the sales you'v
 Section 37 of the CGST Act 2017 and Rule 59 of the CGST Rules 2017, with [Notification 83/2020-Central Tax](https://gstcouncil.gov.in/sites/default/files/2024-05/notfctn-83-central-tax-english-2020.pdf). From 1 Jan 2021, every regular taxpayer files GSTR-1 by the 11th of the next month, or by the 13th of the month after the quarter under QRMP. Checked 15 Dec 2026.
 :::
 
-![October's GSTR-1 built from the books, its total liability matching the GST ledgers](./assets/gstr1.webm "Resilient Tech's October GSTR-1 owes what its ledgers say: IGST ₹14,400, CGST and SGST ₹9,000 each.")
+![October's GSTR-1 built from the books, matched to the GST ledgers, uploaded, then opened to file with an OTP](./assets/gstr1.webm "Resilient Tech's October GSTR-1 owes what its ledgers say: IGST ₹14,400, CGST and SGST ₹9,000 each.")
 
 Resilient Tech's October has 4 documents:
 
