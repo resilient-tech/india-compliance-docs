@@ -1,32 +1,58 @@
 # User docs reference
 
 The templates, the story and the words behind `SKILL.md`. Copy a template, then
-cut any section the page doesn't need.
+cut any section the page does not need.
 
 ## Voice
 
-Write the way a senior colleague who knows GST and ERPNext explains a task at
-your desk. Read a paragraph aloud: if nobody would say it that way, rewrite it.
+Simplified Technical English, written to 1 person. A senior colleague who knows
+GST and ERPNext explains the task, in short sentences with exact words.
 
-- Talk to "you", with contractions and everyday verbs: "you'll see", "pick".
-- Open with the reader's situation, then the action: "Your customer in
-  Karnataka needs a tax invoice. Pick them, and IGST fills in."
-- Name who acts: "India Compliance fills IGST".
+- Talk to "you". Start an instruction with its verb: "Click **Upload**."
+- 1 idea in a sentence: at most 20 words for an instruction, 25 for an
+  explanation. Split a sentence that a colon, a semicolon or a dash joins.
+- Active voice and present tense. Name who acts: "India Compliance adds the
+  IGST", "The GST Portal sends an OTP".
+- Put the condition first, as an "if" sentence: "If you file every quarter,
+  select the last month of the quarter." Write a question only as an FAQ title.
+- Write words in full: "do not", "you will", "it is". Keep "the" and "a".
+- Say what happens, in place of a figure of speech: "deletes the saved data",
+  for "starts clean".
+- Say what a short form does the first time: "Enter the new OTP in **EVC OTP**.
+  It is your electronic signature." Use `<Term>` for one in the glossary.
 - Give the reason where it helps the reader trust a step: "Tick it, so the
   invoice shows in GSTR-1."
-- Follow a long sentence with a short one. Open steps in different ways.
-- End a task on its result: "That's it: the IRN is on the invoice."
 - "Must" is for the law, "need" for a step the app requires, "can" for a choice.
-- Keep warmth for the example, the reason and the result. Filing, cancelling,
-  penalties and money read flat and exact: no jokes, no hype.
+- Filing, cancelling, penalties and money are flat and exact.
+
+One word for one action:
+
+| Word | Use it for |
+| --- | --- |
+| open | a screen, a tab or a document |
+| click | a button or a link |
+| select | a value in a list |
+| enter | text or a number in a field |
+| tick | a check box |
+
+And one word for one thing. On the GSTR-1 page: "GST Portal" (also for "the
+portal"), "books" (for the sales in ERPNext), "period" (for a month or a
+quarter), "Malnad Silkweave Pvt Ltd" (for "the Mysuru invoice").
+
+> **Before:** Fixed an invoice late? **Recompute**, then **Upload** again: the
+> portal takes the new one.
+>
+> **After:** If you correct an invoice after the upload, click **Recompute** on
+> the **Books** tab. Then click **Upload** again.
 
 > **Before:** Check **Consider for Tax Withholding** on the Purchase Invoice.
 > Once the supplier crosses the threshold, saving the invoice adds the TDS to
 > **Purchase Taxes and Charges**.
 >
-> **After:** Booking a contractor's bill? Tick **Consider for Tax
-> Withholding** and save. TDS shows in **Purchase Taxes and Charges** once
-> their bills cross the threshold, and not before.
+> **After:** If a contractor sends you a bill, tick **Consider for Tax
+> Withholding** on the Purchase Invoice. Then save it. When the total of their
+> bills crosses the threshold, India Compliance adds the TDS to **Purchase
+> Taxes and Charges**.
 
 ## The story
 
@@ -69,21 +95,15 @@ of screens.
 ````markdown
 # Generate an e-invoice
 
-Submit a Sales Invoice and India Compliance gets its IRN and QR code from the
-e-invoice portal. You need this once e-invoicing applies to your company.
+India Compliance gets the IRN and the QR code of a Sales Invoice from the
+e-invoice portal. You need this when <the rule that matters, in plain words>.
+<small>Source: [<Page title, site>](<official page>)</small>
 
-::: info Legal basis
-<Provision>. Applies to <who>, from <date>. Checked <7 Nov 2026>.
-:::
-
-![<What the video proves>](./assets/<story>.webm "<The result, in 1 line>")
-
-Resilient Tech bills a customer in Karnataka ₹1,00,000 for implementation:
-IGST ₹18,000, a total of ₹1,18,000.
+![<What the video proves>](./assets/<story>.webm "<Whose example this is>")
 
 ## Before you begin
 
-- <A setting that must be on>, with a link to the page that sets it.
+- <1 prerequisite in 1 line>, with 1 link to the page that sets it up.
 
 ## Steps
 
@@ -93,26 +113,32 @@ IGST ₹18,000, a total of ₹1,18,000.
 
 In **<Screen>**, click **<Button>**. <What you see.>
 
+![<What the still proves>](./assets/<story>_<shot>.png)
+
+If <a case that changes this step>, <what to do here>.
+
 :::
 
 ::: check
 <What the finished document shows.>
 :::
 
-## If your case differs
+## If something goes wrong
 
-- **<A case>:** <what to do instead>.
+::: details <The exact message, copied from the screen>
+**Why:** <1 line, if the message does not say it>.
+
+**Fix:** <1 to 3 steps>.
+:::
 
 ## Undo or cancel
 
 <How, and the limit: "within 24 hours of generating it".>
-
-## If something goes wrong
-
-::: details <The exact message, copied from the screen>
-**Why:** <1 line>. **Fix:** <1 to 3 steps>.
-:::
 ````
+
+The example goes in the step where the reader first compares it with the
+screen. A case that has its own steps, such as a nil return, gets its own
+heading and a link from the step where it starts.
 
 ### Concept
 
@@ -158,7 +184,8 @@ One row per setting, each with a "when" in the reader's words.
 **Fix:** <1 to 3 steps>.
 ```
 
-Readers paste the message into search, so the heading is the message.
+Readers paste the message into search, so the heading is the message. Find the
+code that shows it first: list an error only where the reader can meet it.
 
 ### FAQ
 
@@ -173,13 +200,26 @@ Readers paste the message into search, so the heading is the message.
 - The text in square brackets says what the image proves: "Taxes table showing
   IGST at 18%". Each one on a page is different.
 - The steps are the text version of the video. Keep them in the video's order.
-- A still goes right after the step it shows. A step or case that names a
+- A still goes right after the step it shows. A numbered step that names a
   screen without a still is a gap.
-- The picture shows what the text names. If the example names the customer and
-  the amount, the still shows them too.
-- The caption gives the result in 1 line, and the paragraph next to it doesn't
-  repeat it.
+- Outside the numbered steps, 1 button or 1 tick box needs no still: the bold
+  label finds it. When 2 stills show the same screen, keep 1.
+- The picture shows what the text names, with the same values. If the text asks
+  for the PAN of the signatory and the still shows the PAN of the company, the
+  text says why.
+- Write a caption only for a fact that the text and the picture do not give.
+  Most stills have none.
 - Replace a page's GIFs with video when you next edit the page.
+
+## Source line
+
+- Link to the official page that says the rule in plain words: a GST Portal
+  help page before a notification. The sites are the GST Portal, the e-invoice
+  and e-Waybill portals, CBIC, the GST Council and the Income Tax Department.
+- The link carries the section, the rule and the notification number. Keep them
+  out of the sentence.
+- Write a start date only when the rule is not in force for everyone yet. Never
+  write the date you checked the rule: git has it.
 
 ## Words and marks
 
@@ -187,7 +227,8 @@ Readers paste the message into search, so the heading is the message.
   e-Waybill, GSTR-1, GSTR-2B, IMS, ITC.
 - UI labels in bold, exactly as on screen. Bold nothing else.
 - Digits for counts. Money as ₹1,25,000. Dates as 7 Nov 2026.
-- A comma, a colon or a full stop where an em dash would go.
+- A full stop where an em dash or a semicolon would go. A colon is for a list,
+  a quote or an example.
 - Link text names the destination: "[GST Settings](./gst_settings)".
 - Cut filler: leverage, robust, seamless, crucial, streamline, optimise,
   utilise, delve, foster, empower, enhance, holistic, synergy, cutting-edge,
@@ -201,7 +242,7 @@ Readers paste the message into search, so the heading is the message.
 
 > **Before:** You can cancel the e-Waybill within its validity, if required.
 >
-> **After:** Cancel an e-Waybill within 24 hours of generating it.
+> **After:** You can cancel an e-Waybill within 24 hours of generating it.
 
 > **Before:** This guide will help you to seamlessly configure the various
 > settings which should be enabled in order to generate e-Invoices.
@@ -212,5 +253,6 @@ Readers paste the message into search, so the heading is the message.
 ## What the lint checks
 
 `yarn docs:lint` reads the pages you changed and fails on: an em dash, a filler
-word, a GIF embed, alt text that is empty or a file name, a "click here" link,
-and a full link to this site where a relative one works.
+word, a contraction, a Legal basis box, a "Checked <date>" note, a GIF embed,
+alt text that is empty or a file name, a "click here" link, and a full link to
+this site where a relative one works.

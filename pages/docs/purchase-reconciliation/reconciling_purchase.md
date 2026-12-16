@@ -21,7 +21,7 @@ The Purchase Reconciliation Tool sets your purchase invoices beside the bills yo
 Run it each month once 2B is out on the 14th, and before you file <Term k="gstr-3b">GSTR-3B</Term>.
 
 ::: info Legal basis
-Section 16(2)(aa) of the CGST Act 2017, in force from 1 Jan 2022 by [Notification 39/2021-Central Tax](https://www.gstcouncil.gov.in/sites/default/files/2024-05/notfctn-39-central-tax-english-2021.pdf), and Rule 36(4) of the CGST Rules 2017: a registered buyer claims ITC on an invoice only once the supplier reports it in GSTR-1 and it shows in the buyer's GSTR-2B. Checked 15 Dec 2026.
+Section 16(2)(aa) of the CGST Act 2017, in force from 1 Jan 2022 by [Notification 39/2021-Central Tax](https://www.gstcouncil.gov.in/sites/default/files/2024-05/notfctn-39-central-tax-english-2021.pdf), and Rule 36(4) of the CGST Rules 2017: a registered buyer claims ITC on an invoice only once the supplier reports it in GSTR-1 and it shows in the buyer's GSTR-2B.
 :::
 
 ![Generating September's reconciliation, accepting the exact match and marking the rent mismatch Pending](./assets/reconciling_purchase.webm "Frappe's bill matches, so Resilient Tech accepts it. The rent bill waits for the landlord's correction.")

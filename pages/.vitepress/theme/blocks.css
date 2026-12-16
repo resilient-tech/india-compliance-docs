@@ -143,12 +143,28 @@
   aspect-ratio: auto 16 / 9;
 }
 
+/* An image without a caption stays in its paragraph, and gets the same edge. */
+.vp-doc p > img {
+  border: 1px solid var(--vp-c-divider);
+}
+
 .vp-doc figcaption {
   margin-top: 8px;
   color: var(--vp-c-text-2);
   font-size: 13px;
   line-height: 1.5;
   text-align: center;
+}
+
+/* ---------- Source line: <small> on the line under the sentence it supports ---------- */
+
+.vp-doc small {
+  /* The link takes the muted colour too. */
+  --vp-c-brand-1: currentcolor;
+
+  display: block;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
 }
 
 /* ---------- Accordion: ::: details, joined when they follow each other ---------- */

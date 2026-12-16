@@ -25,7 +25,7 @@ Tell India Compliance which kind of payment a supplier gets, and it deducts the 
 You set this up once for each supplier you deduct TDS from.
 
 ::: info Legal basis
-Section 393(1) of the [Income Tax Act 2025](https://egazette.gov.in/WriteReadData/2025/265620.pdf), in force from 1 Apr 2026. Companies, firms (LLPs included), trusts, societies and government bodies deduct TDS when they credit or pay a resident contractor, whichever comes first. So does an individual or HUF whose turnover last year was over ₹1 crore, or ₹50 lakh in a profession. Table Sl. No. 6(i) sets 1% for an individual or HUF and 2% for anyone else, once a single sum is over ₹30,000 or the year's total is over ₹1,00,000. Checked 16 Dec 2026.
+Section 393(1) of the [Income Tax Act 2025](https://egazette.gov.in/WriteReadData/2025/265620.pdf), in force from 1 Apr 2026. Companies, firms (LLPs included), trusts, societies and government bodies deduct TDS when they credit or pay a resident contractor, whichever comes first. So does an individual or HUF whose turnover last year was over ₹1 crore, or ₹50 lakh in a profession. Table Sl. No. 6(i) sets 1% for an individual or HUF and 2% for anyone else, once a single sum is over ₹30,000 or the year's total is over ₹1,00,000.
 :::
 
 ![Booking Chirag's ₹95,000 bill, and TDS of ₹1,200 filling in on save](./assets/tds_configuration.webm "Chirag's bills reach ₹1,20,000 this year, so TDS covers both of them.")
