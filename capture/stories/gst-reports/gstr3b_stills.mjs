@@ -5,8 +5,6 @@ export default {
   prepare: "gstr3b_november",
   async run(d, bills) {
     const { field, page } = d;
-    // render.py needs at least 1 s of video, even for a stills-only story.
-    await d.wait(1000);
     d.end();
 
     const open = async (path) => {
