@@ -1,7 +1,7 @@
-"""Resilient Tech LLP, a Vadodara firm selling ERPNext implementation and support at 18% GST, with Frappe as a supplier."""
+"""Resilient Tech, a Vadodara firm selling ERPNext implementation and support at 18% GST, with Frappe as a supplier."""
 
-# Only Resilient Tech and Frappe are real. Every other party is made up, with a GSTIN from India Compliance's
-# public test records, and each PAN's 5th letter matches the party name.
+# Only Resilient Tech and Frappe are real. Every other party is made up. Its PAN has the digits 0000, which no real PAN has,
+# and a 5th letter that matches the party name.
 # Add a story's parties and items here. Scenario functions return the documents a story uses up.
 
 import frappe
@@ -11,8 +11,8 @@ from seed import ensure
 from india_compliance.gst_india.constants.custom_fields import E_INVOICE_FIELDS, E_WAYBILL_FIELDS
 from india_compliance.utils.custom_fields import toggle_custom_fields
 
-COMPANY = "Resilient Tech LLP"
-ABBR = "RTL"
+COMPANY = "Resilient Tech"
+ABBR = "RT"
 
 ADDRESSES = [
     # (title, doctype, gstin, gst_category, line1, city, state, pincode, country)
@@ -20,9 +20,9 @@ ADDRESSES = [
      "101, Deepam Signature, Jetalpur Road, Alkapuri", "Vadodara", "Gujarat", "390020", "India"),
     ("Frappe Technologies Pvt Ltd", "Supplier", "27AAACW8099E1ZX", "Registered Regular",
      "C/205, Neelkanth Business Park, Vidyavihar West", "Mumbai", "Maharashtra", "400086", "India"),
-    ("Tanvi Agro Foods LLP", "Customer", "24AADFT5917A1ZK", "Registered Regular",
+    ("Tanvi Agro Foods LLP", "Customer", "24AADFT0000A1ZC", "Registered Regular",
      "12, Sarkhej Bavla Highway, Changodar", "Ahmedabad", "Gujarat", "382213", "India"),
-    ("Malnad Silkweave Pvt Ltd", "Customer", "29AAHCM7727Q1ZI", "Registered Regular",
+    ("Malnad Silkweave Pvt Ltd", "Customer", "29AAHCM0000Q1ZE", "Registered Regular",
      "41, KRS Road, Metagalli Industrial Area", "Mysuru", "Karnataka", "570016", "India"),
     ("Cirrusfield Cloud Inc", "Supplier", "", "Overseas", "500 Howard Street, Suite 300", "San Francisco", "California", "94105", "United States"),
     ("Harbourline Logistics Ltd", "Customer", "", "Overseas", "18 Canary Wharf Road", "London", "", "E14 5AB", "United Kingdom"),
@@ -30,7 +30,7 @@ ADDRESSES = [
 ]
 
 # Unregistered contractors carry a PAN for TDS.
-PANS = {"Chirag Chauhan": "AQTPC8950E"}
+PANS = {"Chirag Chauhan": "AQTPC0000E"}
 
 ITEMS = [
     # (item_code, sac, rate)
@@ -172,10 +172,10 @@ def records():
 RECO_PERIOD = "092026"
 RECO_PARTIES = [
     # (title, gstin, line1, city, state, pincode)
-    ("Atulya Spaces LLP", "24AANFA2641L1ZF", "7th Floor, Sarabhai Campus, Gorwa Road", "Vadodara", "Gujarat", "390023"),
-    ("Rudra Facility Services Pvt Ltd", "24AABCR6898M1ZN", "22, Nizampura Main Road", "Vadodara", "Gujarat", "390002"),
-    ("Ishaara Events Pvt Ltd", "29AAACI1195H2ZH", "14, Cunningham Road", "Bengaluru", "Karnataka", "560052"),
-    ("Rangrez Design Studio Pvt Ltd", "29AABCR1718E1ZL", "9, 80 Feet Road, Koramangala", "Bengaluru", "Karnataka", "560034"),
+    ("Atulya Spaces LLP", "24AANFA0000L1ZY", "7th Floor, Sarabhai Campus, Gorwa Road", "Vadodara", "Gujarat", "390023"),
+    ("Rudra Facility Services Pvt Ltd", "24AABCR0000M1ZX", "22, Nizampura Main Road", "Vadodara", "Gujarat", "390002"),
+    ("Ishaara Events Pvt Ltd", "29AAACI0000H1Z8", "14, Cunningham Road", "Bengaluru", "Karnataka", "560052"),
+    ("Rangrez Design Studio Pvt Ltd", "29AABCR0000E1Z4", "9, 80 Feet Road, Koramangala", "Bengaluru", "Karnataka", "560034"),
 ]
 RECO_ITEMS = [("Office Rent", "997212"), ("Housekeeping", "998533"), ("Conference Pass", "998596"),
               ("Brochure Design", "998391")]
@@ -339,7 +339,7 @@ def reconcile_september():
 
 # GSTR-3B page (gst-reports/gstr3b): Resilient Tech's November 2026. This page creates documents in that month only.
 
-GSTR3B_SUPPLIER = ("Anand Facility Services", "24AAQCA8719H1ZC", "7, Sampatrao Colony, R C Dutt Road", "Vadodara", "390007")
+GSTR3B_SUPPLIER = ("Anand Facility Services", "24AAQCA0000H1ZA", "7, Sampatrao Colony, R C Dutt Road", "Vadodara", "390007")
 GSTR3B_ITEMS = [("Office Housekeeping", "998533"), ("Cloud Backup Storage", "998315")]
 
 

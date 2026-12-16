@@ -29,12 +29,12 @@ export default {
     ];
     await d.shot("accounts", [field("gst_accounts")], { ring: accountType });
 
-    await open("sales-taxes-and-charges-template", "Output GST In-state - RTL");
+    await open("sales-taxes-and-charges-template", "Output GST In-state - RT");
     await d.shot("tax_templates", [field("title"), field("taxes")], {
       ring: ["account_head", "rate"].map((f) => [1, 2].map((row) => cell("taxes", row, f))).flat(),
     });
 
-    await open("company", "Resilient Tech LLP");
+    await open("company", "Resilient Tech");
     await button("Manage").click();
     // The menu lives in a shadow root, which role locators reach.
     const menu = page.getByRole("menu").first();
@@ -56,7 +56,7 @@ export default {
       ring: field("is_ineligible_for_itc"),
     });
 
-    await open("item-tax-template", "GST 18% - RTL");
+    await open("item-tax-template", "GST 18% - RT");
     await d.shot("item_tax_template", [field("title"), field("gst_treatment"), field("gst_rate")], {
       ring: field("gst_treatment"),
     });
@@ -72,7 +72,7 @@ export default {
     await open("gst-hsn-code", "998314");
     // A new template for the code; shown, not saved.
     await page.evaluate(() => {
-      cur_frm.add_child("taxes", { item_tax_template: "GST 18% - RTL" });
+      cur_frm.add_child("taxes", { item_tax_template: "GST 18% - RT" });
       cur_frm.refresh_field("taxes");
     });
     await d.wait(600);
