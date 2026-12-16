@@ -36,12 +36,12 @@ export default {
     await page.waitForFunction(() => cur_frm.doc.data_state === "available");
     await d.wait(400);
 
-    await d.step("3 bills still have No Action");
+    await d.step("3 invoices still have No Action");
     await d.click(tab("Document View"));
     await focusRow("Sonchafa");
     await d.hold(1000);
 
-    await d.step("Frappe's bill matches the books: Accept");
+    await d.step("Frappe's invoice matches the books: Accept");
     await act("Frappe", "Accept");
     await focusRow("Frappe");
     await d.hold(800);
