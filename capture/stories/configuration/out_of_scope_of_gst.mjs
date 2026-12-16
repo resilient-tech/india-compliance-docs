@@ -25,11 +25,11 @@ export default {
     await page.waitForFunction("!cur_frm.doc.taxes.length && !cur_frm.doc.taxes_and_charges");
     await d.hold(1000);
 
-    await d.step("The GST rows and template clear");
+    await d.step("India Compliance removes the GST");
     await showTaxes();
     await d.hold();
 
-    await d.step("Save: the reason shows under the checkbox");
+    await d.step("Save: the reason shows below the tick box");
     await d.scrollTo(tick, 300);
     await d.click(page.locator(".page-head:visible .primary-action"));
     await page.waitForFunction("!cur_frm.is_dirty() && cur_frm.doc.out_of_scope_reason");

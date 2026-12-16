@@ -1,5 +1,5 @@
 ---
-description: "Set up GST in ERPNext with India Compliance in 4 steps, once, before your first invoice: the company GSTIN and address, HSN/SAC codes on items, GSTINs on customers and suppliers, and the GST Settings your business needs."
+description: "Set up GST in ERPNext with India Compliance, once, before your first invoice. Add the GSTIN and the address of your company, the HSN/SAC codes of your items, and the GSTINs of your customers and suppliers."
 
 og_title : Set up GST in ERPNext - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/configuration/gst_setup
@@ -8,7 +8,7 @@ structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
     name: "Set up GST in ERPNext - India Compliance Documentation"
-    description: "Set up GST in ERPNext with India Compliance in 4 steps, once, before your first invoice: the company GSTIN and address, HSN/SAC codes on items, GSTINs on customers and suppliers, and the GST Settings your business needs."
+    description: "Set up GST in ERPNext with India Compliance, once, before your first invoice. Add the GSTIN and the address of your company, the HSN/SAC codes of your items, and the GSTINs of your customers and suppliers."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/configuration/gst_setup"
@@ -16,80 +16,113 @@ structured_data:
 
 # Set up GST
 
-India Compliance creates your GST accounts and tax templates on its own, so you only do these steps, once, before your first invoice. [How India Compliance picks GST](./how_gst_is_applied) shows what it created, and how to change it.
+Do these 6 steps once, before your first invoice. India Compliance then adds the GST to each transaction. It creates the [GST accounts and tax templates](./how_gst_is_applied) for you.
 
-:::: steps
+Before you begin, [install India Compliance](../getting-started/installation).
 
-### Add the company's GSTIN and address {#company-gstin-and-address}
+::: steps
 
-Enter the company's <Term>GSTIN</Term> in the setup wizard, or later on the company. India Compliance fills **PAN** and **GST Category** from it.
+### Add the GSTIN of your company {#company-gstin}
 
-![Company with its GSTIN, the PAN and GST Category filled from it](./assets/gst_setup_company.png)
+Press Ctrl+G, enter **Company**, and open your company. Enter its <Term>GSTIN</Term> in **GSTIN / UIN**. India Compliance fills in **PAN** and **GST Category**. Click **Save**.
 
-Every invoice takes your GSTIN from the company's address. If the setup wizard skipped it, add the address with the GSTIN and the **State/Province** it belongs to.
+![Company with its GSTIN, and the PAN and GST Category from that GSTIN](./assets/gst_setup_company.png)
 
-::: details First 2 digits of GSTIN should match with State Number
-**Why:** the address's state doesn't match the GSTIN's. **Fix:** pick the GSTIN's state. Resilient Tech's GSTIN starts with 24, so its address is in Gujarat.
-:::
+If the GSTIN is there from the setup wizard, go to the next step.
 
-### Add an HSN/SAC code to each item you sell {#hsn-codes}
+### Add the address of your company {#company-gstin-and-address}
 
-In the item's **HSN/SAC** field, type the code or a word from its description, and pick from the 18,000+ built-in codes.
+Each transaction takes your GSTIN and your state from this address.
+
+In the **Address & Contact** section of the company, click **New Address**. Enter your GSTIN in **GSTIN / UIN**. In **State/Province**, select the state of that GSTIN. Click **Save**.
+
+If the address is there already, check these 2 fields.
+
+<!-- Capture gst_setup, then show the still: ![Address of Resilient Tech in Gujarat, with its GSTIN](./assets/gst_setup_company_address.png) -->
+
+If you have more than one GSTIN, add an address for each GSTIN.
+
+### Add an HSN/SAC code to each item that you sell {#hsn-codes}
+
+Open the item. In **HSN/SAC**, enter the code or a word from its description. Then select the code. India Compliance has more than 18,000 codes.
 
 ![ERPNext Implementation item with SAC 998314](./assets/gst_setup_item.png)
 
-The code prints on the invoice and groups your sales in GSTR-1. An item with no code takes its item group's.
+The code prints on the invoice, and GSTR-1 groups your sales by it. If many items have the same code, set it on their item group. An item without a code gets the code of its item group.
 
-**Validate HSN/SAC Code in Sales Items and Transactions** in **GST Settings**, on by default, stops an item for sale without a code, and a sale whose code is shorter than **Minimum HSN/SAC Code Digits**: 6. Set it to 4 if last year's aggregate turnover was ₹5 crore or less.
+India Compliance accepts codes of 6 or 8 digits. If your turnover in the previous financial year was ₹5 crore or less, 4 digits are enough. To use 4 digits, set **Minimum HSN/SAC Code Digits** to 4 in **GST Settings**.
+<small>Source: [Notification 78/2020-Central Tax, GST Council](https://gstcouncil.gov.in/sites/default/files/2024-05/notfctn-78-central-tax-english-2020.pdf)</small>
 
-::: info Legal basis
-Rule 46 of the CGST Rules 2017, with [Notification 78/2020-Central Tax](https://gstcouncil.gov.in/sites/default/files/2024-05/notfctn-78-central-tax-english-2020.pdf), for tax invoices from 1 Apr 2021: 4 digits of HSN up to ₹5 crore aggregate turnover in the previous financial year, 6 above it, and no code needed on an invoice to an unregistered buyer up to ₹5 crore.
+### Add the GSTIN of each customer and supplier {#customers-and-suppliers}
+
+Enter the GSTIN on each customer and supplier. Enter it on their addresses too. The state on the address decides the GST: CGST and SGST in your state, or IGST in another state.
+
+![Address of Tanvi Agro Foods LLP in Gujarat, with its GSTIN](./assets/gst_setup_address.png)
+
+If a customer or a supplier has no GSTIN, leave **GSTIN / UIN** empty. The address still needs its state.
+
+To check a GSTIN on the GST Portal, see [GSTIN verification](../miscellaneous/gstin_verification).
+
+### Turn on the GST Settings that you need {#general-settings}
+
+Open **GST Settings**. On the **General** tab, tick the settings for your business. If no row applies to you, change nothing.
+
+| If you | Tick |
+| --- | --- |
+| Export, import or sell to an SEZ unit | **Enable SEZ / Overseas Transactions** |
+| Have sales where your customer pays the GST | **Enable Reverse Charge in Sales Transactions** |
+| Sell through an e-commerce operator | **Enable Sales through E-commerce Operators** |
+| Want each GST amount in full rupees, on invoices in rupees | **Round Off GST Values** |
+| Pay reverse charge on bills from unregistered suppliers | **Enable Reverse Charge for Purchase from Unregistered Supplier** |
+
+![GST Settings General tab with Enable SEZ / Overseas Transactions ticked](./assets/gst_setup_settings.png "Resilient Tech has a customer in London, so it ticks Enable SEZ / Overseas Transactions.")
+
+Keep **Require Vendor Document Reference for GST Purchases or Receipts** ticked. Each bill from a registered supplier then has its **Supplier Invoice No**. India Compliance uses this number to [match the bill with GSTR-2B](../purchase-reconciliation/reconciling_purchase).
+
+### Check the GST on a Sales Invoice {#check}
+
+Open a new Sales Invoice. Select a customer in your state and an item. Do not select a tax template or a rate.
+
+![Sales Invoice to Tanvi Agro Foods LLP for ERPNext Implementation, with CGST and SGST at 9%](./assets/gst_setup_invoice.png)
+
+:::
+
+::: check
+The **Sales Taxes and Charges** table shows CGST and SGST. Resilient Tech bills Tanvi Agro Foods LLP ₹1,00,000. CGST is ₹9,000 and SGST is ₹9,000, so the total is ₹1,18,000. This was only a check, so you can close the invoice and not save it.
+:::
+
+## If something goes wrong
+
+::: details First 2 digits of GSTIN should match with State Number
+**Why:** the first 2 digits of a GSTIN are the number of its state. The address has a different state.
+
+**Fix:** in **State/Province**, select the state of the GSTIN. The GSTIN of Resilient Tech starts with 24, so its state is Gujarat.
 :::
 
 ::: details HSN/SAC must exist and should be 6 or 8 digits long for the following row numbers
-**Why:** an item on the sale has no code, or a shorter one. **Fix:** set the code on the item row, or on the item for next time, and submit again.
+**Why:** an item on the sale has no code, or its code has fewer digits than **Minimum HSN/SAC Code Digits**. **Validate HSN/SAC Code in Sales Items and Transactions** in **GST Settings** does this check, and it is on by default. It also stops an item for sale that has no code.
+
+**Fix:** set the code on the item row and submit again. Set it on the item too, for the next sale.
 :::
-
-### Add GSTINs to customers and suppliers {#customers-and-suppliers}
-
-Enter the GSTIN on each customer and supplier, and on their addresses. The state on the address decides the GST on each transaction.
-
-![Address of Tanvi Agro Foods LLP in Ahmedabad, Gujarat, with its GSTIN](./assets/gst_setup_address.png)
-
-[GSTIN verification](/docs/miscellaneous/gstin_verification) checks a GSTIN against the GST Portal.
-
-### Turn on the GST Settings you need {#general-settings}
-
-On the **General** tab of **GST Settings**, turn on what your business does.
-
-![GST Settings General tab with Enable SEZ / Overseas Transactions ticked](./assets/gst_setup_settings.png "Resilient Tech has a client in London, so it turns on SEZ and overseas transactions.")
-
-| If you | Turn on |
-| --- | --- |
-| Export, import or sell to an SEZ unit | **Enable SEZ / Overseas Transactions** |
-| Have sales where your buyer pays the GST | **Enable Reverse Charge in Sales Transactions** |
-| Sell through an e-commerce operator | **Enable Sales through E-commerce Operators** |
-| Want each GST amount in whole rupees, on rupee invoices | **Round Off GST Values** |
-| Pay reverse charge on bills from unregistered suppliers | **Enable Reverse Charge for Purchase from Unregistered Supplier** |
-
-Keep **Require Vendor Document Reference for GST Purchases or Receipts** on, so purchase reconciliation can match each registered supplier's bill by its **Supplier Invoice No**.
 
 ::: details GST Category cannot be set to Overseas since it is disabled in GST Settings
-**Why:** **Enable SEZ / Overseas Transactions** is off. **Fix:** turn it on, then save the transaction again.
+**Why:** **Enable SEZ / Overseas Transactions** is off.
+
+**Fix:** tick it in **GST Settings**, then save the transaction again.
 :::
 
-### Optional: fill in the print options {#print-format}
+::: details The invoice has no GST
+**Why:** the address of your company has no GSTIN, or [GST does not apply to the sale](./how_gst_is_applied#no-gst).
 
-The **GST Tax Invoice** print format prints what you add on the company's **Print Options** tab. A **UPI ID** in **Bank Details** prints a QR code on unpaid invoices, and an MSME, LLPIN or LUT number in **Registration Details** prints beside your GSTIN.
+**Fix:** check [the address of your company](#company-gstin-and-address). If its GSTIN is correct, see [GST errors on invoices](../miscellaneous/transaction_validations).
+:::
 
-![Company Print Options tab with Enable Physical Signature, Bank Details and Registration Details](./assets/gst_setup_print_options.png)
+## Add your bank details to the printed invoice {#print-format}
 
-Tick **Enable Physical Signature** to leave room to sign. Without it, the invoice says no signature is required.
+This is optional. The **GST Tax Invoice** print format prints what you add on the **Print Options** tab of the company.
 
-::::
+- To print your bank account, add it in **Bank Details**. If you add a **UPI ID**, each unpaid invoice has a QR code for the payment.
+- To print your MSME, LLPIN or LUT number next to your GSTIN, add it in **Registration Details**.
+- To leave space for a signature, tick **Enable Physical Signature**. If it is not ticked, the invoice says that no signature is required.
 
-## Check it works {#check}
-
-Make a Sales Invoice to a customer in your state, without picking a template or a rate. Resilient Tech bills Tanvi Agro Foods in Ahmedabad ₹1,00,000 for ERPNext implementation.
-
-![Sales Invoice to Tanvi Agro Foods LLP for ERPNext Implementation, with CGST and SGST at 9%](./assets/gst_setup_invoice.png "Both are in Gujarat, so CGST ₹9,000 and SGST ₹9,000 fill in, a total of ₹1,18,000.")
+![Print Options tab of the company with Enable Physical Signature, Bank Details and Registration Details](./assets/gst_setup_print_options.png)
