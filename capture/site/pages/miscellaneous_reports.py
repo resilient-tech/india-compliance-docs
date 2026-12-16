@@ -1,6 +1,6 @@
-"""gst-reports/miscellaneous_reports: Resilient Tech's May 2026, the only month this page creates documents in.
+"""gst-reports/miscellaneous_reports: Resilient Tech's May 2026, plus October and November from other pages.
 
-The other stills on the page read the November 2026 documents of the GSTR-3B page.
+Only May's documents are defined here. The GSTR-1 page defines October and the GSTR-3B page November, in the world.
 """
 
 import frappe
@@ -9,7 +9,16 @@ from erpnext.controllers.accounts_controller import get_taxes_and_charges
 from erpnext.controllers.subcontracting_controller import make_rm_stock_entry
 from erpnext.subcontracting.doctype.subcontracting_order.subcontracting_order import make_subcontracting_receipt
 from seed import ensure
-from worlds.resilient import ABBR, COMPANY, OOS_SUPPLIER, RECO_PARTIES, party, reco_parties
+from worlds.resilient import (
+    ABBR,
+    COMPANY,
+    OOS_SUPPLIER,
+    RECO_PARTIES,
+    gstr1_october,
+    gstr3b_november,
+    party,
+    reco_parties,
+)
 
 from india_compliance.gst_india.doctype.bill_of_entry.bill_of_entry import (
     make_bill_of_entry,
@@ -37,6 +46,50 @@ ITEMS = [
     ("Printed T-Shirt", "61091000", 5, {"is_stock_item": 1, "is_sub_contracted_item": 1}),
     ("T-Shirt Printing", "998821", 5, {}),
 ]
+
+
+def documents():
+    """Everything the story shows, so a new site gives the same stills."""
+    # With a worker running, a queued e-Invoice would change the statuses below after this returns.
+    automatic = frappe.db.get_single_value("GST Settings", "auto_generate_e_invoice")
+    frappe.db.set_single_value("GST Settings", "auto_generate_e_invoice", 0)
+    gstr1_october()
+    gstr3b_november()
+    may()
+    frappe.db.set_single_value("GST Settings", "auto_generate_e_invoice", automatic)
+    e_invoice_statuses()
+    api_requests()
+
+
+def e_invoice_statuses():
+    """In November, Tanvi's e-Invoice failed and Malnad's is generated."""
+    for customer, date, status in (
+        ("Tanvi Agro Foods LLP", "2026-11-06", "Failed"),
+        ("Malnad Silkweave Pvt Ltd", "2026-11-18", "Generated"),
+    ):
+        filters = {"customer": customer, "posting_date": date, "docstatus": 1}
+        frappe.db.set_value("Sales Invoice", filters, "einvoice_status", status)
+
+
+def api_requests():
+    """1 request for each sale in October and November, logged on the day of the sale."""
+    filters = {"posting_date": ("between", ("2026-10-01", "2026-11-30")), "docstatus": 1}
+    for sale in frappe.get_all("Sales Invoice", filters=filters, fields=["name", "posting_date"]):
+        creation = f"{sale.posting_date} 11:00:00"
+        if frappe.db.exists("Integration Request", {"reference_docname": sale.name, "creation": creation}):
+            continue
+
+        request = frappe.get_doc(
+            {
+                "doctype": "Integration Request",
+                "integration_request_service": "India Compliance API",
+                "status": "Completed",
+                "reference_doctype": "Sales Invoice",
+                "reference_docname": sale.name,
+            }
+        ).insert()
+        # The report goes by creation, and insert() sets it to now.
+        request.db_set("creation", creation, update_modified=False)
 
 
 def may():
