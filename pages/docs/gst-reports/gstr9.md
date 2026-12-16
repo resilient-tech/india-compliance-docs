@@ -29,7 +29,7 @@ GSTR-9 for FY 2025-26 is due by 31 December 2026. File one for each GSTIN. If yo
 
 If you use version 15, open **GST Sales Register Beta** and **GST Purchase Register Beta**. The registers without Beta in the name do not have an **Overview**.
 
-The pictures on this page show demo companies in 2026-27.
+The pictures on this page show the reports of Resilient Tech for 2026-27.
 
 ## Fill tables 4 and 5 from the GST Sales Register {#tables-4-and-5}
 
@@ -85,8 +85,8 @@ Open **GST Tax Rate-wise Summary**. Run it once for each **Voucher Type** in thi
 
 1. Open the GST Sales Register again. In **Summary By**, select **Summary by Item**.
 2. In **Invoice Category**, select **Credit/Debit Notes (Registered)**.
-3. For each note, use the first line that matches in the table below. **Invoice Type** is near the right end of the report.
-4. In **Invoice Category**, select **Credit/Debit Notes (Unregistered)** and do step 3 again. This category has exports and large B2C sales.
+3. For each note, use the first line that matches in the table below. **Invoice Type** is near the right end of the report. If the report has no **Is Reverse Charge** column, skip the first line.
+4. In **Invoice Category**, select **Credit/Debit Notes (Unregistered)** and do step 3 again. This category has the notes on exports and on large B2C sales.
 
 ![GST Sales Register by item, with a credit note whose Invoice Type is Regular B2B](./assets/gstr9_note_type.png)
 
@@ -103,7 +103,7 @@ Enter credit notes in 4I and 5H without the minus sign. **B2C (Others)** already
 
 The GST Portal fills in 6A with the <Term>ITC</Term> that you claimed in GSTR-3B. Compare it with your books first.
 
-Open the [GST Purchase Register](./miscellaneous_reports#gst-purchase-register-report). In **Summary By**, select **Overview**. If **ITC Available** is different from 6A, a bill or its claim period changed after you filed GSTR-3B.
+Open the [GST Purchase Register](./miscellaneous_reports#gst-purchase-register-report). In **Summary By**, select **Overview**. If **ITC Available** is different from 6A, find the bill or the claim period that changed after you filed GSTR-3B.
 
 ![Overview of the GST Purchase Register for a full year, with ITC Available, ITC Reversed and Ineligible ITC](./assets/gstr9_purchase_register_overview.png)
 
@@ -111,7 +111,7 @@ Open the [GST Purchase Register](./miscellaneous_reports#gst-purchase-register-r
 
 Open **Summary of ITC Availed**. Enter row A in 6B, row B in 6C, and so on, to row F in 6G.
 
-![Summary of ITC Availed with rows A to F, split into inputs, capital goods and input services](./assets/gstr9_summary_of_itc_availed.png)
+![Summary of ITC Availed with rows A to F, and row A split into inputs, capital goods and input services](./assets/gstr9_summary_of_itc_availed.png)
 
 Enter **Capital Goods** separately. In 6B to 6D, you can add **Input Services** to **Inputs**.
 
@@ -129,7 +129,7 @@ If you claimed the ITC on a March 2025 bill in April 2025, 6A includes it. Enter
 
 1. In the GST Purchase Register, select **Summary by Invoice** in **Summary By**. Each group starts with its oldest bill.
 2. Find the bills with a **Posting Date** before 1 April 2025.
-3. In the Purchase Invoice list, filter for your **Company GSTIN**, a **Posting Date** from April to October 2025 and a **Supplier Invoice Date** before 1 April 2025. If these bills are in the report, include them too.
+3. Find the bills that you posted late. In the Purchase Invoice list, filter for your **Company GSTIN**, a **Posting Date** from April to October 2025 and a **Supplier Invoice Date** before 1 April 2025. If these bills are in the report, include them too.
 
 ![GST Purchase Register by invoice, with the oldest bill first](./assets/gstr9_by_invoice.png)
 
@@ -146,7 +146,7 @@ If you reversed the ITC in an earlier year, the reason decides the row:
 - If you did not pay the supplier in 180 days, or the supplier did not file GSTR-3B, enter it in 6H.
 - For any other reason, enter it in 6A1.
 
-<small>Source: [FAQ on GSTR-9 and GSTR-9C, GSTN](https://tutorial.gst.gov.in/downloads/news/combined_faq_on_gstr_9_and_9c_17122025.pdf)</small>
+<small>Source: [FAQ on GSTR-9 and GSTR-9C for FY 2024-25, GSTN](https://tutorial.gst.gov.in/downloads/news/combined_faq_on_gstr_9_and_9c_17122025.pdf)</small>
 
 ::: check
 6J shows 0. The total of 6B to 6H is the same as 6A2.
@@ -173,13 +173,14 @@ Table 7 is for the ITC of 2025-26 that you reversed. Leave out the reversals of 
 
 ## Fill 8C, 8H1, 12 and 13 from next year's ITC {#after-march}
 
-These rows are for the ITC of 2025-26 that you claimed or reversed after 31 March 2026. The last GSTR-3B that counts is the one for October 2026. File it by 30 November 2026.
-<small>Source: [FAQ on GSTR-9 and GSTR-9C, GSTN](https://tutorial.gst.gov.in/downloads/news/combined_faq_on_gstr_9_and_9c_17122025.pdf)</small>
+These rows are for the ITC of 2025-26 that you claimed or reversed after 31 March 2026. The last GSTR-3B that counts is the one for October 2026, if you filed it by 30 November 2026.
+<small>Source: [Notification 13/2025-Central Tax, CBIC](https://taxinformation.cbic.gov.in/view-pdf/1010462/ENG/Notifications) and [FAQ on GSTR-9 and GSTR-9C for FY 2024-25, GSTN](https://tutorial.gst.gov.in/downloads/news/combined_faq_on_gstr_9_and_9c_17122025.pdf)</small>
 
 1. In the GST Purchase Register, enter the dates 01-04-2026 to 31-10-2026.
 2. In **Summary By**, select **Summary by Invoice**.
-3. Find the bills with a **Posting Date** or a **Supplier Invoice Date** up to 31 March 2026. Find the Journal Entries for the ITC of 2025-26 too.
-4. Add the tax of each one to the rows in this table.
+3. Find the bills with a **Posting Date** up to 31 March 2026, and the Journal Entries for the ITC of 2025-26.
+4. Find the bills that you posted late, [as you did for 6A1](#last-years-itc). Use a **Posting Date** from April to October 2026 and a **Supplier Invoice Date** before 1 April 2026.
+5. Add the tax of each one to the rows in this table.
 
 | Invoice Sub Category | GSTR-9 |
 | --- | --- |
@@ -223,7 +224,7 @@ If **UQC** is **NA**, the row is a service. GSTR-9 does not accept **NA**. Selec
 - For FY 2025-26, you can skip 15 and 16.
 - The GST Portal calculates the totals, and the late fee in 19.
 
-<small>Source: GSTR-9 for FY 2025-26, in Notifications [13/2025](https://taxinformation.cbic.gov.in/view-pdf/1010462/ENG/Notifications) and [05/2026-Central Tax](https://tutorial.gst.gov.in/einvoice/files/Notification_No._05_2026.pdf)</small>
+<small>Source: GSTR-9 for FY 2025-26, in Notifications [13/2025](https://taxinformation.cbic.gov.in/view-pdf/1010462/ENG/Notifications) and [05/2026-Central Tax](https://taxinformation.cbic.gov.in/view-pdf/1010782/ENG/Notifications)</small>
 
 ## If your turnover is above ₹5 crore, fill GSTR-9C {#gst-account-wise-summary}
 

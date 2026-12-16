@@ -1,5 +1,4 @@
 // Stills for the GSTR-9 page from Resilient Tech's 2026-27, as other pages' stories booked it.
-// The page's 3 overview stills, also named gstr9_*.png, were taken by hand on a test site with a full year of data.
 export default {
   world: "resilient",
   url: "/desk/query-report/GST Tax Rate-wise Summary",
@@ -13,6 +12,8 @@ export default {
     const header = (col) => page.locator(`.dt-cell--header.dt-cell--col-${col}`).first();
     const cell = (col, row) => page.locator(`.dt-row-${row} .dt-cell--col-${col}`).first();
     const footer = (col) => page.locator(`.dt-footer .dt-cell--col-${col}`).first();
+    // A row of a tree report, from its number to its last column.
+    const row = (n, last) => [inner(cell(0, n)), inner(cell(last, n))];
     // A table cell without its padding, so the ring runs along the cell's borders and crosses no text.
     const inner = (cell) => ({
       boundingBox: async () => {
@@ -22,8 +23,9 @@ export default {
     });
 
     // `columns` is the fields to show and their share of the width, so the table ends on a whole column.
-    // `rows` ends the still after that many rows. `ring` returns what the reader would miss.
-    const report = async (shot, name, filters, columns, { rows, ring } = {}) => {
+    // `rows` ends the still after that many rows. `open` folds a tree to its main rows and opens the ones listed.
+    // `ring` returns what the reader would miss.
+    const report = async (shot, name, filters, columns, { rows, open, ring } = {}) => {
       await page.goto(page.url().replace(/\/desk\/.*/, `/desk/query-report/${name}`));
       await d.ready();
       // Narrow enough that the filters wrap inside a still, tall enough for the longest report.
@@ -35,7 +37,7 @@ export default {
       await page.evaluate((f) => frappe.query_report.set_filter_value(f), filters);
       // A filter's own change can refresh the report once more, and a refresh resets the columns.
       await d.ready();
-      await page.evaluate((columns) => {
+      await page.evaluate(([columns, open]) => {
         const report = frappe.query_report;
         const total = Object.values(columns).reduce((sum, width) => sum + width);
         report.columns.forEach((c) => {
@@ -43,7 +45,24 @@ export default {
           c.width = Math.floor((columns[c.fieldname] * 900) / total);
         });
         report.render_datatable();
-      }, columns);
+        if (open) {
+          report.datatable.rowmanager.setTreeDepth(0);
+          open.forEach((row) => report.datatable.rowmanager.openSingleNode(row));
+        }
+        // A filter is 1 width whatever it holds: widen the ones that cut their value.
+        const pen = document.createElement("canvas").getContext("2d");
+        document.querySelectorAll(".page-form .frappe-control :is(input, select)").forEach((filter) => {
+          pen.font = getComputedStyle(filter).font;
+          const text = filter.selectedOptions?.[0]?.text ?? filter.value;
+          const cut = pen.measureText(text).width + (filter.selectedOptions ? 44 : 20) - filter.clientWidth;
+          if (cut <= 0 || !filter.clientWidth) return;
+          const control = filter.closest(".frappe-control");
+          const width = `${Math.ceil(control.offsetWidth + cut)}px`;
+          Object.assign(control.style, { flex: "none", width, maxWidth: width });
+        });
+        // Fits the table to its folded rows and the filters now, not while the still is taken.
+        dispatchEvent(new Event("resize"));
+      }, [columns, open]);
       await d.wait(800);
       const last = Object.keys(columns).length;
       const count = await page.evaluate(() => frappe.query_report.data.length);
@@ -51,6 +70,14 @@ export default {
       const title = page.locator(".page-head .title-area").first();
       await d.shot(shot, [title, header(0), header(last), bottom], { pad: rows ? 4 : 12, ring: await ring?.() });
     };
+
+    await report(
+      "sales_register_overview",
+      "GST Sales Register",
+      { company_gstin, date_range: year, summary_by: "Overview" },
+      { description: 275, no_of_records: 126, taxable_value: 124, igst_amount: 120, cgst_amount: 122, sgst_amount: 121 },
+      { ring: () => d.field("summary_by").locator("select") },
+    );
 
     await report(
       "reverse_charge",
@@ -74,8 +101,24 @@ export default {
         company_gstin, date_range: year, summary_by: "Summary by Item",
         invoice_category: "Credit/Debit Notes (Registered)",
       },
-      { posting_date: 110, invoice_no: 150, customer_name: 210, is_reverse_charge: 150, taxable_value: 125, invoice_type: 130 },
-      { ring: () => [inner(header(6)), inner(cell(6, 0))] },
+      { posting_date: 120, invoice_no: 160, customer_name: 230, taxable_value: 140, invoice_type: 150 },
+      { ring: () => [inner(header(5)), inner(cell(5, 0))] },
+    );
+
+    await report(
+      "purchase_register_overview",
+      "GST Purchase Register",
+      { company_gstin, date_range: year, filter_by: "ITC Claim Period", sub_section: "4", summary_by: "Overview" },
+      { description: 390, no_of_records: 136, igst_amount: 130, cgst_amount: 116, sgst_amount: 122 },
+      { ring: () => row(0, 5) },
+    );
+
+    await report(
+      "summary_of_itc_availed",
+      "Summary of ITC Availed",
+      { company_gstin, date_range: year, filter_by: "ITC Claim Period" },
+      { details: 460, igst_amount: 150, cgst_amount: 140, sgst_amount: 146 },
+      { open: [0] },
     );
 
     await report(
