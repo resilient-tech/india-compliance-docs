@@ -54,7 +54,7 @@ To distribute credit to multiple recipients at once, follow the below steps:
 
 ![Distribute ITC to Recipient Branches dialog](./assets/isd_distribution_dialog.gif)
 
-Review each draft that is created. **Source Invoices** shows the item-wise split,
+Review each draft the dialog creates. **Source Invoices** shows the item-wise split,
 **Taxes** shows the ITC reduced on the distributor side, **Total Expense**
 shows the expense being distributed, and **ISD Provisional Amount** shows the
 amount lying in the clearing account. Submit the invoice, and open the
@@ -77,7 +77,7 @@ To distribute credit to a single recipient, follow the below steps:
 
 1. Create a new ISD Distribution Invoice.
 2. Add the Company, **Select Company Address (Distributor)**, **Select Party Address (Recipient)** and Posting Date.
-3. Select the Purchase Invoice. **Source Invoices** gets fetched automatically.
+3. Select the Purchase Invoice, and **Source Invoices** fills in.
 4. Add the **Recipient Branch Turnover** and the **Total Turnover**, which is
    the sum of the turnovers of all recipients.
 5. Review **Source Invoices**, and check **Taxes** for the impact on the

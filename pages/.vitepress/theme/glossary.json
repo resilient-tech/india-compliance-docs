@@ -21,23 +21,23 @@
     },
     "e-waybill": {
         "name": "e-Waybill",
-        "means": "The electronic document that travels with goods in transit, generated on the e-waybill portal."
+        "means": "The electronic document that travels with goods in transit. The e-Waybill portal issues it."
     },
     "gstr-1": {
         "name": "GSTR-1",
-        "means": "The return in which you report your sales, every month or every quarter."
+        "means": "The return where you report your sales, monthly or quarterly."
     },
     "gstr-3b": {
         "name": "GSTR-3B",
-        "means": "The summary return in which you declare the tax you owe and the input tax credit you claim, and pay the tax."
+        "means": "The summary return where you declare the tax you owe and the input tax credit you claim, then pay the tax."
     },
     "gstr-2a": {
         "name": "GSTR-2A",
-        "means": "A statement on the GST portal of the purchases your suppliers have reported. It changes as suppliers file."
+        "means": "The GST portal's statement of the purchases your suppliers have reported. It changes as they file."
     },
     "gstr-2b": {
         "name": "GSTR-2B",
-        "means": "The statement the GST portal draws up each month from your suppliers' returns. It shows the input tax credit available to you."
+        "means": "The statement the GST portal draws up each month from your suppliers' returns. It shows the input tax credit you can claim."
     },
     "ims": {
         "name": "IMS (Invoice Management System)",
@@ -49,6 +49,6 @@
     },
     "lut": {
         "name": "LUT (Letter of Undertaking)",
-        "means": "A declaration filed on the GST portal that lets you export without paying IGST."
+        "means": "A declaration you file on the GST portal to export without paying IGST."
     }
 }

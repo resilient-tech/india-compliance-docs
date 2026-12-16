@@ -20,15 +20,15 @@ structured_data:
 
 Tick **Out of Scope of GST** on a sales or purchase transaction to keep GST off it and leave it out of your GST returns.
 
-## When to Tick It Yourself
+## When to tick it yourself
 
-Tick it for a supply that GST does not cover. For example, you buy goods from a supplier abroad and sell them to a customer abroad, and the goods never enter India.
+Tick it for a supply GST doesn't cover. Say you buy goods from a supplier abroad and sell them to a customer abroad, and the goods never enter India.
 
-Tick it on both the Purchase Invoice and the Sales Invoice. The purchase then needs no Bill of Entry and claims no ITC, and the sale is not reported as an export.
+Tick it on both the Purchase Invoice and the Sales Invoice. The purchase then needs no Bill of Entry and claims no ITC, and the sale isn't reported as an export.
 
 ![Ticking Out of Scope of GST on a Sales Invoice and saving it](./assets/out_of_scope_of_gst.gif)
 
-## When It Is Ticked for You
+## When it's ticked for you {#when-it-is-ticked-for-you}
 
 India Compliance ticks it on Sales and Purchase Invoices in two cases:
 
@@ -41,10 +41,10 @@ India Compliance ticks it on Sales and Purchase Invoices in two cases:
 When you update India Compliance, your past opening and same-GSTIN invoices are ticked too.
 :::
 
-## GST Returns
+## GST returns
 
-Transactions out of scope of GST are left out of GSTR-1, GSTR-3B and the other GST reports.
+India Compliance keeps out-of-scope transactions out of GSTR-1, GSTR-3B and the other GST reports.
 
-In GSTR-1, **Document Issued** lists these invoices on **Excluded from Report** rows, such as **Excluded from Report (Out of Scope of GST)**. These rows are not sent to the GST Portal.
+You'll still find these invoices in GSTR-1's **Document Issued**, on **Excluded from Report** rows such as **Excluded from Report (Out of Scope of GST)**. Those rows never go to the GST Portal.
 
 ![GSTR-1 Document Issued details with the excluded invoices](./assets/out_of_scope_gstr1_document_issued.png)

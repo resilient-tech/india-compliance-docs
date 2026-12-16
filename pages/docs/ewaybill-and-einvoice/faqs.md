@@ -22,7 +22,7 @@ structured_data:
 
 We have a seamless integration for you where both are applicable to you. Following points shall help you understand the same in detail.
 
-- India Compliance sets `Automatically Generate e-Waybill on Invoice Submission` for you. It is enabled when both `Automatically Generate e-Invoice on Invoice Submission` and `Generate e-Waybill with e-Invoice` are enabled.
+- India Compliance turns on **Automatically Generate e-Waybill on Invoice Submission** for you once both **Automatically Generate e-Invoice on Invoice Submission** and **Generate e-Waybill with e-Invoice** are on.
 
 - While generating an e-Invoice, e-Waybill shall be generated automatically if applicable and required fields (Transport Details) are present. In case, data is not available, and e-Waybill is not generated or only Part A of e-Waybill is generated, you shall be able to generate or update e-Waybill from e-Waybill menu items.
 
@@ -37,6 +37,12 @@ e-Invoice has been designed to automate your GSTR-1 and e-Waybill process. You s
 e-Invoice is a legal record. Cancelling your invoice (although e-Invoice is not cancellable) for updates errors or returns is not a good practice in such cases.
 
 Adjust the difference with a credit or debit note over and above this invoice. To block such cancellations, enable **Restrict Cancellation if e-Invoice not Cancellable** in GST Settings.
+
+### We cancelled the e-Invoice on the portal. How do we update ERPNext?
+
+India Compliance doesn't check the portal for cancelled e-Invoices, so cancel the invoice in ERPNext too. If its IRN is still there, click **Mark as Cancelled** in the **e-Invoice** menu and enter when you cancelled it.
+
+Once the e-Invoice is 24 hours old, **Restrict Cancellation if e-Invoice not Cancellable** in **GST Settings** blocks this. Turn it off, cancel, and turn it on again.
 
 ### Can we generate e-Invoice for an invoice that contains only Nil-Rated or Exempted items?
 
