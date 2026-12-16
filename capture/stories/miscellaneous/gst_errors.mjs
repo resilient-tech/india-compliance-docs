@@ -6,8 +6,10 @@ export default {
   async run(d, invoice) {
     const { cell, page } = d;
     d.end();
-    // The form is then exactly one still wide, so no still cuts a word at its edge, and tall enough for both tables.
-    await page.setViewportSize({ width: 1008, height: 1100 });
+    // A form is then exactly one still wide, so no still cuts a word at its edge, and tall enough for both tables.
+    const beside = { width: 1285, height: 1100 }; // the form alone, next to its sidebar
+    const whole = { width: 1008, height: 1100 }; // the form and its sidebar, for a still with the page head
+    await page.setViewportSize(beside);
 
     // Match the control on screen, not a hidden copy on another tab.
     const field = (name) =>
@@ -34,10 +36,9 @@ export default {
     // The T-shirts are billed at 18% because their row has no item tax template.
     await open("sales-invoice", invoice);
     await d.shot("wrong_amount", [field("items"), field("taxes")], { ring: [taxRow(1), taxRow(2)], top: 120 });
-    // As wide as a still, so no word of the form behind it shows at the edges.
-    await page.setViewportSize({ width: 1280, height: 1100 });
+    // A little wider than a still, so nothing of the form behind it shows at the edges.
     await page.addStyleTag({
-      content: ".grid-row-open .form-in-grid{width:960px!important;max-width:none!important}",
+      content: ".grid-row-open .form-in-grid{width:964px!important;max-width:none!important}",
     });
     await page.evaluate(() => cur_frm.fields_dict.items.grid.grid_rows[0].toggle_view(true));
     await d.wait(1200);
@@ -45,10 +46,11 @@ export default {
     const inRow = (name) => rowForm.locator(`.frappe-control[data-fieldname="${name}"]`).first();
     await inRow("gst_treatment").scrollIntoViewIfNeeded();
     await d.wait(500);
-    await d.shot("row", [inRow("rate"), inRow("is_free_item"), inRow("gst_treatment")], {
-      ring: inRow("item_tax_template"),
-    });
-    await page.setViewportSize({ width: 1008, height: 1100 });
+    // The row's scroll bar puts its fields off centre, so the still takes its width from the row itself.
+    const rowWidth = {
+      boundingBox: async () => ({ ...(await inRow("rate").boundingBox()), x: (await rowForm.boundingBox()).x + 2, width: 960 }),
+    };
+    await d.shot("row", [inRow("rate"), rowWidth, inRow("gst_treatment")], { ring: inRow("item_tax_template") });
 
     // The template picked in the row, then freight above the GST rows, with both GST rows on its total.
     await open("sales-invoice", invoice);
@@ -82,6 +84,7 @@ export default {
     });
 
     // This 5% template has no CGST or SGST account.
+    await page.setViewportSize(whole);
     await open("item-tax-template", "GST 5% Apparel - RT");
     await d.shot("fetch_accounts", [visible(".page-head"), field("fetch_gst_accounts"), field("taxes")], {
       ring: field("fetch_gst_accounts").locator("button"),

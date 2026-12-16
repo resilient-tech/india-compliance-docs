@@ -58,7 +58,7 @@ The template of the T-shirts has the **Tax Category** In-State, but the invoice 
 
 **Fix:**
 
-1. Correct the row under **Taxes** on the item, and save the item. For the T-shirts, clear the **Tax Category**.
+1. On the **Tax** tab of the item, correct the row under **Taxes**. Then save the item. For the T-shirts, clear the **Tax Category**.
 2. On the invoice, open the item row and select the template in **Item Tax Template**.
 
 The GST on the T-shirts changes to ₹2,000. Check the **Amount** in the taxes table, not the **Tax Rate**. The **Tax Rate** still shows the 9% of the invoice's own tax template.
@@ -77,7 +77,7 @@ For example, this template for hoodies has only the IGST account. An invoice in 
 
 ### Cannot charge GST on Non-Taxable Items.
 
-**Why:** The item tax template is nil-rated, exempted or non-GST, but it does not have the GST accounts on the invoice. The item gets the rate of the invoice's own tax template. For example, a printed user guide is exempt, but the invoice charges 18% on it.
+**Why:** The item tax template is nil-rated, exempted or non-GST, but it does not have the GST accounts that the invoice uses. The item gets the rate of the invoice's own tax template. For example, a printed user guide is exempt, but the invoice charges 18% on it.
 
 **Fix:** Open the item tax template and click **Fetch GST Accounts**. It adds the missing accounts at 0%. Save the template, then save the invoice again.
 
@@ -85,7 +85,7 @@ If the item is taxable, do not change the template. Select a taxable template in
 
 ### No GST is being charged on Taxable Items.
 
-**Why:** The item tax template is taxable, but it does not have the GST accounts on the invoice. The invoice's own tax template has these accounts at 0%.
+**Why:** The item tax template is taxable, but it does not have the GST accounts that the invoice uses. The invoice's own tax template has these accounts at 0%.
 
 **Fix:** Open the item tax template and click **Fetch GST Accounts**. Save the template, then save the invoice again.
 
@@ -114,8 +114,8 @@ If the item is taxable, do not change the template. Select a taxable template in
 **Fix:**
 
 1. In the taxes table, move the freight row above the GST rows.
-2. In each GST row, select **On Previous Row Total** in **Type**.
-3. In each GST row, enter the row number of the freight in **Reference Row #**.
+2. Open each GST row, and select **On Previous Row Total** in **Type**.
+3. In **Reference Row #** of the same row, enter the row number of the freight.
 
 For example, the T-shirts have ₹1,000 of freight. GST is now 5% of ₹41,000, so SGST and CGST are ₹1,025 each.
 
@@ -125,7 +125,7 @@ For example, the T-shirts have ₹1,000 of freight. GST is now 5% of ₹41,000, 
 
 **Why:** The GST in the taxes table is more than ₹1 away from the item's rate on its taxable value. Usually, one GST row includes the freight and the other does not.
 
-**Fix:** Set the same **Type** and the same **Reference Row #** in all the GST rows. If you entered or imported the GST amounts, select the tax template again. ERPNext then calculates the GST again.
+**Fix:** Set the same **Type** and the same **Reference Row #** in all the GST rows. If you entered or imported the GST amounts, clear the tax template and select it again. ERPNext then calculates the GST again.
 
 ### Tax Row #1: Charge Type is set to Actual.
 
@@ -139,21 +139,25 @@ For example, the T-shirts have ₹1,000 of freight. GST is now 5% of ₹41,000, 
 
 **Why:** Only IGST applies. The state of the seller is not the **Place of Supply**, or the customer or supplier is an SEZ unit. For example, Malnad Silkweave Pvt Ltd is in Karnataka, but its invoice from Gujarat has the in-state tax template.
 
-**Fix:** If the **Place of Supply** is right, select the out-state tax template. If it is wrong, correct the address of the customer or supplier. Then select the customer or supplier on the invoice again.
+**Fix:** Check your state and the state of the customer or supplier.
 
-If the invoice is a hotel bill from another state, set **Place of Supply** to the state of the hotel. You can then enter its CGST and SGST. India Compliance [marks the ITC as restricted](../configuration/purchase_transaction#itc-ineligibility).
+- If both states are right, select the out-state tax template.
+- If the state of the customer or supplier is wrong, correct their address. Then clear the customer or supplier on the invoice, and select it again.
+- If your own state is wrong, select the address of your company in the right state. On a purchase, the **Place of Supply** comes from this address.
+
+If the invoice is a hotel bill from another state, set **Place of Supply** to the state of the hotel. India Compliance then adds the CGST and SGST, and [marks the ITC as restricted](../configuration/purchase_transaction#itc-ineligibility).
 
 ### Row #1: Cannot charge IGST for intra-state supplies
 
 **Why:** The state of the seller is the **Place of Supply**, so CGST and SGST apply.
 
-**Fix:** If the **Place of Supply** is right, select the in-state tax template. If it is wrong, correct the address of the customer or supplier. Then select the customer or supplier on the invoice again.
+**Fix:** If your state and the state of the customer or supplier are right, select the in-state tax template. If one is wrong, [correct the address](#row-1-cannot-charge-cgst-sgst-for-inter-state-supplies).
 
 ### Row #1: Output Tax IGST - RT is not a valid GST account for this transaction
 
 **Why:** A sale uses your output accounts, and a purchase uses your input accounts. This row has an account of the other type. For example, a Purchase Invoice from Frappe Technologies Pvt Ltd has the IGST account for sales.
 
-**Fix:** Select the tax template again. It adds the right accounts. If you use your own accounts, check that each account has the right **Account Type** in [GST Settings](../configuration/how_gst_is_applied#gst-accounts).
+**Fix:** Clear the tax template and select it again. It adds the right accounts. If you use your own accounts, check that each account has the right **Account Type** in [GST Settings](../configuration/how_gst_is_applied#gst-accounts).
 
 ### Cannot charge GST in Row #1 since purchase is from a Supplier without GSTIN
 
@@ -161,7 +165,7 @@ If the invoice is a hotel bill from another state, set **Place of Supply** to th
 
 **Fix:**
 
-- If the supplier is registered, add the GSTIN to the supplier's address. Then select the supplier on the invoice again.
+- If the supplier is registered, add the GSTIN to the supplier's address. Then clear the supplier on the invoice, and select it again.
 - If you pay the GST yourself, tick **Is Reverse Charge**.
 - If no GST applies, clear the tax template and delete the GST rows.
 
@@ -187,7 +191,7 @@ If the invoice is a hotel bill from another state, set **Place of Supply** to th
 
 **Why:** Under reverse charge, the GST that you add and the GST that you deduct need to be equal. They are different when the item tax template has your GST accounts but not your reverse charge accounts. For example, one side is at 5% and the other side is at 18%.
 
-**Fix:** Open the item tax template and click **Fetch GST Accounts**. Save the template, then save the invoice again. If you changed the GST rows yourself, select the reverse charge tax template again.
+**Fix:** Open the item tax template and click **Fetch GST Accounts**. Save the template, then save the invoice again. If you changed the GST rows yourself, clear the tax template and select the reverse charge tax template again.
 
 ## HSN/SAC codes {#hsn-code}
 
@@ -209,13 +213,13 @@ If the invoice is a hotel bill from another state, set **Place of Supply** to th
 
 **Why:** The invoice has a category for registered customers and suppliers, such as **Registered Regular**, but it has no GSTIN.
 
-**Fix:** If the customer or supplier is registered, add the GSTIN to their address. If not, set their **GST Category** to **Unregistered**. Then select them on the invoice again.
+**Fix:** Open the address of the customer or supplier. If they are registered, add their GSTIN. If not, set **GST Category** to **Unregistered**. Then clear the customer or supplier on the invoice, and select it again.
 
 ### GST Category cannot be Unregistered for party with GSTIN
 
 **Why:** The invoice has a GSTIN for the customer or supplier, but the category is **Unregistered**.
 
-**Fix:** Set the **GST Category** of the customer or supplier to their type of registration, such as **Registered Regular**. Then select them on the invoice again.
+**Fix:** Open the address of the customer or supplier. Set **GST Category** to their type of registration, such as **Registered Regular**. Then clear the customer or supplier on the invoice, and select it again.
 
 ### Party GSTIN … is cancelled on …
 
