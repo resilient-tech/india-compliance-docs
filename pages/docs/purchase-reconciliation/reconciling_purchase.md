@@ -28,8 +28,6 @@ Do this every month, after GSTR-2B comes on the 14th and before you file <Term k
 - Complete the [GST Returns API setup](./purchase_reconciliation_setup).
 - Submit the purchase invoices of the month. Enter the supplier's bill number in **Supplier Invoice No**.
 
-If you do not have API access, [upload the GSTR-2B file](#upload-gstr-2b) in place of step 1.
-
 ## Reconcile a month {#reconciliation}
 
 ::: steps
@@ -39,8 +37,11 @@ If you do not have API access, [upload the GSTR-2B file](#upload-gstr-2b) in pla
 1. In **Purchase Reconciliation Tool**, click **Download 2A/2B**. Keep **GSTR 2B** in **GST Return Type**.
 2. In **Period**, select **Custom**. In **Date Range**, select the first and the last day of the month.
 3. Click **Download Missing**. It downloads only the months that you do not have.
+4. Wait for the message **Successfully Imported**.
 
 ![Download Data from GSTN dialog with GSTR 2B and 1 Sep to 30 Sep 2026 selected](./assets/reconciling_purchase_stills_download_2b.png "Resilient Tech has the GSTR-2B of September already, so no download is pending.")
+
+If you see **Upload 2A/2B** in place of **Download 2A/2B**, complete the [GST Returns API setup](./purchase_reconciliation_setup) first. Do not upload GSTR-2B. India Compliance saves the file under the wrong month, so its bills do not match.
 
 If India Compliance asks for an OTP, enter it. The GST Portal sends it to the registered mobile number and email of the GSTIN.
 
@@ -66,7 +67,7 @@ Find the status of each row in this table. Then do what the last column says.
 | --- | --- | --- | --- |
 | **Exact Match** | The bill number, the GSTINs and all the amounts are the same. | Cloud hosting from Frappe, ₹25,000 | [Accept it](#when-the-bill-matches) |
 | **Suggested Match** | The bill number is almost the same, or an amount differs by ₹1 or less. | Brochure design from Rangrez Design Studio, ₹15,000 | [Correct the bill number](#copy-details-from-gstr2a-2b), then accept it |
-| **Mismatch** | An amount, the bill number or a GSTIN is different. | Office rent from Atulya Spaces, ₹60,000 | [Find the error](#when-the-amounts-differ) |
+| **Mismatch** | An amount, the bill number, a GSTIN, the place of supply or the reverse charge is different. | Office rent from Atulya Spaces, ₹60,000 | [Find the error](#when-the-amounts-differ) |
 | **Only in Books** | The supplier did not report the bill. | Housekeeping from Rudra Facility Services, ₹18,000 | [Write to the supplier](#only-in-books) |
 | **Only in 2A/2B** | You have no purchase invoice for the bill. | Conference passes from Ishaara Events, ₹20,000 | [Create or link the purchase invoice](#only-in-2a-2b) |
 
@@ -119,7 +120,7 @@ Until the supplier corrects the bill, claim only the ITC that GSTR-2B shows.
 
 ## Ask the supplier to report a bill {#only-in-books}
 
-**Only in Books** means that your supplier did not report the bill in GSTR-1. It is not in your GSTR-2B, so you cannot claim the ITC yet. In September, this is the housekeeping bill of ₹21,240 from Rudra Facility Services.
+**Only in Books** means that your supplier did not report the bill in GSTR-1. It is not in your GSTR-2B, so you cannot claim the ITC yet. In September, this is the housekeeping bill of ₹18,000 from Rudra Facility Services.
 
 1. Open **Supplier View** and click the email icon on the supplier's row. India Compliance opens an email to the primary contact of the supplier, with an Excel file of the supplier's bills.
 2. Check the email and click **Send**.
@@ -136,9 +137,9 @@ To download the Excel file without an email, click the download icon on the supp
 
 ## Create or link a missing purchase invoice {#only-in-2a-2b}
 
-**Only in 2A/2B** means that a supplier reported a bill, but you have no purchase invoice for it. In September, an employee of Resilient Tech bought conference passes from Ishaara Events with the company GSTIN. The bill of ₹23,600 did not come to the accounts team.
+**Only in 2A/2B** means that a supplier reported a bill, but you have no purchase invoice for it. In September, an employee of Resilient Tech bought conference passes from Ishaara Events with the company GSTIN. The bill of ₹20,000 did not come to the accounts team.
 
-Click the eye icon on the row. Then do 1 of these:
+In **Document View**, click the eye icon on the row. Then do 1 of these:
 
 - If the bill is not in your books, click **Create**. A new purchase invoice opens with the supplier, the bill number and the bill date. Add the items and submit it. India Compliance links it to the row. If your values are different from GSTR-2B, a message shows when you save.
 - If the bill is in your books with another number, select the purchase invoice in **Document Name**. Then click **Link**.
@@ -147,12 +148,7 @@ Click the eye icon on the row. Then do 1 of these:
 
 ![Detail View of Ishaara Events' bill for ₹20,000 with IGST ₹3,600, with no purchase invoice and the buttons Create, Link, Pending and Ignore](./assets/reconciling_purchase_stills_only_in_2b.png)
 
-## Upload GSTR-2B without API access {#upload-gstr-2b}
-
-1. On the GST Portal, download the JSON file of GSTR-2B for the month.
-2. In **Purchase Reconciliation Tool**, select your GSTIN in **Company GSTIN**. Do not keep **All**.
-3. Click **Upload 2A/2B**, attach the JSON file and click **Upload**.
-4. Continue with [step 2](#generate-the-summary).
+After you create or link the purchase invoice, the status of the row is **Manual Match**. Click the eye icon on the row again. Then click **Accept**.
 
 ## Which documents the tool compares {#understaning-which-documents-shall-be-considered-for-reconciliation}
 
@@ -166,7 +162,7 @@ Click the eye icon on the row. Then do 1 of these:
 ::: details There are no pending downloads for the selected period.
 **Why:** you already have the GSTR-2B of this period, or it is before the 14th and GSTR-2B is not ready.
 
-**Fix:** if you have GSTR-2B, continue with [step 2](#generate-the-summary). To download a month again, click **Download All**.
+**Fix:** if you have GSTR-2B, continue with [step 2](#generate-the-summary). If it is not ready, download it on the 14th or later. To download a month again, click **Download All**.
 :::
 
 ::: details Accept applies only to matched rows. Rows with one side missing were skipped.

@@ -41,7 +41,7 @@ India Compliance uses the GST Returns API to send data to the GST Portal and to 
 
 ### Add your GST Portal username in GST Settings {#update-credentials-in-erp}
 
-1. In ERPNext, open **GST Settings**. If **Enable API Features** is not ticked, tick it.
+1. In ERPNext, open **GST Settings**. On the **General** tab, tick **Enable API Features**.
 2. Open the **Credentials** tab and add a row with these values:
 
    | Field | Value |
@@ -54,14 +54,14 @@ India Compliance uses the GST Returns API to send data to the GST Portal and to 
 
 3. Click **Save**.
 
-![Credentials tab in GST Settings with a row for the service Returns and an empty password](./assets/gst_settings_for_returns_credentials.png)
+![Credentials tab with a Returns row for Resilient Tech, which has its own username and an empty password](./assets/reconciling_purchase_stills_credentials.png)
 
 Do not use your e-Invoice and e-Waybill username here. You do not have to create a new user for the GST Returns API.
 
 :::
 
 ::: check
-The setup is complete. The first time you use the GST Returns API, India Compliance asks for an OTP. The GST Portal sends it to the registered mobile number and email of the GSTIN. Enter the OTP and click **Submit**. If the login ends, India Compliance asks for a new OTP.
+The setup is complete. The first time you use the GST Returns API, India Compliance asks for an OTP. The GST Portal sends it to the registered mobile number and email of the GSTIN. Enter the OTP and click **Submit**. A login lasts about 6 hours. After that, India Compliance asks for a new OTP.
 :::
 
 ## What you can do now

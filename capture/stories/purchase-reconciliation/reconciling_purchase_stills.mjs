@@ -1,4 +1,5 @@
-// Stills for reconciling_purchase.md: one per step or case, on the same September 2026 data as the video.
+// Stills for reconciling_purchase.md, on the same September 2026 data as the video. The last 3 are for auto_reconcile.md
+// and purchase_reconciliation_setup.md.
 export default {
   world: "resilient",
   url: "/desk/purchase-reconciliation-tool",
@@ -23,12 +24,12 @@ export default {
         return { ...b, y: b.y + 6, height: b.height - 12 };
       },
     });
-    // Narrow the columns, as a user drags them, so the summary shows every column whole.
+    // Narrow the columns, as a user drags them, so the summary shows every column.
     const fitSummary = () =>
       page.evaluate(() => {
         const widths = {
-          match_status: 140, inward_supply_count: 110, purchase_count: 130, taxable_value_difference: 155,
-          tax_difference: 140, action_taken: 125,
+          match_status: 138, inward_supply_count: 108, purchase_count: 128, taxable_value_difference: 146,
+          tax_difference: 148, action_taken: 136,
         };
         const dt = cur_frm.reconciliation_tabs.tabs.summary_tab.datatable.datatable;
         for (const c of dt.getColumns()) {
@@ -75,6 +76,8 @@ export default {
     await page.waitForFunction(() => cur_frm.doc.data_state === "available");
     await d.wait(1200);
     await fitSummary();
+    // Off the Generate button: a hovered button is grey.
+    await page.mouse.move(0, 0);
     await d.wait(500);
     await d.shot("match_summary", [head, cell("summary_data", 2).last()], { pad: 8 });
 
@@ -110,6 +113,8 @@ export default {
     await row("supplier_data", "Rudra").locator(".btn.mail").click();
     const composer = page.locator(".modal.show .modal-content").last();
     await composer.locator('.frappe-control[data-fieldname="recipients"]').waitFor();
+    // The click on the email icon scrolled the table to the right, over the supplier names.
+    await page.locator('[data-fieldname="supplier_data"] .dt-scrollable').evaluate((table) => (table.scrollLeft = 0));
     await d.wait(2000);
     await d.shot("only_in_books_email", [head, composer]);
     await page.keyboard.press("Escape");
@@ -135,5 +140,48 @@ export default {
     await status.waitFor();
     // The status has no space above it, so ring the whole field.
     await d.shot("pi_status", [field("supplier"), field("bill_date"), status], { ring: field("bill_no") });
+
+    // auto_reconcile.md: the download that starts a login for every GSTIN.
+    await page.setViewportSize({ width: 1008, height: 1100 });
+    await page.goto(new URL("/desk/purchase-reconciliation-tool", page.url()).href);
+    await d.ready();
+    await button(page.locator(".page-actions"), "Download 2A/2B").click();
+    const period = dialog.locator('.frappe-control[data-fieldname="period"]');
+    await period.locator("select").selectOption("Last Month");
+    await d.wait(1200);
+    await d.shot("download_all", [head, dialog], { ring: period });
+
+    // Wide enough for the whole Credentials table, with the form's sidebar outside the still.
+    await page.setViewportSize({ width: 1280, height: 1100 });
+    await page.goto(new URL("/desk/gst-settings", page.url()).href);
+    await d.ready();
+    const tabs = page.locator(".form-tabs-list");
+    // Shown, never saved.
+    await page.evaluate(() => {
+      const days = ["monday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+      return cur_frm.set_value({
+        enable_auto_reconciliation: 1,
+        inward_supply_period: 2,
+        reconcile_on_tuesday: 1,
+        ...Object.fromEntries(days.map((day) => [`reconcile_on_${day}`, 0])),
+      });
+    });
+    await tab("Purchase Reconciliation").click();
+    await d.wait(800);
+    await d.shot("auto_days", [tabs, field("reconcile_on_thursday"), field("reconcile_on_friday")], {
+      ring: field("reconcile_on_tuesday"),
+    });
+
+    // purchase_reconciliation_setup.md: the Returns row next to the e-Invoice row, so the 2 usernames differ.
+    await page.evaluate(() => {
+      const { company, gstin } = cur_frm.doc.credentials[0];
+      cur_frm.add_child("credentials", { company, gstin, service: "Returns", username: "resilient.gst" });
+      cur_frm.refresh_field("credentials");
+    });
+    await tab("Credentials").click();
+    await d.wait(800);
+    await d.shot("credentials", [tabs, field("credentials")], {
+      ring: text(field("credentials").locator('.grid-row[data-idx="2"]')),
+    });
   },
 };

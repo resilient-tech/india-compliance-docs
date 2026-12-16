@@ -23,7 +23,7 @@ India Compliance downloads <Term>GSTR-2A</Term> and <Term>GSTR-2B</Term> on the 
 
 - Complete the [GST Returns API setup](./purchase_reconciliation_setup).
 
-## Steps
+## Steps {#setup-auto-reconciliation}
 
 ::: steps
 
@@ -31,24 +31,28 @@ India Compliance downloads <Term>GSTR-2A</Term> and <Term>GSTR-2B</Term> on the 
 
 1. In **GST Settings**, open the **Purchase Reconciliation** tab and tick **Enable Auto Reconciliation**.
 2. In **Inward Supply Period in months**, enter **2**. This is the current month and the month before it.
-3. Under **Auto Reconciliation Days**, tick the days of the week.
+3. Under **Auto Reconciliation Days**, tick only the days that you need.
 4. Click **Save**.
 
-![Purchase Reconciliation tab with Enable Auto Reconciliation, a period of 2 months, and Tuesday and Friday ticked](./assets/auto_reconciliation_settings.png)
+![Purchase Reconciliation tab with Enable Auto Reconciliation, a period of 2 months, and Tuesday ticked](./assets/reconciling_purchase_stills_auto_days.png)
 
-On each of these days, India Compliance downloads at 2 AM and compares at 4 AM. It downloads only the months that you do not have. Each download uses [API credits](../getting-started/india_compliance_account#credits).
+On each of these days, India Compliance downloads at 2 AM and compares at 4 AM. Each download uses [API credits](../getting-started/india_compliance_account#credits).
 
-For example, if you pay your suppliers on Tuesday, tick **Tuesday**. The result is ready on Tuesday morning.
+For example, Resilient Tech pays its suppliers on Tuesday, so it ticks **Tuesday**. The result is ready on Tuesday morning.
+
+India Compliance downloads each month only once. To get the bills that suppliers report later, click **Download All** in **Purchase Reconciliation Tool**.
 
 ### Log in to the GST Portal for each GSTIN
 
-1. In **Purchase Reconciliation Tool**, select **All** in **Company GSTIN**. Then click **Download 2A/2B**.
+A login lasts about 6 hours, and the download starts at 2 AM. Do this step after 9 PM on the evening before each day that you ticked.
+
+1. In **Purchase Reconciliation Tool**, click **Download 2A/2B**. Keep **All** in **Company GSTIN**.
 2. In **Period**, select **Last Month**. Then click **Download All**.
 3. Enter the OTP for each GSTIN. The GST Portal sends it to the registered mobile number and email of the GSTIN.
 
-![Purchase Reconciliation Tool with All in Company GSTIN, and the Download 2A/2B button](./assets/authenticate_with_otps.png)
+![Download Data from GSTN dialog with All in Company GSTIN and Last Month in Period](./assets/reconciling_purchase_stills_download_all.png)
 
-If the login of a GSTIN ends, India Compliance stops the automatic download for that GSTIN. Do this step again.
+If the login of a GSTIN ends before 2 AM, India Compliance does not download for that GSTIN. It compares only the months that you already have.
 
 :::
 
@@ -59,4 +63,4 @@ On the next day that you ticked, open **Purchase Reconciliation Tool** and click
 ## If auto reconciliation does not run
 
 - If **Use API in Sandbox Mode?** is ticked in **GST Settings**, untick it. Auto reconciliation does not run in sandbox mode.
-- If the API access period on the GST Portal is over, [turn on API access again](./purchase_reconciliation_setup#configuration-on-gst-portal). Then log in again for each GSTIN.
+- If the API access period on the GST Portal is over, [turn on API access again](./purchase_reconciliation_setup#configuration-on-gst-portal). Then do [step 2](#log-in-to-the-gst-portal-for-each-gstin) again.
