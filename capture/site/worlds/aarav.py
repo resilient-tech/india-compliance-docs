@@ -1,6 +1,6 @@
 """Aarav Textiles, a Surat mill selling 5% GST fabric to buyers in and out of Gujarat.
 
-GSTINs come from India Compliance's public test records; each PAN's 5th letter matches the party name.
+Every party is made up. Its PAN has the digits 0000, which no real PAN has, and a 5th letter that matches the party name.
 Add a story's parties and items here; scenario functions return the documents a story uses up.
 """
 
@@ -16,9 +16,9 @@ ABBR = "ATPL"
 
 ADDRESSES = [
     # (title, gstin, line1, city, state, pincode)
-    (COMPANY, "24AANCA4892J1Z8", "Plot 42, GIDC Pandesara", "Surat", "Gujarat", "394221"),
-    ("Rangoli Apparels Pvt Ltd", "29AABCR1718E1ZL", "18, 2nd Cross, Peenya Industrial Area", "Bengaluru", "Karnataka", "560058"),
-    ("Rathi Fashions Pvt Ltd", "24AABCR6898M1ZN", "B-204, Shivalik Arcade, CG Road", "Ahmedabad", "Gujarat", "380009"),
+    (COMPANY, "24AANCA0000J1Z8", "Plot 42, GIDC Pandesara", "Surat", "Gujarat", "394221"),
+    ("Rangoli Apparels Pvt Ltd", "29AABCR0000E1Z4", "18, 2nd Cross, Peenya Industrial Area", "Bengaluru", "Karnataka", "560058"),
+    ("Rathi Fashions Pvt Ltd", "24AABCR0000M1ZX", "B-204, Shivalik Arcade, CG Road", "Ahmedabad", "Gujarat", "380009"),
 ]
 
 ITEMS = [
