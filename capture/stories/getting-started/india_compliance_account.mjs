@@ -28,8 +28,9 @@ const server = {
   "account.get_billing_details": {
     billing_gstin: GSTIN,
     business_name: "Resilient Tech",
-    address_line1: "101, Deepam Signature, Jetalpur Road",
-    address_line2: "Alkapuri",
+    // Short enough for the dialog's field, so no word is cut.
+    address_line1: "101, Deepam Signature",
+    address_line2: "Jetalpur Road, Alkapuri",
     city: "Vadodara",
     state: "Gujarat",
     country: "India",

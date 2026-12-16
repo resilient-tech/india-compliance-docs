@@ -18,7 +18,7 @@ structured_data:
 
 The India Compliance app is free. API credits pay for the requests that it sends to the government portals, for example to generate an e-Invoice or to file a return.
 
-1 credit costs ₹0.50 plus GST. If you buy more than 10,000 credits, the [price goes down](#pricing). You can start with a [free trial](#free-trial).
+The first 10,000 credits cost ₹0.50 each plus GST. [Credits after that cost less](#pricing). You can start with a [free trial](#free-trial).
 
 ::: tip If your site is on Frappe Cloud
 [Frappe Cloud](https://frappecloud.com/dashboard/signup?referrer=99df7a8f) includes API access, so you do not need an account or credits. Go to [e-Invoice and e-Waybill setup](../ewaybill-and-einvoice/gst_settings#gsp-credentials).
@@ -49,7 +49,7 @@ Open the email from India Compliance and click the button in it. Then go back to
 
 :::
 
-If you have a second site, log in there with the same email. The 2 sites then use the same credits.
+If you have a second site, open **India Compliance Account** there. Click **Login** and enter the same email. The 2 sites then use the same credits.
 
 ### Free trial {#free-trial}
 
@@ -204,7 +204,7 @@ Each e-Waybill then uses 1 credit less. India Compliance fetches the details onl
 
 ### Check GSTINs less often
 
-If **Refresh and Validate GSTIN Status in Transactions** is ticked, India Compliance checks the GSTIN of a party the first time you select the party in a document. It checks the GSTIN again when the last check is 30 days old. To check less often, increase **GSTIN Status Refresh Interval (In Days)**.
+If **Refresh and Validate GSTIN Status in Transactions** is ticked, India Compliance checks the GSTIN of a party the first time you select the party in a document. When you select the party later, it checks the GSTIN again only if the last check is 30 days old or more. To check less often, increase **GSTIN Status Refresh Interval (In Days)**.
 
 ### Turn off Auto Reconciliation
 
