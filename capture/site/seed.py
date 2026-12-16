@@ -26,7 +26,11 @@ def start(world, scenario=None):
         sys.exit(f"{frappe.local.site} holds {', '.join(other)}; world {world} needs a site with only {w.COMPANY}")
 
     w.records()
-    data = getattr(w, scenario)() if scenario else None
+    data = None
+    if scenario:
+        # "page.function" is in pages/page.py; a bare name is in the world file.
+        page, _, function = scenario.rpartition(".")
+        data = getattr(importlib.import_module(f"pages.{page}") if page else w, function)()
     frappe.db.commit()
 
     frappe.local.request_ip = "127.0.0.1"

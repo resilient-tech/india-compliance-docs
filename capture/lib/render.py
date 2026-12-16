@@ -32,6 +32,9 @@ def main(src, framed=False):
     t0 = tl["start"]
     events = [{**e, "t": e["t"] - t0} for e in tl["events"]]
     end = next((e["t"] for e in events if e["kind"] == "end"), tl["end"] - t0)
+    if end < 2:
+        print("stills only, no video")
+        return
     frames = [(f["t"] - t0, os.path.join(src, "frames", f["f"])) for f in tl["frames"]]
 
     cameras = camera_track(events, vw, vh)
