@@ -51,7 +51,7 @@ export default {
     await d.wait(800);
     await d.shot("invoice", part(section("customer"), field("taxes")), { ring: [row("taxes", 1), row("taxes", 2)] });
 
-    await open("company", "Resilient Tech LLP");
+    await open("company", "Resilient Tech");
     const company = await page.evaluate("cur_frm.doc.name");
     await d.shot("company", part(section("gstin"), field("pan")));
 

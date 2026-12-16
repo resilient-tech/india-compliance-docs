@@ -26,7 +26,7 @@ export default {
     await d.wait(600);
     await d.shot("accounts", field("gst_accounts"));
 
-    await open("sales-taxes-and-charges-template", "Output GST In-state - RTL");
+    await open("sales-taxes-and-charges-template", "Output GST In-state - RT");
     await d.shot("tax_templates", [field("title"), field("taxes")]);
 
     await open("item", "ERPNext Implementation");
@@ -35,7 +35,7 @@ export default {
     await d.shot("item_taxes", [field("is_ineligible_for_itc"), field("taxes")]);
 
     // The GST rate, then rows 1 to 3: CGST and SGST at half the rate, IGST at the full rate.
-    await open("item-tax-template", "GST 18% - RTL");
+    await open("item-tax-template", "GST 18% - RT");
     const line = (idx) => field("taxes").locator(`.grid-body .grid-row[data-idx="${idx}"]`).first();
     // Without its vertical padding, so the ring clears the rows next to it.
     const row = (idx) => ({
@@ -54,7 +54,7 @@ export default {
     await page.setViewportSize({ width: 1008, height: 1100 });
     // A new template for the code; shown as if saved, never saved.
     await page.evaluate(() => {
-      cur_frm.add_child("taxes", { item_tax_template: "GST 18% - RTL" });
+      cur_frm.add_child("taxes", { item_tax_template: "GST 18% - RT" });
       cur_frm.refresh_field("taxes");
       cur_frm.page.clear_indicator();
     });
