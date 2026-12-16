@@ -81,9 +81,11 @@ export default {
     await d.hold(500);
     d.end();
 
+    // The page behind the dialog is then one still wide, as in gstr1_stills.mjs.
+    await page.setViewportSize({ width: 1008, height: 1100 });
     // Off the button, so the still shows it at rest. Get OTP is never clicked.
     await page.mouse.move(5, 400);
     await d.wait(600);
-    await d.shot("file", visible(".modal-dialog .modal-content"), { ring: liability });
+    await d.shot("file", [visible(".page-head"), visible(".modal-dialog .modal-content")], { ring: liability });
   },
 };
