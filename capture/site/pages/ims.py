@@ -11,17 +11,17 @@ from worlds.resilient import ABBR, ADDRESSES, COMPANY, reco_parties, reco_purcha
 PERIOD = "072026"
 COMPANY_GSTIN = ADDRESSES[0][2]
 FRAPPE, FRAPPE_GSTIN = ADDRESSES[1][0], ADDRESSES[1][2]
-RANGREZ, RANGREZ_GSTIN = "Rangrez Design Studio Pvt Ltd", "29AABCR1718E1ZL"
+RANGREZ, RANGREZ_GSTIN = "Rangrez Design Studio Pvt Ltd", "29AABCR0000E1Z4"
 # Suppliers with no bill in the books yet: the list takes their names from the GSTIN record.
-UNBOOKED = {"29AABCF8078M2ZW": "Fulwari Furnishings Pvt Ltd", "27AAJCS5738D1Z6": "Sonchafa Systems Pvt Ltd"}
+UNBOOKED = {"29AABCF0000M1ZZ": "Fulwari Furnishings Pvt Ltd", "27AAJCS0000D1Z1": "Sonchafa Systems Pvt Ltd"}
 
 # (category, supplier GSTIN, number, date, taxable value); every one is inter-state at 18% IGST
 REPORTED = [
     ("b2b", FRAPPE_GSTIN, "FT/26-27/0298", "2026-07-12", 25000),
     # Office chairs Resilient Tech never ordered: Fulwari typed the wrong GSTIN.
-    ("b2b", "29AABCF8078M2ZW", "FF/26-27/1187", "2026-07-16", 40000),
+    ("b2b", "29AABCF0000M1ZZ", "FF/26-27/1187", "2026-07-16", 40000),
     # 2 laptops billed on 30 July and delivered in August.
-    ("b2b", "27AAJCS5738D1Z6", "SS/26-27/0456", "2026-07-30", 110000),
+    ("b2b", "27AAJCS0000D1Z1", "SS/26-27/0456", "2026-07-30", 110000),
     ("b2bcn", RANGREZ_GSTIN, "RDS/CN/26-27/021", "2026-07-20", 10000),
 ]
 # Resilient Tech booked ₹6,000 of Rangrez's ₹10,000 June bill, so its debit note is for ₹6,000.

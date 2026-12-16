@@ -27,7 +27,7 @@ const server = {
   "account.create_order": { order_token: "demo" },
   "account.get_billing_details": {
     billing_gstin: GSTIN,
-    business_name: "Resilient Tech LLP",
+    business_name: "Resilient Tech",
     address_line1: "101, Deepam Signature, Jetalpur Road",
     address_line2: "Alkapuri",
     city: "Vadodara",
