@@ -23,7 +23,9 @@ export default {
     // Its last line would show half cut under the title.
     await page.addStyleTag({ content: "[data-fieldname=disable_transaction_threshold] .help-box{visibility:hidden}" });
     await d.shot("category", [field("entity_type").locator(".select-icon"), field("tds_section"), field("rates"), title], { ring: firstRow("rates") });
-    await d.shot("account", [field("accounts"), title], { ring: firstRow("accounts") });
+    // Without the title: the rates above it are already in the category still.
+    const heading = page.locator(".section-head:visible", { hasText: "Account Details" });
+    await d.shot("account", [field("accounts"), heading], { ring: firstRow("accounts"), pad: 12 });
 
     await open("supplier", "Chirag Chauhan");
     await page.getByRole("tab", { name: "Tax", exact: true }).click();

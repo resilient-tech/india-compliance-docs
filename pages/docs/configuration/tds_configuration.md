@@ -4,6 +4,10 @@ description: Set up TDS in ERPNext with India Compliance. Pick a supplier's Tax 
 og_title : Deduct TDS on purchases - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/configuration/tds_configuration
 
+changes:
+  - v: 16
+    text: Tax Withholding Entries on a Purchase Invoice list each bill its TDS covers, with the amount.
+
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
@@ -21,12 +25,12 @@ Tell India Compliance which kind of payment a supplier gets, and it deducts the 
 You set this up once for each supplier you deduct TDS from.
 
 ::: info Legal basis
-Section 393(1) of the [Income Tax Act 2025](https://egazette.gov.in/WriteReadData/2025/265620.pdf), in force from 1 Apr 2026. Companies, firms (LLPs included) and the others it names deduct TDS when they credit or pay a resident contractor, whichever comes first. Table Sl. No. 6(i) sets 1% for an individual or HUF and 2% for anyone else, once a single sum is over ₹30,000 or the year's total is over ₹1,00,000. Checked 16 Dec 2026.
+Section 393(1) of the [Income Tax Act 2025](https://egazette.gov.in/WriteReadData/2025/265620.pdf), in force from 1 Apr 2026. Companies, firms (LLPs included), trusts, societies and government bodies deduct TDS when they credit or pay a resident contractor, whichever comes first. So does an individual or HUF whose turnover last year was over ₹1 crore, or ₹50 lakh in a profession. Table Sl. No. 6(i) sets 1% for an individual or HUF and 2% for anyone else, once a single sum is over ₹30,000 or the year's total is over ₹1,00,000. Checked 16 Dec 2026.
 :::
 
 ![Booking Chirag's ₹95,000 bill, and TDS of ₹1,200 filling in on save](./assets/tds_configuration.webm "Chirag's bills reach ₹1,20,000 this year, so TDS covers both of them.")
 
-In August 2026, Chirag Chauhan wires Resilient Tech's new office. He's an individual contractor, so his TDS is 1%. It starts once a single bill reaches ₹30,000, or his bills for the year reach ₹1,00,000.
+In August 2026, Chirag Chauhan wires Resilient Tech's new office. He's an individual contractor, so his TDS is 1%. It starts once a single bill reaches ₹30,000, or his bills for the year reach ₹1,00,000. The Act starts only above these limits, so on a bill of exactly ₹30,000 you'll see TDS it doesn't ask for.
 
 | Chirag's bill | Amount | Billed this year | TDS |
 | --- | --- | --- | --- |
@@ -77,7 +81,11 @@ Why ₹1,200 and not ₹950? The 1st bill went through without TDS, so this one 
 
 ![Tax Withholding Entries with ₹950 on the ₹95,000 bill and ₹250 on the ₹25,000 bill](./assets/tds_configuration_stills_entries.png)
 
-From here on, each bill of his this year carries 1%, however small. If a supplier charges GST, TDS is on the amount before GST.
+From here on, each bill of his this year carries 1%, however small.
+
+- **A bill of ₹30,000 or more, with the year still under ₹1,00,000?** It picks up the earlier bills too. Had Chirag's 2nd bill been ₹40,000, its TDS would be ₹650, 1% of both bills.
+- **Another supplier shares his PAN?** TDS on that supplier's earlier bills comes with their own next bill, not his (version 16 onwards).
+- **The supplier charges GST?** TDS is on the amount before GST.
 
 ::: details No Tax Withholding data found for the current posting date.
 **Why:** the category has no rate for the bill's posting date, such as a date before 1 Apr 2026. **Fix:** check the date. If it's right, add a row for that year under **Rates** in the category.
@@ -95,9 +103,11 @@ Until you deposit it, the TDS sits in **TDS Payable**. India Compliance creates 
 
 ## Check what you deducted {#reports}
 
-**Tax Withholding Details-India** lists the TDS bill by bill. Its first columns have the section and PAN your TDS return asks for.
+**Tax Withholding Details-India** lists the TDS bill by bill.
 
 ![Tax Withholding Details-India for August with ₹950 and ₹250 on Chirag's 2 bills, a total of ₹1,200](./assets/tds_configuration_stills_details.png)
+
+The section and PAN your TDS return asks for are in the columns to the left of these.
 
 **TDS Computation Summary-India** adds it up for each supplier and category, so you know what to deposit for the month.
 

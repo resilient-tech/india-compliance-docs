@@ -19,7 +19,7 @@ structured_data:
 A supplier gives you a certificate for TDS at a lower rate, or none at all. Record it once. India Compliance deducts at that rate on the bills it covers, and goes back to the normal rate when the limit runs out.
 
 ::: info Legal basis
-Section 395(1) of the [Income Tax Act 2025](https://egazette.gov.in/WriteReadData/2025/265620.pdf), in force from 1 Apr 2026. The supplier applies to the Income Tax Department for the certificate. While it's valid, whoever pays them deducts at its rate, or doesn't deduct if it says nil. Checked 16 Dec 2026.
+Section 395(1) of the [Income Tax Act 2025](https://egazette.gov.in/WriteReadData/2025/265620.pdf), in force from 1 Apr 2026, as amended by section 86 of the [Finance Act 2026](https://egazette.gov.in/WriteReadData/2026/271439.pdf). The supplier applies to the Income Tax Department for the certificate. While it's valid, whoever pays them deducts at its rate, or doesn't deduct if it says nil. Checked 16 Dec 2026.
 :::
 
 Chirag Chauhan is wiring Resilient Tech's new office, and his bills [already carry TDS at 1%](../configuration/tds_configuration#tds-in-a-purchase-invoice). His certificate allows 0.5% on up to ₹1,00,000, from 20 Aug 2026 to 31 Mar 2027.
@@ -55,7 +55,7 @@ Book Chirag's ₹40,000 bill of 24 Aug the way you always do. India Compliance f
 
 ![Chirag's ₹40,000 bill with ₹200 deducted to TDS Payable, leaving ₹39,800](./assets/lower_deduction_certificate_inside_limit.png)
 
-The invoice's **Posting Date** decides: a bill posted before 20 Aug stays at 1%. If another of your suppliers has Chirag's PAN, they share his certificate and its limit.
+The certificate goes by the **Posting Date** of the bill that deducts the TDS, so Chirag's bills from before 20 Aug keep their 1%. If another of your suppliers has Chirag's PAN, they share his certificate and its limit.
 
 ### When the limit runs out {#when-the-limit-runs-out}
 
