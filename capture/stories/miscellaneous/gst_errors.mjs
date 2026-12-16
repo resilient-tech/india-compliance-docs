@@ -51,7 +51,7 @@ export default {
     await open("sales-invoice", drafts.tshirt);
     await page.evaluate(() => {
       const row = cur_frm.doc.items[0];
-      return frappe.model.set_value(row.doctype, row.name, "item_tax_template", "GST 5% - RT");
+      return frappe.model.set_value(row.doctype, row.name, "item_tax_template", "GST 5% - RTL");
     });
     await page.waitForFunction("cur_frm.doc.total_taxes_and_charges === 2000");
     await d.wait(800);
@@ -63,7 +63,7 @@ export default {
       cur_frm.clear_table("taxes");
       cur_frm.add_child("taxes", {
         charge_type: "Actual",
-        account_head: "Freight and Forwarding Charges - RT",
+        account_head: "Freight and Forwarding Charges - RTL",
         description: "Freight and Forwarding Charges",
         tax_amount: 1000,
       });
@@ -85,7 +85,7 @@ export default {
     // 2. The hoodies' own 5% template has no CGST or SGST account.
     await open("sales-invoice", drafts.hoodie);
     await message("missing_account", "taxes");
-    await open("item-tax-template", "GST 5% Apparel - RT");
+    await open("item-tax-template", "GST 5% Apparel - RTL");
     await d.shot("fetch_accounts", [field("title"), field("fetch_gst_accounts"), field("taxes")], {
       ring: field("fetch_gst_accounts").locator("button"),
     });
@@ -107,7 +107,7 @@ export default {
 
     // 3. The wrong template, then the wrong account.
     await open("sales-invoice", drafts.mysuru);
-    await page.evaluate(() => cur_frm.set_value("taxes_and_charges", "Output GST In-state - RT"));
+    await page.evaluate(() => cur_frm.set_value("taxes_and_charges", "Output GST In-state - RTL"));
     await page.waitForFunction("cur_frm.doc.taxes.length === 2");
     await d.wait(800);
     await message("inter_state", "taxes_and_charges", "taxes");
@@ -115,7 +115,7 @@ export default {
     await open("purchase-invoice", drafts.frappe);
     await page.evaluate(() => {
       const row = cur_frm.doc.taxes[0];
-      return frappe.model.set_value(row.doctype, row.name, "account_head", "Output Tax IGST - RT");
+      return frappe.model.set_value(row.doctype, row.name, "account_head", "Output Tax IGST - RTL");
     });
     await d.wait(800);
     await message("invalid_account", "taxes");
