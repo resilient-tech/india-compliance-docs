@@ -19,7 +19,7 @@ structured_data:
 Each Purchase Invoice, Bill of Entry and ISD Recipient Invoice has an **ITC Claim Period**: the month whose [GSTR-3B](./gstr3b) claims its <Term>ITC</Term>, written `MMYYYY`. India Compliance sets it for you, and you can change it, even after you submit the bill.
 
 ::: info Legal basis
-Section 16(2)(aa) of the CGST Act, from 1 Jan 2022: you claim ITC on a bill once your supplier has reported it and it shows in your <Term>GSTR-2B</Term>. Section 16(4): no ITC after 30 November following the financial year, or after that year's annual return if you file it earlier ([Circular 237/31/2024-GST](https://cbic-gst.gov.in/pdf/circular-237-31-2024-GST.pdf)). Checked 15 Dec 2026.
+Section 16(2)(aa) of the CGST Act, from 1 Jan 2022: you claim ITC on a bill once your supplier has reported it and it shows in your <Term>GSTR-2B</Term>. Section 16(4): no ITC after 30 November following the financial year, or after that year's annual return if you file it earlier ([Circular 237/31/2024-GST](https://cbic-gst.gov.in/pdf/circular-237-31-2024-GST.pdf)).
 :::
 
 ## How India Compliance sets it {#how-india-compliance-sets-itc-claim-period}

@@ -23,12 +23,17 @@ looks like it came from the same camera.**
    captions alone tell the task.
 5. **The camera follows the work.** Focus on the field in use, hold on the
    result, pull back before the next step.
-6. **Same size everywhere.** The kit fixes the browser, video and still sizes;
-   keep them, and ring the one part the text names, never the whole still.
-7. **Video, never GIF.** WebM from the kit, embedded like an image with a
-   caption. The page plays it as a clip with controls.
+6. **Same size everywhere.** The kit fixes the video and still sizes; keep
+   them. Crop a still so that no word is cut at an edge.
+7. **Ring what the reader would miss:** a status, a row among rows, a number to
+   compare, a grey button among others. One green line, no shadow, and it
+   crosses no text. A lone primary button gets no ring: it is the only black
+   button, so the eye is already there. A still with nothing to miss gets none.
+8. **Video, never GIF.** WebM from the kit, embedded like an image. The page
+   plays it as a clip with controls.
 
 ## Check
 
 Watch the video at the docs column width with the sound off: the captions alone
-tell the task, every number adds up, and no test name shows.
+tell the task, every number adds up, and no test name shows. Open every still:
+no word is cut, and the ring crosses no text.

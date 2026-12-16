@@ -43,7 +43,7 @@ The code prints on the invoice and groups your sales in GSTR-1. An item with no 
 **Validate HSN/SAC Code in Sales Items and Transactions** in **GST Settings**, on by default, stops an item for sale without a code, and a sale whose code is shorter than **Minimum HSN/SAC Code Digits**: 6. Set it to 4 if last year's aggregate turnover was ₹5 crore or less.
 
 ::: info Legal basis
-Rule 46 of the CGST Rules 2017, with [Notification 78/2020-Central Tax](https://gstcouncil.gov.in/sites/default/files/2024-05/notfctn-78-central-tax-english-2020.pdf), for tax invoices from 1 Apr 2021: 4 digits of HSN up to ₹5 crore aggregate turnover in the previous financial year, 6 above it, and no code needed on an invoice to an unregistered buyer up to ₹5 crore. Checked 15 Dec 2026.
+Rule 46 of the CGST Rules 2017, with [Notification 78/2020-Central Tax](https://gstcouncil.gov.in/sites/default/files/2024-05/notfctn-78-central-tax-english-2020.pdf), for tax invoices from 1 Apr 2021: 4 digits of HSN up to ₹5 crore aggregate turnover in the previous financial year, 6 above it, and no code needed on an invoice to an unregistered buyer up to ₹5 crore.
 :::
 
 ::: details HSN/SAC must exist and should be 6 or 8 digits long for the following row numbers

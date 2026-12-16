@@ -19,7 +19,7 @@ structured_data:
 India Compliance fills your GSTR-3B from your books: sales and the <Term k="rcm">reverse charge</Term> you owe in Table 3.1, <Term>ITC</Term> in Table 4. Generate it each month before you file, check it against the GST Portal's draft, then copy the figures across.
 
 ::: info Legal basis
-Every normal taxpayer files GSTR-3B under Section 39(1) of the CGST Act: by the 20th of the next month, or by the 22nd or 24th after the quarter for quarterly filers ([GST Portal FAQ](https://tutorial.gst.gov.in/userguide/returns/GSTR3B.htm)). Checked 15 Dec 2026.
+Every normal taxpayer files GSTR-3B under Section 39(1) of the CGST Act: by the 20th of the next month, or by the 22nd or 24th after the quarter for quarterly filers ([GST Portal FAQ](https://tutorial.gst.gov.in/userguide/returns/GSTR3B.htm)).
 :::
 
 ![Generating Resilient Tech's November GSTR-3B and opening the Download menu](./assets/gstr3b.webm "Resilient Tech's November: ₹1,60,000 of sales in 3.1(a), reverse charge in 3.1(d), and ₹11,700 of ITC in Table 4.")
