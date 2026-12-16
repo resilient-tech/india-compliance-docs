@@ -56,16 +56,16 @@ Select **Overview** in **Summary By**. In October, Resilient Tech has 2 invoices
 
 ![GST Sales Register for October 2026 with 2 B2B invoices of ₹2,00,000, 1 export of ₹60,000 and 1 credit note of ₹20,000](./assets/miscellaneous_reports_sales_register.png)
 
-- To see the invoices in a table, select **Summary by Item** in **Summary By**. Then select the table in **Invoice Category**.
+- To see the invoices in 1 table of GSTR-1, select **Summary by Item** in **Summary By**. Then select the table in **Invoice Category**.
 - If the total is less than in the **Sales Register** of ERPNext, look for opening invoices and for invoices between branches with the same GSTIN. This report does not include them.
 
 ### e-Invoice Summary
 
 This report shows the e-Invoice status of each invoice. Check it every week, to find an invoice without an <Term>IRN</Term> before the [30-day limit](../ewaybill-and-einvoice/gst_settings#e-invoice-settings).
 
-In November, the e-Invoice for Malnad Silkweave Pvt Ltd is generated. The e-Invoice of ₹1,18,000 for Tanvi Agro Foods LLP failed.
+In May, the e-Invoice for Malnad Silkweave Pvt Ltd is generated. The e-Invoice of ₹1,18,000 for Tanvi Agro Foods LLP failed.
 
-![e-Invoice Summary for November 2026 with the invoice to Tanvi Agro Foods LLP Failed and the invoice to Malnad Silkweave Pvt Ltd Generated](./assets/miscellaneous_reports_e_invoice.png)
+![e-Invoice Summary for May 2026 with the invoice to Malnad Silkweave Pvt Ltd Generated and the invoice to Tanvi Agro Foods LLP Failed](./assets/miscellaneous_reports_e_invoice.png)
 
 - Keep **e-Invoice Status** empty. An invoice without an e-Invoice can be **Pending**, **Failed** or **Auto-Retry**. If you select 1 status, the report hides the others.
 - If the status is **Failed**, [find the error and its fix](../ewaybill-and-einvoice/troubleshooting).
@@ -110,7 +110,7 @@ Select **Overview** in **Summary By**. The net ITC of Resilient Tech for Novembe
 
 ![GST Purchase Register for November 2026 with IGST of ₹7,200 on import of service, ₹4,500 on all other ITC and ₹11,700 net](./assets/miscellaneous_reports_purchase_register.png)
 
-- To see the bills in a row, select **Summary by Invoice** in **Summary By**.
+- To see the bills in an amount, select **Summary by Invoice** in **Summary By**.
 - If you cannot find a bill, select **Values of exempt, nil rated and non-GST inward supplies** in **Sub Section**. Purchases from composition suppliers are there too.
 
 ### Summary of ITC Availed
@@ -137,7 +137,7 @@ Select **Purchase** in **Voucher Type**. The report opens with **Sales**.
 
 ![GST Account-wise Summary for May 2026 with ₹9,000 of eligible ITC on office rent, and ₹400 on entertainment expenses that is not eligible](./assets/miscellaneous_reports_account_wise.png)
 
-If you reversed ITC with a Journal Entry, the report does not subtract it.
+If you reversed ITC with a Journal Entry, the report does not subtract it. Subtract it from the eligible ITC yourself. To find the amount, select **Sales** in **Voucher Type** and look for **Ineligible ITC from Journal Entry**.
 
 ### Bill of Entry Summary
 
@@ -171,7 +171,9 @@ To set up and record distributions, see [Input Service Distributor](../configura
 
 This report shows the GST that you owe for each GSTIN, from your GST accounts. Check it before you pay.
 
-Tick **Show Summary**. Each GSTIN has its own column. A negative amount is GST that you owe. A positive amount is credit that you have. On 31 May, Resilient Tech owes ₹9,000: CGST ₹4,500 and SGST ₹4,500.
+Tick **Show Summary**. The report then shows the balance on the **To Date**, with 1 column for each GSTIN. A negative amount is GST that you owe. A positive amount is credit that you have.
+
+On 31 May, Resilient Tech owes ₹9,000: CGST ₹4,500 and SGST ₹4,500. Each is the output tax of ₹9,000, less the input tax of ₹4,500.
 
 ![GST Balance summary on 31 May 2026 with a total of minus ₹9,000 for the GSTIN of Resilient Tech](./assets/miscellaneous_reports_balance.png)
 
@@ -187,6 +189,7 @@ To see the opening balance, the entries and the closing balance of each GST acco
 1. Click **Update GSTIN**. India Compliance lists the voucher types that have these entries.
 2. Open each voucher type and set **Company GSTIN** on the entries.
 3. Click **Update GSTIN** again, then click **Execute Patch**.
+4. Check the **Company**, then click **Execute Patch** again.
 
 If you have 1 GSTIN, the patch sets it on your Journal Entries for you. If you have more than 1 GSTIN, set it on each Journal Entry before you run the patch. The patch puts the same GSTIN on all the Journal Entries that you left empty.
 :::
@@ -205,7 +208,7 @@ Select **Sales Invoice** or **Purchase Invoice** in **Voucher Type**.
 
 ![GST Tax Rate-wise Summary of May 2026 purchases with ₹75,000 at 0%, ₹8,000 at 5% and ₹1,50,000 at 18%](./assets/miscellaneous_reports_tax_rate.png)
 
-- The report counts each import 2 times. The ₹75,000 at 0% is on the bills of the supplier in Singapore. The row for 18% has the same goods again, from their Bills of Entry.
+- The report counts each import 2 times. When you add the rows, subtract your import bills from the row for 0%. Here, the ₹75,000 at 0% is on the bills of the supplier in Singapore. The row for 18% has the same goods again, from their Bills of Entry.
 - The total does not include reverse charge. To see it, select **Sales Reverse Charge** or **Purchase Reverse Charge** in **Voucher Type**.
 
 ## Job work
@@ -249,6 +252,6 @@ In **Report by**, select **Linked Document**, **Date** or **Endpoint**. An endpo
 
 ![India Compliance API Usage by linked document, with 1 request for each Sales Invoice](./assets/miscellaneous_reports_api_usage.png)
 
-- The report does not include the requests of the **To** date. Today's requests show tomorrow.
+- The report does not include the requests of the **To** date. In **To**, select the day after the last day that you want to see. Today's requests show tomorrow.
 - ERPNext deletes this log after 90 days, so an earlier **From** date adds nothing. To keep the log longer, change **Log Settings**.
 - To see the credits that you have left, open your [India Compliance Account](../getting-started/india_compliance_account#balance).

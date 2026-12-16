@@ -8,6 +8,16 @@ const OCTOBER = ["2026-10-01", "2026-10-31"];
 const NOVEMBER = ["2026-11-01", "2026-11-30"];
 const between = ([from_date, to_date]) => ({ from_date, to_date });
 
+// On a page one still wide, the desk cuts the filters and the long rows in the middle of a word. This sizes each
+// filter to its text, and ends a long row with "...".
+const FIT = `
+  .page-form .frappe-control { flex: none; width: auto; max-width: none; }
+  .page-form input:not([type="checkbox"]), .page-form select { field-sizing: content; width: auto; max-width: none; }
+  .page-form select { padding-right: 30px; }
+  .page-form .frappe-control[data-fieldtype="MultiSelectList"] { width: 140px; }
+  .dt-tree-node > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+`;
+
 export default {
   world: "resilient",
   url: "/desk",
@@ -34,22 +44,37 @@ export default {
     const select = (name) => field(name).locator("select");
 
     // `columns` is the fields to show and their share of the width: each header needs about 26 px more than its text.
+    // `tick` is a box to click as the reader does: if the story sets it, the report does not hide its filters.
     // `open` folds a tree to its main rows and opens the ones listed. `ring` returns what the text names.
-    const report = async (shot, name, filters, columns, { ring, open } = {}) => {
+    const report = async (shot, name, filters, columns, { ring, open, tick } = {}) => {
       await page.goto(page.url().replace(/\/desk.*/, `/desk/query-report/${name}`));
       await d.ready();
+      await page.addStyleTag({ content: FIT });
       await page.evaluate((filters) => frappe.query_report.set_filter_value(filters), filters);
       // A filter's own change can refresh the report once more, and a refresh resets the columns.
       await d.ready();
+      if (tick) {
+        await field(tick).locator("input").first().click();
+        // The pointer stays where it is for the next reports, and a filter under it shows its name.
+        await page.mouse.move(1000, 1090);
+        await d.ready();
+      }
       await page.evaluate(
         ([columns, open]) => {
           const report = frappe.query_report;
+          // The label of an empty Select lies over it, so it needs room of its own.
+          document.querySelectorAll(".page-form select").forEach((s) => s.value || (s.style.minWidth = "150px"));
           const total = Object.values(columns).reduce((sum, width) => sum + width);
           report.columns.forEach((c) => {
             c.hidden = !(c.fieldname in columns);
-            c.width = Math.floor((columns[c.fieldname] * 888) / total);
+            c.width = Math.floor((columns[c.fieldname] * 876) / total);
           });
           report.render_datatable();
+          // Room for a row number with 2 digits.
+          const { datamanager, columnmanager } = report.datatable;
+          datamanager.updateColumn(0, { width: 44 });
+          columnmanager.setColumnHeaderWidth(0);
+          columnmanager.setColumnWidth(0);
           if (open) {
             report.datatable.rowmanager.setTreeDepth(0);
             open.forEach((row) => report.datatable.rowmanager.openSingleNode(row));
@@ -67,12 +92,12 @@ export default {
     };
 
     await report("sales_register", "GST Sales Register", { ...COMPANY, date_range: OCTOBER, summary_by: "Overview" }, {
-      description: 275, no_of_records: 126, taxable_value: 124, igst_amount: 120, cgst_amount: 122, sgst_amount: 121,
+      description: 278, no_of_records: 123, taxable_value: 122, igst_amount: 118, cgst_amount: 124, sgst_amount: 123,
     }, { ring: () => select("summary_by"), open: [] });
 
-    await report("e_invoice", "e-Invoice Summary", { ...COMPANY, voucher_type: "Sales Invoice", ...between(NOVEMBER) }, {
+    await report("e_invoice", "e-Invoice Summary", { ...COMPANY, voucher_type: "Sales Invoice", ...between(MAY) }, {
       posting_date: 110, sales_invoice: 150, einvoice_status: 150, customer: 220, base_grand_total: 140,
-    }, { ring: () => row(0, 5) });
+    }, { ring: () => row(1, 5) });
 
     await report("hsn_outward", "HSN-wise-summary of outward supplies", { ...COMPANY, ...GSTIN, ...between(NOVEMBER), bifurcate_hsn: 1 }, {
       hsn_code: 100, total_taxable_value: 130, total_igst_amount: 190, total_cgst_amount: 168, total_sgst_amount: 180, invoice_type: 120,
@@ -92,9 +117,10 @@ export default {
       details: 480, igst_amount: 146, cgst_amount: 126, sgst_amount: 136,
     }, { ring: () => row(3, 4), open: [0] });
 
+    // No rate column: the report adds up the rates, so its total means nothing.
     await report("hsn_inward", "HSN-wise-summary of inward supplies", { ...COMPANY, ...GSTIN, ...between(MAY), filter_by: "ITC Claim Period" }, {
-      hsn_code: 120, tax_rate: 80, total_taxable_value: 140, total_igst_amount: 190, total_cgst_amount: 174, total_sgst_amount: 184,
-    }, { ring: () => row(3, 6) });
+      hsn_code: 130, total_taxable_value: 160, total_igst_amount: 215, total_cgst_amount: 190, total_sgst_amount: 193,
+    }, { ring: () => row(3, 5) });
 
     await report("account_wise", "GST Account-wise Summary", { ...COMPANY, date_range: MAY, voucher_type: "Purchase" }, {
       account_name: 300, total_amount: 170, total_itc: 180, total_itc_availed: 230,
@@ -104,9 +130,9 @@ export default {
       bill_of_entry_no: 80, bill_of_entry_date: 110, payment_journal_entry: 200, total_customs_duty: 150, "Input Tax IGST - RT": 155, total_amount_payable: 140,
     }, { ring: () => row(1, 6) });
 
-    await report("balance", "GST Balance", { ...COMPANY, ...between(MAY), show_summary: 1 }, {
+    await report("balance", "GST Balance", { ...COMPANY, ...between(MAY) }, {
       account: 500, "gstin_24ABGFR8461H1ZY": 250,
-    }, { ring: () => totals(2) });
+    }, { ring: () => totals(2), tick: "show_summary" });
 
     await report("tax_rate", "GST Tax Rate-wise Summary", { ...COMPANY, date_range: MAY, voucher_type: "Purchase Invoice" }, {
       description: 150, taxable_value: 180, cgst_amount: 170, sgst_amount: 170, igst_amount: 170,
@@ -123,7 +149,7 @@ export default {
     });
 
     await report("api_usage", "India Compliance API Usage", {
-      from_date: OCTOBER[0], to_date: NOVEMBER[1], report_by: "Linked Document",
+      ...between(OCTOBER), report_by: "Linked Document",
     }, {
       reference_doctype: 200, reference_docname: 220, api_requests_count: 200,
     }, { ring: () => select("report_by") });

@@ -53,27 +53,19 @@ def documents():
     # With a worker running, a queued e-Invoice would change the statuses below after this returns.
     automatic = frappe.db.get_single_value("GST Settings", "auto_generate_e_invoice")
     frappe.db.set_single_value("GST Settings", "auto_generate_e_invoice", 0)
-    gstr1_october()
-    gstr3b_november()
+    # These 2 also reset the return of their own page, so run each one only if its last document is missing.
+    if not frappe.db.exists("Sales Invoice", {"posting_date": "2026-10-27", "is_return": 1, "docstatus": 1}):
+        gstr1_october()
+    if not frappe.db.exists("Purchase Invoice", {"bill_no": "AFS/112", "docstatus": 1}):
+        gstr3b_november()
     may()
     frappe.db.set_single_value("GST Settings", "auto_generate_e_invoice", automatic)
-    e_invoice_statuses()
     api_requests()
 
 
-def e_invoice_statuses():
-    """In November, Tanvi's e-Invoice failed and Malnad's is generated."""
-    for customer, date, status in (
-        ("Tanvi Agro Foods LLP", "2026-11-06", "Failed"),
-        ("Malnad Silkweave Pvt Ltd", "2026-11-18", "Generated"),
-    ):
-        filters = {"customer": customer, "posting_date": date, "docstatus": 1}
-        frappe.db.set_value("Sales Invoice", filters, "einvoice_status", status)
-
-
 def api_requests():
-    """1 request for each sale in October and November, logged on the day of the sale."""
-    filters = {"posting_date": ("between", ("2026-10-01", "2026-11-30")), "docstatus": 1}
+    """1 request for each sale in October, logged on the day of the sale. November has the usage of the account page."""
+    filters = {"posting_date": ("between", ("2026-10-01", "2026-10-31")), "docstatus": 1}
     for sale in frappe.get_all("Sales Invoice", filters=filters, fields=["name", "posting_date"]):
         creation = f"{sale.posting_date} 11:00:00"
         if frappe.db.exists("Integration Request", {"reference_docname": sale.name, "creation": creation}):
@@ -96,6 +88,7 @@ def may():
     """May's sales, bills, imports and job work."""
     masters()
     sales()
+    e_invoice_statuses()
     purchases()
     job_work()
 
@@ -206,6 +199,16 @@ def sales():
 
     invoice("Sales Invoice", {"customer": "Tanvi Agro Foods LLP"}, "2026-05-27",
             {"item_code": "ERPNext Implementation", "rate": 100000}, "Output GST In-state").submit()
+
+
+def e_invoice_statuses():
+    """Malnad's e-Invoice is generated and Tanvi's failed."""
+    for customer, date, status in (
+        ("Malnad Silkweave Pvt Ltd", "2026-05-20", "Generated"),
+        ("Tanvi Agro Foods LLP", "2026-05-27", "Failed"),
+    ):
+        filters = {"customer": customer, "posting_date": date, "docstatus": 1}
+        frappe.db.set_value("Sales Invoice", filters, "einvoice_status", status)
 
 
 def purchases():
