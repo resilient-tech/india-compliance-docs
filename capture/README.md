@@ -61,7 +61,7 @@ The page plays it as a clip with controls, while it is on screen. Publish a stil
 export default {
   world: "aarav",                    // capture/site/worlds/aarav.py
   url: "/desk/sales-invoice/new",    // where the video opens
-  prepare: null,                     // or the name of a function in the world file
+  prepare: null,                     // or "<page>.<function>" in capture/site/pages/
   async run(d, data) { ... },        // data is what prepare returned
 };
 ```
@@ -77,7 +77,7 @@ The director `d` has these steps. A target is a CSS selector or a Playwright loc
 | `d.type(text)`, `d.replace(text)` | Types like a person; `replace` selects the field's text first. |
 | `d.pick(text)` | Clicks the dropdown option holding the text. |
 | `d.shot(shot, targets, { ring, pad })` | Saves `<name>_<shot>.png` around the targets, with a green ring around `ring`: one target, or several ringed together. |
-| `d.end()` | Ends the video. Take stills after it. |
+| `d.end()` | Ends the video. Take stills after it. A story that starts with it saves stills only. |
 | `d.field(fieldname)`, `d.cell(table, row, fieldname)` | Finds a form field, or a child-table cell (rows count from 1). |
 | `d.caption(text)`, `d.zoom(target, max)`, `d.zoomOut()` | Caption or camera alone, without the waits `step` and `focus` add. |
 | `d.scrollTo(target, top)` | Smooth-scrolls the form so the target sits `top` px down (default 110). |
@@ -91,7 +91,8 @@ A world is one company setup with its parties and items, on its own site: `captu
 - `resilient`: Resilient Tech LLP, a Vadodara firm selling 18% GST ERPNext implementation and support, with Frappe Technologies as a supplier. Its customers and suppliers sit in Gujarat, Karnataka and abroad.
 
 - Add a story's parties and items to the world's `ADDRESSES`, `ITEMS` or `records()`. Every `yarn capture` runs `records()`, and `ensure()` skips what exists.
-- A story that needs a document to exist first (a submitted invoice, a downloaded 2B) names a world function in `prepare`. The function creates the document and returns what the story needs, such as its name.
+- A story that needs a document to exist first (a submitted invoice, a downloaded 2B) names a function in `prepare`. The function creates the document and returns what the story needs, such as its name.
+- Keep that function, and the parties and items only its page uses, in `capture/site/pages/<page>.py`, so 2 pages in work at once never edit the same file. `prepare: "gst_ims.december"` runs `december()` in `pages/gst_ims.py`, which imports what it shares from `worlds.resilient`.
 - Resilient Tech and Frappe appear as themselves, with their own GSTINs. Every other party is a made-up name with a GSTIN from India Compliance's public test records, and its PAN's 5th letter matches the name.
 - Add a world only when its company setup would visibly change another world's recordings: a second company brings the Company field back into every form, and several company GSTINs change the GSTIN filters in reports.
 

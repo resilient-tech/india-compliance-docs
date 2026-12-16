@@ -16,8 +16,9 @@ looks like it came from the same camera.**
    missing, ask the person before you run `yarn capture:setup`.
 2. **One saved story per video.** The story in `capture/stories/` is the
    video's source: to change the video, change the story and re-run it.
-3. **Data lives in the world file.** Parties, items and prepared documents go
-   in `capture/site/worlds/`, never into a client or test site.
+3. **Data lives in `capture/site/`.** What pages share goes in `worlds/`, and
+   a page's own parties and documents in `pages/<page>.py`, so 2 pages in work
+   never edit the same file. Never use a client or test site.
 4. **One task per video.** Each caption names the outcome of its step, so the
    captions alone tell the task.
 5. **The camera follows the work.** Focus on the field in use, hold on the
