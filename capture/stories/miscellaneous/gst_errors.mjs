@@ -90,19 +90,6 @@ export default {
       ring: field("fetch_gst_accounts").locator("button"),
     });
 
-    // The same hoodies, with the invoice's GST rows at 0%.
-    await open("sales-invoice", drafts.hoodie);
-    await page.evaluate(() => {
-      for (const row of cur_frm.doc.taxes) row.rate = 0;
-      // The saved row carries the invoice's old 9%; keep only what the template has.
-      cur_frm.doc.items[0].item_tax_rate = JSON.stringify({ "Output Tax IGST - RTL": 5 });
-      cur_frm.cscript.calculate_taxes_and_totals();
-      cur_frm.refresh_field("taxes");
-    });
-    await page.waitForFunction("cur_frm.doc.total_taxes_and_charges === 0");
-    await d.wait(800);
-    await message("no_gst", "taxes");
-
     // This one never saves, so it starts from a new form.
     await open("sales-invoice", "new");
     await page.evaluate(async () => {
@@ -117,17 +104,6 @@ export default {
     await page.waitForFunction("cur_frm.doc.taxes.length === 2 && cur_frm.doc.total === 10000");
     await d.ready();
     await message("non_taxable", "items");
-
-    // CGST and SGST typed at the full 5% each.
-    await open("item-tax-template", "new");
-    await page.evaluate(async () => {
-      await cur_frm.set_value({ title: "GST 5% Footwear", company: "Resilient Tech LLP", gst_treatment: "Taxable", gst_rate: 5 });
-      cur_frm.clear_table("taxes");
-      for (const tax of ["CGST", "SGST"]) cur_frm.add_child("taxes", { tax_type: `Output Tax ${tax} - RTL`, tax_rate: 5 });
-      cur_frm.refresh_field("taxes");
-    });
-    await d.wait(600);
-    await message("template_rates", "taxes");
 
     // 3. The wrong template, then the wrong account.
     await open("sales-invoice", drafts.mysuru);
