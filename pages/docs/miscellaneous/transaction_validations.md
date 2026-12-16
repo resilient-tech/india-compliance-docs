@@ -57,7 +57,7 @@ Check the template's row against the invoice:
 
 You rarely need a tax category: India Compliance already tells in-state from out-state by the **Place of Supply**. If the invoice has one you don't need, clear it there, on the customer or supplier, and on their address. If you do need it, add a row with that category under **Taxes** on the item.
 
-### Item Row #1: GST Account Output Tax CGST - RT is missing in Item Tax Template GST 5% Apparel - RT {#missing-gst-account}
+### Item Row #1: GST Account Output Tax CGST - RTL is missing in Item Tax Template GST 5% Apparel - RTL {#missing-gst-account}
 
 ![Invalid Item Tax Template message on a Sales Invoice, naming SGST and CGST](./assets/gst_errors_missing_account.png "The hoodies' 5% template doesn't have SGST or CGST, so they're taxed at 18%.")
 
@@ -118,7 +118,7 @@ You rarely need a tax category: India Compliance already tells in-state from out
 
 Booking a hotel bill from another state? Set **Place of Supply** to the hotel's state, and its CGST and SGST go through. India Compliance [marks the ITC as restricted](../configuration/purchase_transaction#itc-ineligibility).
 
-### Row #1: Output Tax IGST - RT is not a valid GST account for this transaction
+### Row #1: Output Tax IGST - RTL is not a valid GST account for this transaction
 
 ![Invalid GST Account message on Frappe's Purchase Invoice, naming Output Tax IGST](./assets/gst_errors_invalid_account.png "A bill from Frappe with the IGST account Resilient Tech uses for sales.")
 
