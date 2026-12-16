@@ -71,7 +71,7 @@ Once e-invoicing applies to your company, check **Enable e-Invoicing** and set *
 - **Reverse charge self-invoices:** see [e-Invoice for reverse charge self-invoices](./generating_e_invoice#e-invoice-for-reverse-charge-self-invoices).
 - **Only some of your companies e-invoice:** check **Apply e-Invoice for Selected Companies** and give each company its own date.
 
-![Resilient Tech LLP in e-Invoice Applicable Companies with its own date](./assets/gst_settings_stills_companies.png)
+![Resilient Tech in e-Invoice Applicable Companies with its own date](./assets/gst_settings_stills_companies.png)
 
 ## Choose where e-Waybills apply {#e-waybill-settings}
 
