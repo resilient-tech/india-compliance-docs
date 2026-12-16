@@ -60,7 +60,7 @@ One company's month, so a reader meets the same names on every page.
 
 | Who | Where | Shows |
 | --- | --- | --- |
-| Resilient Tech LLP, the company | Gujarat | Sells ERPNext implementation and support at 18% GST |
+| Resilient Tech, the company | Gujarat | Sells ERPNext implementation and support at 18% GST |
 | A customer in Gujarat | Same state | CGST and SGST on a sale |
 | A customer in Karnataka | Another state | IGST on a sale, and the e-invoice |
 | Frappe Technologies, for Frappe Cloud hosting | Maharashtra | A purchase to match with GSTR-2B and act on in IMS |
@@ -71,8 +71,8 @@ One company's month, so a reader meets the same names on every page.
 - **Numbers add up on the page.** ₹1,00,000 of implementation carries IGST
   ₹18,000, a total of ₹1,18,000. In Gujarat it is CGST ₹9,000 and SGST ₹9,000.
 - **Only we appear as ourselves.** Resilient Tech and Frappe use their real
-  names and GSTINs, which are public. Every other party is a made-up name with
-  a GSTIN from India Compliance's test records.
+  names and GSTINs, which are public. Every other party has a made-up name,
+  and a GSTIN whose PAN has the digits `0000`, so it belongs to nobody.
 - **A software firm moves few goods.** For e-Waybill, Bill of Entry and job
   work, use the goods company in `capture/site/worlds/`.
 
