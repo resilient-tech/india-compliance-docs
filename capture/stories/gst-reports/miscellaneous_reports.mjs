@@ -1,7 +1,7 @@
 // One still per report on the reports page. Each report opens on a month that has something to show:
 // May 2026 (this page's own documents), October (the GSTR-1 page's sales) or November (the GSTR-3B page's).
 // `documents` prepares all 3 months, so the story runs on a new site.
-const COMPANY = { company: "Resilient Tech LLP" };
+const COMPANY = { company: "Resilient Tech" };
 const GSTIN = { company_gstin: "24ABGFR8461H1ZY" };
 const MAY = ["2026-05-01", "2026-05-31"];
 const OCTOBER = ["2026-10-01", "2026-10-31"];
@@ -101,7 +101,7 @@ export default {
     }, { ring: () => select("voucher_type") });
 
     await report("bill_of_entry", "Bill of Entry Summary", { ...COMPANY, ...between(MAY) }, {
-      bill_of_entry_no: 80, bill_of_entry_date: 110, payment_journal_entry: 200, total_customs_duty: 150, "Input Tax IGST - RTL": 155, total_amount_payable: 140,
+      bill_of_entry_no: 80, bill_of_entry_date: 110, payment_journal_entry: 200, total_customs_duty: 150, "Input Tax IGST - RT": 155, total_amount_payable: 140,
     }, { ring: () => row(1, 6) });
 
     await report("balance", "GST Balance", { ...COMPANY, ...between(MAY), show_summary: 1 }, {

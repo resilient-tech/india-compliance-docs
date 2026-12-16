@@ -55,7 +55,7 @@ A **Tax Withholding Category** is named after the payment and who gets it. Chira
 
 On Chirag's Supplier, fill in **PAN** and **Tax Withholding Category**. The threshold is counted by PAN, so 2 suppliers with the same PAN share one.
 
-![Chirag's Supplier with PAN AQTPC8950E and the contractor category for individuals](./assets/tds_configuration_stills_supplier.png)
+![Chirag's Supplier with PAN AQTPC0000E and the contractor category for individuals](./assets/tds_configuration_stills_supplier.png)
 
 :::
 

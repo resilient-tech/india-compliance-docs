@@ -31,9 +31,9 @@ JOB_WORKER, CANCELLED = "Palash Prints LLP", "Utkarsh Stationers LLP"
 SUPPLIERS = [
     # (title, country, gst_category, line1, city, state, pincode, GSTIN record)
     (JOB_WORKER, "India", "Registered Regular", "8-2-293, Road No 12, Banjara Hills", "Hyderabad", "Telangana", "500034",
-     {"gstin": "36AASFP8573D2ZN", "status": "Active", "registration_date": "2019-04-12"}),
+     {"gstin": "36AASFP0000D1ZQ", "status": "Active", "registration_date": "2019-04-12"}),
     (CANCELLED, "India", "Registered Regular", "14, Kalbadevi Road", "Mumbai", "Maharashtra", "400002",
-     {"gstin": "27AAPFU0939F1ZV", "status": "Cancelled", "registration_date": "2018-07-02", "cancelled_date": "2026-08-31"}),
+     {"gstin": "27AAPFU0000F1ZJ", "status": "Cancelled", "registration_date": "2018-07-02", "cancelled_date": "2026-08-31"}),
     (OOS_SUPPLIER, "Singapore", "Overseas", "71 Ayer Rajah Crescent", "Singapore", "", "139951", {}),
 ]
 ITEMS = [
