@@ -3,7 +3,6 @@ import DefaultTheme from 'vitepress/theme';
 import { inBrowser, onContentUpdated, useRoute } from 'vitepress';
 import mediumZoom from "medium-zoom";
 import { h, nextTick, onMounted, watch } from 'vue';
-import type { App } from 'vue';
 import { anu } from 'anu-vue';
 import Posts from './components/blog/Posts.vue';
 import Post from './components/blog/Post.vue';
@@ -98,7 +97,15 @@ export default {
     )
   },
   
-  enhanceApp({ app }: { app: App }) {
+  enhanceApp({ app, router }) {
+    // A link inside the site changes the page without a reload, so onMounted never sees it.
+    router.onBeforeRouteChange = (href) => {
+      const to = movedAnchors[href]
+      if (!to) return
+      router.go(to)
+      return false
+    }
+
     app.use(anu, {
       registerComponents: true,
     })

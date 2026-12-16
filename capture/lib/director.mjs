@@ -216,9 +216,9 @@ function director(page, events, now, capture, still) {
     },
     hold: (ms = 2500) => sleep(ms),
     // 2x still, STILL_WIDTH wide and centred on the targets, with an optional green ring around the ring target or targets.
-    async shot(name, targets, { pad = 20, ring } = {}) {
+    async shot(name, targets, { pad = 20, ring, top = 150 } = {}) {
       targets = [].concat(targets);
-      await d.scrollTo(targets[0], 150, 1);
+      await d.scrollTo(targets[0], top, 1);
       const boxes = await Promise.all(targets.map(box));
       const left = Math.min(...boxes.map((b) => b[0]));
       const right = Math.max(...boxes.map((b) => b[0] + b[2]));

@@ -40,7 +40,7 @@ Each India Compliance report answers one question about your GST. Find your ques
 | Is a supplier's GSTIN cancelled? | [GSTIN Status](#gstin-status) |
 | What used up my API credits? | [India Compliance API Usage](#india-compliance-api-usage) |
 
-Preparing GSTR-9? Set the dates to the whole financial year, and run each report for 1 GSTIN at a time. For TDS you deducted, see the [TDS reports](../configuration/tds_configuration#reports). To see who changed an entry, open the [Audit Trail](../miscellaneous/audit_trail#audit-trail-report).
+Preparing GSTR-9? See [which report fills each row](./gstr9). For TDS you deducted, see the [TDS reports](../configuration/tds_configuration#reports). To see who changed an entry, open the [Audit Trail](../miscellaneous/audit_trail#audit-trail-report).
 
 ## Sales
 

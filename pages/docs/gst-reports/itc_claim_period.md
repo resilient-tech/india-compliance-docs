@@ -24,7 +24,7 @@ Section 16(2)(aa) of the CGST Act, from 1 Jan 2022: you claim ITC on a bill once
 
 ## How India Compliance sets it {#how-india-compliance-sets-itc-claim-period}
 
-1. **When you save the bill,** it takes the posting month: Frappe's bill for Frappe Cloud hosting, posted 3 Nov 2026, gets `112026`. Change the posting date on a draft and the period follows, unless it's Deferred.
+1. **When you save the bill,** it takes the posting month: Frappe's bill for Frappe Cloud hosting, posted 3 Nov 2026, gets `112026`. Change the posting date on a draft Purchase Invoice or Bill of Entry and the period follows, unless it's Deferred. On an ISD Recipient Invoice, change the period yourself.
 
    ![Frappe Technologies' bill with ITC Claim Period 112026 under GST Details on the More Info tab](./assets/gstr3b_stills_claim_period.png)
 
