@@ -36,7 +36,7 @@ You can create Sales Transactions as per regular workflow.
 
 When creating transactions, you need to select the E-commerce Operator in the GST Details section. Depending on reverse charge, the E-commerce Supply Type will be automatically set.
 
-![](../assets/ecommerce_supply_type.png) 
+![Ecommerce Supply Type set to Liable to collect tax u/s 52(TCS) in the GST Details of a Sales Invoice](../assets/ecommerce_supply_type.png)
 
 
 E-commerce Suppy Type can be one of: 
