@@ -71,6 +71,6 @@ Do these in order:
 | --- | --- |
 | A GST error on an invoice | [GST errors on invoices](../miscellaneous/transaction_validations) |
 | An error from the e-Invoice or e-Waybill portal | [e-Invoice and e-Waybill errors](../ewaybill-and-einvoice/troubleshooting) |
-| An error when you prepare or file a return | [GST returns errors](../gst-reports/troubleshooting) |
+| An error when you prepare, file or reconcile a return | [GST returns errors](../gst-reports/troubleshooting) |
 
 India Compliance uses the [Frappe Framework](https://github.com/frappe/frappe). Frappe makes ERPNext and the framework, and both are open source.
