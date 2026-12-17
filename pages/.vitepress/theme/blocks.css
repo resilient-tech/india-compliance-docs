@@ -69,6 +69,62 @@
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 12l2 2l4-4m6 2a9 9 0 1 1-18 0a9 9 0 0 1 18 0Z'/%3E%3C/svg%3E");
 }
 
+/* ---------- Example: a worked case, between a labelled rule and a closing rule ---------- */
+
+/* No box, tint or icon: a callout warns and a step instructs, and a figure or table inside keeps its own edge. */
+.vp-doc .example {
+  margin: 24px 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .example-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* The rule runs on from the label, so it does not read as the line above a section heading. */
+.vp-doc .example-label::after {
+  content: "";
+  flex: 1 0 24px;
+  /* A border, not a background, so the rule also prints. */
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .example-kind {
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
+.vp-doc .example-label + * {
+  margin-top: 0;
+}
+
+/* On a wider screen the case steps in a little from the text around it; on a phone a table needs the full width. */
+@media (width >= 640px) {
+  .vp-doc .example {
+    padding-left: 16px;
+  }
+
+  .vp-doc .example-label {
+    margin-left: -16px;
+  }
+}
+
+.vp-doc .example > :last-child {
+  margin-bottom: 16px;
+}
+
+@media print {
+  .vp-doc .example-label {
+    break-after: avoid;
+  }
+}
+
 /* ---------- Steps: each ### heading is one numbered step ---------- */
 
 .vp-doc .steps {
