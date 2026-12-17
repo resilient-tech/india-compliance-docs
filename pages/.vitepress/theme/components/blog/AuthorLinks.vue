@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Author } from '../../composables/blog.data'
 
-defineProps<{ author: Author }>()
+withDefaults(defineProps<{ author: Author, iconOnly?: boolean }>(), { iconOnly: false })
 
 // 24 by 24 outlines after Feather and Tabler, so every link icon has the same stroke.
 const icons: Record<string, string> = {
@@ -13,13 +13,13 @@ const icons: Record<string, string> = {
 </script>
 
 <template>
-  <ul v-if="author.links.length" class="blog-author-links">
+  <ul v-if="author.links.length" class="blog-author-links" :class="{ 'blog-author-links-icons': iconOnly }">
     <li v-for="link in author.links" :key="link.kind">
       <a :href="link.url" target="_blank" rel="noopener" :aria-label="`${author.name} on ${link.label}`">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
           <path :d="icons[link.kind]" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        <span>{{ link.label }}</span>
+        <span v-if="!iconOnly">{{ link.label }}</span>
       </a>
     </li>
   </ul>
