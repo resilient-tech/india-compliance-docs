@@ -109,15 +109,21 @@ function h264Ffmpeg(local) {
 const noMp4 = 'no ffmpeg with libx264: install ffmpeg or set "ffmpeg" in capture/local.json';
 
 // The MP4 is for phones that cannot play WebM: H.264 at 720p fills a phone screen, and its index comes first so it starts at once.
+// It is written under another name first, so a failed run leaves no half MP4 for capture:mp4 to skip and phones to get.
 function toMp4(ffmpeg, webm) {
   const mp4 = webm.replace(/\.webm$/, ".mp4");
+  const part = `${mp4}.part`;
   const r = spawnSync(
     ffmpeg,
     ["-y", "-loglevel", "error", "-i", webm, "-vf", "scale=-2:720", "-c:v", "libx264", "-preset", "slow", "-crf", "23",
-     "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", mp4],
+     "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", "-f", "mp4", part],
     { stdio: "inherit" },
   );
-  if (r.status !== 0) stop(`ffmpeg could not write ${mp4}`);
+  if (r.status !== 0) {
+    fs.rmSync(part, { force: true });
+    stop(`ffmpeg could not write ${mp4}`);
+  }
+  fs.renameSync(part, mp4);
   console.log(path.relative(process.cwd(), mp4), `${(fs.statSync(mp4).size / 1e6).toFixed(2)} MB`);
 }
 
