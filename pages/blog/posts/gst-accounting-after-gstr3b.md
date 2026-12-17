@@ -3,7 +3,7 @@ date: 2026-04-15
 title: GST accounting after filing GSTR-3B
 authors: [smit-vora]
 description: "How to record GST set-off entries in your books after filing GSTR-3B: input credit, output liability, cash and credit ledgers, and reverse charge."
-topics: [gstr-3b, accounting]
+topics: [accounting, returns]
 related_docs:
   - /docs/gst-reports/gstr3b
   - /docs/configuration/how_gst_is_applied#gst-accounts
@@ -106,9 +106,7 @@ Output GST is now zero. Credit and Cash ledger balances reduce accordingly.
 
 ![Liability Set-Off Journal Entry](../assets/liability-set-off-JV.jpg)
 
-This is what the corresponding GSTR-3B Table 3 payment summary looks like on the portal — the ITC and cash columns should match your journal entry.
-
-![GSTR-3B Table 3 — Liability Payment](../assets/liability-set-off-gstr-3b-gst-portal.jpg)
+![GSTR-3B Table 3: Liability Payment](../assets/liability-set-off-gstr-3b-gst-portal.jpg "This is what the corresponding GSTR-3B Table 3 payment summary looks like on the portal: the ITC and cash columns should match your journal entry.")
 
 ::: tip
 After posting all entries, your GST Cash Ledger and GST Credit Ledger balances should match the GST portal. If they don't, something needs investigating.

@@ -1,5 +1,4 @@
 import { defineConfig } from 'vitepress'
-import { version } from '../../package.json'
 import { blocks } from './blocks.mjs'
 import { loadBlog } from './blog/data.mjs'
 import { blogMarkdown } from './blog/markdown.mjs'
@@ -121,7 +120,8 @@ export default defineConfig({
     },
 
     markdown: {
-        image: { lazyLoading: true },
+        // VitePress 2 renamed lazyLoading to lazyLoad.
+        image: { lazyLoad: true },
         config: (md) => {
             blocks(md)
             blogMarkdown(md)
@@ -155,6 +155,11 @@ export default defineConfig({
             text: "Edit this page on GitHub",
         },
 
+        // VitePress 2 shows a longer date by default; keep the short one.
+        lastUpdated: {
+            formatOptions: { dateStyle: 'short', timeStyle: 'short' },
+        },
+
         socialLinks: [
             {
                 icon: "github",
@@ -178,7 +183,14 @@ export default defineConfig({
             options: {
                 appId: "RFULW5EJJD",
                 apiKey: "1037e3c97bcd3fc44e18ce6ddcac5965",
-                indexName: "indiacompliance"
+                indexName: "indiacompliance",
+                // DocSearch puts the query in quotes after noResultsText, so the advice comes first.
+                translations: {
+                    modal: {
+                        searchBox: { placeholderText: "Type a word or paste the error message" },
+                        noResultsScreen: { noResultsText: "Try a shorter word or the exact error message. No results for" },
+                    },
+                },
             }
         }
 
@@ -189,15 +201,12 @@ export default defineConfig({
     },
 
     vite: {
-        build: {
-            ssr: false,
-        },
         plugins: [{
             // The build writes the feed as a file; the dev server makes it on request.
             name: 'blog-feed',
             configureServer(server) {
                 server.middlewares.use('/blog/feed.xml', (req, res) => {
-                    res.setHeader('Content-Type', 'application/atom+xml; charset=utf-8')
+                    res.setHeader('Content-Type', 'application/xml; charset=utf-8')
                     res.end(atomFeed(loadBlog()))
                 })
             },
@@ -246,6 +255,7 @@ function sidebarDocs() {
                 { text: "Reverse charge", link: "/docs/configuration/reverse_charge" },
                 { text: "ITC claim period", link: "/docs/gst-reports/itc_claim_period" },
                 { text: "Other GST transactions", link: "/docs/configuration/other_transaction" },
+                { text: "Credit notes and debit notes", link: "/docs/configuration/credit_and_debit_notes" },
                 { text: "Out of scope of GST", link: "/docs/configuration/out_of_scope_of_gst" },
                 { text: "Input service distribution", link: "/docs/configuration/input_service_distribution" },
                 { text: "Generate an e-Invoice", link: "/docs/ewaybill-and-einvoice/generating_e_invoice" },

@@ -2,11 +2,12 @@
 date: 2026-04-20
 title: "GST refund accounting: exports and inverted duty"
 authors: [smit-vora]
-description: "How to record GST refund entries in your books: export with GST, export without GST, and inverted duty structure. Refund receivable accounts, sales invoice set-up, and refund receipt entries."
-topics: [refunds, accounting]
+description: Record GST refunds in your books for exports with and without GST, and for inverted duty, from receivable to receipt.
+topics: [accounting]
 related_docs:
   - /docs/configuration/how_gst_is_applied#gst-accounts
   - /docs/configuration/sales_transaction
+  - /docs/configuration/credit_and_debit_notes#gst-refund
 ---
 
 GST refunds come in two shapes

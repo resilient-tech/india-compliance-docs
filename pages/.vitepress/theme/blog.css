@@ -55,6 +55,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* A date wraps with the reading time beside it, never a lone "4 min read". */
+.vp-doc .blog-meta-when {
+  white-space: nowrap;
+}
+
 /* A dot that wraps hangs alone at a line end on phones; the gap separates the items. */
 .vp-doc .blog-meta > [aria-hidden] {
   display: none;
@@ -165,16 +170,21 @@
   max-width: 33em;
 }
 
-.vp-doc .blog-stale {
-  margin: 4px 0 0;
+.vp-doc .blog-age {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
   max-width: 33em;
-  padding: 8px 12px;
-  border-radius: 8px;
   font-size: 14px;
   line-height: 22px;
   color: var(--vp-c-text-2);
-  background-color: var(--vp-c-default-soft);
   text-wrap: pretty;
+}
+
+.vp-doc .blog-age svg {
+  flex-shrink: 0;
+  margin-top: 3px;
 }
 
 /* ---------- Post body ---------- */
@@ -333,6 +343,24 @@
   text-decoration: underline;
 }
 
+.vp-doc .blog-written-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .blog-written-by > span {
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc .blog-written-by > .blog-avatar {
+  margin-right: -6px;
+}
+
 /* ---------- Author links ---------- */
 
 .vp-doc .blog-author-links {
@@ -362,6 +390,14 @@
   text-decoration: none;
 }
 
+.vp-doc .blog-author-links-icons a {
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+  border-color: transparent;
+  color: var(--vp-c-text-2);
+}
+
 .vp-doc .blog-author-links a:hover {
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
@@ -383,6 +419,7 @@
 
 .vp-doc .blog-index-header .blog-lede {
   grid-column: 1 / -1;
+  max-width: none;
 }
 
 .vp-doc a.blog-subscribe {
@@ -405,7 +442,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 24px 0 0;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -438,19 +475,18 @@
   background-color: var(--vp-c-brand-soft);
 }
 
-/* One scrolling row on a phone, so the posts start on the first screen. */
+/* Two lines at most on a phone: tighter links, and the counts the topic pages show anyway. */
 @media (max-width: 639px) {
   .vp-doc .blog-filter ul {
-    flex-wrap: nowrap;
-    /* Room for the focus ring, which the scroll box would clip. */
-    margin: 20px -24px 0 -4px;
-    padding: 4px 24px 4px 4px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    gap: 6px;
   }
 
   .vp-doc .blog-filter a {
-    white-space: nowrap;
+    padding: 0 10px;
+  }
+
+  .vp-doc .blog-filter-count {
+    display: none;
   }
 }
 
@@ -460,23 +496,28 @@
 }
 
 .vp-doc .blog-lead {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 176px;
+  align-items: start;
+  gap: 8px 24px;
+  padding: 4px 0 16px;
+}
+
+.vp-doc .blog-lead-text {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  margin-top: 40px;
-}
-
-.vp-doc .blog-lead > .blog-meta {
-  order: -1;
 }
 
 .vp-doc .blog-lead-title {
+  position: static;
   margin: 0;
   padding: 0;
   border: 0;
-  font-size: 24px;
-  line-height: 32px;
+  font-size: 20px;
+  line-height: 28px;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -487,19 +528,93 @@
   text-decoration: none;
 }
 
-.vp-doc .blog-lead-title a:hover {
+/* The title link covers the lead, picture included; the topic and author links sit above it. */
+.vp-doc .blog-lead-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.vp-doc .blog-lead :is(.blog-chips, .blog-byline) {
+  position: relative;
+  z-index: 1;
+}
+
+.vp-doc .blog-lead:hover .blog-lead-title a {
   color: var(--vp-c-brand-1);
 }
 
 .vp-doc .blog-lead-desc {
+  display: -webkit-box;
   margin: 0;
-  max-width: 30em;
+  max-width: 33em;
+  overflow: hidden;
   color: var(--vp-c-text-2);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   text-wrap: pretty;
 }
 
+.vp-doc .blog-lead-image {
+  width: 100%;
+  height: auto;
+  margin-top: 4px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+/* On a phone the card would only repeat the title above it, a screen tall; the posts come first. */
+@media (max-width: 639px) {
+  .vp-doc .blog-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vp-doc .blog-lead-image {
+    display: none;
+  }
+}
+
+.vp-doc .blog-skip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.vp-doc .blog-skip:focus-visible {
+  position: static;
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  margin-top: 16px;
+  clip-path: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vp-doc .blog-years:focus {
+  outline: none;
+}
+
+.vp-doc .blog-topic-docs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vp-doc .blog-topic-docs:hover {
+  text-decoration: underline;
+}
+
 .vp-doc .blog-year-heading {
-  margin: 48px 0 4px;
+  margin: 20px 0 4px;
   padding: 0;
   border: 0;
   font-size: 14px;
@@ -528,7 +643,17 @@
   grid-template-columns: 56px 1fr;
   gap: 4px 16px;
   margin: 0 -12px;
-  padding: 16px 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+/* The rule stays inside the text column; only the hover fill reaches past it. */
+.vp-doc .blog-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 12px;
+  left: 12px;
   border-top: 1px solid var(--vp-c-divider);
 }
 
@@ -579,7 +704,7 @@
 .vp-doc .blog-row-desc {
   display: -webkit-box;
   max-width: 38em;
-  margin: 2px 0 8px;
+  margin: 2px 0 6px;
   overflow: hidden;
   font-size: 14px;
   line-height: 22px;
@@ -590,10 +715,25 @@
   text-wrap: pretty;
 }
 
+.vp-doc .blog-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--vp-c-text-2);
+}
+
 /* Above the row's stretched link, so each topic stays its own target. */
 .vp-doc .blog-row .blog-chips {
   position: relative;
   z-index: 1;
+}
+
+.vp-doc .blog-row .blog-chip {
+  min-height: 22px;
+  line-height: 20px;
 }
 
 @media (max-width: 639px) {
@@ -673,10 +813,14 @@
   outline: none;
 }
 
-.vp-doc .blog-row-title a:focus-visible::after {
+.vp-doc :is(.blog-row-title, .blog-lead-title) a:focus-visible {
+  outline: none;
+}
+
+.vp-doc :is(.blog-row-title, .blog-lead-title) a:focus-visible::after {
   outline: 2px solid var(--vp-c-brand-1);
   outline-offset: -2px;
-  border-radius: 4px;
+  border-radius: 8px;
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -46,7 +46,9 @@ If the menu has no **Generate**, click **e-Invoice > Applicability Status**. It 
 
 ## Cancel an e-Invoice {#cancelling-e-invoice}
 
+::: warning
 You can cancel an e-Invoice within 24 hours of generating it.
+:::
 
 ![e-Invoice of the Sales Invoice to Malnad Silkweave Pvt Ltd cancelled, so the invoice has no IRN](./assets/e_invoice_menu.webm)
 
@@ -60,7 +62,7 @@ If the invoice has an e-Waybill too, the button is **Cancel IRN, e-Waybill**. In
 
 ### After 24 hours {#cancel-after-24-hours}
 
-An e-Invoice is a legal record, and you cannot cancel it after 24 hours. Keep the Sales Invoice, and make a credit note or a debit note for the difference.
+An e-Invoice is a legal record, and you cannot cancel it after 24 hours. Keep the Sales Invoice, and make a [credit note or a debit note](../configuration/credit_and_debit_notes) for the difference.
 
 To stop users from cancelling these invoices, turn on **Restrict Cancellation if e-Invoice not Cancellable** in **GST Settings**.
 

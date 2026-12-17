@@ -1,4 +1,5 @@
 // Reads and checks the blog's posts, authors and topics; the config, the theme and the route loaders share it.
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -9,6 +10,7 @@ export const PAGES = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 
 export const BLOG = path.join(PAGES, 'blog')
 const POSTS = path.join(BLOG, 'posts')
 export const CARDS = path.join(PAGES, 'public/blog/cards')
+export const CARD_HASHES = path.join(CARDS, 'cards.json')
 
 const REQUIRED = ['title', 'description', 'date', 'authors', 'topics']
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -22,18 +24,16 @@ const LINKS = {
 }
 
 // cards: false lets the card script read the blog before the cards exist.
-export function loadBlog({ warn = false, cards = true } = {}) {
+export function loadBlog({ cards = true } = {}) {
   const errors = []
-  const warnings = []
   const topics = readTopics(errors)
   const authors = readAuthors(errors)
   const posts = fs
     .readdirSync(POSTS)
     .filter((file) => file.endsWith('.md'))
-    .map((file) => readPost(file, { authors, topics, cards }, errors, warnings))
+    .map((file) => readPost(file, { authors, topics, cards }, errors))
 
   if (errors.length) throw new Error(`The blog has ${errors.length} problem(s):\n  ${errors.join('\n  ')}`)
-  if (warn) warnings.forEach((warning) => console.warn(`blog: ${warning}`))
 
   posts.sort((a, b) => b.date.time - a.date.time)
   for (const post of posts) Object.assign(post, relatedPosts(post, posts))
@@ -62,6 +62,7 @@ function readTopics(errors) {
       label: String(data?.label ?? slug),
       description: String(data?.description ?? ''),
       url: `/blog/topics/${slug}`,
+      docs: data?.docs ? readDocLink(data.docs, 'docs', `topics.yml: ${slug}`, errors)[0] ?? null : null,
     }
   }
   return topics
@@ -103,7 +104,7 @@ function readLinks(links, where, errors) {
   })
 }
 
-function readPost(file, { authors, topics, cards }, errors, warnings) {
+function readPost(file, { authors, topics, cards }, errors) {
   const slug = file.replace(/\.md$/, '')
   const where = `posts/${file}`
   const { data, content } = matter(fs.readFileSync(path.join(POSTS, file), 'utf8'))
@@ -118,15 +119,22 @@ function readPost(file, { authors, topics, cards }, errors, warnings) {
   }
 
   const description = String(data.description ?? '').trim()
-  if (description.length > 180) warnings.push(`${where}: the description has ${description.length} characters; keep it to 180`)
-  if (description && words(description) === words(firstParagraph(content))) {
-    warnings.push(`${where}: the description repeats the first paragraph; write a summary instead`)
+  if (description.length > 180) errors.push(`${where}: the description has ${description.length} characters; keep it to 180`)
+  // The lede sits right above the body, so a description that repeats the opening says it twice.
+  const [first = '', second = ''] = paragraphs(content)
+  if (description && [first, second, `${first} ${second}`].some((text) => words(text) === words(description))) {
+    errors.push(`${where}: the description repeats the opening of the post; write a summary instead`)
   }
 
   const date = readDate(data.date, `${where}: date`, errors)
   const updated = readDate(data.updated, `${where}: updated`, errors)
-  const yearAgo = new Date()
-  yearAgo.setUTCFullYear(yearAgo.getUTCFullYear() - 1)
+  // What the title card shows; the card script stores its hash, so a stale card stops the build.
+  const card = {
+    kicker: topics[list(data.topics)[0]]?.label ?? '',
+    title: String(data.title ?? ''),
+    byline: list(data.authors).map((slug) => authors[slug]?.name).join(', '),
+    date: date?.text ?? '',
+  }
 
   return {
     slug,
@@ -141,27 +149,28 @@ function readPost(file, { authors, topics, cards }, errors, warnings) {
     appliesTo: String(data.applies_to ?? ''),
     lawAsOf: readDate(data.law_as_of, `${where}: law_as_of`, errors),
     outdated: readOutdated(data.outdated, where, errors),
-    stale: !updated && date?.time < +yearAgo,
-    relatedDocs: list(data.related_docs).flatMap((link) => readDocLink(link, where, errors)),
-    image: readImage(data.image, slug, where, cards ? errors : []),
+    relatedDocs: list(data.related_docs).flatMap((link) => readDocLink(link, 'related_docs', where, errors)),
+    currentDocs: data.current_docs ? readDocLink(data.current_docs, 'current_docs', where, errors)[0] ?? null : null,
+    card,
+    image: readImage(data.image, slug, card, where, cards ? errors : []),
   }
 }
 
-// Posts that share the most topics come first; with none, the newest posts stand in.
+// Posts that share the most topics first; the newest other posts fill what is left of the 2 places.
 function relatedPosts(post, posts) {
   const shared = (other) => other.topics.filter((topic) => post.topics.includes(topic)).length
   const others = posts.filter((other) => other !== post)
-  const byTopic = others.filter(shared).sort((a, b) => shared(b) - shared(a) || b.date.time - a.date.time)
-  const picks = (byTopic.length ? byTopic : others).slice(0, 2)
-  const topics = post.topics.filter((topic) => picks.some((pick) => pick.topics.includes(topic)))
-  return { related: picks.map((pick) => pick.slug), relatedTopics: topics }
+  const related = others.filter(shared).sort((a, b) => shared(b) - shared(a) || b.date.time - a.date.time).slice(0, 2)
+  const latest = others.filter((other) => !related.includes(other)).slice(0, 2 - related.length)
+  const topics = post.topics.filter((topic) => related.some((pick) => pick.topics.includes(topic)))
+  return { related: related.map((p) => p.slug), latest: latest.map((p) => p.slug), relatedTopics: topics }
 }
 
-function readDocLink(link, where, errors) {
+export function readDocLink(link, field, where, errors) {
   const [page, anchor] = String(link).split('#')
   const file = page.startsWith('/docs/') && path.join(PAGES, `${page.replace(/\.md$/, '')}.md`)
   if (!file || !fs.existsSync(file)) {
-    errors.push(`${where}: related_docs ${link} is not a docs page`)
+    errors.push(`${where}: ${field} ${link} is not a docs page`)
     return []
   }
   const { data, content } = matter(fs.readFileSync(file, 'utf8'))
@@ -170,7 +179,7 @@ function readDocLink(link, where, errors) {
   if (!anchor) return [{ link: page, title, section: '' }]
   const heading = headings.find((h) => (h[3] ?? slugify(h[2])) === anchor)
   if (!heading) {
-    errors.push(`${where}: related_docs ${link} has no heading #${anchor}`)
+    errors.push(`${where}: ${field} ${link} has no heading #${anchor}`)
     return []
   }
   return [{ link: `${page}#${anchor}`, title, section: heading[2] }]
@@ -185,15 +194,21 @@ function readOutdated(value, where, errors) {
 }
 
 // The title card is the share image unless the post sets its own.
-function readImage(image, slug, where, errors) {
+function readImage(image, slug, card, where, errors) {
   if (image) {
     const url = String(image)
     if (!url.startsWith('/') && !HTTPS_URL.test(url)) errors.push(`${where}: image must start with / or https://`)
     if (url.startsWith('/') && !fs.existsSync(path.join(PAGES, 'public', url))) errors.push(`${where}: no file public${url}`)
-    return { url: url.startsWith('/') ? SITE + url : url }
+    return { url: url.startsWith('/') ? SITE + url : url, src: url }
   }
+  const stored = fs.existsSync(CARD_HASHES) ? JSON.parse(fs.readFileSync(CARD_HASHES, 'utf8')) : {}
   if (!fs.existsSync(path.join(CARDS, `${slug}.png`))) errors.push(`${where}: no title card; run yarn blog:cards`)
-  return { url: `${SITE}/blog/cards/${slug}.png`, width: 1200, height: 630 }
+  else if (stored[slug] !== cardHash(card)) errors.push(`${where}: the title card is out of date; run yarn blog:cards`)
+  return { url: `${SITE}/blog/cards/${slug}.png`, src: `/blog/cards/${slug}.png`, width: 1200, height: 630 }
+}
+
+export function cardHash(card) {
+  return createHash('sha256').update(JSON.stringify(card)).digest('hex').slice(0, 16)
 }
 
 function readDate(value, where, errors) {
@@ -218,8 +233,8 @@ function list(value) {
   return (Array.isArray(value) ? value : value ? [value] : []).map(String)
 }
 
-function firstParagraph(markdown) {
-  return markdown.split(/\n\s*\n/).map((block) => block.trim()).find((block) => /^[A-Za-z*_"]/.test(block)) ?? ''
+function paragraphs(markdown) {
+  return markdown.split(/\n\s*\n/).map((block) => block.trim()).filter((block) => /^[A-Za-z*_"]/.test(block))
 }
 
 function words(text) {

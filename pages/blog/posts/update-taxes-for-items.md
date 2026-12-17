@@ -2,7 +2,7 @@
 date: 2025-09-26
 title: Item tax changes with GST HSN Code
 authors: [karm-soni]
-description: Learn how to efficiently update GST tax rates for multiple items using the new GST HSN Code bulk update feature in India Compliance.
+description: Change the GST rate of every item under one HSN code at once with Update Taxes for Items.
 topics: [tax-rates]
 related_docs:
   - /docs/configuration/how_gst_is_applied#rate-change
