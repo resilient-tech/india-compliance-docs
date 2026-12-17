@@ -17,6 +17,7 @@ export default {
     await d.wait(500);
     const settings = [field("attach_e_waybill_print"), field("fetch_e_waybill_data")];
     const section = page.locator(".form-section:visible", { has: field("fetch_e_waybill_data") }).first();
-    await d.shot("e_waybill", section, { pad: 16, ring: settings });
+    // Version 16 leaves less room above a section, so a pad of 16 takes in the last line of the one before.
+    await d.shot("e_waybill", section, { pad: 10, ring: settings });
   },
 };
