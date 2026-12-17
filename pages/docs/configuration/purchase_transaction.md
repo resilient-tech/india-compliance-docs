@@ -67,7 +67,7 @@ Click **Save**, then click **Submit**.
 The invoice from Frappe has ₹4,500 in your input IGST account. Its total is ₹29,500.
 :::
 
-If GST does not cover the purchase, such as goods that never enter India, see [Out of Scope of GST](./out_of_scope_of_gst).
+If GST does not cover the purchase, such as goods that never enter India, see [Out of Scope of GST](./out_of_scope_of_gst). If you import goods, see [Import goods with a Bill of Entry](./import_and_bill_of_entry).
 
 ## Buy an asset {#gst-asset-purchase}
 
@@ -204,7 +204,7 @@ For stock and assets, the documents that you record decide where this happens:
 | A Purchase Receipt, then a Purchase Invoice | The Purchase Receipt | The Purchase Invoice |
 | An import with a Bill of Entry | A Landed Cost Voucher | The Bill of Entry |
 
-For an import, open the Bill of Entry and click **Create > Landed Cost Voucher**. India Compliance fills the customs duty and the GST that you cannot claim.
+For an [import](./import_and_bill_of_entry#landed-cost-voucher), open the Bill of Entry and click **Create > Landed Cost Voucher**. India Compliance fills the customs duty and the GST that you cannot claim.
 
 ![Landed Cost Voucher for imported earbuds with ₹4,000 in Customs Duty Expense and ₹7,920 in GST Expense](./assets/purchase_transaction_stills_landed_cost.png)
 
@@ -232,7 +232,7 @@ Entertainment Expenses takes the lunch and its GST: ₹8,400. Each input account
 ::: details Reverse Charge is not applicable on Import of Goods
 **Why:** the supplier is abroad or is an SEZ unit, and the invoice has goods. You pay the GST on these goods at customs.
 
-**Fix:** delete the rows of the goods, because they lock **Is Reverse Charge**. Clear **Is Reverse Charge**, then add the rows again. After you submit the invoice, click **Create > Bill of Entry** to record the GST.
+**Fix:** delete the rows of the goods, because they lock **Is Reverse Charge**. Clear **Is Reverse Charge**, then add the rows again. After you submit the invoice, [create the Bill of Entry](./import_and_bill_of_entry) to record the GST.
 :::
 
 ::: details Please set Default GST Expense Account in Company …

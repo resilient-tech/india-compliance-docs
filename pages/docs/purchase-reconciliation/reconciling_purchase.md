@@ -154,6 +154,7 @@ After you create or link the purchase invoice, the status of the row is **Manual
 
 - The bills in GSTR-2B for each month in **Period**.
 - The purchase invoices that you posted in **Period**.
+- Your Bills of Entry, with the [imports in GSTR-2B](../configuration/import_and_bill_of_entry#returns).
 - Your older purchase invoices that have no match, from the start of the previous financial year. For example, a purchase invoice of August can match a bill in the GSTR-2B of September.
 - The bills in <Term>GSTR-2A</Term>, if you select **Both GSTR 2A & 2B** in **GST Return**. This also shows the bills that suppliers reported for those months after GSTR-2B came.
 
