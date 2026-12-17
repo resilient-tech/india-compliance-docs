@@ -15,23 +15,38 @@ export function blocks(md) {
             return `<div class="check custom-block"><p class="custom-block-title">${md.utils.escapeHtml(title)}</p>\n`
         },
     })
-    md.core.ruler.push('png_size', pngSize)
+    md.core.ruler.push('image_size', imageSize)
     md.core.ruler.push('figure', figure)
 }
 
 // A picture's size holds its place while it loads, so a link to a heading below it lands on the heading.
-// ponytail: PNG only, the format of the capture kit's stills. Add GIF and JPG if those pages need it.
-function pngSize(state) {
+// PNG for the capture kit's stills, JPG for the blog's screenshots.
+function imageSize(state) {
     for (const image of state.tokens.flatMap((token) => token.children ?? [])) {
         const src = image.type === 'image' && image.attrGet('src')
-        if (!src || !/^\.\.?\/.*\.png$/.test(src)) continue
+        if (!src || !/^\.\.?\/.*\.(png|jpe?g)$/i.test(src)) continue
 
         const file = path.resolve(path.dirname(state.env.path), src)
         if (!fs.existsSync(file)) continue
 
-        const png = fs.readFileSync(file)
-        image.attrSet('width', String(png.readUInt32BE(16)))
-        image.attrSet('height', String(png.readUInt32BE(20)))
+        const size = /\.png$/i.test(src) ? pngSize(fs.readFileSync(file)) : jpegSize(fs.readFileSync(file))
+        if (!size) continue
+        image.attrSet('width', String(size.width))
+        image.attrSet('height', String(size.height))
+    }
+}
+
+function pngSize(png) {
+    return { width: png.readUInt32BE(16), height: png.readUInt32BE(20) }
+}
+
+// The size is in the first start-of-frame marker; every other segment says how long it is.
+function jpegSize(jpg) {
+    for (let i = 2; i + 9 < jpg.length && jpg[i] === 0xff; i += 2 + jpg.readUInt16BE(i + 2)) {
+        const marker = jpg[i + 1]
+        if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+            return { width: jpg.readUInt16BE(i + 7), height: jpg.readUInt16BE(i + 5) }
+        }
     }
 }
 
