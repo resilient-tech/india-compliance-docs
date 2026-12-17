@@ -177,6 +177,60 @@ function showSidebarLink(animate: boolean, frames = 30) {
   })
 }
 
+// On a phone medium-zoom enlarges a screenshot only to the screen width, which it already has.
+// A tap there shows it at the size it was captured, to pan with a finger; a tap, Escape or Back closes it.
+const zoomable = '.main img:not(.blog-avatar, .blog-lead-image)'
+let shotViewer: HTMLDialogElement | undefined
+let leavingShot = false
+let pageState: unknown
+
+// A second tap before Back lands would leave the page too.
+function leaveShot() {
+  if (leavingShot) return
+  leavingShot = true
+  history.back()
+}
+
+function openShot(event: MouseEvent) {
+  const shot = event.target as HTMLImageElement
+  if (innerWidth >= 640 || !shot.matches?.(zoomable) || !shot.naturalWidth) return
+  // Before medium-zoom, which listens on the image itself.
+  event.preventDefault()
+  event.stopPropagation()
+  if (!shotViewer) {
+    shotViewer = document.createElement('dialog')
+    shotViewer.className = 'shot-viewer'
+    shotViewer.innerHTML = '<button type="button" class="shot-viewer-close">Close</button><div class="shot-viewer-pan" tabindex="-1" autofocus><img alt=""></div>'
+    // A drag pans and sends no click, so any click is a request to close.
+    shotViewer.addEventListener('click', leaveShot)
+    shotViewer.addEventListener('cancel', (e) => {
+      e.preventDefault()
+      leaveShot()
+    })
+    document.body.append(shotViewer)
+  }
+  const big = shotViewer.querySelector('img')!
+  big.src = shot.currentSrc || shot.src
+  big.alt = shot.alt
+  // The capture kit records at 2 pixels to the point, so half the file width is the screen at its real size.
+  big.style.width = `${Math.min(shot.naturalWidth, Math.max(shot.clientWidth * 2, shot.naturalWidth / 2))}px`
+  shotViewer.setAttribute('aria-label', shot.alt || 'Screenshot')
+  shotViewer.showModal()
+  shotViewer.querySelector('.shot-viewer-pan')!.scrollTo(0, 0)
+  // An entry of its own, so the Back gesture closes the screenshot and not the page.
+  // The router skips a Back to an entry with no state; with one it would reload the page and scroll to the top.
+  pageState = history.state
+  history.replaceState(null, '')
+  history.pushState({ shotViewer: true }, '')
+}
+
+function closeShot() {
+  if (!shotViewer?.open) return
+  leavingShot = false
+  shotViewer.close()
+  history.replaceState(pageState, '')
+}
+
 export default {
   extends: DefaultTheme,
   Layout: () => h(DefaultTheme.Layout, null, {
@@ -196,6 +250,10 @@ export default {
       addEventListener('afterprint', () => afterPrint?.())
     })
     onMounted(keepSearchHit)
+    onMounted(() => {
+      addEventListener('click', openShot, { capture: true })
+      addEventListener('popstate', closeShot)
+    })
     onMounted(() => nextTick(() => requestAnimationFrame(() => showSidebarLink(false))))
     watch(
       () => route.path,
@@ -205,7 +263,7 @@ export default {
       () => route.path,
       () => nextTick(() => {
         if (inBrowser)
-          mediumZoom(".main img:not(.blog-avatar, .blog-lead-image)", { background: "var(--vp-c-bg)" })
+          mediumZoom(zoomable, { background: "var(--vp-c-bg)" })
       }),
       { immediate: true },
     )
