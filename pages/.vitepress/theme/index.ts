@@ -96,6 +96,9 @@ function openLeadClip(event: MouseEvent) {
   // A reader who asked for less motion sees the clip once, not on a loop.
   clip.loop = motionOk?.matches ?? true
   clip.focus({ preventScroll: true })
+  // The thumbnail is a frame from later on; the recording plays from its start.
+  const fromStart = () => { clip.currentTime = 0 }
+  clip.readyState ? fromStart() : clip.addEventListener('loadeddata', fromStart, { once: true })
   clip.play().catch(() => {})
   // From now on it pauses off screen like the other clips; with less motion the observer would stop it at once.
   if (clip.loop) clipsInView?.observe(clip)

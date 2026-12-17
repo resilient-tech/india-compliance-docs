@@ -318,6 +318,13 @@
   line-height: 24px;
 }
 
+/* The length reads as a detail of the button, and stays on one line with its brackets. */
+.vp-doc .clip-length {
+  color: var(--vp-c-text-2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
 .vp-doc .clip-play:focus-visible {
   outline: none;
 }
