@@ -166,13 +166,15 @@
 /* The lead clip waits as one row: its first frame, the play button and the caption. The play button opens it in place. */
 .vp-doc .clip-lead:not(.is-open) {
   --thumb: 128px;
+  --pad: 6px;
 
   position: relative;
   display: grid;
   grid-template-columns: var(--thumb) 1fr;
   grid-template-rows: auto 1fr;
   column-gap: 16px;
-  padding: 8px;
+  margin-top: 16px;
+  padding: var(--pad);
   border: 1px solid var(--vp-c-divider);
   border-radius: 8px;
 }
@@ -197,8 +199,8 @@
 .vp-doc .clip-lead:not(.is-open)::before {
   content: "";
   position: absolute;
-  top: calc(8px + var(--thumb) * 9 / 32 - 16px);
-  left: calc(8px + var(--thumb) / 2 - 16px);
+  top: calc(var(--pad) + var(--thumb) * 9 / 32 - 16px);
+  left: calc(var(--pad) + var(--thumb) / 2 - 16px);
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -209,8 +211,8 @@
 .vp-doc .clip-lead:not(.is-open)::after {
   content: "";
   position: absolute;
-  top: calc(8px + var(--thumb) * 9 / 32 - 9px);
-  left: calc(8px + var(--thumb) / 2 - 7px);
+  top: calc(var(--pad) + var(--thumb) * 9 / 32 - 9px);
+  left: calc(var(--pad) + var(--thumb) / 2 - 7px);
   width: 18px;
   height: 18px;
   background-color: #fff;
