@@ -42,7 +42,8 @@ export default {
         dt.style.setBodyStyle();
       });
     const openDetail = async (who) => {
-      await row("invoice_data", who).locator(".btn.eye").click();
+      // Version 16 has no icon font, so the eye button has no size to click; the event still reaches it.
+      await row("invoice_data", who).locator(".btn.eye").dispatchEvent("click");
       await compare("bill_no").waitFor();
       await d.wait(800);
     };
@@ -110,7 +111,8 @@ export default {
     await d.wait(600);
     // The email opens at the bottom of the window: a short window keeps it under the page's title.
     await page.setViewportSize({ width: 1008, height: 720 });
-    await row("supplier_data", "Rudra").locator(".btn.mail").click();
+    // Version 16 names the button envelope.
+    await row("supplier_data", "Rudra").locator(".btn.mail, .btn.envelope").dispatchEvent("click");
     const composer = page.locator(".modal.show .modal-content").last();
     await composer.locator('.frappe-control[data-fieldname="recipients"]').waitFor();
     // The click on the email icon scrolled the table to the right, over the supplier names.
@@ -168,7 +170,9 @@ export default {
     });
     await tab("Purchase Reconciliation").click();
     await d.wait(800);
+    // A tight pad starts the still under the page title, which version 16 puts just above the tabs.
     await d.shot("auto_days", [tabs, field("reconcile_on_thursday"), field("reconcile_on_friday")], {
+      pad: 12,
       ring: field("reconcile_on_tuesday"),
     });
 
@@ -181,6 +185,7 @@ export default {
     await tab("Credentials").click();
     await d.wait(800);
     await d.shot("credentials", [tabs, field("credentials")], {
+      pad: 12,
       ring: text(field("credentials").locator('.grid-row[data-idx="2"]')),
     });
   },
