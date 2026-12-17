@@ -2,7 +2,7 @@
 date: 2023-01-03
 title: Migrating from ERPNext version 13
 authors: [smit-vora]
-description: Migrations are never easy, with a lot of uncertainties attached to them. To simplify this, we have a guide for changes we have made to version 13 and how you can tackle them.
+description: Move from ERPNext version 13 to version 14, and check the GST settings, accounts and fields that India Compliance changed.
 topics: [setup]
 current_docs: /docs/developer-guide/migrating-from-v13
 related_docs:

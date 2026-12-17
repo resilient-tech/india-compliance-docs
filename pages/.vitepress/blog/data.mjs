@@ -24,18 +24,16 @@ const LINKS = {
 }
 
 // cards: false lets the card script read the blog before the cards exist.
-export function loadBlog({ warn = false, cards = true } = {}) {
+export function loadBlog({ cards = true } = {}) {
   const errors = []
-  const warnings = []
   const topics = readTopics(errors)
   const authors = readAuthors(errors)
   const posts = fs
     .readdirSync(POSTS)
     .filter((file) => file.endsWith('.md'))
-    .map((file) => readPost(file, { authors, topics, cards }, errors, warnings))
+    .map((file) => readPost(file, { authors, topics, cards }, errors))
 
   if (errors.length) throw new Error(`The blog has ${errors.length} problem(s):\n  ${errors.join('\n  ')}`)
-  if (warn) warnings.forEach((warning) => console.warn(`blog: ${warning}`))
 
   posts.sort((a, b) => b.date.time - a.date.time)
   for (const post of posts) Object.assign(post, relatedPosts(post, posts))
@@ -106,7 +104,7 @@ function readLinks(links, where, errors) {
   })
 }
 
-function readPost(file, { authors, topics, cards }, errors, warnings) {
+function readPost(file, { authors, topics, cards }, errors) {
   const slug = file.replace(/\.md$/, '')
   const where = `posts/${file}`
   const { data, content } = matter(fs.readFileSync(path.join(POSTS, file), 'utf8'))
@@ -121,9 +119,11 @@ function readPost(file, { authors, topics, cards }, errors, warnings) {
   }
 
   const description = String(data.description ?? '').trim()
-  if (description.length > 180) warnings.push(`${where}: the description has ${description.length} characters; keep it to 180`)
-  if (description && words(description) === words(firstParagraph(content))) {
-    warnings.push(`${where}: the description repeats the first paragraph; write a summary instead`)
+  if (description.length > 180) errors.push(`${where}: the description has ${description.length} characters; keep it to 180`)
+  // The lede sits right above the body, so a description that repeats the opening says it twice.
+  const [first = '', second = ''] = paragraphs(content)
+  if (description && [first, second, `${first} ${second}`].some((text) => words(text) === words(description))) {
+    errors.push(`${where}: the description repeats the opening of the post; write a summary instead`)
   }
 
   const date = readDate(data.date, `${where}: date`, errors)
@@ -233,8 +233,8 @@ function list(value) {
   return (Array.isArray(value) ? value : value ? [value] : []).map(String)
 }
 
-function firstParagraph(markdown) {
-  return markdown.split(/\n\s*\n/).map((block) => block.trim()).find((block) => /^[A-Za-z*_"]/.test(block)) ?? ''
+function paragraphs(markdown) {
+  return markdown.split(/\n\s*\n/).map((block) => block.trim()).filter((block) => /^[A-Za-z*_"]/.test(block))
 }
 
 function words(text) {
