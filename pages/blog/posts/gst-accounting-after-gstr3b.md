@@ -21,13 +21,9 @@ A typical GST setup in your books will have:
 
 **RCM Accounts** — needed only if you have purchases under Reverse Charge. These track tax liability you owe directly to the government instead of the supplier collecting it.
 
-![Input GST Accounts](../assets/gst-input-accounts.jpg)
+![Input GST Accounts](../assets/gst-input-accounts.jpg "Input GST group under Current Assets")
 
-*Input GST group under Current Assets*
-
-![Output GST and RCM Accounts](../assets/gst-output-accounts.jpg)
-
-*Output GST and RCM Payable groups under Current Liabilities → Duties and Taxes*
+![Output GST and RCM Accounts](../assets/gst-output-accounts.jpg "Output GST and RCM Payable groups under Current Liabilities → Duties and Taxes")
 
 ## Government ledgers, and why you should mirror them
 
@@ -39,13 +35,9 @@ The GST portal maintains ledgers for every GSTIN, visible under Services → Led
 
 If you create matching accounts in your books (GST Credit Ledger, GST Cash Ledger), you can reconcile your balances with the portal at any time. Deviations become immediately visible.
 
-![GST Cash and Credit Ledger — Books](../assets/gst-cash-credit-accounts.jpg)
+![GST Cash and Credit Ledger: Books](../assets/gst-cash-credit-accounts.jpg "GST Cash Ledger and GST Credit Ledger under Current Assets - value held with the government")
 
-*GST Cash Ledger and GST Credit Ledger under Current Assets - value held with the government*
-
-![GST Portal — Ledger Balance](../assets/gst-portal-ledgers.jpg)
-
-*The GST portal's Ledger Balance page — your book balances should match these*
+![GST Portal: Ledger Balance](../assets/gst-portal-ledgers.jpg "The GST portal's Ledger Balance page: your book balances should match these")
 
 ::: info
 The government also maintains an **Electronic Liability Register** — this records what you've declared as payable in GSTR-3B Table 3.1 (output liability + RCM). Ideally, this matches your Output GST + RCM Payable balances. You can optionally maintain a Liability account in your books too, where Output and RCM move into Liability first, and then Liability is set off against Credit and Cash. For most businesses, directly setting off Output and RCM against Credit and Cash (as shown below) is simpler and works just fine.

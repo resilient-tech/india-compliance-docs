@@ -22,9 +22,7 @@ Every rupee you expect back from the government is a receivable. Create one acco
 
 In India Compliance App, you can configure these directly in **GST Settings → Output Refund Accounts**. Once set, they are validated for sales transactions that need refund treatment.
 
-![Output Refund Accounts in GST Settings](../assets/gst-output-refund-account-gst-settings.jpg)
-
-*GST Settings → Accounts tab — Account Type "Output Refund" with CGST, SGST, and IGST Refund Receivable mapped*
+![Output Refund Accounts in GST Settings](../assets/gst-output-refund-account-gst-settings.jpg "GST Settings → Accounts tab: Account Type \"Output Refund\" with CGST, SGST, and IGST Refund Receivable mapped")
 
 ## Case 1: refund against a specific sales invoice
 
@@ -45,9 +43,7 @@ Export sale of ₹10,000 with 18% IGST:
 
 Customer owes only ₹10,000. The ₹1,800 IGST is tracked as a receivable from the government.
 
-![Sales Invoice with Refund Receivable](../assets/sales-invoice-with-refund-receivable.jpg)
-
-*Export sales invoice — Output IGST at +18% is offset by IGST Refund Receivable at -18%, keeping the customer's total at net of tax*
+![Sales Invoice with Refund Receivable](../assets/sales-invoice-with-refund-receivable.jpg "Export sales invoice: Output IGST at +18% is offset by IGST Refund Receivable at -18%, keeping the customer's total at net of tax")
 
 Output IGST still shows as a liability and gets set off in the normal GSTR-3B cycle (against credit or cash). That part works exactly like a domestic sale.
 
@@ -60,9 +56,7 @@ The portal processes the refund and credits your bank. Book the receipt against 
 | Bank | 1,800 | |
 | IGST Refund Receivable | | 1,800 |
 
-![Refund Received Journal Entry](../assets/je-with-refund-received-accounting.jpg)
-
-*Journal Entry booking the refund receipt — Bank debited, IGST Refund Receivable credited*
+![Refund Received Journal Entry](../assets/je-with-refund-received-accounting.jpg "Journal Entry booking the refund receipt: Bank debited, IGST Refund Receivable credited")
 
 ::: tip
 Track refund applications in a separate register (date applied, ARN, amount, status). Your IGST Refund Receivable balance should equal the sum of pending ARNs at any time. A mismatch points to a missed entry or a refund that's been delayed on the portal.
@@ -88,9 +82,7 @@ Say ₹50,000 of accumulated IGST credit is being claimed as refund.
 | IGST Refund Receivable | 50,000 | |
 | GST Credit Ledger | | 50,000 |
 
-![Transfer Credit to Refund Receivable](../assets/je-to-transfer-credit-to-refund-receivable.jpg)
-
-*Journal Entry on refund filing — GST Refund Receivable debited, CGST and SGST Credit ledgers credited*
+![Transfer Credit to Refund Receivable](../assets/je-to-transfer-credit-to-refund-receivable.jpg "Journal Entry on refund filing: GST Refund Receivable debited, CGST and SGST Credit ledgers credited")
 
 After this entry, your GST Credit Ledger still matches the portal, and the ₹50,000 is tracked as pending recovery from the government.
 
