@@ -127,7 +127,7 @@ If the invoice is in your books already, **Pending** or **Reject** changes its *
 When you accept a credit note, the GST Portal reduces your ITC by its full tax. If you claimed less ITC, declare the amount to reduce.
 <small>Source: [FAQs on new changes in IMS from October 2025, GST Portal](https://tutorial.gst.gov.in/downloads/news/creative_faq_on_gstr9_for_24_25_dt_15_oct_25_v6_final.pdf)</small>
 
-In June, Rangrez Design Studio sent an invoice of ₹10,000. Resilient Tech agreed to pay ₹6,000 and claimed IGST of ₹1,080. In July, the work was cancelled. Resilient Tech submitted a debit note for ₹6,000, but the supplier reported a credit note for ₹10,000.
+In June, Rangrez Design Studio sent an invoice of ₹10,000. Resilient Tech agreed to pay ₹6,000 and claimed IGST of ₹1,080. In July, the work was cancelled. Resilient Tech submitted a [debit note](../configuration/credit_and_debit_notes#supplier-credit-note) for ₹6,000, but the supplier reported a credit note for ₹10,000.
 
 If the tax on a credit note differs from your debit note by more than ₹1, **Declare ITC Reduction** opens when you click **Accept**. It also opens for an invoice that the supplier amended, if the tax differs from your books.
 

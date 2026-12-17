@@ -69,6 +69,8 @@ The invoice from Frappe has â‚¹4,500 in your input IGST account. Its total is â‚
 
 If GST does not cover the purchase, such as goods that never enter India, see [Out of Scope of GST](./out_of_scope_of_gst).
 
+If you return goods, or the supplier sends a credit note, see [Credit notes and debit notes](./credit_and_debit_notes#purchase-return).
+
 ## Buy an asset {#gst-asset-purchase}
 
 1. Create an **Asset Category**, for example Computers.
