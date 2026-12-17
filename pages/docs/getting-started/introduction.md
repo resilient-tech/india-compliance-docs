@@ -1,5 +1,5 @@
 ---
-description: India Compliance simplifies compliance with Indian rules and regulations. Integrated with GST APIs, it streamlines recurring compliance processes.
+description: "India Compliance adds Indian GST and TDS to ERPNext: GST on invoices, e-Invoices, e-Waybills, GST returns and matching purchases with GSTR-2B. Start here to install it and set it up."
 og_title : Introduction to India Compliance
 og_url : https://docs.indiacompliance.app/docs/getting-started/introduction
 
@@ -7,7 +7,7 @@ structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
     name: "Introduction to India Compliance"
-    description: "India Compliance simplifies compliance with Indian rules and regulations. Integrated with GST APIs, it streamlines recurring compliance processes."
+    description: "India Compliance adds Indian GST and TDS to ERPNext: GST on invoices, e-Invoices, e-Waybills, GST returns and matching purchases with GSTR-2B. Start here to install it and set it up."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/getting-started/introduction"
@@ -15,7 +15,7 @@ structured_data:
     "@type": "SoftwareApplication"
     applicationCategory: "Business"
     name: "India Compliance"
-    description: "India Compliance has been designed to make compliance with Indian rules and regulations simple, swift, and reliable. Integrated with GST APIs for recurring compliance processes."
+    description: "A free app for ERPNext that adds GST to invoices, generates e-Invoices and e-Waybills, and prepares GST returns."
     url: "https://docs.indiacompliance.app"
     operatingSystem: "Cross-Platform"
     license: "https://opensource.org/licenses/GPL"
@@ -23,34 +23,35 @@ structured_data:
 
 # Introduction
 
-India Compliance has been designed to make compliance with Indian rules and regulations simple, swift and reliable. To this end, it has been carefully integrated with GST APIs to simplify recurring compliance processes.
+India Compliance is a free app that adds Indian GST and TDS to [ERPNext](https://github.com/frappe/erpnext). It adds the GST to your invoices and prepares your GST returns.
 
-It builds on top of [ERPNext](https://github.com/frappe/erpnext) and the [Frappe Framework](https://github.com/frappe/frappe) - incredible FOSS projects built and maintained by the incredible folks at Frappe. Go check these out if you haven't already!
+## Start here {#where-to-go-next}
 
-## Key Features
-
-- End-to-end GST e-Waybill management
-- Automated GST e-Invoice generation and cancellation
-- Advanced purchase reconciliation based on GSTR-2B and GSTR-2A
-- Autofill Party and Address details by entering their GSTIN
-- Configurable features based on business needs
-- Powerful validations to ensure correct compliance
-
-## Where to go next
+Do these in order:
 
 ::: cards
 
-- [Install India Compliance](/docs/getting-started/installation)
+- [1. Install India Compliance](/docs/getting-started/installation)
   Add the app to your ERPNext site.
-- [GST setup](/docs/configuration/gst_setup)
-  Add your GSTINs and HSN codes, and turn on the GST settings you need.
-- [Sales transactions](/docs/configuration/sales_transaction)
-  Bill a customer, and GST fills in.
-- [GSTR-1](/docs/gst-reports/gstr1)
-  Prepare and file your return of sales.
-- [Reconcile purchases](/docs/purchase-reconciliation/reconciling_purchase)
-  Match your purchases with GSTR-2B before you claim ITC.
-- [Find the right GST report](/docs/gst-reports/miscellaneous_reports)
-  Pick the report that answers your question, from missing e-Invoices to GST balances.
+- [2. Set up GST](/docs/configuration/gst_setup)
+  Add your GSTINs and HSN codes, and turn on the GST settings that you need.
+- [3. Make a sale](/docs/configuration/sales_transaction)
+  Bill a customer. India Compliance adds the GST.
 
 :::
+
+## What you can do {#key-features}
+
+| To do this | Read |
+| --- | --- |
+| Get the <Term>IRN</Term> and the QR code of an invoice | [Generate an e-Invoice](../ewaybill-and-einvoice/generating_e_invoice) |
+| Get an e-Waybill when you move goods | [Generate an e-Waybill](../ewaybill-and-einvoice/generating_e_waybill) |
+| Deduct TDS on the bill of a supplier | [Deduct TDS on purchases](../configuration/tds_configuration) |
+| Prepare and file your return of sales | [GSTR-1](../gst-reports/gstr1) |
+| Match your purchases with GSTR-2B before you claim <Term>ITC</Term> | [Reconcile purchases](../purchase-reconciliation/reconciling_purchase) |
+| Fill in the name and address of a customer or supplier from the GSTIN | [GSTIN verification](../miscellaneous/gstin_verification) |
+| Correct a GST error on an invoice | [GST errors on invoices](../miscellaneous/transaction_validations) |
+| See which features use paid API credits | [India Compliance account](./india_compliance_account) |
+| Find a report, for example missing e-Invoices or GST balances | [Find the right GST report](../gst-reports/miscellaneous_reports) |
+
+India Compliance uses the [Frappe Framework](https://github.com/frappe/frappe). Frappe makes ERPNext and the framework, and both are open source.
