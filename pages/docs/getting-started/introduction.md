@@ -50,7 +50,7 @@ It builds on top of [ERPNext](https://github.com/frappe/erpnext) and the [Frappe
   Prepare and file your return of sales.
 - [Reconcile purchases](/docs/purchase-reconciliation/reconciling_purchase)
   Match your purchases with GSTR-2B before you claim ITC.
-- [Other GST reports](/docs/gst-reports/miscellaneous_reports)
-  Check GST balances, registers and job work stock.
+- [Find the right GST report](/docs/gst-reports/miscellaneous_reports)
+  Pick the report that answers your question, from missing e-Invoices to GST balances.
 
 :::

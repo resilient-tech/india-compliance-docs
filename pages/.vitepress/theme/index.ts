@@ -42,9 +42,10 @@ const movedAnchors: Record<string, string> = {
   [`${gstr3b}#rcm-in-gstr-3b`]: `${claimPeriod}#rcm-purchase-invoice-with-itc-claimed-in-a-different-month`,
   [`${gstr3b}#rcm-purchase-invoice-with-itc-claimed-in-a-different-month`]: `${claimPeriod}#rcm-purchase-invoice-with-itc-claimed-in-a-different-month`,
   [`${gstr3b}#behavior-in-reports`]: `${gstr3b}#where-each-figure-comes-from`,
-  // Version 16 links to the reports by their new names; the headings still say Beta.
-  [`${reports}#gst-sales-register-report`]: `${reports}#gst-sales-register-beta-report`,
-  [`${reports}#gst-purchase-register-report`]: `${reports}#gst-purchase-register-beta-report`,
+  // Version 15 links to the registers by their Beta names.
+  [`${reports}#gst-sales-register-beta-report`]: `${reports}#gst-sales-register-report`,
+  [`${reports}#gst-purchase-register-beta-report`]: `${reports}#gst-purchase-register-report`,
+  [`${reports}#export-json-data`]: `${reports}#gst-job-work-stock-movement-report`,
   // GSTR-1's old export and upload headings, now one filing flow.
   '/docs/gst-reports/gstr1#compare-export-and-file': '/docs/gst-reports/gstr1#file-gstr-1',
   '/docs/gst-reports/gstr1#upload-gstr-1-data': '/docs/gst-reports/gstr1#file-gstr-1',

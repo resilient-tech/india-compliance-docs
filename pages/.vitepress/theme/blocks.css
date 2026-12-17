@@ -138,6 +138,11 @@
   border-radius: 8px;
 }
 
+/* The capture kit records at 16:9; hold that height until the clip loads. */
+.vp-doc figure > video {
+  aspect-ratio: auto 16 / 9;
+}
+
 /* An image without a caption stays in its paragraph, and gets the same edge. */
 .vp-doc p > img {
   border: 1px solid var(--vp-c-divider);

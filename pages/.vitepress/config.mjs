@@ -254,7 +254,7 @@ function sidebarDocs() {
             collapsible: true,
             collapsed: true,
             items: [
-                { text: "Other GST reports", link: "/docs/gst-reports/miscellaneous_reports" },
+                { text: "Find a GST report", link: "/docs/gst-reports/miscellaneous_reports" },
                 { text: "GSTIN verification", link: "/docs/miscellaneous/gstin_verification" },
                 { text: "Audit trail", link: "/docs/miscellaneous/audit_trail" },
                 { text: "e-Invoice and e-Waybill FAQs", link: "/docs/ewaybill-and-einvoice/faqs" },
