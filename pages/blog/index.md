@@ -1,5 +1,5 @@
 ---
-layout: home
+layout: doc
 title : Blogs
 description: Exploring implementation strategies for India
 og_title: Blogs - India Compliance

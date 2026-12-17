@@ -1,51 +1,43 @@
 <script setup lang="ts">
-import { useData } from 'vitepress'
+import { computed } from 'vue'
 import useAuthors from '../../composables/useAuthors'
+import usePosts from '../../composables/usePosts'
+import PostEntry from './PostEntry.vue'
 
-const { site } = useData()
-
-const { currentAuthor: author, path, prevAuthor, nextAuthor } = useAuthors()
+const { currentAuthor: author } = useAuthors()
+const { byAuthor } = usePosts()
+const posts = computed(() => author.value ? byAuthor(author.value.name) : [])
 </script>
 
 <template>
-  <div>
-    <div>
-      <div>
-        <div class="flex justify-between items-center mb-1 text-gray-500">
-          <img
-            class="w-10 h-10 rounded-full"
-            :src="author.data.avatar"
-            :alt="author.name"
-          >
-          <span class="ml-4 text-4xl text-[color:var(--vp-c-brand)]">
-            {{ author.name }}
-          </span>
-        </div>
-        <div class="flex justify-between items-center mt-4 text-gray-500">
-          <a
-            v-if="prevAuthor" :href="`${site.base}blog${prevAuthor.href}`"
-            class="inline-flex items-center font-medium dark:text-white hover:text-[color:var(--vp-c-brand-1)]"
-          >
-            <div class="i-bx:arrow-back mr-2" />
-            <span>Previous Author</span>
-          </a>
-          <div v-if="!prevAuthor" />
-          <a
-            v-if="nextAuthor" :href="`${site.base}blog${nextAuthor.href}`"
-            class="inline-flex items-center font-medium dark:text-white hover:text-[color:var(--vp-c-brand-1)]"
-          >
-            <span>Next Author</span>
-            <div class="i-bx:right-arrow-alt ml-2" />
-          </a>
-        </div>
-      </div>
+  <div class="blog-author-page">
+    <header v-if="author" class="blog-header blog-author-header">
+      <img
+        class="blog-avatar"
+        :src="author.data.avatar"
+        :alt="`Photo of ${author.name}`"
+        width="64"
+        height="64"
+        loading="lazy"
+        decoding="async"
+      >
+      <h1>{{ author.name }}</h1>
+    </header>
+
+    <div class="blog-author-bio">
       <slot />
     </div>
+
+    <section v-if="author" aria-labelledby="posts-by-author">
+      <h2 id="posts-by-author">
+        Posts by {{ author.name }}
+      </h2>
+      <div v-if="posts.length" class="blog-list">
+        <PostEntry v-for="post in posts" :key="post.url" :post="post" :level="3" :show-author="false" />
+      </div>
+      <p v-else class="blog-empty">
+        No posts yet.
+      </p>
+    </section>
   </div>
 </template>
-
-<style scoped>
-.vp-doc h1, h2, h3, hr {
-  margin: 12px 0 0 0;
-}
-</style>
