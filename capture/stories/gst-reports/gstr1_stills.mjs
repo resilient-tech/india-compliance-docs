@@ -35,8 +35,8 @@ export default {
       page.evaluate(() => {
         const widths = {
           description: 268, no_of_records: 104, total_taxable_value: 128, total_igst_amount: 118, total_cgst_amount: 118, total_sgst_amount: 118,
-          document_date: 110, document_number: 140, customer_gstin: 160, customer_name: 189, document_type: 120, reverse_charge: 137,
-          category: 120, error_code: 100, error_message: 338,
+          document_date: 110, document_number: 140, customer_gstin: 166, customer_name: 189, document_type: 114, reverse_charge: 137,
+          category: 120, error_code: 100, error_message: 332,
         };
         for (const t of Object.values(cur_frm.gstr1.tabs)) {
           const dt = t.tabmanager?.datatable?.datatable;

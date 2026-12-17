@@ -379,20 +379,6 @@ def gstr3b_november():
                 "taxes": [{"item_tax_template": f"GST 18% - {ABBR}"}],
             },
         )
-    # Food for the team is blocked credit under Section 17(5)(b), so the item is marked ineligible.
-    ensure(
-        "Team Lunch",
-        {
-            "doctype": "Item",
-            "item_code": "Team Lunch",
-            "item_group": "Services",
-            "stock_uom": "Nos",
-            "gst_hsn_code": "996331",
-            "is_stock_item": 0,
-            "is_sales_item": 0,
-            "is_ineligible_for_itc": 1,
-        },
-    )
 
     for customer, date, item_code, rate, template in (
         ("Tanvi Agro Foods LLP", "2026-11-06", "ERPNext Implementation", 100000, "Output GST In-state"),
