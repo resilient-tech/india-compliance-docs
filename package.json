@@ -8,6 +8,7 @@
     "license": "MIT",
     "scripts": {
         "docs:dev": "vitepress dev pages",
+        "predocs:build": "git rev-parse --is-shallow-repository | grep -q true && git fetch --unshallow --quiet || true",
         "docs:build": "vitepress build pages",
         "docs:serve": "vitepress serve pages",
         "docs:check": "python3 scripts/check_urls.py origin/main",
