@@ -55,7 +55,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Dates and reading time wrap as one piece, never a lone "4 min read". */
+/* A date wraps with the reading time beside it, never a lone "4 min read". */
 .vp-doc .blog-meta-when {
   white-space: nowrap;
 }
@@ -599,7 +599,7 @@
   outline: none;
 }
 
-.vp-doc a.blog-topic-docs {
+.vp-doc .blog-topic-docs {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -609,7 +609,7 @@
   text-decoration: none;
 }
 
-.vp-doc a.blog-topic-docs:hover {
+.vp-doc .blog-topic-docs:hover {
   text-decoration: underline;
 }
 
@@ -731,7 +731,7 @@
   z-index: 1;
 }
 
-.vp-doc .blog-row a.blog-chip {
+.vp-doc .blog-row .blog-chip {
   min-height: 22px;
   line-height: 20px;
 }
