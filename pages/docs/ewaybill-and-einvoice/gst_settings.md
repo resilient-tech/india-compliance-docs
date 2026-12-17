@@ -100,7 +100,7 @@ To choose how the e-Invoice shows these items, select a value in **Nil / Exempte
 | Delivery Note | You deliver goods without a Sales Invoice, such as a transfer to your own branch |
 | Purchase Invoice or Purchase Receipt | You arrange the transport of goods that you buy |
 | Subcontracting and Material Transfer | You send goods to a job worker or get them back, or you make a Material Transfer or a Material Issue. See [e-Waybill for job work](./generating_e_waybill#e-waybill-for-subcontracting-inward) |
-| Asset Movement | You move an asset to another location, version 16 onwards |
+| Asset Movement | You move an asset to another location, version 16 onwards. See [e-Waybill for an asset movement](./generating_e_waybill#e-waybill-for-asset-movement) |
 
 ![e-Waybill settings with a tick box for each document](./assets/e_waybill_setup_documents.png)
 

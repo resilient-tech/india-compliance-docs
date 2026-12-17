@@ -193,6 +193,34 @@ The raw materials from your customer are not in your stock value. But the delive
 
 India Compliance calculates this value from the materials that you received against the **Subcontracting Inward Order**. It shows the value in **Additional Taxable Value** on the item of the Stock Entry, and adds it to the taxable value. You do not enter it yourself.
 
+## e-Waybill for an asset movement {#e-waybill-for-asset-movement}
+
+Version 16 onwards, you can generate an e-Waybill from an Asset Movement. Use it when you move a machine or other asset to another place, with no sale.
+
+First, tick **Enable e-Waybill Generation from Asset Movement** in [GST Settings](./gst_settings#e-waybill-settings).
+
+![Asset Movement of a rapier loom to the weaving unit, then its e-Waybill number](./assets/e_waybill_asset_movement.webm "Aarav Textiles moves a rapier loom from its mill in Pandesara to its weaving unit in Sachin. Both are in Surat, with the same GSTIN.")
+
+1. Create the Asset Movement, with the assets and their locations.
+2. On the **E-Waybill Info** tab, check **Bill From**. India Compliance fills in your company address. In **Bill To**, select the address that gets the asset. If it goes to your own unit, select the address of that unit.
+
+   ![E-Waybill Info tab with Bill From at the Pandesara mill and Bill To at the weaving unit, both with GSTIN 24AANCA0000J1Z8](./assets/e_waybill_asset_movement_stills_addresses.png)
+
+   If the purpose is **Receipt**, the asset comes to you. Your company address is then in **Bill To**.
+
+3. India Compliance takes the value of each asset after depreciation. The e-Waybill shows this value. If the asset goes to another GSTIN, select the GST template in **Taxes and Charges Template**, as on a sale.
+
+   ![Asset Movement from Pandesara Mill to Sachin Weaving Unit, with no taxes and a Grand Total of ₹6,50,000](./assets/e_waybill_asset_movement_stills_value.png)
+
+4. Submit the Asset Movement. India Compliance does not generate the e-Waybill on submit.
+5. [Generate the e-Waybill from the menu](#supported-doctypes-to-generate-e-waybill). India Compliance sets the **Document Type** to **Delivery Challan**. In **Sub Supply Type**, select why the asset moves. If **Bill From** and **Bill To** have the same GSTIN, you can select **For Own Use**.
+
+   ![Generate e-Waybill dialog for the Asset Movement with Delivery Challan and For Own Use](./assets/e_waybill_asset_movement_stills_dialog.png)
+
+::: example
+Aarav Textiles moves its rapier loom from the mill in Pandesara to its weaving unit in Sachin GIDC. The loom cost ₹6,50,000 in November 2026, and has no depreciation yet. Both units have the GSTIN 24AANCA0000J1Z8, so the e-Waybill is **For Own Use**, with no GST.
+:::
+
 ## If something goes wrong
 
 ::: details The e-Waybill portal does not find the distance
