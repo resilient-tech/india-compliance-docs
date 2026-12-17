@@ -201,7 +201,7 @@ If you use the Returns Offline Tool from the GST Portal, click **Download Excel*
 
 ## After you file
 
-- If you have sales under reverse charge, India Compliance shows a **Suggested Journal Entry**. It removes the GST on these sales from your output GST liability. Check the entry and click **Create**.
+- If you have [sales under reverse charge](../configuration/reverse_charge#sale), India Compliance shows a **Suggested Journal Entry**. It removes the GST on these sales from your output GST liability. Check the entry and click **Create**.
 - If the **Books** tab has a **Rounding Difference** row, India Compliance suggests a Journal Entry for that difference too.
 - If you have API access but file on the GST Portal, open the **File** tab and click **Mark as Filed**. The GST Portal can take up to 1 day to show a filed GSTR-1. If it is not there yet, India Compliance asks you to confirm. To undo this, click **Mark as Unfiled**. You can do this until the GST Portal confirms the filing.
 

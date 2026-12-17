@@ -45,7 +45,7 @@ Resilient Tech is in Gujarat:
 
 The template changes in 2 cases:
 
-- **Reverse charge:** if **Is Reverse Charge** is ticked on the transaction, India Compliance picks the reverse charge template. If **Reverse Charge Applicable** is ticked on the supplier, India Compliance ticks it on the purchase for you. See [purchase transactions](./purchase_transaction).
+- **Reverse charge:** if **Is Reverse Charge** is ticked on the transaction, India Compliance picks the reverse charge template. If **Reverse Charge Applicable** is ticked on the supplier, India Compliance ticks it on the purchase for you. See [Reverse charge](./reverse_charge).
 - **Tax Category:** if the transaction has a **Tax Category** from the customer or the supplier, India Compliance picks the template of that category.
 
 ### Transactions without GST {#no-gst}
@@ -103,7 +103,7 @@ A new company has 4 rows on the **Accounts** tab of **GST Settings**:
 
 - **Input:** the GST that you pay on purchases.
 - **Output:** the GST that you charge on sales.
-- **Purchase Reverse Charge** and **Sales Reverse Charge:** the GST under reverse charge.
+- **Purchase Reverse Charge** and **Sales Reverse Charge:** the GST under [reverse charge](./reverse_charge#accounts).
 
 ![Accounts tab of GST Settings with the Input, Output and reverse charge rows of Resilient Tech](./assets/how_gst_is_applied_accounts.png)
 
