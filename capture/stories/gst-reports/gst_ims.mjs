@@ -55,6 +55,8 @@ export default {
     await act("Sonchafa", "Pending");
     await focusRow("Sonchafa");
     await d.hold(800);
+    // Left open, the action toasts stack the upload's toasts up over the last row.
+    await page.evaluate(() => document.querySelectorAll(".es-toast__close").forEach((close) => close.click()));
 
     await d.step("Upload the actions to the GST Portal");
     // The app waits 2 s before it asks the portal how each upload went.
