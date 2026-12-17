@@ -69,57 +69,89 @@
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 12l2 2l4-4m6 2a9 9 0 1 1-18 0a9 9 0 0 1 18 0Z'/%3E%3C/svg%3E");
 }
 
-/* ---------- Example: a worked case, between a labelled rule and a closing rule ---------- */
+/* ---------- Example: a worked case on a quiet panel of its own ---------- */
 
-/* No box, tint or icon: a callout warns and a step instructs, and a figure or table inside keeps its own edge. */
+/* A neutral panel with no border or icon: a callout has both, and an accordion has a border and no fill. */
 .vp-doc .example {
-  margin: 24px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
+  margin: 20px 0;
+  padding: 14px 20px 18px;
+  border-radius: 8px;
+  background-color: var(--vp-c-bg-soft);
+  font-size: 15px;
+  line-height: 26px;
 }
 
 .vp-doc .example-label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 12px;
-  color: var(--vp-c-text-2);
-  font-size: 13px;
-  line-height: 20px;
-}
-
-/* The rule runs on from the label, so it does not read as the line above a section heading. */
-.vp-doc .example-label::after {
-  content: "";
-  flex: 1 0 24px;
-  /* A border, not a background, so the rule also prints. */
-  border-top: 1px solid var(--vp-c-divider);
+  margin: 0 0 6px;
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
 }
 
 .vp-doc .example-kind {
-  color: var(--vp-c-text-1);
-  font-weight: 600;
+  color: var(--vp-c-text-2);
 }
 
-.vp-doc .example-label + * {
+.vp-doc .example > p {
+  margin: 10px 0;
+}
+
+.vp-doc .example-label + *,
+.vp-doc .example > :first-child {
   margin-top: 0;
 }
 
-/* On a wider screen the case steps in a little from the text around it; on a phone a table needs the full width. */
-@media (width >= 640px) {
-  .vp-doc .example {
-    padding-left: 16px;
-  }
-
-  .vp-doc .example-label {
-    margin-left: -16px;
-  }
-}
-
 .vp-doc .example > :last-child {
-  margin-bottom: 16px;
+  margin-bottom: 0;
 }
 
+/* Each case is its own panel, with room between them, so 2 cases in a row do not join into one. */
+.vp-doc .example + .example {
+  margin-top: 16px;
+}
+
+/* A table, still or clip sits on the page's own surface, so it reads as a thing in the case and not a second box. */
+.vp-doc .example table {
+  margin: 12px 0;
+}
+
+.vp-doc .example :is(tr, tr:nth-child(2n), th) {
+  background-color: var(--vp-c-bg);
+}
+
+.vp-doc .example :is(figure, p) > :is(img, video) {
+  border-radius: 6px;
+  background-color: var(--vp-c-bg);
+}
+
+.vp-doc .example figure {
+  margin: 12px 0;
+}
+
+/* On a phone the panel runs to the edges of the screen, so the case keeps the width of the text around it. */
+@media (width < 640px) {
+  .vp-doc > div > .example,
+  .vp-doc .steps > .example {
+    margin-right: -24px;
+    margin-left: -24px;
+    padding-right: 24px;
+    padding-left: 24px;
+    border-radius: 0;
+  }
+
+  .vp-doc .example table.stack tr {
+    background-color: var(--vp-c-bg);
+  }
+}
+
+/* A background does not print by default; a border does. */
 @media print {
+  .vp-doc .example {
+    border: 1px solid var(--vp-c-divider);
+    break-inside: avoid;
+  }
+
   .vp-doc .example-label {
     break-after: avoid;
   }
@@ -740,3 +772,4 @@
     margin-left: -56px;
   }
 }
+
