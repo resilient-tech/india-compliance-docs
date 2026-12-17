@@ -17,8 +17,8 @@ ABBR = "ATPL"
 ADDRESSES = [
     # (title, gstin, line1, city, state, pincode)
     (COMPANY, "24AANCA0000J1Z8", "Plot 42, GIDC Pandesara", "Surat", "Gujarat", "394221"),
-    ("Rangoli Apparels Pvt Ltd", "29AABCR0000E1Z4", "18, 2nd Cross, Peenya Industrial Area", "Bengaluru", "Karnataka", "560058"),
-    ("Rathi Fashions Pvt Ltd", "24AABCR0000M1ZX", "B-204, Shivalik Arcade, CG Road", "Ahmedabad", "Gujarat", "380009"),
+    ("Rangoli Apparels Pvt Ltd", "29AAFCR0000E1Z0", "18, 2nd Cross, Peenya Industrial Area", "Bengaluru", "Karnataka", "560058"),
+    ("Rathi Fashions Pvt Ltd", "24AAGCR0000M1ZS", "B-204, Shivalik Arcade, CG Road", "Ahmedabad", "Gujarat", "380009"),
 ]
 
 ITEMS = [
