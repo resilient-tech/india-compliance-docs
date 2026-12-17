@@ -1,7 +1,7 @@
 """configuration/input_service_distribution: Aarav Textiles' ISD office shares 2 advertising bills with its branches.
 
-The branches' GSTINs are on the company's own made-up PAN. The other stories of this world expect 1 registration, so
-run disable() after the last capture of this page.
+The branches' GSTINs are on the company's own made-up PAN. The other stories of this world show 1 GSTIN for the company,
+so each story of this page enables these records in its prepare function and runs disable() at its end.
 """
 
 import frappe
@@ -24,6 +24,9 @@ SUPPLIERS = [
     # The same ISD as a branch sees it when the ISD office is outside this ERPNext: an internal supplier.
     ("Aarav Textiles ISD Office", *BRANCHES[0][1:]),
 ]
+INTERNAL_SUPPLIER = SUPPLIERS[1][0]
+# The addresses that only this page shows.
+TITLES = [b[0] for b in BRANCHES] + [INTERNAL_SUPPLIER]
 ITEM = "Advertising Campaign"
 # Fixed names, so a story can open a bill by its URL.
 CAMPAIGN = ("PINV-26-00041", "KA-0184", 100000)
@@ -43,13 +46,22 @@ def submitted_bills():
 
 
 def disable():
-    frappe.db.set_value("Address", {"address_title": ("in", [b[0] for b in BRANCHES])}, "disabled", 1)
+    """Returns the records it disabled, so a run on another site shows what was left enabled."""
+    names = frappe.get_all("Address", filters={"address_title": ("in", TITLES), "disabled": 0}, pluck="name")
+    if frappe.db.get_value("Supplier", INTERNAL_SUPPLIER, "disabled") == 0:
+        names.append(INTERNAL_SUPPLIER)
+    _toggle(1)
+    return names
+
+
+def _toggle(disabled):
+    frappe.db.set_value("Address", {"address_title": ("in", TITLES)}, "disabled", disabled)
+    frappe.db.set_value("Supplier", {"name": INTERNAL_SUPPLIER}, "disabled", disabled)
 
 
 def _setup():
     for branch in BRANCHES:
         _address(branch, "Company", COMPANY)
-    frappe.db.set_value("Address", {"address_title": ("in", [b[0] for b in BRANCHES])}, "disabled", 0)
 
     for supplier in SUPPLIERS:
         title, gstin, gst_category = supplier[:3]
@@ -65,6 +77,7 @@ def _setup():
             },
         )
         _address(supplier, "Supplier", title)
+    _toggle(0)
     ensure(
         ITEM,
         {
@@ -118,6 +131,9 @@ def _clear():
             for ledger in ("GL Entry", "Payment Ledger Entry"):
                 frappe.db.delete(ledger, {"voucher_no": name})
             doc.delete()
+            # The next run reuses the name, and its activity would show this run's cancel.
+            frappe.db.delete("Version", {"ref_doctype": doctype, "docname": name})
+            frappe.db.delete("Comment", {"reference_doctype": doctype, "reference_name": name})
 
 
 def _bill(name, bill_no, amount, billing_address):
