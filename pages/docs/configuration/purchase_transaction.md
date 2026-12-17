@@ -220,7 +220,7 @@ For an [import](./import_and_bill_of_entry#landed-cost-voucher), open the Bill o
 
 ![Landed Cost Voucher for imported earbuds with ₹4,000 in Customs Duty Expense and ₹7,920 in GST Expense](./assets/purchase_transaction_stills_landed_cost.png)
 
-### Example {#example-use-case-with-purchase-invoice}
+### A bill with blocked ITC {#example-use-case-with-purchase-invoice}
 
 ::: example
 Rudra Facility Services Pvt Ltd bills Resilient Tech for housekeeping and for a team lunch. The law blocks the ITC on the lunch.
