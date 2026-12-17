@@ -252,6 +252,7 @@ function sidebarDocs() {
             items: [
                 { text: "Sales transactions", link: "/docs/configuration/sales_transaction" },
                 { text: "Purchase transactions", link: "/docs/configuration/purchase_transaction" },
+                { text: "Reverse charge", link: "/docs/configuration/reverse_charge" },
                 { text: "Import goods with a Bill of Entry", link: "/docs/configuration/import_and_bill_of_entry" },
                 { text: "ITC claim period", link: "/docs/gst-reports/itc_claim_period" },
                 { text: "Other GST transactions", link: "/docs/configuration/other_transaction" },
