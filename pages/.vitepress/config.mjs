@@ -1,4 +1,3 @@
-import Unocss from 'unocss/vite'
 import { defineConfig } from 'vitepress'
 import { version } from '../../package.json'
 import { blocks } from './blocks.mjs'
@@ -50,6 +49,20 @@ export default defineConfig({
 
     // for specific page  meta(head) tags
     transformPageData(pageData) {
+        const fm = pageData.frontmatter
+        if (pageData.relativePath.startsWith('blog/')) {
+            // A post shows its own date and pager, so the docs footer would repeat them.
+            fm.editLink ??= false
+            fm.lastUpdated ??= false
+            // VitePress reads the git date before this hook runs, so clear it as well.
+            if (fm.lastUpdated === false) delete pageData.lastUpdated
+            fm.prev ??= false
+            fm.next ??= false
+            // Only a post is long enough to need an outline.
+            if (!pageData.relativePath.startsWith('blog/posts/')) fm.aside ??= false
+            if (pageData.relativePath.startsWith('blog/authors/') && fm.name) pageData.title ||= fm.name
+        }
+
         pageData.frontmatter.head = []
         pageData.frontmatter.head.push(
             ['meta',
@@ -146,11 +159,6 @@ export default defineConfig({
             "/docs/": sidebarDocs(),
         },
 
-        blog: {
-            title: 'India Compliance Blog',
-            description: 'Exploring implementation strategies for India',
-        },
-
         search: {
             provider: "algolia",
             options: {
@@ -163,11 +171,6 @@ export default defineConfig({
     },
 
     vite: {
-        plugins: [
-            Unocss({
-                configFile: '../../unocss.config.ts',
-            }),
-        ],
         build: {
             ssr: false,
         },

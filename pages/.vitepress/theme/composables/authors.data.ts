@@ -1,10 +1,6 @@
 import * as path from 'path'
 import * as fs from 'fs'
-import type { MarkdownRenderer } from 'vitepress'
-import { createMarkdownRenderer } from 'vitepress'
 import useBlogFile from './useBlogFile'
-
-let md: MarkdownRenderer
 
 const { folderDir, readFrontMatter } = useBlogFile()
 
@@ -12,20 +8,18 @@ const dir = folderDir('authors')
 
 export interface Author {
   name: string
-  href: string
-  excerpt: string | undefined
+  url: string
   data: Record<string, any>
 }
 
 declare const data: Author[]
 export { data }
 
-async function load(): Promise<Author[]>
-async function load() {
-  md = md || (await createMarkdownRenderer(process.cwd()))
+async function load(): Promise<Author[]> {
   return fs
     .readdirSync(dir)
-    .map(file => getAuthor(file, dir))
+    .filter(file => file.endsWith('.md'))
+    .map(getAuthor)
     .sort((a, b) => a.name.localeCompare(b.name))
 }
 
@@ -34,24 +28,11 @@ export default {
   load,
 }
 
-const cache = new Map()
-
-function getAuthor(file: string, parentDir: string): Author {
-  const fullPath = path.join(parentDir, file)
-  const timestamp = fs.statSync(fullPath).mtimeMs
-
-  const { data, excerpt } = readFrontMatter(file, parentDir, cache)
-
-  const author: Author = {
+function getAuthor(file: string): Author {
+  const { data } = readFrontMatter(file, dir)
+  return {
     name: data.name,
-    href: `/authors/${file.replace(/\.md$/, '.html')}`,
-    excerpt: excerpt && md.render(excerpt),
+    url: `/blog/authors/${file.replace(/\.md$/, '')}`,
     data,
   }
-
-  cache.set(fullPath, {
-    timestamp,
-    post: author,
-  })
-  return author
 }

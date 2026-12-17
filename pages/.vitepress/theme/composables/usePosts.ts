@@ -1,25 +1,24 @@
-import type { Ref } from 'vue'
-import { computed, ref } from 'vue'
-import { useData, useRoute } from 'vitepress'
+import { computed } from 'vue'
+import { useRoute } from 'vitepress'
 import type { Post } from './posts.data'
-import { data } from './posts.data'
+import { data as allPosts } from './posts.data'
+
+// The route can carry .html or a trailing slash, depending on how the page was reached.
+export const routeKey = (path: string) => path.replace(/(\.html|\/)$/, '')
 
 export default () => {
-  const { site } = useData()
-
-  const allPosts: Ref<Post[]> = ref(data)
-
   const route = useRoute()
 
-  const path = route.path
+  const index = computed(() => allPosts.findIndex(p => p.url === routeKey(route.path)))
 
-  function findCurrentIndex() {
-    return allPosts.value.findIndex(p => `${site.value.base}blog${p.href}`.replace(".html", "") === route.path)
+  const currentPost = computed<Post | undefined>(() => allPosts[index.value])
+  // Posts are newest first, so the older post sits one place further down.
+  const olderPost = computed<Post | undefined>(() => index.value < 0 ? undefined : allPosts[index.value + 1])
+  const newerPost = computed<Post | undefined>(() => index.value < 1 ? undefined : allPosts[index.value - 1])
+
+  function byAuthor(name: string): Post[] {
+    return allPosts.filter(p => p.author === name)
   }
 
-  const currentPost = computed(() => allPosts.value[findCurrentIndex()])
-  const nextPost = computed(() => allPosts.value[findCurrentIndex() - 1])
-  const prevPost = computed(() => allPosts.value[findCurrentIndex() + 1])
-
-  return { allPosts, currentPost, nextPost, prevPost, path }
+  return { allPosts, currentPost, olderPost, newerPost, byAuthor }
 }

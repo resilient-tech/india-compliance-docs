@@ -1,24 +1,25 @@
 <script setup lang="ts">
-import { useData } from 'vitepress'
+import { withBase } from 'vitepress'
 import type { Author } from '../../composables/authors.data'
 
-const props = defineProps<{
-  author: Author | undefined
-}>()
-
-const { site } = useData()
+withDefaults(defineProps<{
+  author: Author
+  size?: number
+}>(), { size: 24 })
 </script>
 
 <template>
-  <div v-if="author" class="flex items-center space-x-4">
-    <img class="w-7 h-7 rounded-full" :src="author.data.avatar" :alt="author.name">
-    <a :href="`${site.base}blog${author.href}`"
-      class="inline-flex items-center font-medium hover:text-[color:var(--vp-c-brand-1)]"><span class="font-medium">
-        {{ author.name }}
-      </span>
-    </a>
-  </div>
-  <div v-else />
+  <a class="blog-author" :href="withBase(author.url)">
+    <!-- Empty alt: the name right after it already says who this is. -->
+    <img
+      class="blog-avatar"
+      :src="author.data.avatar"
+      alt=""
+      :width="size"
+      :height="size"
+      loading="lazy"
+      decoding="async"
+    >
+    <span>{{ author.name }}</span>
+  </a>
 </template>
-
-<style scoped></style>
