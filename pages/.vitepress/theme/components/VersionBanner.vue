@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useData } from 'vitepress'
 
-// Shows a page's own version notes above its title, from `unreleased` and `changes` in its frontmatter.
+// Shows the `unreleased` note above a page's title; `changes` go only to the Versions page, so the page text says them in place.
 const { frontmatter, theme } = useData()
 </script>
 
@@ -9,8 +9,5 @@ const { frontmatter, theme } = useData()
   <p v-if="frontmatter.unreleased" class="version-banner">
     Not released yet. Planned for version {{ theme.versions.join(' and version ') }}.
     <a href="/docs/versions">Versions</a>
-  </p>
-  <p v-for="change in frontmatter.changes" :key="change.text" class="version-note">
-    <strong>Version {{ change.v }}:</strong> {{ change.text }}
   </p>
 </template>

@@ -584,17 +584,6 @@
   text-underline-offset: 2px;
 }
 
-.version-note {
-  margin: 0 0 12px;
-  color: var(--vp-c-text-2);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.version-note strong {
-  color: var(--vp-c-text-1);
-}
-
 /* ---------- Tables: a fade marks the edge a wide table still scrolls past ---------- */
 
 .vp-doc td {
