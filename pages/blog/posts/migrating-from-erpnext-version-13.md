@@ -9,12 +9,12 @@ related_docs:
   - /docs/developer-guide/migrating-from-v13
 ---
 
-Migrations are never easy, and they come with many unknowns.
+A migration is never easy. It has many unknowns.
 
 This guide lists the changes that India Compliance made to version 13, and how to handle each one. It covers only the changes of the India Compliance app.
 
 ::: info
-India Compliance has patches for a smooth migration. Some cases are ambiguous, and the patches do not change them. Check that these are right before you start to use your systems.
+India Compliance has patches for a smooth migration. Some cases are ambiguous, and the patches do not change them. Check these cases before you start to use your systems.
 :::
 
 ## First steps
@@ -29,7 +29,7 @@ Then add the India Compliance app and install it as the instructions say. The se
 
 ## GST Settings
 
-GST Settings and its features have a complete revamp. Review each setting again and check that the configuration works as you expect.
+India Compliance changed GST Settings and its features completely. Review each setting again and check that the configuration works as you expect.
 
 For more details, read the GST Settings documentation.
 
@@ -43,10 +43,10 @@ Check that the company and address doctypes have a GSTIN and a GST Category. The
 
 GST accounts work a little differently in version 14. Tax Accounts are now standard for organisations of all sizes. Read the documentation and make the changes you need.
 
-**How is it different from version 13?**
+**Changes from version 13**
 
 - In version 13, a company could have any number of accounts.
-- In version 14, a company must have one GST account, and only one, of each type.
+- In version 14, a company needs exactly 1 GST account of each type.
 - Version 14 defines the account types more clearly.
 
 This standard gives better validations and better tax handling in version 14.
@@ -55,9 +55,9 @@ This standard gives better validations and better tax handling in version 14.
 
 Version 14 saves the GST details in the party and address doctypes in a different way. It also fills them in a little differently. Read the documentation and make the changes you need.
 
-**How is it different from version 13?**
+**Changes from version 13**
 
-- Address and the party doctypes (Customer and Supplier) now have GST Category and GSTIN. This keeps the information complete and makes the default behaviour and the transactions valid.
+- Address and the party doctypes (Customer and Supplier) now have GST Category and GSTIN. This keeps the information complete, gives the correct defaults and keeps the transactions valid.
 - "URP" and "NA" are no longer valid for an empty GSTIN or no GSTIN. Leave the field blank.
 - The validations are better, so you get the data right.
 
@@ -82,9 +82,9 @@ Version 14 makes the fields of the Transaction DocTypes consistent across the sa
 
 ## Major refactor for e-Invoice
 
-The e-Invoice implementation changed a great deal. It is now more consistent, faster and cleaner, with many fixes. Read the e-Invoice documentation to see how it works.
+The e-Invoice implementation changed a great deal. It is now more consistent, more efficient and cleaner, with many fixes. Read the e-Invoice documentation to see how it works.
 
-Your site can need these changes to its e-Invoice implementation.
+If these changes apply to the e-Invoice implementation of your site, make them.
 
 ### E Invoice Settings
 

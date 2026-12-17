@@ -10,7 +10,7 @@ related_docs:
   - /docs/configuration/credit_and_debit_notes#gst-refund
 ---
 
-GST refunds come in two kinds:
+GST refunds come in 2 kinds:
 
 - You paid the tax and want it back against a specific invoice.
 - Your credit ledger grows faster than your liability can use it.
@@ -29,7 +29,7 @@ In India Compliance, set them in **GST Settings → Output Refund Accounts**. In
 
 This applies when you pay GST on a sale and then claim it back. The most common case is **Export with Payment of IGST**. You pay the tax to the government as a normal output liability. The customer does not pay it, so you claim it as a refund.
 
-On the sales invoice, post the tax to the Refund Receivable account. Do not add it to the total of the customer. The invoice then shows only the net amount that the customer pays.
+On the sales invoice, post the tax to the Refund Receivable account. Do not add it to the customer's total. The invoice then shows only the net amount that the customer pays.
 
 ### Record the sale
 
@@ -67,16 +67,16 @@ Keep a separate register of refund applications: date applied, ARN, amount and s
 
 ## Other refunds
 
-These refunds are not tied to a specific sales invoice. There are two common cases:
+These refunds are not tied to a specific sales invoice. There are 2 common cases:
 
 - **Export without Payment of IGST** (under LUT): there is no output GST on the export. Your input credit keeps growing, because you do not use it to set off any liability.
 - **Inverted Duty Structure**: the output tax rate is lower than the input tax rate. Credit grows faster than you can use it.
 
-In both cases, the refund is against the accumulated ITC in your Electronic Credit Ledger. There is no sales-side entry. The refund has two stages in your books, because the GST Portal reduces your credit ledger when you file, not when the money arrives.
+In both cases, the refund is against the accumulated ITC in your Electronic Credit Ledger. There is no sales-side entry. The refund has 2 stages in your books, because the GST Portal reduces your credit ledger when you file, not when the money arrives.
 
 ### Record the refund filing
 
-When you file the refund application, the GST Portal debits your Electronic Credit Ledger. You can no longer use that ITC to set off tax. Record this in your books at once: move the amount out of GST Credit Ledger and into a receivable.
+When you file the refund application, the GST Portal debits your Electronic Credit Ledger. You can no longer use that ITC to set off tax. Record this in your books at once. Move the amount out of GST Credit Ledger and into a receivable.
 
 ::: example
 Resilient Tech claims ₹50,000 of accumulated IGST credit as a refund.
@@ -103,16 +103,16 @@ The GST Portal processes the application and credits your bank. Clear the receiv
 This entry has the same structure as the receipt entry for a specific invoice: Bank debited, Refund Receivable credited.
 
 ::: info
-If the GST Portal rejects the refund or sanctions only part of it, it credits the unclaimed amount back to your Electronic Credit Ledger. Reverse that amount in your books: debit GST Credit Ledger and credit IGST Refund Receivable. Both sides then stay in sync.
+If the GST department rejects the refund or sanctions only part of it, the GST Portal credits the unclaimed amount back to your Electronic Credit Ledger. Reverse that amount in your books: debit GST Credit Ledger and credit IGST Refund Receivable. Both sides then stay in sync.
 :::
 
 ## Record refunds in ERPNext with India Compliance
 
 **Set up once:** Open **GST Settings → Output Refund Accounts**. Map your IGST, CGST and SGST refund receivable accounts.
 
-**Export with GST invoices:** Select the export GST treatment on the Sales Invoice. If you set the refund accounts, the tax posts to the receivable. It does not add to the total of the customer.
+**Export with GST invoices:** Select the export GST treatment on the Sales Invoice. If you set the refund accounts, the tax posts to the receivable. It does not add to the customer's total.
 
 **Refund entries:** Use **Journal Entry** for each stage.
 
-- **On filing (other refunds only):** Set Entry Type to "Journal Entry". Debit the Refund Receivable account and credit GST Credit Ledger. Set Posting Date to the date of filing on the GST Portal.
-- **On receipt (both kinds):** Set Entry Type to "Bank Entry". Debit Bank and credit the Refund Receivable account. Set Posting Date to the date the refund reaches your bank.
+- **On filing (other refunds only):** In **Entry Type**, select **Journal Entry**. Debit the Refund Receivable account and credit GST Credit Ledger. Set **Posting Date** to the date of filing on the GST Portal.
+- **On receipt (both kinds):** In **Entry Type**, select **Bank Entry**. Debit Bank and credit the Refund Receivable account. Set **Posting Date** to the date the refund reaches your bank.

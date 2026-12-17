@@ -9,7 +9,7 @@ related_docs:
   - /docs/developer-guide/multi-site-setup
 ---
 
-Do you want to test the API features? You can start in less than a minute, with all API features.
+With an India Compliance Account, you can test all the API features. You can start in less than a minute.
 
 ## Create an account
 
@@ -50,7 +50,7 @@ All purchases are non-refundable.
 
 ## Validity
 
-Every purchase is valid for one year. If you make a new purchase before the validity ends, the validity extends at once, also for the unused credits.
+Every purchase is valid for one year. If you make a new purchase before the validity ends, the validity extends at once. It extends for the unused credits too.
 
 ## Balance
 

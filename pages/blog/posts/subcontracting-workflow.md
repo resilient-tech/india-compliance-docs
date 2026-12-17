@@ -8,7 +8,7 @@ related_docs:
   - /docs/gst-reports/miscellaneous_reports#gst-job-work-stock-movement-report
 ---
 
-[ERPNext](https://docs.erpnext.com/docs/user/manual/en/subcontracting) has the complete guide to subcontracting.
+The [ERPNext subcontracting guide](https://docs.erpnext.com/docs/user/manual/en/subcontracting) explains the complete process.
 
 This post explains the documents in the subcontracting process and shows several scenarios. It also shows how India Compliance reports them.
 
@@ -70,7 +70,7 @@ A Stock Entry records the transfer of goods from your warehouse to the supplier.
 
 ### Subcontracting Receipt
 
-Use a Subcontracting Receipt to receive items from your supplier. Specify the Supplier Warehouse that supplies the raw materials. Also specify the Accepted Warehouse that receives the finished goods. The receipt works as a backflush for subcontracting: it adjusts the stock of both the raw materials and the finished products automatically.
+Use a Subcontracting Receipt to receive items from your supplier. In **Supplier Warehouse**, select the warehouse that supplies the raw materials. In **Accepted Warehouse**, select the warehouse that receives the finished goods. The receipt works as a backflush for subcontracting. It adjusts the stock of both the raw materials and the finished products automatically.
 
 In **Doc References**, link the receipt with the **Stock Entries** and the **Subcontracting Returns**. This records all the information that ITC-04 reporting needs.
 
@@ -102,8 +102,9 @@ If the finished goods come back from the supplier and need rework, send them bac
 
 In multilevel subcontracting, several subcontractors work on one final product. A primary subcontractor can give some tasks to secondary subcontractors. This makes a layered supply chain.
 
-::: example
-A furniture manufacturer, **XYZ (Warehouse-X)**, makes unfinished wooden chairs in-house. It then outsources the further processing. **Subcontractor-A (Warehouse-A)** stains and finishes the chairs. **Subcontractor-B (Warehouse-B)** assembles the cushions.
+For example, a furniture manufacturer, **XYZ (Warehouse-X)**, makes unfinished wooden chairs in-house. It then outsources the further processing. **Subcontractor-A (Warehouse-A)** stains and finishes the chairs. **Subcontractor-B (Warehouse-B)** assembles the cushions.
+
+In ERPNext, the multilevel process has these stages:
 
 - **Initial Subcontracting:** Company XYZ creates a Purchase Order and a Subcontracting Order for **Subcontractor-A**. A stock entry transfers the raw materials from **Warehouse-X** to **Warehouse-A**.
   ITC-04 reporting includes this transaction in Table-4.
@@ -118,15 +119,14 @@ A furniture manufacturer, **XYZ (Warehouse-X)**, makes unfinished wooden chairs 
   ITC-04 reporting includes this transaction in Table-5.
 
 This completes the multilevel subcontracting workflow in ERPNext.
-:::
 
 ### Excess raw materials return
 
-If the job worker does not use all the raw materials that you sent, they must return the rest. In ERPNext, use Stock Entry Returns for this.
+If the job worker does not use all the raw materials that you sent, the job worker must return the rest. In ERPNext, use Stock Entry Returns for this.
 
 - The first steps for sending goods to the subcontractor stay the same.
 
-- Create a Stock Entry Return to receive the unused raw materials. Under Doc References, link it to the original stock entry. ITC-04 reporting uses it as the original challan in Table-5.
+- Create a Stock Entry Return to receive the unused raw materials. Under **Doc References**, link it to the original stock entry. ITC-04 reporting uses that stock entry as the original challan in Table-5.
 
 - Receive the finished goods through the Subcontracting Receipt. This completes the cycle. ITC-04 reporting includes this transaction in Table-5.
 
@@ -136,5 +136,5 @@ The principal manufacturer has a time limit to receive the goods:
 - Capital Goods: 3 years from the effective date.
 - Input Goods: 1 year from the effective date.
 
-If the goods do not come back within this period, the law treats them as a supply from the effective date. The principal manufacturer must pay tax on this deemed supply. The challan that was issued is treated as an invoice for the supply.
+If the goods do not come back within this period, the law treats them as a supply from the effective date. The principal manufacturer must pay tax on this deemed supply. The law treats the issued challan as an invoice for the supply.
 :::

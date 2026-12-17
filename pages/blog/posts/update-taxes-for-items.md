@@ -19,9 +19,9 @@ This post shows you how, in 4 steps.
   </video>
 </div>
 
-## Why use this feature?
+## What the feature does
 
-You may need to update item taxes from time to time. The cause can be the GST 2.0 changes, a regular rate change or a change in your business. This feature lets you:
+Item taxes change from time to time. The cause can be the GST 2.0 changes, a regular rate change or a change in your business. This feature lets you:
 
 - Update all items that have the same HSN code in one action.
 - Save the time of editing each item.
@@ -41,7 +41,7 @@ Update the taxes as you need.
 #### For new tax rates
 
 - Add a new row with the revised rate.
-- In the `Valid From` field, enter **today's date**, or the date from which the rate applies.
+- In the **Valid From** field, enter today's date, or the date from which the rate applies.
 - The new rate then applies from that date onwards.
 
 ### Step 3: Save the document
