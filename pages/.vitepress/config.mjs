@@ -240,7 +240,7 @@ function sidebarDocs() {
             items: [
                 { text: "Introduction", link: "/docs/getting-started/introduction" },
                 { text: "Install India Compliance", link: "/docs/getting-started/installation" },
-                { text: "India Compliance account", link: "/docs/getting-started/india_compliance_account" },
+                { text: "India Compliance Account", link: "/docs/getting-started/india_compliance_account" },
                 { text: "Versions", link: "/docs/versions" },
             ]
         },

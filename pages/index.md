@@ -23,7 +23,7 @@ India Compliance adds Indian GST and TDS to ERPNext. If you are new to it, start
 
 ## Fix an error
 
-Paste the message in the search box, or open the page for where you see it.
+Paste the message in the search box. You can also open the page for the place where you see it.
 
 - [GST errors on invoices](/docs/miscellaneous/transaction_validations)
   A message on an invoice or an order, or a wrong GST amount.
@@ -44,7 +44,7 @@ Install India Compliance and set up GST before your first invoice.
 
 - [Install India Compliance](/docs/getting-started/installation)
 - [GST setup](/docs/configuration/gst_setup)
-- [India Compliance account](/docs/getting-started/india_compliance_account)
+- [India Compliance Account](/docs/getting-started/india_compliance_account)
 - [GST Returns API setup](/docs/purchase-reconciliation/purchase_reconciliation_setup)
 - [e-Invoice and e-Waybill setup](/docs/ewaybill-and-einvoice/gst_settings)
 - [TDS setup](/docs/configuration/tds_configuration)

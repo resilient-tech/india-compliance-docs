@@ -38,7 +38,7 @@ Do these in order:
 3. [Make a sale](/docs/configuration/sales_transaction)
    Bill a customer. India Compliance adds the GST.
 4. [Set up the GST Returns API](/docs/purchase-reconciliation/purchase_reconciliation_setup)
-   You need it to upload and file GSTR-1 from ERPNext. First open an [India Compliance Account](/docs/getting-started/india_compliance_account). If your site is on Frappe Cloud, you do not need one.
+   You need it for GSTR-1, GSTR-3B, IMS and purchase reconciliation. First open an [India Compliance Account](/docs/getting-started/india_compliance_account). If your site is on Frappe Cloud, you do not need the account.
 
 :::
 
@@ -54,7 +54,7 @@ Do these in order:
 | Update the vehicle number of an e-Waybill, extend it or cancel it | [Update, extend or print an e-Waybill](../ewaybill-and-einvoice/generating_e_waybill#change-an-e-waybill) |
 | Deduct TDS on the bill of a supplier | [Deduct TDS on purchases](../configuration/tds_configuration) |
 | Fill in the name and address of a customer or supplier from the GSTIN | [GSTIN verification](../miscellaneous/gstin_verification) |
-| See which features use paid API credits | [India Compliance account](./india_compliance_account) |
+| See which features use paid API credits | [India Compliance Account](./india_compliance_account) |
 
 ### Returns
 
