@@ -76,3 +76,5 @@ Build a Docker image that has India Compliance. Follow [Build Setup, Frappe Dock
 - To test with no effect on your data on the GST Portal, use the [sandbox](../developer-guide/sandbox.md).
 - If you come from ERPNext version 13, see [Migrating from v13](../developer-guide/migrating-from-v13.md).
 - For help, write to [hello@indiacompliance.app](mailto:hello@indiacompliance.app).
+
+This line breaks the lint on purpose — a trial only.
