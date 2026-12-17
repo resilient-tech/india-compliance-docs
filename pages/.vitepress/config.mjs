@@ -197,7 +197,7 @@ export default defineConfig({
             name: 'blog-feed',
             configureServer(server) {
                 server.middlewares.use('/blog/feed.xml', (req, res) => {
-                    res.setHeader('Content-Type', 'application/atom+xml; charset=utf-8')
+                    res.setHeader('Content-Type', 'application/xml; charset=utf-8')
                     res.end(atomFeed(loadBlog()))
                 })
             },
