@@ -8,7 +8,8 @@ import { blocks } from './blocks.mjs'
 const writerPages = ['docs/blocks.md', 'docs/glossary.md']
 
 export default defineConfig({
-    lang: "en-IN",
+    // Algolia records carry en-UK and VitePress filters search by this value; change both together.
+    lang: "en-UK",
 
     // common meta(head) tags
     head: [
@@ -220,6 +221,7 @@ function sidebarDocs() {
             items: [
                 { text: "Sales transactions", link: "/docs/configuration/sales_transaction" },
                 { text: "Purchase transactions", link: "/docs/configuration/purchase_transaction" },
+                { text: "ITC claim period", link: "/docs/gst-reports/itc_claim_period" },
                 { text: "Other GST transactions", link: "/docs/configuration/other_transaction" },
                 { text: "Out of scope of GST", link: "/docs/configuration/out_of_scope_of_gst" },
                 { text: "Input service distribution", link: "/docs/configuration/input_service_distribution" },
@@ -235,7 +237,6 @@ function sidebarDocs() {
             items: [
                 { text: "GSTR-1", link: "/docs/gst-reports/gstr1" },
                 { text: "GSTR-3B", link: "/docs/gst-reports/gstr3b" },
-                { text: "ITC claim period", link: "/docs/gst-reports/itc_claim_period" },
                 { text: "GSTR-9", link: "/docs/gst-reports/gstr9" },
             ]
         },
@@ -277,7 +278,6 @@ function sidebarDocs() {
             items: [
                 { text: "Multi-site setup", link: "/docs/developer-guide/multi-site-setup" },
                 { text: "Migrating from v13", link: "/docs/developer-guide/migrating-from-v13" },
-                { text: "Migration guide", link: "/docs/developer-guide/migration-guide" },
                 { text: "Sandbox", link: "/docs/developer-guide/sandbox" },
                 { text: "e-Invoice QR", link: "/docs/developer-guide/e_invoice_qr" },
             ]

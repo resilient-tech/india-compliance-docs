@@ -14,7 +14,10 @@ from india_compliance.gst_india.utils import e_invoice, e_waybill
 COMPANY_GSTIN = ADDRESSES[0][1]
 BENGALURU, AHMEDABAD = "Rangoli Apparels Pvt Ltd", "Rathi Fashions Pvt Ltd"
 TRANSPORTER, TRANSPORTER_GSTIN = "Sahyog Roadlines Pvt Ltd", "24AABCS0000K1Z0"
-VEHICLE, NEW_VEHICLE = "GJ05ZZ1234", "MH12ZZ5678"
+# The lorry receipt Sahyog Roadlines gives for the shipment the page prints.
+LR_NO = "SRL/2612/0418"
+# Made-up numbers in the format of a real registration: a Surat truck, and a Pune one after the breakdown.
+VEHICLE, NEW_VEHICLE = "GJ05BX4821", "MH12KT7305"
 # Surat to Bengaluru. An e-Waybill is valid for 1 day for every 200 km.
 DISTANCE, VALID_DAYS = 1260, 7
 PORTAL_TIME = "%d/%m/%Y %I:%M:%S %p"
@@ -33,10 +36,13 @@ class Portal:
     def get_e_waybill(self, number):
         rows = [
             {"transMode": "1", "vehicleNo": vehicle, "fromPlace": place, "enteredDate": self.data["ewayBillDate"],
-             "userGSTINTransin": COMPANY_GSTIN}
+             "userGSTINTransin": COMPANY_GSTIN, "transDocNo": self.data.get("transDocNo") or "",
+             "transDocDate": self.data.get("transDocDate") or ""}
             for vehicle, place in self.vehicles
         ]
-        return frappe._dict(self.data, VehiclListDetails=rows)
+        # The portal sends an empty field as blank; a missing or None one prints as "None".
+        data = {"fromAddr2": "", "toAddr2": "", **{key: "" if value is None else value for key, value in self.data.items()}}
+        return frappe._dict(data, VehiclListDetails=rows)
 
     def update_vehicle_info(self, data):
         self.vehicles.append((data["vehicleNo"], data["fromPlace"]))
@@ -73,9 +79,12 @@ def sale(customer, metres):
     return doc
 
 
-def send(doc):
+def send(doc, transporter=False):
     """Generate the e-Waybill of a submitted invoice, and save what the portal has on it."""
     doc.db_set({"vehicle_no": VEHICLE, "distance": DISTANCE, "mode_of_transport": "Road", "gst_vehicle_type": "Regular"})
+    if transporter:
+        doc.db_set({"transporter": TRANSPORTER, "transporter_name": TRANSPORTER, "gst_transporter_id": TRANSPORTER_GSTIN,
+                    "lr_no": LR_NO, "lr_date": today()})
     builder = e_waybill.EWaybillData(doc)
     builder.sandbox_mode = False
     now = now_datetime()
@@ -86,8 +95,10 @@ def send(doc):
         "ewayBillDate": now.strftime(PORTAL_TIME),
         "validUpto": add_days(now, VALID_DAYS).strftime("%d/%m/%Y 11:59:00 PM"),
         "actualDist": DISTANCE,
-        "transporterId": "",
-        "transporterName": "",
+        "transporterId": TRANSPORTER_GSTIN if transporter else "",
+        "transporterName": TRANSPORTER if transporter else "",
+        "transDocNo": LR_NO if transporter else "",
+        "transDocDate": now.strftime("%d/%m/%Y") if transporter else "",
     }
     portal = Portal(data, [(VEHICLE, "Surat")])
     with patch.object(EWaybillAPI, "create", lambda doc: portal):
@@ -125,8 +136,13 @@ def documents():
     ):
         pending = [sale(BENGALURU, 300), sale(BENGALURU, 400), sale(AHMEDABAD, 350)]
 
+        # Own truck, so Aarav Textiles can extend it and hand it to a transporter.
         moving = sale(BENGALURU, 300)
         send(moving)
+
+        # The shipment the page prints: Sahyog Roadlines carries it in the Surat truck.
+        printed = sale(BENGALURU, 300)
+        send(printed, transporter=True)
 
         # One e-Waybill with a whole life: generated, moved to another vehicle, cancelled.
         cancelled = sale(BENGALURU, 300)
@@ -138,7 +154,8 @@ def documents():
                 doctype=cancelled.doctype,
                 docname=cancelled.name,
                 values={"vehicle_no": NEW_VEHICLE, "mode_of_transport": "Road", "gst_vehicle_type": "Regular",
-                        "place_of_change": "Pune", "state": "Maharashtra", "reason": "Due to Break Down"},
+                        "lr_date": today(), "place_of_change": "Pune", "state": "Maharashtra",
+                        "reason": "Due to Break Down"},
             )
             e_waybill._fetch_e_waybill_data(cancelled, frappe.get_doc("e-Waybill Log", number))
             e_waybill.cancel_e_waybill(
@@ -148,9 +165,10 @@ def documents():
     return {
         "pending": [doc.name for doc in pending],
         "moving": moving.name,
-        "ewaybill": moving.ewaybill,
+        "ewaybill": printed.ewaybill,
         "cancelled": number,
         "vehicle": VEHICLE,
+        "distance": DISTANCE,
         "new_vehicle": NEW_VEHICLE,
         "transporter": TRANSPORTER,
         "today": today(),

@@ -193,6 +193,8 @@ export default {
           });
           report.render_datatable();
           window.dispatchEvent(new Event("resize"));
+          // Version 16's table does not listen for the resize.
+          report.datatable.style.setBodyStyle();
         }, widths);
         await d.wait(800);
         const cell = (n, col) => page.locator(`.dt-row-${n} .dt-cell--col-${col}`).first();
@@ -205,6 +207,33 @@ export default {
           pad: 12,
           ring: [text(cell(food, 0), 9), text(cell(food, 4), 9)],
         });
+      });
+
+      await still("forex_item", async () => {
+        await open("purchase-invoice", docs.forex);
+        await d.shot("forex_item", field("items"), { pad: 8 });
+      });
+
+      await still("forex_taxes", async () => {
+        await open("purchase-invoice", docs.forex);
+        // The columns a user picks with the gear icon of the table, so Deduct shows. Not saved to the user's settings.
+        await page.evaluate(() => {
+          const columns = { charge_type: 150, account_head: 230, tax_amount: 130, total: 130, add_deduct_tax: 140 };
+          frappe.model.user_settings[cur_frm.doctype] = {
+            ...frappe.model.user_settings[cur_frm.doctype],
+            GridView: {
+              "Purchase Taxes and Charges": Object.entries(columns).map(([fieldname, width]) => ({ fieldname, width })),
+            },
+          };
+          cur_frm.fields_dict.taxes.grid.reset_grid();
+        });
+        await d.wait(1000);
+        await d.shot("forex_taxes", [field("taxes_and_charges"), field("taxes")], { pad: 8, ring: text(gridRow("taxes", 3)) });
+      });
+
+      await still("forex_totals", async () => {
+        await open("purchase-invoice", docs.forex);
+        await d.shot("forex_totals", [field("grand_total"), field("outstanding_amount")], { ring: field("grand_total") });
       });
 
       await still("landed_cost", async () => {

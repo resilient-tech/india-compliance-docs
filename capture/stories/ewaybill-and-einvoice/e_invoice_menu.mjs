@@ -67,7 +67,8 @@ export default {
     // The menu item without its padding, so the ring clears the item below it.
     const { x, y, width, height } = await menuItem("Generate").boundingBox();
     const ring = { boundingBox: async () => ({ x, y: y + 5, width, height: height - 10 }) };
-    await d.shot("generate", [head, menuItem("Mark as Generated"), field("customer")], { ring });
+    // The customer's name takes 2 lines, so the still ends with its field, above Posting Time.
+    await d.shot("generate", [head, menuItem("Mark as Generated"), field("posting_date")], { ring });
 
     await page.evaluate(
       (docname) => frappe.xcall("india_compliance.gst_india.utils.e_invoice.generate_e_invoice", { docname, doctype: "Sales Invoice" }),

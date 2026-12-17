@@ -5,6 +5,7 @@ from unittest.mock import patch
 import frappe
 from erpnext.controllers.accounts_controller import get_taxes_and_charges
 from frappe.utils import today
+from seed import ensure
 from worlds.resilient import ABBR, COMPANY
 
 from india_compliance.gst_india.utils import e_invoice
@@ -36,3 +37,45 @@ def documents():
         waiting, generated = sale(), sale()
         e_invoice.generate_e_invoice(generated)
     return {"waiting": waiting, "generated": generated}
+
+
+# --- e-Invoice for reverse charge self-invoices: Resilient Tech buys cloud storage from Cirrusfield Cloud Inc. ---
+
+
+def self_invoice():
+    """A new draft Purchase Invoice under reverse charge, for an import of services, dated today. The video submits it."""
+    template = f"Input GST RCM Out-state - {ABBR}"
+    supplier, item_code = "Cirrusfield Cloud Inc", "Cloud Backup Storage"
+    # The GSTR-3B page bills the same service; ensure() skips it when that page ran first.
+    ensure(
+        item_code,
+        {
+            "doctype": "Item",
+            "item_code": item_code,
+            "item_group": "Services",
+            "stock_uom": "Nos",
+            "gst_hsn_code": "998315",
+            "is_stock_item": 0,
+            "is_sales_item": 0,
+            "taxes": [{"item_tax_template": f"GST 18% - {ABBR}"}],
+        },
+    )
+    # ERPNext refuses a bill number twice for one supplier, and every run submits one.
+    count = frappe.db.count("Purchase Invoice", {"supplier": supplier})
+    doc = frappe.get_doc(
+        {
+            "doctype": "Purchase Invoice",
+            "company": COMPANY,
+            "supplier": supplier,
+            "bill_no": f"CF-{90400 + count}",
+            "bill_date": today(),
+            "posting_date": today(),
+            "due_date": today(),
+            "is_reverse_charge": 1,
+            "taxes_and_charges": template,
+            "taxes": get_taxes_and_charges("Purchase Taxes and Charges Template", template),
+            "items": [{"item_code": item_code, "qty": 1, "rate": 40000}],
+        }
+    )
+    doc.insert()
+    return {"draft": doc.name}

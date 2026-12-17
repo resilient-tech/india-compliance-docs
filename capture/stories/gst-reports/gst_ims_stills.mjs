@@ -39,7 +39,7 @@ export default {
     await d.wait(1000);
     // Set the columns, as a user drags them, so no name or bill number is cut and the table ends on a whole column.
     await page.evaluate(() => {
-      const widths = { supplier_name_gstin: 230, bill_no_date: 160, match_status: 130, ims_action: 110, inward_supply_name: 135 };
+      const widths = { supplier_name_gstin: 220, bill_no_date: 155, match_status: 120, ims_action: 100, inward_supply_name: 135 };
       const dt = cur_frm.reconciliation_tabs.tabs.invoice_tab.datatable.datatable;
       for (const c of dt.getColumns()) {
         const width = widths[c.field || c.id];
@@ -83,7 +83,7 @@ export default {
     await settle();
 
     // As wide as a still holds, so the table wraps less.
-    await page.addStyleTag({ content: ".modal-xl { max-width: 920px }" });
+    await page.addStyleTag({ content: ".modal-xl { max-width: 900px }" });
     await row("Rangrez").locator("input[type=checkbox]").click();
     await button(page, "Actions").click();
     await page.getByRole("menuitem", { name: "Accept", exact: true }).first().click();

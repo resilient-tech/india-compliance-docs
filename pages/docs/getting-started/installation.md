@@ -22,8 +22,11 @@ India Compliance is an app for ERPNext. The fastest way to try it is a new site 
 For a new site:
 
 1. [Sign up for Frappe Cloud](https://frappecloud.com/dashboard/signup?referrer=99df7a8f). You get a free trial.
-2. Create a site. Select Frappe version 16 or 15.
-3. In the list of apps to install, select ERPNext and India Compliance.
+2. Open the **Sites** tab and click **New Site**.
+3. In the list of apps, select ERPNext.
+4. Select **Version 16** or **Version 15**.
+5. Tick **Install Local Compliance App?**. In **Select Country**, select **India**. Frappe Cloud then installs India Compliance with ERPNext.
+6. Do the other steps on the screen and click **Create site**. For help, see [Creating a new site, Frappe Cloud](https://docs.frappe.io/cloud/sites/creating-a-new-site).
 
 For a site that you have already:
 

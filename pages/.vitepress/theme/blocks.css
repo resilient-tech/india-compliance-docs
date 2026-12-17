@@ -112,7 +112,7 @@
   border-radius: 6px;
 
   /* Solid, so the line behind the badge doesn't show through. */
-  background-color: color-mix(in srgb, var(--vp-c-brand-1) 14%, var(--vp-c-bg));
+  background-color: color-mix(in srgb, var(--vp-c-brand-1) 10%, var(--vp-c-bg));
   color: var(--vp-c-brand-1);
   font-size: 14px;
   font-weight: 600;
@@ -122,6 +122,26 @@
 
 .vp-doc .steps > :last-child {
   margin-bottom: 0;
+}
+
+/* On phones the rail and indent go, so captures and tables get the full width. */
+@media (width < 640px) {
+  .vp-doc .steps {
+    padding-left: 0;
+  }
+
+  .vp-doc .steps::before {
+    display: none;
+  }
+
+  .vp-doc .steps > h3 {
+    min-height: var(--badge);
+    padding-left: calc(var(--badge) + 12px);
+  }
+
+  .vp-doc .steps > h3::before {
+    left: 0;
+  }
 }
 
 /* ---------- Figures and clips ---------- */
@@ -280,12 +300,27 @@
 /* ---------- Glossary term ---------- */
 
 .vp-doc .term {
+  /* Chrome keeps a button inline-block, so nowrap stops it wrapping inside its own box. */
+  position: relative;
+  max-width: 100%;
   padding: 0;
+  border: 0;
   border-bottom: 1px dashed var(--vp-c-text-3);
+  border-radius: 0;
+  background: none;
   color: inherit;
   font: inherit;
   line-height: 1.3;
+  text-align: inherit;
+  white-space: nowrap;
   cursor: help;
+}
+
+/* Reaches 24px tall without changing the line height. */
+.vp-doc .term::before {
+  content: "";
+  position: absolute;
+  inset: -4px -2px;
 }
 
 .vp-doc .term:hover,
@@ -361,4 +396,67 @@
 
 .version-note strong {
   color: var(--vp-c-text-1);
+}
+
+/* ---------- Tables: a fade marks the edge a wide table still scrolls past ---------- */
+
+.vp-doc td {
+  font-variant-numeric: tabular-nums;
+}
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* The scroll timeline is inactive on a table that fits, so no fade shows there. */
+@supports (animation-timeline: scroll()) {
+  .vp-doc table {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--fade-start),
+      black calc(100% - var(--fade-end)),
+      transparent
+    );
+    animation: table-edges linear both;
+    animation-timeline: scroll(self inline);
+  }
+
+  @keyframes table-edges {
+    0% {
+      --fade-start: 0px;
+      --fade-end: 28px;
+    }
+
+    4%,
+    96% {
+      --fade-start: 28px;
+      --fade-end: 28px;
+    }
+
+    100% {
+      --fade-start: 28px;
+      --fade-end: 0px;
+    }
+  }
+}
+
+/* ---------- Heading anchors: a 24px target, text stays where it was ---------- */
+
+.vp-doc .header-anchor::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
 }

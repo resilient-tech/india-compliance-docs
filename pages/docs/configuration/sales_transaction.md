@@ -32,7 +32,7 @@ Select a customer and an item on a Sales Invoice. India Compliance then adds the
 
 On a new **Sales Invoice**, select the **Customer**. Then open the **Address & Contact** tab. Check the GSTIN of the customer and the **Place of Supply**.
 
-![Address & Contact tab with the GST Category Registered Regular and the Place of Supply 29-Karnataka](./assets/gst_on_service_invoice_customer.png)
+![Address & Contact tab with the GSTIN of Malnad Silkweave Pvt Ltd and the Place of Supply 29-Karnataka](./assets/gst_on_service_invoice_customer.png)
 
 If your company has more than one GSTIN, select the address of the right one in **Company Address Name**.
 
@@ -67,9 +67,9 @@ If a message stops you, find it in [Fix GST errors on invoices](../miscellaneous
 2. In **Print Format**, select **GST Tax Invoice**.
 3. Click **Print**.
 
-The print shows your GSTIN, the HSN/SAC code of each item and a table of the GST. To add your bank details or a UPI QR code, [fill in the print options](./gst_setup#print-format).
+![GST Tax Invoice from Resilient Tech to Malnad Silkweave Pvt Ltd with both GSTINs, the SAC 998314, IGST of ₹18,000 and the total in words](./assets/sales_transaction_stills_print.png)
 
-The title of the print is "Tax Invoice". If you need other words, such as "Original for Recipient", select a **Print Heading** before you print. This field is on the **More Info** tab, under **Print Settings**.
+Your address prints in the letter head at the top. If it is missing, select a **Letter Head** in the print view. To add your bank details or a UPI QR code, [fill in the print options](./gst_setup#print-format).
 
 ## See the GST of one item {#gst-details}
 

@@ -1,4 +1,5 @@
 // Aarav Textiles sells 300 m of cotton to Bengaluru for ₹58,275: the vehicle goes on the invoice, the e-Waybill comes back.
+// The distance is typed: with 0, the sandbox finds no distance between its test PIN codes and sends no e-Waybill.
 // Stills: an invoice with no e-Waybill, the number of one made on the portal, and the bulk actions.
 const hideSandbox = "[data-fieldname=irn] .help-box, [data-fieldname=ewaybill] .help-box, .ic-sandbox-mode { display: none !important }";
 
@@ -28,7 +29,7 @@ export default {
     await page.waitForFunction("cur_frm.doc.grand_total === 58275");
     await d.hold(300);
 
-    await d.step("Enter the vehicle on the More Info tab");
+    await d.step("Enter the vehicle and the distance");
     await d.click(tab("More Info"));
     await d.wait(500);
     if (!(await field("vehicle_no").isVisible())) await d.click(transport.locator(".section-head"));
@@ -36,6 +37,9 @@ export default {
     await d.focus(field("vehicle_no"), { zoom: 1.6 });
     await d.click(field("vehicle_no").locator("input"));
     await d.type(data.vehicle);
+    await page.keyboard.press("Tab");
+    await d.click(field("distance").locator("input"));
+    await d.replace(String(data.distance));
     await page.keyboard.press("Tab");
     await d.hold(300);
 
@@ -103,9 +107,9 @@ export default {
     await tab("More Info").click();
     await d.wait(400);
     if (!(await field("vehicle_no").isVisible())) await transport.locator(".section-head").click();
-    await page.evaluate((v) => cur_frm.set_value({ vehicle_no: v }), data.vehicle);
+    await page.evaluate(({ vehicle, distance }) => cur_frm.set_value({ vehicle_no: vehicle, distance }), data);
     await d.wait(500);
-    await d.shot("transport", [transport, page.locator(".form-tabs-list:visible").first()], { pad: 0, top: 96, ring: field("vehicle_no") });
+    await d.shot("transport", [transport, page.locator(".form-tabs-list:visible").first()], { pad: 0, top: 96, ring: [field("vehicle_no"), field("distance")] });
 
     await page.setViewportSize({ width: 1008, height: 1100 });
 

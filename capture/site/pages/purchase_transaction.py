@@ -14,12 +14,17 @@ from india_compliance.gst_india.doctype.bill_of_entry.bill_of_entry import make_
 HOSTING_BILL = "FT/26-27/0687"
 RENT, PANTRY, ADVOCATE = "Atulya Spaces LLP", "Rudra Facility Services Pvt Ltd", "Meera Trivedi"
 RENT_BILL, PANTRY_BILL, LEGAL_BILL, IMPORT_BILL = "AS/26-27/009", "RFS/2627/0318", "MT-014", "LD-2298"
-BILLS = (HOSTING_BILL, RENT_BILL, PANTRY_BILL, LEGAL_BILL, IMPORT_BILL)
+BANK, BANK_GSTIN, FOREX_BILL = "Aranya Bank Ltd", "24AABCA0000K1ZI", "FX-2612-0045"
+BILLS = (HOSTING_BILL, RENT_BILL, PANTRY_BILL, LEGAL_BILL, IMPORT_BILL, FOREX_BILL)
 SUPPLIERS = [
-    # (title, country, gst_category, line1, city, state, pincode)
-    (ADVOCATE, "India", "Unregistered", "3, Race Course Circle", "Vadodara", "Gujarat", "390007"),
-    (OOS_SUPPLIER, "Singapore", "Overseas", "71 Ayer Rajah Crescent", "Singapore", "", "139951"),
+    # (title, country, gst_category, gstin, line1, city, state, pincode)
+    (ADVOCATE, "India", "Unregistered", "", "3, Race Course Circle", "Vadodara", "Gujarat", "390007"),
+    (OOS_SUPPLIER, "Singapore", "Overseas", "", "71 Ayer Rajah Crescent", "Singapore", "", "139951"),
+    (BANK, "India", "Registered Regular", BANK_GSTIN, "12, Productivity Road, Alkapuri", "Vadodara", "Gujarat", "390007"),
 ]
+CURRENT_ACCOUNT = f"Current Account - {ABBR}"
+# Rule 32(2)(b)(i): 1% of ₹90,000, the rupees for USD 1,000 at ₹90.
+FOREX_VALUE = 900
 ITEMS = [
     # (item_code, hsn, GST rate, extra)
     ("Laptop", "84713010", 18,
@@ -28,6 +33,7 @@ ITEMS = [
     # Food for the team is blocked credit under Section 17(5)(b), and gifts are under Section 17(5)(h).
     ("Team Lunch", "996331", 0, {"is_ineligible_for_itc": 1, "is_sales_item": 0}),
     ("Wireless Earbuds", "85183000", 18, {"is_stock_item": 1, "is_ineligible_for_itc": 1}),
+    ("Forex Conversion Charges", "997157", 18, {"is_sales_item": 0}),
 ]
 
 
@@ -63,17 +69,53 @@ def december():
     boe.insert()
     boe.submit()
 
+    forex = forex_bill()
+
     return {
         "rent": rent.name,
         "legal": legal.name,
         "blocked": blocked.name,
         "boe": boe.name,
-        "undo": [[doc.doctype, doc.name, doc.docstatus] for doc in (boe, gifts, blocked, legal, rent)],
+        "forex": forex.name,
+        "undo": [[doc.doctype, doc.name, doc.docstatus] for doc in (forex, boe, gifts, blocked, legal, rent)],
     }
+
+
+def forex_bill():
+    """The bank's GST on converting a client's USD 1,000: the charges come off again, so the bill is the GST alone."""
+    doc = bill(BANK, FOREX_BILL, "2026-12-08", "Input GST In-state",
+               [{"item_code": "Forex Conversion Charges", "rate": FOREX_VALUE, "expense_account": f"Bank Charges - {ABBR}"}])
+    # The bank has already debited the GST.
+    doc.update({"is_paid": 1, "cash_bank_account": CURRENT_ACCOUNT})
+    doc.append(
+        "taxes",
+        {
+            "charge_type": "Actual",
+            "account_head": f"Bank Charges - {ABBR}",
+            "description": "Forex Conversion Charges",
+            "tax_amount": FOREX_VALUE,
+            "add_deduct_tax": "Deduct",
+            "category": "Total",
+        },
+    )
+    doc.save()
+    doc.submit()
+    return doc
 
 
 def masters():
     reco_parties()
+    ensure(
+        CURRENT_ACCOUNT,
+        {
+            "doctype": "Account",
+            "account_name": "Current Account",
+            "parent_account": f"Bank Accounts - {ABBR}",
+            "account_type": "Bank",
+            "company": COMPANY,
+        },
+    )
+    ensure(BANK_GSTIN, {"doctype": "GSTIN", "gstin": BANK_GSTIN, "status": "Active"})
     ensure(
         "Computers",
         {
@@ -82,8 +124,8 @@ def masters():
             "accounts": [{"company_name": COMPANY, "fixed_asset_account": f"Electronic Equipment - {ABBR}"}],
         },
     )
-    for title, country, gst_category, line1, city, state, pincode in SUPPLIERS:
-        ensure(title, party(title, "Supplier", "", gst_category, country))
+    for title, country, gst_category, gstin, line1, city, state, pincode in SUPPLIERS:
+        ensure(title, party(title, "Supplier", gstin, gst_category, country))
         ensure(
             {"address_title": title},
             {
@@ -95,6 +137,7 @@ def masters():
                 "state": state,
                 "pincode": pincode,
                 "country": country,
+                "gstin": gstin,
                 "gst_category": gst_category,
                 "is_primary_address": 1,
                 "links": [{"link_doctype": "Supplier", "link_name": title}],
