@@ -90,7 +90,8 @@ function figure(state) {
             const label = state.md.utils.escapeHtml(image.content)
             // A clip opens on an empty form, so the lead's thumbnail is a frame a third of the way in, with the form filled.
             const seconds = isLead ? clipSeconds(state, src) : null
-            const length = seconds ? ` <span class="clip-length">(${Math.floor(Math.round(seconds) / 60)}:${String(Math.round(seconds) % 60).padStart(2, '0')})</span>` : ''
+            // The length shows on the thumbnail, as a video site shows it; the brackets are for a screen reader.
+            const length = seconds ? ` <span class="clip-length"><span class="clip-length-sr">(</span>${Math.floor(Math.round(seconds) / 60)}:${String(Math.round(seconds) % 60).padStart(2, '0')}<span class="clip-length-sr">)</span></span>` : ''
             const poster = seconds ? (seconds / 3).toFixed(1) : '0.001'
             const attrs = `aria-label="${label}" muted loop playsinline${isLead ? '' : ' controls'} preload="metadata"`
             kids[0] = html(`<video ${attrs}>${clipSources(state, src, poster)}</video>`

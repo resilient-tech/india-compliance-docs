@@ -310,6 +310,7 @@
 
 .vp-doc .clip-play {
   justify-self: start;
+  text-align: start;
   min-height: 24px;
   padding: 0;
   color: var(--vp-c-brand-1);
@@ -318,10 +319,29 @@
   line-height: 24px;
 }
 
-/* The length reads as a detail of the button, and stays on one line with its brackets. */
-.vp-doc .clip-length {
-  color: var(--vp-c-text-2);
-  font-weight: 500;
+/* The length sits on the thumbnail's lower corner, so the label stays one line on the narrowest phone. */
+.vp-doc .clip-lead:not(.is-open) .clip-length {
+  position: absolute;
+  top: calc(var(--pad) + var(--thumb) * 9 / 16 - 3px);
+  left: calc(var(--pad) + var(--thumb) - 3px);
+  padding: 0 4px;
+  border-radius: 3px;
+  background-color: rgb(0 0 0 / 0.72);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  pointer-events: none;
+  transform: translate(-100%, -100%);
+}
+
+.vp-doc .clip-length-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
