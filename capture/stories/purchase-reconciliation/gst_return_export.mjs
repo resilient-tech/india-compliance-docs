@@ -42,5 +42,25 @@ export default {
     await page.setViewportSize({ width: 1008, height: 1100 });
     await d.wait(800);
     await d.shot("summary", [page.locator(".page-head:visible").first(), field("summary_html")], { pad: 12 });
+
+    // A still is wider than a dialog: a white backdrop keeps the cut words of the page out of it.
+    await page.addStyleTag({ content: ".modal-backdrop.show { opacity: 1 !important; background: #fff !important; }" });
+
+    // --- Still: the Sync dialog, opened and closed without a download ---
+    const dialog = (title) => page.locator(".modal-dialog:visible .modal-content", { has: page.locator(".modal-title", { hasText: title }) }).first();
+    await page.locator(".page-actions button:visible", { hasText: "Sync" }).first().click();
+    await dialog("Sync from GST Portal").waitFor();
+    await d.wait(800);
+    await d.shot("sync", [dialog("Sync from GST Portal")], { pad: 0 });
+    await page.evaluate(() => cur_dialog.hide());
+    await d.wait(600);
+
+    // --- Still: the One file choice, which shows for more than 1 month. August is not synced, so the export warns first ---
+    await page.evaluate(() => cur_frm.set_value("from_date", "2026-08-01"));
+    await d.ready();
+    await exportButton.click();
+    await dialog("Export to Excel").waitFor({ timeout: 20000 });
+    await d.wait(800);
+    await d.shot("split", [dialog("Export to Excel")], { pad: 0 });
   },
 };
