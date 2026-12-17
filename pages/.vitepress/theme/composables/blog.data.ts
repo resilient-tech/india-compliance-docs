@@ -53,5 +53,5 @@ export { data }
 
 export default {
   watch: [path.join(BLOG, '*.yml'), path.join(BLOG, 'posts/*.md')],
-  load: () => loadBlog({ warn: true }),
+  load: () => loadBlog(),
 }
