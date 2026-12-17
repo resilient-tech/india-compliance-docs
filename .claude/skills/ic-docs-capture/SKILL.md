@@ -30,7 +30,8 @@ looks like it came from the same camera.**
    crosses no text. A lone primary button gets no ring: it is the only black
    button, so the eye is already there. A still with nothing to miss gets none.
 8. **Video, never GIF.** WebM from the kit, embedded like an image. The page
-   plays it as a clip with controls.
+   plays it as a clip with controls. Publish the MP4 that the kit writes beside
+   it: phones that cannot play WebM play the MP4.
 
 ## Check
 
