@@ -7,6 +7,7 @@ topics: [accounting]
 related_docs:
   - /docs/configuration/how_gst_is_applied#gst-accounts
   - /docs/configuration/sales_transaction
+  - /docs/configuration/credit_and_debit_notes#gst-refund
 ---
 
 GST refunds come in two shapes

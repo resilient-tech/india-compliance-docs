@@ -60,7 +60,7 @@ If the invoice has an e-Waybill too, the button is **Cancel IRN, e-Waybill**. In
 
 ### After 24 hours {#cancel-after-24-hours}
 
-An e-Invoice is a legal record, and you cannot cancel it after 24 hours. Keep the Sales Invoice, and make a credit note or a debit note for the difference.
+An e-Invoice is a legal record, and you cannot cancel it after 24 hours. Keep the Sales Invoice, and make a [credit note or a debit note](../configuration/credit_and_debit_notes) for the difference.
 
 To stop users from cancelling these invoices, turn on **Restrict Cancellation if e-Invoice not Cancellable** in **GST Settings**.
 

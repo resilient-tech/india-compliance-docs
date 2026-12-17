@@ -242,7 +242,7 @@ For "e-Waybill auto-generation failed with error", do the same and click **e-Way
 
 **Why:** you can cancel an e-Invoice only within 24 hours of its acknowledgement, and this e-Invoice is older. India Compliance checks this before it asks the portal.
 
-**Fix:** click **Create > Return / Credit Note** on the invoice, and create a credit note.
+**Fix:** click **Create > Return / Credit Note** on the invoice, and [create a credit note](../configuration/credit_and_debit_notes#sales-credit-note).
 
 If you cancel the invoice instead, the IRN stays active. You then need to exclude it yourself when you file your GST returns.
 
@@ -250,7 +250,7 @@ If you cancel the invoice instead, the IRN stays active. You then need to exclud
 
 **Why:** **Restrict Cancellation if e-Invoice not Cancellable** is on in **GST Settings**, and the 24 hours to cancel the e-Invoice are over.
 
-**Fix:** click **Create > Return / Credit Note** on the invoice, and create a credit note.
+**Fix:** click **Create > Return / Credit Note** on the invoice, and [create a credit note](../configuration/credit_and_debit_notes#sales-credit-note).
 
 ### e-Waybill can be cancelled only within 24 Hours of its generation
 
