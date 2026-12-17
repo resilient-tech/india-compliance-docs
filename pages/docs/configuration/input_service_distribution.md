@@ -60,7 +60,7 @@ In **Turnover Amount (Prev. Yr.)**, enter the turnover of the branch in the prev
 
 ![Turnover of 3 branches, with ratios of 30%, 20% and 50%](./assets/input_service_distribution_stills_turnover.png)
 
-::: example Aarav Textiles Pvt Ltd
+::: example
 The ISD office is in Gujarat. A branch in the same state gets CGST and SGST. A branch in another state gets the same amount as IGST.
 
 | Branch | Turnover | Share | ITC |
@@ -117,7 +117,7 @@ Use this to create the invoice of 1 branch yourself.
 3. In **Purchase Invoice**, select the bill. India Compliance fills **Source Invoices** and the ISD address.
 4. In **Recipient Branch Turnover**, enter the turnover of the branch in the previous financial year. In **Total Turnover**, enter the total for all the branches that used the service.
 
-   ::: example Aarav Textiles Pvt Ltd
+   ::: example
    A second advertising bill of ₹40,000 has GST of ₹7,200. Only Bhiwandi and Tiruppur used the service. Their turnovers are ₹3,00,00,000 and ₹2,00,00,000, so the **Total Turnover** is ₹5,00,00,000. Bhiwandi gets 60% of the GST, as IGST ₹4,320.
    :::
 

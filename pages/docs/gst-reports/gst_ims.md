@@ -59,7 +59,9 @@ Compare the document of the supplier under **2A / 2B** with your books under **P
 
 ![Detail view of invoice FT/26-27/0298 from Frappe Technologies, with the same amounts under 2A / 2B and Purchase](./assets/gst_ims_stills_accept.png)
 
-::: example Resilient Tech, July 2026
+::: example
+Resilient Tech has 4 documents for July 2026:
+
 | Document | IGST | Action | ITC for July |
 | --- | --- | --- | --- |
 | Invoice of ₹25,000 from Frappe Technologies | ₹4,500 | [Accept](#accept-an-invoice-that-matches-your-books): it matches the books | ₹4,500 |
@@ -105,7 +107,7 @@ If an amount is different, [correct the mismatch](../purchase-reconciliation/rec
 If you are not sure, keep the invoice pending. After you file the GSTR-3B, you can claim a rejected invoice only if the supplier reports it again.
 :::
 
-::: example Resilient Tech, July 2026
+::: example
 Fulwari Furnishings entered the wrong GSTIN, so Resilient Tech rejects its invoice.
 
 ![Detail view of the invoice from Fulwari Furnishings for ₹40,000, with nothing under Purchase](./assets/gst_ims_stills_reject.png)
@@ -118,7 +120,7 @@ Tell the supplier too, so that they correct the GSTIN in their next GSTR-1.
 You can claim ITC on goods only after you receive them. The last date is 30 November after the financial year of the invoice, or the day you file the annual return of that year, if it is earlier.
 <small>Source: [Eligibility and conditions for taking input tax credit, CBIC](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter5/section16_v1.00.html)</small>
 
-::: example Resilient Tech, July 2026
+::: example
 The laptops from Sonchafa Systems arrive in August, so Resilient Tech keeps the invoice pending. The last date for its ITC is 30 Nov 2027.
 :::
 
@@ -131,7 +133,7 @@ If the invoice is in your books already, **Pending** or **Reject** changes its *
 When you accept a credit note, the GST Portal reduces your ITC by its full tax. If you claimed less ITC, declare the amount to reduce.
 <small>Source: [FAQs on new changes in IMS from October 2025, GST Portal](https://tutorial.gst.gov.in/downloads/news/creative_faq_on_gstr9_for_24_25_dt_15_oct_25_v6_final.pdf)</small>
 
-::: example Resilient Tech, July 2026
+::: example
 In June, Rangrez Design Studio sent an invoice of ₹10,000. Resilient Tech agreed to pay ₹6,000 and claimed IGST of ₹1,080. In July, the work was cancelled. Resilient Tech submitted a [debit note](../configuration/credit_and_debit_notes#supplier-credit-note) for ₹6,000, but the supplier reported a credit note for ₹10,000.
 :::
 

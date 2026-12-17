@@ -71,21 +71,21 @@ Write 1 action in a step. Put the result in the same step.
 
 Use an example block for a worked case: a named party or document, with amounts, dates or quantities that the reader can follow from start to end. The block tells the reader that this is what one company did, not a step to do.
 
-Write the party and the period in the label. If you do not write a label, the block shows "Example".
+The block shows "Example". Name the party and the period in the text of the example.
 
 ```md
-::: example Resilient Tech, November 2026
+::: example
 Anand Facility Services files GSTR-1 every quarter. Resilient Tech gets a bill for ₹10,000 from them in November, with CGST ₹900 and SGST ₹900.
 :::
 ```
 
-::: example Resilient Tech, November 2026
+::: example
 Anand Facility Services files GSTR-1 every quarter. Resilient Tech gets a bill for ₹10,000 from them in November, with CGST ₹900 and SGST ₹900.
 :::
 
 The block can hold paragraphs, a table, a still or a clip:
 
-::: example Chirag Chauhan, August 2026
+::: example
 | Bill | Amount | Total of the year | TDS | You pay |
 | --- | --- | --- | --- | --- |
 | 3 Aug 2026 | ₹25,000 | ₹25,000 | None | ₹25,000 |
@@ -98,7 +98,7 @@ Keep these rules:
 
 - Never put an instruction in an example block. Write the instruction in the steps, before or after the block.
 - A short "for example" inside a sentence stays in the sentence: "Select a section, for example **B2B Regular**."
-- Do not start the text with "For example" or "In this example". The label says it.
+- Do not start the text with "For example" or "In this example". The block says it.
 - Put a still or a clip in the block only if it shows the example. A still that shows a step stays in the step.
 - To put the block in a step, give the steps block 4 colons: `:::: steps` and `::::`. With 3, the end of the example block also ends the steps.
 

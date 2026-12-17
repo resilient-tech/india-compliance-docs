@@ -77,7 +77,9 @@ Enter the items and click **Save**. If the bill crosses a threshold, India Compl
 
 ![Chirag Chauhan's ₹95,000 bill with ₹1,200 deducted to TDS Payable, leaving ₹93,800](./assets/tds_configuration_stills_over_threshold.png)
 
-::: example Chirag Chauhan, August 2026
+::: example
+Chirag Chauhan has 2 bills in August 2026:
+
 | Bill | Amount | Total of the year | TDS | You pay |
 | --- | --- | --- | --- | --- |
 | 3 Aug 2026 | ₹25,000 | ₹25,000 | None | ₹25,000 |

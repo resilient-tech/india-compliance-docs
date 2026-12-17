@@ -45,7 +45,7 @@ If your company has more than one GSTIN, select the one that claimed the ITC in 
 
 In **Accounting Entries**, credit the input GST accounts. Debit the account that takes the cost, such as GST Expense.
 
-::: example Resilient Tech
+::: example
 10% of the sales of Resilient Tech are exempt. So it gives back 10% of the ₹9,000 of ITC on its office rent.
 
 ![Accounting Entries with Input Tax CGST and Input Tax SGST credited ₹450 each and GST Expense debited ₹900](./assets/other_transaction_reversal_accounts.png)
@@ -68,7 +68,7 @@ If you can claim the ITC again later, make a new Journal Entry. Select **Reclaim
 If a customer pays you in advance for a service, you pay GST on the advance when you receive it. If the advance is for goods, you do not.
 <small>Source: [GST on advances received for future supplies, GST Council](https://gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/51_GST_Flyer_Chapter6.pdf)</small>
 
-::: example Resilient Tech, December 2026
+::: example
 Tanvi Agro Foods LLP pays Resilient Tech ₹1,18,000 in advance for support at 18% GST. The GST is part of the ₹1,18,000. So the advance is ₹1,00,000 and the GST is ₹18,000.
 :::
 
@@ -86,7 +86,7 @@ If you want to enter the full ₹1,18,000 in **Paid Amount**, tick **Considered 
 
 ### Use the advance in the invoice {#supply-of-services}
 
-::: example Resilient Tech, December 2026
+::: example
 Later, Resilient Tech bills the customer ₹60,000 plus ₹10,800 of GST.
 :::
 

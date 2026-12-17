@@ -27,7 +27,7 @@ For example, GST does not cover goods that go from one foreign country to anothe
 
 ## Mark a transaction as out of scope {#when-to-tick-it-yourself}
 
-::: example Resilient Tech
+::: example
 Resilient Tech buys 10 barcode scanners from Lumenport Devices Pte Ltd in Singapore. It sells them to Harbourline Logistics Ltd in London for ₹25,000. The scanners go directly from Singapore to London.
 :::
 

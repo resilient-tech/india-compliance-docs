@@ -117,7 +117,7 @@ Open **India Compliance Account**. It shows the credits that you have left and t
 
 ![India Compliance API Usage for November 2026, with 1,580 e-Invoice requests and 118 sign-ins](./assets/india_compliance_account_usage.png)
 
-::: example Resilient Tech, November 2026
+::: example
 In November, Resilient Tech sent 1,818 requests. 118 of them were sign-ins, so it used 1,700 credits.
 :::
 
@@ -216,6 +216,6 @@ On the days that you select, [Auto Reconciliation](../purchase-reconciliation/au
 
 Credits are valid for 12 months. If you buy again before they expire, India Compliance also extends the credits that you have left.
 
-::: example Resilient Tech, December 2026
+::: example
 Resilient Tech has 1,240 credits that expire on 14 Jan 2027. It buys 20,000 more in December 2026, so it keeps the 1,240.
 :::

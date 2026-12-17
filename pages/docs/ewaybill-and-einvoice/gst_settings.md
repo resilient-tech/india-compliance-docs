@@ -111,7 +111,7 @@ By law, you must have an e-Waybill to move goods with a value over ₹50,000.
 
 India Compliance looks at the grand total of the Sales Invoice. If the invoice has goods and its grand total is ₹50,000 or more, India Compliance marks the e-Waybill as due. Goods are the items with an HSN code that does not start with 99.
 
-::: example Aarav Textiles Pvt Ltd
+::: example
 Aarav Textiles Pvt Ltd sends cotton fabric to Bengaluru at ₹185 a metre:
 
 | Quantity | Value | IGST at 5% | Grand total | e-Waybill |
