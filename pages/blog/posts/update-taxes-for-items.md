@@ -8,9 +8,9 @@ related_docs:
   - /docs/configuration/how_gst_is_applied#rate-change
 ---
 
-As of **22 September 2025**, the Government of India has revised GST rates for many items. This means item tax details need to be updated. Instead of updating each item one by one (which can take hours!), you can update all items under the same HSN code at once using the **Update Taxes for Items** feature in *India Compliance*.
+On **22 September 2025**, the Government of India changed the GST rates of many items. You must update the tax details of your items. Updating each item one by one can take hours. With **Update Taxes for Items** in *India Compliance*, you update all items under the same HSN code at once.
 
-This guide will show you how to do it in just 4 simple steps.
+This post shows you how, in 4 steps.
 
 <div style="max-width: 700px; margin: 0 auto;">
   <video controls autoplay loop muted style="width: 100%; height: auto; border-radius: 8px;">
@@ -21,44 +21,45 @@ This guide will show you how to do it in just 4 simple steps.
 
 ## Why use this feature?
 
-Whether due to GST 2.0 updates, periodic tax rate revisions, or changes in your business requirements, you may need to update item taxes from time to time. Instead of manually editing each item, this feature allows you to:
+You may need to update item taxes from time to time. The cause can be the GST 2.0 changes, a regular rate change or a change in your business. This feature lets you:
 
-- Update all items linked to the same HSN code in one go
-- Save significant time and effort compared to manual updates
-- Ensure consistency and accuracy across all items sharing the same HSN code
+- Update all items that have the same HSN code in one action.
+- Save the time of editing each item.
+- Keep the items that share an HSN code consistent and correct.
 
-## How to update taxes in 4 simple steps
+## Update the taxes in 4 steps
 
 ### Step 1: Find your HSN code
 
-- Go to the **GST HSN Code** list and identify the HSN code with revised tax rates under GST 2.0, or locate the code for any item whose taxes you want to update.
-- Click on the HSN code to open it.
+- Open the **GST HSN Code** list. Find the HSN code with the revised tax rates under GST 2.0, or the code of any item whose taxes you want to update.
+- Click the HSN code to open it.
 
 ### Step 2: Update the tax rates
 
-Update the taxes as per the requirements.
+Update the taxes as you need.
 
 #### For new tax rates
-- Add a new row with the revised rate
-- Enter **today’s date** (or your chosen effective date) in the `Valid From` field
-- This ensures the new rate is applied from that date onwards
+
+- Add a new row with the revised rate.
+- In the `Valid From` field, enter **today's date**, or the date from which the rate applies.
+- The new rate then applies from that date onwards.
 
 ### Step 3: Save the document
 
-Click **Save** to apply your changes.
+Click **Save**.
 
 ### Step 4: Update all items at once
 
-- Click the **"Update Taxes for Items"** button.
-- All items linked to this HSN code will be updated automatically.
+- Click **Update Taxes for Items**.
+- India Compliance updates all items that have this HSN code.
 
 ## Summary
 
-With the **Update Taxes for Items** feature, keeping your item taxes accurate is quick and simple:
+To update the taxes of many items at once:
 
-1. **Find** your HSN Code
-2. **Update** the tax rates
-3. **Save** the document
-4. **Click** "Update Taxes for Items"
+1. **Find** your HSN Code.
+2. **Update** the tax rates.
+3. **Save** the document.
+4. **Click** "Update Taxes for Items".
 
-This saves hours of manual effort and ensures all your items always reflect the correct tax rates—whether due to GST 2.0 or any other tax revision.
+This saves hours of manual work. Your items show the correct tax rates after GST 2.0 or any other tax change.

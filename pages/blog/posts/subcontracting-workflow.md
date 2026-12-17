@@ -8,211 +8,133 @@ related_docs:
   - /docs/gst-reports/miscellaneous_reports#gst-job-work-stock-movement-report
 ---
 
-The complete guideline of how subcontracting works in ERPNext is provided
-[here](https://docs.erpnext.com/docs/user/manual/en/subcontracting).
+[ERPNext](https://docs.erpnext.com/docs/user/manual/en/subcontracting) has the complete guide to subcontracting.
 
-In this blog we will explore the various documents involved in the
-subcontracting process and delve into different scenarios, offering a clear
-understanding of its practical applications and workflows for Indian Compliance.
+This post explains the documents in the subcontracting process and shows several scenarios. It also shows how India Compliance reports them.
 
 ## What is subcontracting?
 
-Subcontracting, or job work, allows businesses to send raw materials or semi-
-finished goods to external vendors for further processing or assembly, enabling
-efficient resource utilization. This approach helps companies focus on core
-activities while leveraging external expertise to reduce production costs and
-increase flexibility in scaling operations.
+Subcontracting, or job work, means that you send raw materials or semi-finished goods to an outside vendor for further processing or assembly. This lets you focus on your core work. It also uses outside skills, can lower production costs and makes it easier to scale.
 
 ## ITC-04 reporting for subcontracting
 
-Form GST ITC-04 must be submitted by the principal every quarter. He must
-include the details of challans in respect of the following-
+The principal must file Form GST ITC-04 every quarter. It must include the details of the challans for goods that are:
 
-- Goods dispatched to a job worker or
-- Received from a job worker or
-- Sent from one job worker to another
+- sent to a job worker,
+- received from a job worker, or
+- sent from one job worker to another.
 
-### Details to be furnished in ITC-04
+### Details to enter in ITC-04
 
 - **Goods sent to job worker (Table-4)**
 
-Various details must be mentioned such as GSTIN, challan number, tax amount etc.
-All details will be available from the challans.
+Enter details such as the GSTIN, the challan number and the tax amount. All of these details are in the challans.
 
 ![ITC-04 Table-4](../assets/itc_04_table_4.png)
 
 - **Goods received back from the job worker (Table-5)**
 
-The details of goods received back will be mentioned here. The goods may be
-received by the principal or sent to another job worker directly from the first
-job worker’s place of business. All details of original challans and new
-challans must be mentioned.
+Enter the details of the goods received back. The principal can receive the goods. The first job worker can also send them directly from their place of business to another job worker. Enter the details of the original challans and of the new challans.
 
 ![ITC-04 Table-5](../assets/itc_04_table_5.png)
 
-Refer [here](https://docs.indiacompliance.app/docs/gst-reports/miscellaneous_reports#gst-job-work-stock-movement-report)
-to learn how ITC-04 reporting is managed in ERPNext for Indian Compliance.
+To see how ERPNext reports ITC-04 with India Compliance, read the [GST Job Work Stock Movement report](/docs/gst-reports/miscellaneous_reports#gst-job-work-stock-movement-report).
 
 ## Subcontracting workflow
 
 ### Items
 
-- **Service Item:** This item is used to record and charge the service cost
-  associated with the job work process, reflecting the labor or services provided
-  by the Job Worker.
+- **Service Item:** records and charges the cost of the service in the job work. It shows the labour or services of the job worker.
 
-- **Raw Materials/Capital Goods:** In subcontracting, Raw Materials are items
-  that are provided to a subcontractor to be processed into a semi-finished or
-  finished product. Whereas, Capital Goods are tangible assets that a company uses
-  to produce goods and services, such as buildings, machinery, equipment,
-  vehicles, and tools.
+- **Raw Materials/Capital Goods:** In subcontracting, raw materials are items that you give to a subcontractor to process into a semi-finished or finished product. Capital goods are tangible assets that a company uses to produce goods and services, such as buildings, machinery, equipment, vehicles and tools.
 
-- **Finished Item:** This refers to the final product that is produced as a
-  result of the job work process.
+- **Finished Item:** the final product that the job work produces.
 
 ### Bill of Material
 
-A Bill of Materials (BOM) is a comprehensive document that outlines all the raw
-materials, components, and parts required to manufacture a product, along with
-the precise quantities for each. It serves as a detailed blueprint for the
-production process, ensuring accuracy and consistency in material planning and
-assembly.
+A Bill of Materials (BOM) lists all the raw materials, components and parts that you need to make a product, with the exact quantity of each. It is the plan for production. It keeps material planning and assembly accurate and consistent.
 
-Let's consider a simple example, where you manufacture a pen. The processed pen
-will be named under the Bill of Materials(BOM), whereas, the nib, plastic, ink,
-etc. will be categorized as sub-items.
+For example, you manufacture a pen. The processed pen is the item of the BOM. The nib, the plastic and the ink are its sub-items.
 
 ### Purchase Order
 
-In the subcontracting workflow, the Purchase Order primarily documents the
-service received from the job worker for the job work performed. It ensures
-proper tracking of the subcontracted services and acts as a formal record of
-the transaction.
+In the subcontracting workflow, the Purchase Order records the service that you receive from the job worker for the job work. It tracks the subcontracted services and is the formal record of the transaction.
 
 ### Subcontracting Order
 
-A Subcontracting Order outlines the requirements for the finished goods to be
-produced by the subcontractor after job work is performed. It details what will
-be obtained from the subcontracting process, along with the specifications for
-the raw materials used.
+A Subcontracting Order lists the finished goods that the subcontractor must produce after the job work. It shows what you get from the subcontracting and the specifications of the raw materials used.
 
 ### Stock Entry
 
-A Stock Entry tracks the transfer of goods from your warehouse to the supplier,
-documenting the movement of inventory and ensuring accurate records of stock
-levels throughout the process.
+A Stock Entry records the transfer of goods from your warehouse to the supplier. It keeps stock levels accurate during the process.
 
 ### Subcontracting Receipt
 
-Subcontracting Receipt is used to receive items from your supplier. You must
-specify the Supplier Warehouse from which the raw materials will be taken and
-indicate the Accepted Warehouse where the finished goods will be received. This
-process can be thought of as a backflush for subcontracting, streamlining
-inventory management by automatically adjusting stock levels for both raw
-materials and finished products.
+Use a Subcontracting Receipt to receive items from your supplier. Specify the Supplier Warehouse that supplies the raw materials. Also specify the Accepted Warehouse that receives the finished goods. The receipt works as a backflush for subcontracting: it adjusts the stock of both the raw materials and the finished products automatically.
 
-Link the receipt with the **Stock Entries** and the **Subcontracting Returns**
-in **Doc References** to maintain clear documentation of the transactions
-associated with the receipt. This ensures that all relevant information required
-for ITC-04 Reporting is accurately recorded and tracked.
+In **Doc References**, link the receipt with the **Stock Entries** and the **Subcontracting Returns**. This records all the information that ITC-04 reporting needs.
 
-Refer
-[here](https://docs.indiacompliance.app/docs/ewaybill-and-einvoice/gst_settings#e-waybill-settings)
-to learn how to enable e-Waybill generation for Subcontracting in ERPNext for
-Indian Complaince.
+To enable e-Waybill generation for subcontracting in ERPNext with India Compliance, read the [e-Waybill settings](/docs/ewaybill-and-einvoice/gst_settings#e-waybill-settings).
 
 ## Subcontracting scenarios
 
 ### Resend the finished good for rework
 
-When the finished goods are received back from the supplier and require some
-rework, they must be sent back to the supplier for further processing. This
-process can be effectively managed in ERPNext through Subcontract Returns, which
-allows for the documentation and tracking of items being returned to the
-subcontractor for additional modifications or adjustments.
+If the finished goods come back from the supplier and need rework, send them back to the supplier. In ERPNext, use Subcontract Returns to document and track the items that you return to the subcontractor for changes.
 
-- From the **Subcontracting Receipt**, generate **Subcontract Returns** for the
-  finished goods that need to be sent to the supplier.
-  This transaction will be included in Table-4 for ITC-04 Reporting.
+- From the **Subcontracting Receipt**, generate **Subcontract Returns** for the finished goods that you send to the supplier.
+  ITC-04 reporting includes this transaction in Table-4.
 
 ![Subcontract Returns](../assets/subcontract_returns.png)
 
-- Create a stock entry return from the subcontracting order if any raw materials
-  need to be sent back to the supplier along with the finished goods.
-- Link the stock entry against which the stock entry return is made in the **Doc
-  References** section of the stock entry return, which will be useful for
-  Original Challan Reference that will be used in Table-4 for ITC-04 Reporting.
+- If you also need to send raw materials back to the supplier with the finished goods, create a stock entry return from the subcontracting order.
+- In the **Doc References** section of the stock entry return, link the stock entry that it returns. ITC-04 reporting uses this link as the Original Challan Reference in Table-4.
 
 ![Original Document References of a stock entry return, linked to the stock entry it returns](../assets/stock_entry_doc_references.png)
 
-- Finally, receive the returned goods through the subcontracting receipt to
-  complete the process cycle.
-- Link the stock entries and subcontracting returns associated with the
-  subcontracting receipt in the **Doc References**.
-  This transaction will be included in Table-5 for ITC-04 Reporting.
+- Receive the returned goods through the subcontracting receipt. This completes the cycle.
+- In **Doc References**, link the stock entries and subcontracting returns of the subcontracting receipt.
+  ITC-04 reporting includes this transaction in Table-5.
 
 ![Original Document References of a Subcontracting Receipt, linked to the subcontracting return and the stock entry](../assets/subcontracting_receipt_doc_references.png)
 
 ### Multilevel subcontracting process
 
-Multi-Level Subcontracting refers to a complex manufacturing process where
-multiple subcontractors are involved in the production of a final product. In
-this setup, primary subcontractors may outsource certain tasks to secondary
-subcontractors, creating a layered supply chain.
+In multilevel subcontracting, several subcontractors work on one final product. A primary subcontractor can give some tasks to secondary subcontractors. This makes a layered supply chain.
 
-For Example, a furniture manufacturer, **XYZ (Warehouse-X)**, produces unfinished
-wooden chairs in-house and then outsources further processing. **Subcontractor-A
-(Warehouse-A)** stains and finishes the chairs, while
-**Subcontractor-B (Warehouse-B)** assembles the cushions.
+::: example
+A furniture manufacturer, **XYZ (Warehouse-X)**, makes unfinished wooden chairs in-house. It then outsources the further processing. **Subcontractor-A (Warehouse-A)** stains and finishes the chairs. **Subcontractor-B (Warehouse-B)** assembles the cushions.
 
-Here's how the multi-level subcontracting process can be implemented in ERPNext:
+- **Initial Subcontracting:** Company XYZ creates a Purchase Order and a Subcontracting Order for **Subcontractor-A**. A stock entry transfers the raw materials from **Warehouse-X** to **Warehouse-A**.
+  ITC-04 reporting includes this transaction in Table-4.
 
-- **Initial Subcontracting**: Company XYZ initiates the process by creating a
-  Purchase Order and a Subcontracting Order for **Subcontractor-A**. A stock entry
-  is generated to transfer raw materials from **Warehouse-X** to **Warehouse-A**.
-  This transaction will be included in Table-4 for ITC-04 Reporting.
+- **Completion by Subcontractor-A:** When the job work is complete, Subcontractor-A creates a Subcontracting Receipt for **Warehouse-A** to **Warehouse-A**. This receives the first part of the finished goods.
+  ITC-04 reporting includes this transaction in Table-5.
 
-- **Completion by Subcontractor-A**: Upon completion of the job work,
-  Subcontractor-A creates a Subcontracting Receipt for **Warehouse-A** to
-  **Warehouse-A** to formally receive the first part of finished goods.
-  This transaction will be included in Table-5 for ITC-04 Reporting.
+- **Further Subcontracting:** Subcontractor-A creates a Purchase Order and a Subcontracting Order for subcontracting by **Subcontractor-B**. A stock entry transfers the goods from **Warehouse-A** to **Warehouse-B**.
+  ITC-04 reporting includes this transaction in Table-5.
 
-- **Further Subcontracting**: Subcontractor-A then creates Purchase Order and
-  Subcontracting Order for subcontracting by **Subcontractor-B**, along with a
-  stock entry to transfer goods from **Warehouse-A** to **Warehouse-B**.
-  This transaction will be included in Table-5 for ITC-04 Reporting.
+- **Completion by Subcontractor-B:** When Subcontractor-B completes the work, **Company XYZ** creates a Subcontracting Receipt. It receives the goods from **Warehouse-B** to **Warehouse-X**.
+  ITC-04 reporting includes this transaction in Table-5.
 
-- **Completion by Subcontractor-B**: After Subcontractor-B completes the work,
-  **Company XYZ** creates a Subcontracting Receipt to receive goods from
-  **Warehouse-B** to **Warehouse-X**.
-  This transaction will be included in Table-5 for ITC-04 Reporting.
-
-This process effectively completes the multi-level subcontracting workflow in
-ERPNext
+This completes the multilevel subcontracting workflow in ERPNext.
+:::
 
 ### Excess raw materials return
 
-When all raw materials sent to a job worker are not utilized, they need to be
-returned. This process can be managed in ERPNext using Stock Entry Returns.
+If the job worker does not use all the raw materials that you sent, they must return the rest. In ERPNext, use Stock Entry Returns for this.
 
-- The initial steps for sending goods to the subcontractor remains the same.
+- The first steps for sending goods to the subcontractor stay the same.
 
-- A Stock Entry Return must be created to receive back the unused raw materials,
-  and it should be linked to the original stock entry under Doc References which
-  will be used as original challan in Table-5 for ITC-04 Reporting.
+- Create a Stock Entry Return to receive the unused raw materials. Under Doc References, link it to the original stock entry. ITC-04 reporting uses it as the original challan in Table-5.
 
-- Finally, receive the finished goods through the Subcontracting Receipt to
-  complete the process cycle.This transaction will be included in Table-5 for
-  ITC-04 Reporting.
+- Receive the finished goods through the Subcontracting Receipt. This completes the cycle. ITC-04 reporting includes this transaction in Table-5.
 
 ::: info
-There is a time limit for the principal manufacturer to receive goods:
+The principal manufacturer has a time limit to receive the goods:
 
-- Capital Goods- 3 years from effective date
-- Input Goods- 1 year from effective date
+- Capital Goods: 3 years from the effective date.
+- Input Goods: 1 year from the effective date.
 
-In case goods are not received within the period as mentioned above, such goods
-will be deemed as supply from the effective date. The principal manufacturer
-will have to pay tax on such deemed supply. The challan issued will be treated
-as an invoice for such supply.
+If the goods do not come back within this period, the law treats them as a supply from the effective date. The principal manufacturer must pay tax on this deemed supply. The challan that was issued is treated as an invoice for the supply.
 :::

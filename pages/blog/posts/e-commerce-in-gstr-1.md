@@ -9,56 +9,55 @@ related_docs:
   - /docs/gst-reports/gstr1
 ---
 
-Recently government has introduced a new section in GSTR-1 reporting for Sales through e-commerce operators. This new section is Table 14 in GSTR-1 filing.
+The government added a new section to GSTR-1 for sales through e-commerce operators. It is Table 14 of GSTR-1.
 
-## Understanding e-commerce transactions
+## Understand e-commerce transactions
 
-When a supplier sells goods or services through an e-commerce operator, he is required to report such transactions in Table 14 of GSTR-1. This is in addition to the regular reporting of sales in GSTR-1 under existing categories (eg: B2B or B2C).
+When a supplier sells goods or services through an e-commerce operator, the supplier must report the sale in Table 14 of GSTR-1. This is in addition to the regular reporting of the sale in GSTR-1 under the existing categories, for example B2B or B2C.
 
-This is further divided into two categories:
+Table 14 has two categories:
 
-- Section 52: TCS (Tax Collected at Source) is applicable for the e-commerce operator. He is required to collect tax from the supplier at the time of payment and deposit it with the government. The Liability to pay GST is on Supplier. eg: Sales through Amazon, Flipkart, etc.
+- **Section 52:** The e-commerce operator collects TCS (Tax Collected at Source) from the supplier at the time of payment and deposits it with the government. The supplier is liable to pay the GST. For example, sales through Amazon or Flipkart.
 
-- Section 9(5): The e-commerce operator is required to pay tax on behalf of the supplier. The Liability to pay GST is on E-commerce Operator. Hence, the supplier is required to ssues invoice to the e-commerce operator under Reverse Charge Mechanism. eg: Sales through Uber, Swiggy, etc.
+- **Section 9(5):** The e-commerce operator pays the tax for the supplier, so the operator is liable to pay the GST. The supplier issues the invoice to the e-commerce operator under Reverse Charge Mechanism. For example, sales through Uber or Swiggy.
 
+## Record e-commerce transactions in India Compliance
 
-## Recording e-commerce transactions in India Compliance
+### Set up
 
-### Setup
-
-First, you need to enable `Enable Sales through E-commerce Operators` in GST Seetings to perform E-commerce Sales Transaction via E-commerce operators.
+First, tick `Enable Sales through E-commerce Operators` in GST Settings. You need it to record sales through e-commerce operators.
 
 ![GST Settings](../assets/e_commerce_gst_settings.png)
 
-### Creating transactions
+### Create transactions
 
-You can create Sales Transactions as per regular workflow.
+Create Sales Transactions as usual.
 
-When creating transactions, you need to select the E-commerce Operator in the GST Details section. Depending on reverse charge, the E-commerce Supply Type will be automatically set.
+In the GST Details section, select the E-commerce Operator. India Compliance then sets the E-commerce Supply Type by itself, based on reverse charge.
 
 ![Ecommerce Supply Type set to Liable to collect tax u/s 52(TCS) in the GST Details of a Sales Invoice](../assets/ecommerce_supply_type.png)
 
+The E-commerce Supply Type is one of:
 
-E-commerce Suppy Type can be one of: 
 - Liable to collect tax u/s 52(TCS)
 - Liable to pay tax u/s 9(5)
 
 ### e-Invoice
 
-If you have enabled e-Invoice, usually you are not required to generate e-Invoice for E-commerce transactions as the E-commerce operator will generate the e-Invoice.
+If you enabled e-Invoice, you do not usually generate an e-Invoice for e-commerce transactions. The e-commerce operator generates it.
 
 ### Report GSTR-1
 
-You can view all your E-commerce transaction summary in the GSTR-1 report by selecting `Supplies through E-commerce Operators`.
+To see the summary of your e-commerce transactions, select `Supplies through E-commerce Operators` in the GSTR-1 report.
 
 ![GSTR-1 Report](../assets/gstr1_report.png)
 
-You can also download Excel and JSON files to fill out your GSTR-1 returns.
+You can also download Excel and JSON files to fill in your GSTR-1 return.
 
 ### GSTR-3B
 
-Where a supply is made u/s 9(5) under reverse charge, the detailes are required to be reported in GSTR-3B under `3.1.1 Supplies notified under section 9(5) of the CGST Act`.
+If you make a supply under section 9(5) with reverse charge, report it in GSTR-3B under `3.1.1 Supplies notified under section 9(5) of the CGST Act`.
 
-All other supplies are required to be reported under `3.1 Tax on outward and reverse charge inward supplies`.
+Report all other supplies under `3.1 Tax on outward and reverse charge inward supplies`.
 
 ![GSTR-3B](../assets/gstr3b_3.1.1.png)

@@ -9,63 +9,63 @@ related_docs:
   - /docs/gst-reports/gstr1
 ---
 
-In India Compliance App, we have different types of GST treatments. These are Nil-Rated, Exempt, Non-GST, Zero Rated and Taxable supplies. In this blog, we'll understand the difference between these treatments and how they are handled in the India Compliance App.
+India Compliance has five GST treatments: Nil-Rated, Exempt, Non-GST, Zero-Rated and Taxable. This post explains the difference between them and how India Compliance handles each one.
 
 ## GST treatments
 
-Following table summarizes the GST treatments:
+This table summarises the GST treatments:
 
 ![GST Treatments](../assets/gst_treatments.png)
 
 ### Nil-rated
 
-Nil-rated supplies are those supplies on which the GST rate is 0%. They may include daily essentials. Input tax credit is not available on the purchase of goods or services that are used to make nil-rated supplies.
+Nil-rated supplies are supplies with a GST rate of 0%. They can include daily essentials. You cannot claim input tax credit on goods or services that you use to make nil-rated supplies.
 
 ### Exempt
 
-Exempt supplies are those supplies that are not taxed under GST in Public Interest. This may be appliable to certain goods or transactions. Input tax credit is not available on the purchase of goods or services that are used to make exempt supplies.
+Exempt supplies are supplies that GST does not tax, in the public interest. This can apply to certain goods or transactions. You cannot claim input tax credit on goods or services that you use to make exempt supplies.
 
 ### Non-GST
 
-Non-GST supplies are those supplies that are not covered under GST. Input tax credit is not available on the purchase of goods or services that are used to make non-GST supplies.
+Non-GST supplies are supplies that GST does not cover. You cannot claim input tax credit on goods or services that you use to make non-GST supplies.
 
 ### Zero-rated
 
-Supplies that are made to SEZ (Special Economic Zone) or made overseas come under zero-rated supplies. The supplier can claim input tax credit on the purchase of goods or services that are used to make zero-rated supplies. This is irrespective of the fact that the supply is taxable or exempt or nil-rated. 
+Supplies to an SEZ (Special Economic Zone) and supplies overseas are zero-rated supplies. The supplier can claim input tax credit on goods or services that they use to make zero-rated supplies. This is true if the supply is taxable, exempt or nil-rated.
 
 ### Taxable
 
-Other supplies, which are taxed under GST, are considered taxable supplies.
+All other supplies, which GST taxes, are taxable supplies.
 
-## What is the key difference between nil-rated and exempt supplies?
+## What is the difference between nil-rated and exempt supplies?
 
-- Nil-Rated: Applies to a specific list of goods and services on which the GST rate is 0%. *Central Board of Direct Taxes* (CBDT) has the authority to decide which goods and services are nil-rated and notify the amendments in the rates.
-- Exempted: Applies to goods and services that are not taxed under GST in public interest. The *government* (on recommendations of CBDT) can exempt certain goods and services from GST. Exemption may also be granted to certain transactions or persons.
+- **Nil-Rated:** applies to a specific list of goods and services with a GST rate of 0%. The *Central Board of Direct Taxes* (CBDT) decides which goods and services are nil-rated, and notifies the changes in the rates.
+- **Exempt:** applies to goods and services that GST does not tax, in the public interest. The *government*, on the recommendation of CBDT, can exempt certain goods and services from GST. It can also exempt certain transactions or persons.
 
-## How are these treatments handled in the India Compliance app?
+## How India Compliance handles these treatments
 
 ### Transactions
 
-In the India Compliance App, there is a `GST Treatment` field in the Item Tax template. This field is used to define the GST treatment for the item. It can be set to Nil-Rated, Exempt, Non-GST or Taxable (but not Zero-Rated).
+The Item Tax Template has a `GST Treatment` field. It sets the GST treatment of the item. You can set it to Nil-Rated, Exempt, Non-GST or Taxable. You cannot set it to Zero-Rated.
 
-Based on Item Tax template, the GST treatment is fetched in the Transactions.
+Transactions fetch the GST treatment from the Item Tax Template.
 
-#### How is zero-rated applied to transactions?
+#### Zero-rated in transactions
 
-If the transaction is Export or supplies to SEZ, the GST treatment is set to Zero-Rated for all items.
+If the transaction is an export or a supply to an SEZ, India Compliance sets the GST treatment of all items to Zero-Rated.
 
-#### Default GST treatment for transactions
+#### Default GST treatment in transactions
 
-If there is no Taxes charged on the transaction, or is charged by default with zero percent, the GST treatment is set to Nil-Rated. Else, it is set to Taxable.
+If the transaction has no taxes, or has taxes at 0% by default, India Compliance sets the GST treatment to Nil-Rated. In all other cases, it sets Taxable.
 
 ### e-Invoice
 
-- Fully Non Taxable Invoice: If all items are either Nil-Rated, Exempt or Non-GST in the transaction, the e-Invoice is not applicable and hence you wouldn't see an option to generate the same.
-- Partially Non Taxable Invoice: If some items are Nil-Rated, Exempt or Non-GST, the e-Invoice is applicable if it's a B2B transaction. Non-Taxable items are reported as other charges in the e-Invoice. This is to ensure it gets correctly reported in GSTR-1.
-- Zero-Rated Invoice: e-Invoice is applicable.
+- **Fully non-taxable invoice:** If all items are Nil-Rated, Exempt or Non-GST, e-Invoice does not apply. You do not see an option to generate it.
+- **Partially non-taxable invoice:** If some items are Nil-Rated, Exempt or Non-GST, e-Invoice applies to a B2B transaction. The e-Invoice reports the non-taxable items as other charges. This makes GSTR-1 report them correctly.
+- **Zero-rated invoice:** e-Invoice applies.
 
 ### GSTR-1
 
-- Fully Non Taxable Invoice: If all items are either Nil-Rated, Exempt or Non-GST in the transaction, it is fully displayed in Nil-Exempt section in GSTR-1.
-- Partially Non Taxable Invoice: If some items are Nil-Rated, Exempt or Non-GST, it is split into Taxable and Nil-Exempt sections in GSTR-1. Taxable items will be displayed in B2B or B2C sections as the case may be. Nil-Exempt items will be displayed in Nil-Exempt section.
-- Zero-Rated Invoice: It is displayed in B2B (if SEZ) or Export section in GSTR-1.
+- **Fully non-taxable invoice:** If all items are Nil-Rated, Exempt or Non-GST, GSTR-1 shows the whole invoice in the Nil-Exempt section.
+- **Partially non-taxable invoice:** If some items are Nil-Rated, Exempt or Non-GST, GSTR-1 splits the invoice into the Taxable and Nil-Exempt sections. It shows the taxable items in the B2B or B2C section, as the case may be. It shows the Nil-Exempt items in the Nil-Exempt section.
+- **Zero-rated invoice:** GSTR-1 shows it in the B2B section (if SEZ) or the Export section.

@@ -9,112 +9,108 @@ related_docs:
   - /docs/developer-guide/migrating-from-v13
 ---
 
-Migrations are never easy, with a lot of uncertainties attached to them.
+Migrations are never easy, and they come with many unknowns.
 
-To simplify this, we have a guide for changes we have made to version 13 and how you can tackle them.
-
-This guide is particular to changes with India Compliance App.
+This guide lists the changes that India Compliance made to version 13, and how to handle each one. It covers only the changes of the India Compliance app.
 
 ::: info
-We have appropriate patches to ensure a smooth migration, but there can be some ambiguity, which we have not touched. Make sure you have got all this right before you start using your systems.
+India Compliance has patches for a smooth migration. Some cases are ambiguous, and the patches do not change them. Check that these are right before you start to use your systems.
 :::
 
 ## First steps
 
-First, you shall be required to upgrade your ERPNext site from version 13 to version 14.
+First, upgrade your ERPNext site from version 13 to version 14.
 
 ::: warning
-India-specific features have been removed from ERPNext, and you shall be required to install the new app, India Compliance.
+ERPNext version 14 removed the India-specific features. You must install the new app, India Compliance.
 :::
 
-Once done, you must add India Compliance App and install it as per instructions
-Now we shall cover changes to specific features below.
+Then add the India Compliance app and install it as the instructions say. The sections below cover the changes to specific features.
 
 ## GST Settings
 
-There has been a complete revamp of GST Settings and its features. Kindly review them individually once again and check if the configurations work as you expect.
+GST Settings and its features have a complete revamp. Review each setting again and check that the configuration works as you expect.
 
-For more details, refer to the GST settings documentation.
+For more details, read the GST Settings documentation.
 
 ## Company setup
 
-It is newly introduced to v14. You may please refer to the documentation here and make necessary changes if needed.
+Company setup is new in version 14. Read the documentation and make the changes you need.
 
-Please check that GSTIN and GST Category are present in the company and address doctypes. It will ensure appropriate validations apply at the transaction level.
+Check that the company and address doctypes have a GSTIN and a GST Category. They make the validations apply at the transaction level.
 
 ## GST accounts
 
-There is a slight change in how this works in v14 instead of v13. We have brought standardisation in implementing Tax Accounts for organisations of all sizes. You may refer to the documentation here and make appropriate changes.
+GST accounts work a little differently in version 14. Tax Accounts are now standard for organisations of all sizes. Read the documentation and make the changes you need.
 
-**How is it different from v13?**
+**How is it different from version 13?**
 
-- With v13, there were no restrictions on how many accounts you could have for one company.
-- With v14, you should have one and only one GST account of a specific type for a company.
-- They are now better defined with version 14.
+- In version 13, a company could have any number of accounts.
+- In version 14, a company must have one GST account, and only one, of each type.
+- Version 14 defines the account types more clearly.
 
-With this standardisation, you will see a lot of improvements in validations and how taxes are implemented in v14.
+This standard gives better validations and better tax handling in version 14.
 
 ## Party and Address doctypes
 
-There has been a change in how GST details are saved in party and address doctypes. Also, there is a slight difference in how they are auto-populated. You may refer to the documentation here and make appropriate changes.
+Version 14 saves the GST details in the party and address doctypes in a different way. It also fills them in a little differently. Read the documentation and make the changes you need.
 
-**How is it different from v13?**
+**How is it different from version 13?**
 
-- You now have GST Category and GSTIN for Address and Party Doctypes (Customer and Supplier). This is to ensure completeness of information, default behaviour and valid transactions.
-- "URP" / "NA" is no longer acceptable for empty or No GSTIN. Just keep it blank.
-- Improved validations to ensure you get it right.
+- Address and the party doctypes (Customer and Supplier) now have GST Category and GSTIN. This keeps the information complete and makes the default behaviour and the transactions valid.
+- "URP" and "NA" are no longer valid for an empty GSTIN or no GSTIN. Leave the field blank.
+- The validations are better, so you get the data right.
 
-**What care is needed post migration?**
+**What to check after the migration**
 
-We do have a patch to ensure this works, but it doesn't work where there is ambiguity or maybe your existing database is not complete.
-Just filter out for following in Customer / Supplier / Address doctypes and fix them.
+A patch handles this, but it cannot handle ambiguous cases or an incomplete database. In the Customer, Supplier and Address doctypes, filter for the cases below and fix them.
 
 - GST Category *is* not set.
 - GST Category *not in* Unregistered, Overseas and GSTIN *is* not set.
-- For addresses, you can have an additional filter. Check for link doctype *is in* Customer, Supplier, Company.
+- For addresses, add a filter: link doctype *is in* Customer, Supplier, Company.
 
-All this is to ensure you have GSTIN and GST Category appropriately set for your parties and their addresses. It will ensure smoother transactions (without validation failures) in the future.
+This gives your parties and their addresses a correct GSTIN and GST Category. Your transactions then run without validation failures.
 
 ## Fields restructuring
 
-With v14, there is consistency with the fields available in Transaction DocTypes throughout sales and purchase cycles.
+Version 14 makes the fields of the Transaction DocTypes consistent across the sales and purchase cycles.
 
-- There are minor changes with the placements of the fields and their types.
-- Fields that may need user inputs have been brought up from GST Section below.
-- *Is Reverse Charge* and *Is Export with Payment of Tax* is now a checkbox.
-- *GST Category* is now closer to GSTIN.
+- Some fields have a new position or a new type.
+- Fields that need your input moved up from the GST section below.
+- *Is Reverse Charge* and *Is Export with Payment of Tax* are now check boxes.
+- *GST Category* is now next to GSTIN.
 
 ## Major refactor for e-Invoice
 
-There has been a major refactor and change in the e-Invoice implementation. It is to make it more consistent, efficient, cleaner and wholesome with many fixes. You can go through detailed documentation on how it works here.
+The e-Invoice implementation changed a great deal. It is now more consistent, faster and cleaner, with many fixes. Read the e-Invoice documentation to see how it works.
 
-The following changes may need to be incorporated into the e-Invoice implementation for your site.
+Your site can need these changes to its e-Invoice implementation.
 
 ### E Invoice Settings
 
-It has been deprecated. These have been moved to GST Settings. Make sure you have the correct configurations migrated.
+E Invoice Settings is deprecated. Its settings moved to GST Settings. Check that the settings migrated correctly.
 
 ### E Invoice Request Log
 
-It has been migrated to Integration Request.
+E Invoice Request Log migrated to Integration Request.
 
 ### e-Invoice fields restructuring
 
-Sales Invoice is now much lighter with fewer and most necessary e-Invoice fields.
+Sales Invoice is now lighter. It has fewer e-Invoice fields, and only the ones it needs.
 
-Fields like Acknowledgement No and Date and other relevant fields have been moved to e-Invoice Log, which is lined to Sales Invoice.
+Acknowledgement No, Date and other fields moved to e-Invoice Log, which links to Sales Invoice.
 
 ### e-Invoice QR and print format
 
-e-Invoice QR was getting attached to the Sales Invoice, which was unnecessary and could cause problems. If you use one, you must fix your custom print format, and you can check the newer implementation [here](../../docs/developer-guide/e_invoice_qr.md).
+In version 13, the e-Invoice QR was attached to the Sales Invoice. This was not needed and could cause problems. If you use the QR, fix your custom print format. See [the e-Invoice QR guide](../../docs/developer-guide/e_invoice_qr.md) for the new method.
 
 ## Doctypes and reports deprecated
 
 ::: danger
-Following reports and doctypes have been deprecated starting v14
+Version 14 deprecates these reports and doctypes:
 :::
 
-- E-Invoice Settings (Moved to GST Settings)
-- E-Invoice Request Log (Migrated to Integration Request)
+- E-Invoice Settings (moved to GST Settings)
+- E-Invoice Request Log (migrated to Integration Request)
 - Report E-Invoice Summary
 - Report Eway Bill
