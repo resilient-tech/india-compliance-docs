@@ -278,8 +278,20 @@
   --vp-c-brand-1: currentcolor;
 
   display: block;
+  margin-top: 6px;
   color: var(--vp-c-text-2);
   font-size: 13px;
+  line-height: 20px;
+}
+
+/* A short rule above the source, as a footnote has, marks the sentence above as a rule of law with its citation. */
+.vp-doc small::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 1px;
+  margin-bottom: 5px;
+  background-color: var(--vp-c-text-3);
 }
 
 /* ---------- Accordion: ::: details, joined when they follow each other ---------- */
