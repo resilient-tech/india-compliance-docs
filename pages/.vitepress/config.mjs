@@ -8,7 +8,8 @@ import { blocks } from './blocks.mjs'
 const writerPages = ['docs/blocks.md', 'docs/glossary.md']
 
 export default defineConfig({
-    lang: "en-IN",
+    // Algolia records carry en-UK and VitePress filters search by this value; change both together.
+    lang: "en-UK",
 
     // common meta(head) tags
     head: [
