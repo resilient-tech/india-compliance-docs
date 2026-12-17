@@ -275,7 +275,7 @@ To see what the report shows, read [GST Balance](./miscellaneous_reports#gst-bal
 1. Click **Update GSTIN**. India Compliance lists the voucher types that have these entries.
 2. Open each voucher type and set **Company GSTIN** on the entries.
 3. Click **Update GSTIN** again, then click **Execute Patch**.
-4. Check the **Company**, then click **Execute Patch** again.
+4. Make sure that **Company** is correct. Then click **Execute Patch** again.
 
 If you have 1 GSTIN, the patch sets it on your Journal Entries for you. If you have more than 1 GSTIN, set it on each Journal Entry before you run the patch. The patch puts the same GSTIN on all the Journal Entries that you left empty.
 

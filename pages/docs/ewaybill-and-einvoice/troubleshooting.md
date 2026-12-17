@@ -103,7 +103,7 @@ These codes come from the e-Invoice portal. Most of them show after "Error gener
 
 **Fix:** if they are the same, do nothing. India Compliance adds the IRN to the invoice. If they are different, you see [An e-Invoice already exists for Invoice No …](#an-e-invoice-already-exists-for-invoice-no-sinv-26-00012-but-with-different-details-compared-to-the-current-invoice). Do the fix for that message.
 
-If the IRN is more than 2 days old, the e-Invoice portal does not give its details. If **Fetch e-Invoice details from GST Portal** is ticked in **GST Settings**, India Compliance gets them from the GST Portal. When you click **e-Invoice > Generate**, enter the OTP that the GST Portal sends. If the setting is not ticked, India Compliance adds the IRN without the check.
+If the IRN is more than 2 days old, the e-Invoice portal does not give its details. If **Fetch e-Invoice details from GST Portal** is ticked in **GST Settings**, India Compliance gets them from the GST Portal. It does this only when you click **e-Invoice > Generate**. If the GST Portal sends an OTP, enter it. If the setting is not ticked, India Compliance adds the IRN without the check.
 
 ### 3026: E-Invoice Options are not enabled for this GSTIN
 
