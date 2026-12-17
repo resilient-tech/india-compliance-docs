@@ -64,6 +64,8 @@ export default {
         });
         // Fits the table to its folded rows and the filters now, not while the still is taken.
         dispatchEvent(new Event("resize"));
+        // Version 16's table does not listen for the resize.
+        report.datatable.style.setBodyStyle();
       }, [columns, open]);
       await d.wait(800);
       const last = Object.keys(columns).length;

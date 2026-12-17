@@ -4,7 +4,6 @@ Only May's documents are defined here. The GSTR-1 page defines October and the G
 """
 
 import frappe
-from erpnext.buying.doctype.purchase_order.mapper import make_subcontracting_order
 from erpnext.controllers.accounts_controller import get_taxes_and_charges
 from erpnext.controllers.subcontracting_controller import make_rm_stock_entry
 from erpnext.subcontracting.doctype.subcontracting_order.subcontracting_order import make_subcontracting_receipt
@@ -24,6 +23,11 @@ from india_compliance.gst_india.doctype.bill_of_entry.bill_of_entry import (
     make_bill_of_entry,
     make_journal_entry_for_payment,
 )
+
+try:
+    from erpnext.buying.doctype.purchase_order.mapper import make_subcontracting_order
+except ImportError:  # Version 16 keeps it in the doctype's own file.
+    from erpnext.buying.doctype.purchase_order.purchase_order import make_subcontracting_order
 
 COMPANY_ADDRESS = f"{COMPANY}-Billing"
 RENT, PANTRY = RECO_PARTIES[0][0], RECO_PARTIES[1][0]

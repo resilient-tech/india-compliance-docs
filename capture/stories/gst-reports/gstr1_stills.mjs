@@ -56,7 +56,9 @@ export default {
       await pane("button", "Collapse All").click();
       await fit();
       await d.wait(500);
-      return pane("button", "Expand All");
+      // On version 16, Collapse All can stay in place after a click; the still then ends on it.
+      const expand = pane("button", "Expand All");
+      return (await expand.count()) ? expand : pane("button", "Collapse All");
     };
 
     const api = (on) =>
@@ -112,7 +114,8 @@ export default {
     await fit();
     await d.wait(500);
     await d.shot("b2b", [tabs, cell(6, 1)]);
-    await visible(".tab-back-button").click();
+    // Version 16 has no icon font, so its back arrow is empty and has no size to click.
+    await page.evaluate(() => $(".tab-back-button:visible").first().trigger("click"));
     await d.wait(500);
 
     await d.shot("ledgers", [tabs, visible(".gst-ledger-difference"), await collapse()], {

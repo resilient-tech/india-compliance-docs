@@ -16,6 +16,7 @@ const FIT = `
   .page-form select { padding-right: 30px; }
   .page-form .frappe-control[data-fieldtype="MultiSelectList"] { width: 140px; }
   .dt-tree-node > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .tooltip { display: none !important; }
 `;
 
 export default {
@@ -81,6 +82,8 @@ export default {
           }
           // Fits the table to its folded rows now, not while the still is taken.
           window.dispatchEvent(new Event("resize"));
+          // Version 16's table does not listen for the resize.
+          report.datatable.style.setBodyStyle();
         },
         [columns, open],
       );
