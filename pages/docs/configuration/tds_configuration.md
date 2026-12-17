@@ -61,7 +61,7 @@ Open the **Tax** tab of the Supplier. Enter the **PAN** and select the **Tax Wit
 
 ## Enter a bill {#tds-in-a-purchase-invoice}
 
-::: steps
+:::: steps
 
 ### Select the supplier
 
@@ -77,6 +77,7 @@ Enter the items and click **Save**. If the bill crosses a threshold, India Compl
 
 ![Chirag Chauhan's ₹95,000 bill with ₹1,200 deducted to TDS Payable, leaving ₹93,800](./assets/tds_configuration_stills_over_threshold.png)
 
+::: example
 Chirag Chauhan has 2 bills in August 2026:
 
 | Bill | Amount | Total of the year | TDS | You pay |
@@ -85,6 +86,7 @@ Chirag Chauhan has 2 bills in August 2026:
 | 17 Aug 2026 | ₹95,000 | ₹1,20,000 | ₹1,200 | ₹93,800 |
 
 The 1st bill is under both thresholds, so it has no TDS. The 2nd bill crosses the threshold of ₹1,00,000. Its TDS is 1% of both bills.
+:::
 
 In version 16 onwards, **Tax Withholding Entries** on the same invoice shows the TDS of each bill.
 
@@ -100,7 +102,7 @@ In version 16 onwards, **Tax Withholding Entries** on the same invoice shows the
 
 Click **Submit**. India Compliance counts only submitted bills in the total of the year.
 
-:::
+::::
 
 ## Check the TDS of the month {#reports}
 

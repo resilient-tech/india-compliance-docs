@@ -1,5 +1,5 @@
 ---
-description: The blocks a writer can use on an India Compliance docs page (steps, callouts, source lines, figures, clips, accordions, tabs, cards, badges and glossary terms), with what to type for each block.
+description: The blocks a writer can use on an India Compliance docs page (steps, examples, callouts, source lines, figures, clips, accordions, tabs, cards, badges and glossary terms), with what to type for each block.
 
 og_title: Blocks for docs pages - India Compliance Documentation
 og_url: https://docs.indiacompliance.app/docs/blocks
@@ -16,6 +16,7 @@ Each block has 1 job. Select the block for the job. If no block fits, use plain 
 | Block | Use it for |
 | --- | --- |
 | [Steps](#steps) | A task done in order |
+| [Example](#example) | A worked case with a named party and numbers |
 | [Callouts](#callouts) | The 1 thing that the reader needs to see |
 | [Source line](#source-line) | The official page behind a rule of law |
 | [Figure and clip](#figure-and-clip) | Showing the screen, still or moving |
@@ -65,6 +66,41 @@ Click **Save**. The taxes table shows IGST at 18%.
 :::
 
 Write 1 action in a step. Put the result in the same step.
+
+## Example
+
+Use an example block for a worked case: a named party or document, with amounts, dates or quantities that the reader can follow from start to end. The block tells the reader that this is what one company did, not a step to do.
+
+The block shows "Example". Name the party and the period in the text of the example.
+
+```md
+::: example
+Anand Facility Services files GSTR-1 every quarter. Resilient Tech gets a bill for ₹10,000 from them in November, with CGST ₹900 and SGST ₹900.
+:::
+```
+
+::: example
+Anand Facility Services files GSTR-1 every quarter. Resilient Tech gets a bill for ₹10,000 from them in November, with CGST ₹900 and SGST ₹900.
+:::
+
+The block can hold paragraphs, a table, a still or a clip:
+
+::: example
+| Bill | Amount | Total of the year | TDS | You pay |
+| --- | --- | --- | --- | --- |
+| 3 Aug 2026 | ₹25,000 | ₹25,000 | None | ₹25,000 |
+| 17 Aug 2026 | ₹95,000 | ₹1,20,000 | ₹1,200 | ₹93,800 |
+
+The 1st bill is under both thresholds, so it has no TDS. The 2nd bill crosses the threshold of ₹1,00,000.
+:::
+
+Keep these rules:
+
+- Never put an instruction in an example block. Write the instruction in the steps, before or after the block.
+- A short "for example" inside a sentence stays in the sentence: "Select a section, for example **B2B Regular**."
+- Do not start the text with "For example" or "In this example". The block says it.
+- Put a still or a clip in the block only if it shows the example. A still that shows a step stays in the step.
+- To put the block in a step, give the steps block 4 colons: `:::: steps` and `::::`. With 3, the end of the example block also ends the steps.
 
 ## Callouts
 
