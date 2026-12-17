@@ -1,13 +1,13 @@
 # Response headers for docs.indiacompliance.app (Cloudflare Pages); copied to the site root on build.
 # The CSP allows inline script and style because VitePress and Cloudflare inject inline ones that change per build.
-# Cross-origin sources: Algolia (search), Iconify (GitHub icon in the nav), the favicon's absolute URL, GitHub and Flowbite (blog author avatars).
+# Cross-origin sources: Algolia (search), Iconify (GitHub icon in the nav), the favicon's absolute URL, GitHub (blog author avatars).
 
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://docs.indiacompliance.app https://api.iconify.design https://avatars.githubusercontent.com https://flowbite.s3.amazonaws.com; font-src 'self'; media-src 'self'; connect-src 'self' https://*.algolia.net https://*.algolianet.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://docs.indiacompliance.app https://api.iconify.design https://avatars.githubusercontent.com; font-src 'self'; media-src 'self'; connect-src 'self' https://*.algolia.net https://*.algolianet.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests
 
 # Every file in assets/ has a content hash in its name.
 /assets/*
