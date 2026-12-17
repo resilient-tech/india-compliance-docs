@@ -53,3 +53,13 @@ p > img {
   --vp-c-bg-soft: hsl(204deg 23.81% 12.35%);
   --vp-c-bg-soft-lighter: hsl(204deg 23.81% 20%);
 }
+
+/* Long headings wrap in the outline; the 6px padding keeps the first line where the active marker expects it. */
+.VPDocAsideOutline .outline-link {
+  padding: 6px 0;
+  line-height: 20px;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
