@@ -53,6 +53,8 @@ export default defineConfig({
             // A post shows its own date and pager, so the docs footer would repeat them.
             fm.editLink ??= false
             fm.lastUpdated ??= false
+            // VitePress reads the git date before this hook runs, so clear it as well.
+            if (fm.lastUpdated === false) delete pageData.lastUpdated
             fm.prev ??= false
             fm.next ??= false
             // Only a post is long enough to need an outline.

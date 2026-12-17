@@ -29,9 +29,16 @@
 .vp-doc .blog-lede {
   margin: 0;
   max-width: 65ch;
-  font-size: 18px;
-  line-height: 28px;
+  font-size: 16px;
+  line-height: 26px;
   color: var(--vp-c-text-2);
+}
+
+@media (min-width: 768px) {
+  .vp-doc .blog-lede {
+    font-size: 18px;
+    line-height: 28px;
+  }
 }
 
 .vp-doc .blog-header h1 {
