@@ -8,7 +8,7 @@ related_docs:
   - /docs/configuration/how_gst_is_applied#rate-change
 ---
 
-As of **22nd November 2025**, the Government of India has revised GST rates for many items. This means item tax details need to be updated. Instead of updating each item one by one (which can take hours!), you can update all items under the same HSN code at once using the **Update Taxes for Items** feature in *India Compliance*.
+As of **22 September 2025**, the Government of India has revised GST rates for many items. This means item tax details need to be updated. Instead of updating each item one by one (which can take hours!), you can update all items under the same HSN code at once using the **Update Taxes for Items** feature in *India Compliance*.
 
 This guide will show you how to do it in just 4 simple steps.
 
