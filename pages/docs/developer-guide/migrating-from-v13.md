@@ -83,6 +83,10 @@ India Compliance fills in these fields when you install it, but some can stay em
 
 In the Address list, also filter for addresses that have a link to a Customer, Supplier or Company.
 
+## Check your exempted items
+
+In version 13, 1 tick box marked an item as nil-rated or exempted. India Compliance makes all these items **Nil-Rated**. If an item is exempted, [change its item tax template](../configuration/how_gst_is_applied#item-tax-templates) to **Exempted**.
+
 ## Know the new fields in transactions
 
 All sales and purchase documents now have the same GST fields.
