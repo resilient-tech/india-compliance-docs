@@ -45,6 +45,8 @@ function imageSize(state) {
         if (!size) continue
         image.attrSet('width', String(size.width))
         image.attrSet('height', String(size.height))
+        // Screenshots are taken at 2x, so a cropped one never shows larger than the screen it came from.
+        if (state.env.relativePath?.startsWith('docs/')) image.attrSet('style', `max-width: min(100%, ${Math.round(size.width / 2)}px)`)
     }
 }
 
