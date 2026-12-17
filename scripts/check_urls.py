@@ -57,6 +57,10 @@ def page_file(u):
     for c in (f"{ROOT}{u}.md", f"{ROOT}{u}/index.md"):
         if Path(c).exists():
             return c
+    # Blog topic and author pages are made from a key in topics.yml or authors.yml.
+    m = re.fullmatch(r"/blog/(topics|authors)/([a-z0-9-]+)", u)
+    if m and re.search(rf"^{m.group(2)}:\s*$", Path(f"{ROOT}/blog/{m.group(1)}.yml").read_text(), re.M):
+        return f"{ROOT}/blog/{m.group(1)}/[slug].md"
 
 
 def read_rules():

@@ -3,7 +3,7 @@ date: 2026-04-15
 title: GST accounting after filing GSTR-3B
 authors: [smit-vora]
 description: "How to record GST set-off entries in your books after filing GSTR-3B: input credit, output liability, cash and credit ledgers, and reverse charge."
-topics: [gstr-3b, accounting]
+topics: [accounting, returns]
 related_docs:
   - /docs/gst-reports/gstr3b
   - /docs/configuration/how_gst_is_applied#gst-accounts
