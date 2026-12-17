@@ -9,44 +9,49 @@ related_docs:
   - /docs/developer-guide/multi-site-setup
 ---
 
-Want to test the API features?
-Get started in less than a minute with all API Features and test out the app.
+With an India Compliance Account, you can test all the API features. You can start in less than a minute.
 
-## Account creation
-To use API features,you need an Account.
-**Follow these steps for sign up.**
+## Create an account
 
-- Search for India Compliance Account or from GST India Workspace > choose India compliance Account
-- Signup / Login with your e-mail and GSTIN.
-- Verify your email and refresh your India Compliance account page.
-- You are now signed up for API Features and can start using them.
+You need an account to use the API features. To sign up:
+
+1. Search for India Compliance Account, or open the GST India Workspace and select India Compliance Account.
+2. Sign up or log in with your email and GSTIN.
+3. Verify your email and refresh the India Compliance Account page.
+
+You are now signed up and can use the API features.
 
 ::: tip
-You can use same account on Multiple Sites.
+You can use the same account on many sites.
 :::
 
 ## Credits
-Credits are the API Requests you purchase. 1 Credit = 1 API Request. This is one request carried out by you to the NIC or Govt Portal to request or process any data.
 
+Credits are the API requests that you buy. 1 credit is 1 API request. An API request is one request from you to the NIC or a government portal to get or process data.
 
 ## Pricing
-We have a simple pricing plan offered with pay-per-use model. Minimum purchase plan is also with as low as 1000 requests per annum and any additional in multiples of 1000. For further details on the pricing plan, [click here](mailto:hello@indiacompliance.app).
+
+Pricing is pay-per-use. The minimum plan is 1000 requests a year. You can add more in multiples of 1000. For details of the pricing plan, [email India Compliance](mailto:hello@indiacompliance.app).
 
 ## Free trial
-For New-users we are providing **500 free credits** with 3 months validity.
-Free credits gets activated on e-mail verification.
+
+A new user gets **500 free credits**, valid for 3 months. The credits become active when you verify your email.
 
 ## Purchase credits
-**Follow these steps for purchasing credits.**
-- Login in to the India Compliance Account.
-- Specify the credits.
-- Enter Billing Information
-- Make Payment (Invoice will be sent to your registered e-mail)
-***All purchases are non-refundable***
+
+To purchase credits:
+
+1. Log in to the India Compliance Account.
+2. Enter the number of credits.
+3. Enter the billing information.
+4. Make the payment. India Compliance sends the invoice to your registered email.
+
+All purchases are non-refundable.
 
 ## Validity
-We give one year's validity with any purchase that you make. However, it immediately gets extended when you make a new purchase before the expiry (even for the unused credits).
+
+Every purchase is valid for one year. If you make a new purchase before the validity ends, the validity extends at once. It extends for the unused credits too.
 
 ## Balance
-Usage of the credits shall be available from within your system from integration request log.
-Credits balance shall be available from My Account Page. However, it’s not live and we update it at interval of 10 minutes.
+
+To see your usage, open the Integration Request log in your system. To see your credit balance, open the My Account page. The balance is not live. It updates every 10 minutes.

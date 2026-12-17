@@ -15,17 +15,18 @@ Output lands in `capture/out/<section>/<name>/`:
 | File | What |
 |---|---|
 | `<name>.webm` | The docs video |
+| `<name>.mp4` | The same video as H.264 at 720p, for phones that cannot play WebM |
 | `<name>_<shot>.png` | One still per `d.shot("<shot>", ...)` in the story |
 | `<name>_framed.webm` | With `--framed`: the video on a soft gradient, for the website hero or YouTube |
 | `frames/`, `timeline.json` | Raw recording; `capture/out/serve.log` holds the server log |
 
-**`--publish` copies `<name>.webm` and every `<name>_<shot>.png` into `pages/docs/<section>/assets/`.** Embed the video in the page like an image. The words in square brackets say what it proves. The words in quotes show as its caption: write one only for a fact that the page's text and the picture do not give.
+**`--publish` copies `<name>.webm`, `<name>.mp4` and every `<name>_<shot>.png` into `pages/docs/<section>/assets/`.** Embed the WebM in the page like an image. The words in square brackets say what it proves. The words in quotes show as its caption: write one only for a fact that the page's text and the picture do not give.
 
 ```md
 ![IGST at 18% filling in on a Sales Invoice](./assets/<name>.webm "The buyer is in another state, so IGST fills in.")
 ```
 
-The page plays it as a clip with controls, while it is on screen. Publish a still only when the page uses it.
+The page plays it as a clip with controls, while it is on screen. A browser that cannot play the WebM plays the MP4 beside it. Publish a still only when the page uses it.
 
 ## Set up once
 
@@ -37,7 +38,8 @@ The page plays it as a clip with controls, while it is on screen. Publish a stil
    ```
 
 2. Install [Inter](https://rsms.me/inter/) into `~/Library/Fonts`, or set `CAPTION_FONT` to the path of `Inter_600SemiBold.ttf`.
-3. Create the site for a world (here `aarav`, the default):
+3. Install an ffmpeg with libx264 for the MP4, for example `brew install ffmpeg`. Playwright's ffmpeg writes only WebM. Without it, `yarn capture` warns and writes no MP4; `yarn capture:mp4` writes the MP4 of every published clip that has none, and `--force` writes them all again.
+4. Create the site for a world (here `aarav`, the default):
 
    ```bash
    yarn capture:setup aarav --bench ~/frappe-bench --site icdocs.localhost
@@ -50,6 +52,8 @@ The page plays it as a clip with controls, while it is on screen. Publish a stil
 ```json
 { "bench": "/abs/path/to/bench", "port": 8001, "sites": { "aarav": "icdocs.localhost" } }
 ```
+
+Add `"ffmpeg": "/abs/path/to/ffmpeg"` when the ffmpeg for the MP4 is not on your `PATH`.
 
 `yarn capture` serves the site on `port` (default 8001) unless something already answers there, and stops if that server is another site. When the site is missing, it stops and names `yarn capture:setup <world>`. The bench's `env/bin/python` needs Pillow; `yarn capture` names the install command when it's missing.
 
@@ -101,6 +105,7 @@ A world is one company setup with its parties and items, on its own site: `captu
 | Output | Size |
 |---|---|
 | Docs video | 1920×1080 WebM (VP8) at 30 fps, from a 1280×720 browser at 2x |
+| Phone copy of the docs video | 1280×720 MP4 (H.264), from the WebM |
 | Docs still | 1920 px wide (960 CSS px at 2x), height to fit, at most one green ring |
 | Website hero, YouTube | `--framed`: 1920×1080, gradient, 7% padding, rounded corners, shadow |
 | LinkedIn, X, Reels | Borumi, reframed to 1:1, 4:5 or 9:16 |
