@@ -101,13 +101,15 @@ If an amount is different, [correct the mismatch](../purchase-reconciliation/rec
 
 ## Reject an invoice that is not yours
 
+::: warning
+If you are not sure, keep the invoice pending. After you file the GSTR-3B, you can claim a rejected invoice only if the supplier reports it again.
+:::
+
 Fulwari Furnishings entered the wrong GSTIN, so Resilient Tech rejects its invoice.
 
 ![Detail view of the invoice from Fulwari Furnishings for ₹40,000, with nothing under Purchase](./assets/gst_ims_stills_reject.png)
 
 Tell the supplier too, so that they correct the GSTIN in their next GSTR-1.
-
-If you are not sure, keep the invoice pending. After you file the GSTR-3B, you can claim a rejected invoice only if the supplier reports it again.
 
 ## Keep an invoice pending until you can claim it
 
