@@ -8,6 +8,7 @@ import BlogIndex from './components/blog/BlogIndex.vue'
 import BlogPostFooter from './components/blog/BlogPostFooter.vue'
 import BlogPostHeader from './components/blog/BlogPostHeader.vue'
 import BlogTopic from './components/blog/BlogTopic.vue'
+import CopyMarkdown from './components/CopyMarkdown.vue'
 import Term from './components/Term.vue'
 import VersionBanner from './components/VersionBanner.vue'
 import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
@@ -101,7 +102,10 @@ function openLeadClip(event: MouseEvent) {
 
 export default {
   extends: DefaultTheme,
-  Layout: () => h(DefaultTheme.Layout, null, { 'doc-before': () => h(VersionBanner) }),
+  Layout: () => h(DefaultTheme.Layout, null, {
+    'doc-before': () => h(VersionBanner),
+    'doc-footer-before': () => h(CopyMarkdown),
+  }),
   setup() {
     const route = useRoute()
     onMounted(() => {

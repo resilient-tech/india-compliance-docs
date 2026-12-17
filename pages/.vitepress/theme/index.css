@@ -71,3 +71,42 @@ p > img {
     padding-top: 20px;
   }
 }
+
+/* Copy as Markdown sits with the edit link, so it takes no room above step 1. */
+.copy-markdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  font-size: 0.875rem;
+  line-height: 2.2857143;
+}
+
+.copy-markdown button {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  color: var(--vp-c-brand-1);
+  transition: color 0.25s;
+}
+
+.copy-markdown button:hover {
+  color: var(--vp-c-brand-2);
+}
+
+.copy-markdown button::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 0.5rem;
+  background-color: currentColor;
+  mask: var(--vp-icon-copy) no-repeat center / contain;
+}
+
+.copy-markdown button.copied::before {
+  mask-image: var(--vp-icon-copied);
+}
+
+.copy-markdown [role="status"] {
+  color: var(--vp-c-text-2);
+}
