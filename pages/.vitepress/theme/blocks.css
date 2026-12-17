@@ -125,7 +125,7 @@
 }
 
 /* On phones the rail and indent go, so captures and tables get the full width. */
-@media (max-width: 639px) {
+@media (width < 640px) {
   .vp-doc .steps {
     padding-left: 0;
   }
@@ -422,8 +422,8 @@
     mask-image: linear-gradient(
       to right,
       transparent,
-      #000 var(--fade-start),
-      #000 calc(100% - var(--fade-end)),
+      black var(--fade-start),
+      black calc(100% - var(--fade-end)),
       transparent
     );
     animation: table-edges linear both;
