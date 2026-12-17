@@ -121,6 +121,38 @@ function preparePrint() {
   }
 }
 
+// DocSearch scrolls back to where it opened when it closes, so a hit on the same page lands at the old place; go to the hit again.
+function keepSearchHit() {
+  let openedAt = ''
+  new MutationObserver(() => {
+    const open = document.body.classList.contains('DocSearch--active')
+    if (open) {
+      openedAt ||= location.href
+      return
+    }
+    const moved = openedAt && openedAt !== location.href
+    openedAt = ''
+    const target = moved && location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    if (!target) return
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }))
+    // VitePress then gives focus back to the search button; on a phone the button is at the top of the page, so the page goes there.
+    // The hit keeps the focus, as a link to a heading does, and the page stays on it.
+    const refocus = (event: FocusEvent) => {
+      if (!(event.target as Element).closest?.('.VPNavBarSearch')) return
+      stop()
+      if (!target.hasAttribute('tabindex')) {
+        target.setAttribute('tabindex', '-1')
+        target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true })
+      }
+      target.focus({ preventScroll: true })
+      target.scrollIntoView({ block: 'start' })
+    }
+    const stop = () => removeEventListener('focusin', refocus, true)
+    addEventListener('focusin', refocus, true)
+    setTimeout(stop, 1000)
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'] })
+}
+
 export default {
   extends: DefaultTheme,
   Layout: () => h(DefaultTheme.Layout, null, {
@@ -139,6 +171,7 @@ export default {
       addEventListener('beforeprint', preparePrint)
       addEventListener('afterprint', () => afterPrint?.())
     })
+    onMounted(keepSearchHit)
     watch(
       () => route.path,
       () => nextTick(() => {
