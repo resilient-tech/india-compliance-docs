@@ -25,7 +25,7 @@ India Compliance downloads <Term>GSTR-2A</Term> and <Term>GSTR-2B</Term> on the 
 
 ## Steps {#setup-auto-reconciliation}
 
-::: steps
+:::: steps
 
 ### Select the days
 
@@ -38,7 +38,9 @@ India Compliance downloads <Term>GSTR-2A</Term> and <Term>GSTR-2B</Term> on the 
 
 On each of these days, India Compliance downloads at 2 AM and compares at 4 AM. Each download uses [API credits](../getting-started/india_compliance_account#credits).
 
-For example, Resilient Tech pays its suppliers on Tuesday, so it ticks **Tuesday**. The result is ready on Tuesday morning.
+::: example
+Resilient Tech pays its suppliers on Tuesday, so it ticks **Tuesday**. The result is ready on Tuesday morning.
+:::
 
 India Compliance downloads each month only once. To get the bills that suppliers report later, click **Download All** in **Purchase Reconciliation Tool**.
 
@@ -54,7 +56,7 @@ A login lasts about 6 hours, and the download starts at 2 AM. Do this step after
 
 If the login of a GSTIN ends before 2 AM, India Compliance does not download for that GSTIN. It compares only the months that you already have.
 
-:::
+::::
 
 ::: check
 On the next day that you ticked, open **Purchase Reconciliation Tool** and click **Generate**. Then [decide by status](./reconciling_purchase#decide-by-status).

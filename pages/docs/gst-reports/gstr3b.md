@@ -31,7 +31,7 @@ If you file every month, the due date is the 20th of the next month. If you file
 
 ## Generate, check and file {#gstr-3b-report}
 
-::: steps
+:::: steps
 
 ### Select the period
 
@@ -56,6 +56,7 @@ Compare Table 3.1 with your sales, and Table 4 with the <Term>ITC</Term> on your
 
 ![Table 4 with IGST ₹7,200 for import of services, ₹4,500 for all other ITC and net ITC of ₹11,700](./assets/gstr3b_stills_import.png)
 
+::: example
 Resilient Tech has 2 invoices and 3 bills in November:
 
 | Document | GSTR-3B row | Taxable value | GST |
@@ -67,6 +68,7 @@ Resilient Tech has 2 invoices and 3 bills in November:
 | Bill from Anand Facility Services, a supplier that files every quarter | None. Its ITC is [deferred to December](./itc_claim_period#quarterly-purchase-invoice-with-itc-deferred-to-next-month). | ₹10,000 | CGST ₹900 + SGST ₹900 |
 
 The total in 3.1(a) is ₹1,60,000, with GST of ₹28,800. The net ITC in 4(C) is IGST ₹11,700. The reverse charge of ₹7,200 shows in 2 rows: as tax you owe in 3.1(d), and as ITC in 4(A)(2).
+:::
 
 If you cannot explain an amount, [find its bills](#gstr-3b-details-report).
 
@@ -88,11 +90,16 @@ Click **Download**, then click **JSON**, **Excel** or **PDF**. The Excel file is
 
 ### File on the GST Portal
 
-1. In the GSTR-3B on the GST Portal, enter the amounts that are missing or different. Resilient Tech enters the bill from Cirrusfield Cloud Inc: ₹40,000 with IGST ₹7,200 in 3.1(d), and IGST ₹7,200 in 4(A)(2).
+1. In the GSTR-3B on the GST Portal, enter the amounts that are missing or different.
+
+   ::: example
+   Resilient Tech enters the bill from Cirrusfield Cloud Inc: ₹40,000 with IGST ₹7,200 in 3.1(d), and IGST ₹7,200 in 4(A)(2).
+   :::
+
 2. Pay the tax. You [pay the tax in 3.1(d) in cash](../configuration/reverse_charge#pay).
 3. File GSTR-3B.
 
-:::
+::::
 
 ::: check
 The GSTR-3B on the GST Portal has the same amounts as yours.

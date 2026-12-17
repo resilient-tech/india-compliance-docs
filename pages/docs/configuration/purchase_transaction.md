@@ -102,7 +102,9 @@ When a client abroad pays you, your bank converts the money to rupees. The bank 
 The rules let a bank use slabs. For up to ₹1,00,000, the value is 1% of the rupees, and at least ₹250. The GST invoice of the bank shows the value.
 <small>Source: [Rule 32 of the CGST Rules, CBIC](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter4/rule32_v1.00.html)</small>
 
-In this example, a client abroad pays Resilient Tech USD 1,000. Aranya Bank Ltd converts it at ₹90, to ₹90,000. The value is 1% of ₹90,000, which is ₹900. So the bank debits GST of ₹162, at 18%.
+::: example
+A client abroad pays Resilient Tech USD 1,000. Aranya Bank Ltd converts it at ₹90, to ₹90,000. The value is 1% of ₹90,000, which is ₹900. So the bank debits GST of ₹162, at 18%.
+:::
 
 1. Add the bank as a supplier [with its GSTIN and address](./gst_setup#customers-and-suppliers).
 2. Create an item for the service, such as Forex Conversion Charges, with the SAC 997157. In its **Default Expense Account**, select **Bank Charges**.
@@ -119,11 +121,17 @@ In this example, a client abroad pays Resilient Tech USD 1,000. Aranya Bank Ltd 
 
    ![Totals of the bill from Aranya Bank Ltd with a Grand Total of ₹162 and nothing outstanding](./assets/purchase_transaction_stills_forex_totals.png)
 
+::: example
 The total of the bill is ₹162, the GST alone. The Bank Charges account gets ₹900 and gives back ₹900, so its balance does not change. The ₹162 is ITC in Table 4(A)(5) of GSTR-3B, and the bill matches the invoice that the bank reports in your GSTR-2B.
+:::
 
 ## Record a bill under reverse charge {#reverse-charge}
 
-Under <Term k="rcm">reverse charge</Term>, you pay the GST to the government in place of the supplier. In this example, a lawyer bills Resilient Tech ₹10,000.
+Under <Term k="rcm">reverse charge</Term>, you pay the GST to the government in place of the supplier.
+
+::: example
+A lawyer bills Resilient Tech ₹10,000.
+:::
 
 1. On the Supplier, open the **Tax** tab. Tick **Reverse Charge Applicable**.
 
@@ -214,6 +222,7 @@ For an [import](./import_and_bill_of_entry#landed-cost-voucher), open the Bill o
 
 ### Example {#example-use-case-with-purchase-invoice}
 
+::: example
 Rudra Facility Services Pvt Ltd bills Resilient Tech for housekeeping and for a team lunch. The law blocks the ITC on the lunch.
 
 ![Purchase Invoice with Housekeeping at ₹10,000 and Team Lunch at ₹8,000](./assets/purchase_transaction_stills_blocked_bill.png)
@@ -226,6 +235,7 @@ Rudra Facility Services Pvt Ltd bills Resilient Tech for housekeeping and for a 
 Entertainment Expenses takes the lunch and its GST: ₹8,400. Each input account gets ₹1,100 and gives back ₹200. So it keeps ₹900, the GST on the housekeeping.
 
 ![General Ledger of the invoice with ₹8,400 in Entertainment Expenses and ₹200 credited to each input account](./assets/purchase_transaction_stills_ledger.png)
+:::
 
 ## If something goes wrong
 
