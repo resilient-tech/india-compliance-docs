@@ -57,6 +57,14 @@ def page_file(u):
     for c in (f"{ROOT}{u}.md", f"{ROOT}{u}/index.md"):
         if Path(c).exists():
             return c
+    # A blog topic or author page exists while a post names that key; posts list keys inline, as topics: [a, b].
+    m = re.fullmatch(r"/blog/(topics|authors)/([a-z0-9-]+)", u)
+    named = m and any(
+        re.search(rf"^{m.group(1)}:\s*\[[^\]]*\b{m.group(2)}\b", post.read_text(encoding="utf8"), re.M)
+        for post in Path(f"{ROOT}/blog/posts").glob("*.md")
+    )
+    if named:
+        return f"{ROOT}/blog/{m.group(1)}/[slug].md"
 
 
 def read_rules():

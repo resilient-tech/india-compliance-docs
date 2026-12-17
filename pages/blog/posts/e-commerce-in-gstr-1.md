@@ -3,7 +3,7 @@ date: 2024-05-27
 title: How to report e-commerce transactions in GSTR-1 using India Compliance
 authors: [priyansh-shah]
 description: This post shows how to report e-commerce transactions in GSTR-1 using India Compliance.
-topics: [e-commerce, gstr-1]
+topics: [returns]
 related_docs:
   - /docs/configuration/sales_transaction
   - /docs/gst-reports/gstr1

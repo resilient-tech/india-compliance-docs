@@ -122,6 +122,7 @@ ${post.topics.map((t) => `    <category term="${xml(t)}" label="${xml(blog.topic
   </entry>`
   })
   return `<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type="text/xsl" href="/blog/feed.xsl"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>${BLOG_TITLE}</title>
   <subtitle>${xml(BLOG_LEDE)}</subtitle>
@@ -130,6 +131,7 @@ ${post.topics.map((t) => `    <category term="${xml(t)}" label="${xml(blog.topic
   <id>${SITE}/blog/</id>
   <updated>${new Date(newest).toISOString()}</updated>
   <icon>${SITE}/favicon.ico</icon>
+  <rights>Copyright ${new Date().getUTCFullYear()} Resilient Tech</rights>
 ${entries.join('\n')}
 </feed>
 `

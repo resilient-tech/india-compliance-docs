@@ -17,7 +17,9 @@ export interface Author {
   since: number | null
 }
 
-export interface Topic { slug: string, label: string, description: string, url: string, count: number }
+export interface DocLink { link: string, title: string, section: string }
+
+export interface Topic { slug: string, label: string, description: string, url: string, count: number, docs: DocLink | null }
 
 export interface Post {
   slug: string
@@ -32,9 +34,11 @@ export interface Post {
   appliesTo: string
   lawAsOf: BlogDate | null
   outdated: { reason: string, link: string } | null
-  stale: boolean
-  relatedDocs: { link: string, title: string, section: string }[]
+  relatedDocs: DocLink[]
+  currentDocs: DocLink | null
+  image: { url: string, src: string }
   related: string[]
+  latest: string[]
   relatedTopics: string[]
 }
 
