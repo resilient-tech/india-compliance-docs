@@ -73,7 +73,7 @@ Resilient Tech has 4 documents in October:
 | --- | --- | --- | --- |
 | Invoice to Malnad Silkweave Pvt Ltd | B2B Regular | ₹1,00,000 | IGST ₹18,000 |
 | Invoice to Tanvi Agro Foods LLP | B2B Regular | ₹1,00,000 | CGST ₹9,000 + SGST ₹9,000 |
-| Invoice to Harbourline Logistics Ltd, an export under <Term>LUT</Term> | Export Without Payment of Tax | ₹60,000 | None |
+| Invoice to Harbourline Logistics Ltd, an [export](../configuration/exports_and_sez) under <Term>LUT</Term> | Export Without Payment of Tax | ₹60,000 | None |
 | Credit note to Malnad Silkweave Pvt Ltd for a discount | Credit/Debit Notes (Registered) | -₹20,000 | IGST -₹3,600 |
 | **Total Liability** | | ₹2,40,000 | IGST ₹14,400, CGST ₹9,000, SGST ₹9,000 |
 
