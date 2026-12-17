@@ -1,63 +1,256 @@
 ---
-description: Discover India Compliance in ERPNext for efficient validations ensuring Indian tax compliance. Covering missing fields, PIN code, HSN code, e-Waybill, duplicate IRN checks, and GST routing.
-og_title : India Compliance Validations - ERPNext Documentation
+description: "Correct the GST on an invoice, and fix each GST error that shows when you save or submit one: item tax templates, GST accounts, HSN/SAC codes, GSTINs, place of supply and invoice numbers."
+og_title : Fix GST errors on invoices - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/miscellaneous/transaction_validations
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "India Compliance Validations - ERPNext Documentation"
-    description: "Discover India Compliance in ERPNext for efficient validations ensuring Indian tax compliance. Covering missing fields, PIN code, HSN code, e-Waybill, duplicate IRN checks, and GST routing."
+    name: "Fix GST errors on invoices - India Compliance Documentation"
+    description: "Correct the GST on an invoice, and fix each GST error that shows when you save or submit one: item tax templates, GST accounts, HSN/SAC codes, GSTINs, place of supply and invoice numbers."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/miscellaneous/transaction_validations"
 ---
 
-# Validations
+# Fix GST errors on invoices
 
-India Compliance checks each transaction against GST rules before you submit it.
+If an invoice shows a GST error, search this page for the first words of the message, below its title. If there is no message but the GST is wrong, start with [the GST rate](#wrong-gst-amount).
 
+Orders, receipts and delivery notes show the same messages. For a message about an address, an e-Invoice or an e-Waybill, see [Fix e-Invoice and e-Waybill errors](../ewaybill-and-einvoice/troubleshooting). For a message about a filed period, see [Fix GST returns errors](../gst-reports/troubleshooting#gstr-3b-and-filed-periods).
 
-## Missing Fields
-Missing fields could be the reason for the failure of an e-Invoice or e-Waybill.
-India Compliance ensures all fields are valid before submitting the data.
-Mode Of Transport, Transporter Name or ID is entered or not; all the fields in address like state number, and pin code, are present.
+## Item tax templates
 
-## Pincode
-Save an Address in India, and India Compliance checks its postal code: 6 digits, not starting with 0, and the first 3 matching the state in the e-Invoice Master Codes.
+### The GST rate on the invoice is wrong {#wrong-gst-amount}
 
-## HSN Code
-According to the GST Law, your itemized invoices must contain the HSN Code related to that item. India Compliance checks the validity of the HSN Code and ensures correct HSN with minimum code digit is present.
+India Compliance shows no message for this. For example, Resilient Tech sells 100 event T-shirts for ₹40,000. The GST rate for T-shirts is 5%, so the correct GST is ₹2,000. The invoice has ₹7,200, which is 18%.
 
-![Invalid HSN](./assets/invalid_hsn.png)
+![Sales Invoice for 100 T-shirts at ₹400, with SGST and CGST of ₹3,600 each](./assets/gst_errors_wrong_amount.png)
 
-## Validity of e-Waybill
-An e-way bill is valid for a particular period, which is based on the distance travelled by the goods. Validity is calculated from the date and time of generation of the e-way bill.
-India Compliance allows an update only within the validity period, and a cancellation only within 24 hours of generation.
+**Why:** The item row has no item tax template, or it has the wrong one.
 
-## e-Waybill Applicability
-There are some cases where the e-Waybill is not applicable.API checks for applicability before making a request.
-India Compliance doesn't generate an e-Waybill when every item has a service HSN code. For a Sales or Purchase Invoice with no taxable item, it generates the e-Waybill as a Bill of Supply.
+**Fix:** Open the item row and look at **Item Tax Template**.
 
-## Duplicate IRN
-Once you've generated an IRN for an invoice number, you can't generate another on the same number. India Compliance fetches the existing IRN and updates it on the invoice when the buyer GSTIN and invoice amount match. If they differ, you'll see an error with the steps to correct it.
+![Row of the T-shirts with an empty Item Tax Template](./assets/gst_errors_row.png)
 
-## Proper GST Account
-Proper routing of GST Transactions to valid GST Accounts is very important.
-India Compliance checks if the correct GST Account is selected for a particular transaction.
+- If the field is empty, as for the T-shirts, no template of the item fits this invoice. [Find the reason](#template-not-picked).
+- If the field has a template for another rate, correct the template under **Taxes** on the item. If the item has no rows there, correct its item group. Then save the invoice. ERPNext changes the template on the invoice.
+- If the field has the right template, [the template does not have all the GST accounts](#missing-gst-account).
 
-![Invalid Account](./assets/invalid_account.png)
+If the rate for an HSN code changes, you can [update all the items with that code](../configuration/how_gst_is_applied#rate-change) at once.
 
-## Document Name
-As per the provisions of GST, any document reported to GSTN or NIC should have a valid name.
+If you already submitted the invoice, cancel it and amend it. Then correct the new draft. If its e-Invoice is [more than 24 hours old](../ewaybill-and-einvoice/troubleshooting#e-invoice-can-only-be-cancelled-upto-24-hours-after-it-is-generated), create a credit note and a new invoice.
 
-- Should be alphanumeric
-- It can contain dash (-) or slash (/)
-- It must start with a letter or a digit
-- It should not exceed 16 characters
+### ERPNext does not select the item tax template {#template-not-picked}
 
-However, if your series names are suffixed for amendments (eg: `SINV-222-1` with `-1` for amendment), you should restrict the naming to 14 characters.
+**Why:** No template under **Taxes** fits the invoice. ERPNext looks on the item first, then on its item group, then on the groups above that group. If no template fits, the item gets the rate of the invoice's own tax template.
 
-You can continue using default naming for amendments, by having appropriate configuration in the Document Naming Settings (so amendmed document would be like `SINV-223`).
+A template fits only when all of these are true:
 
-This configuration is applicable for all documents reported through e-Waybill/e-Invoice/GSTR-1. Hence it is recommended to have a valid naming convention for all documents including Purchase Invoice, Purchase Receipt and Delivery Note.
+- The **Tax Category** is the same on the template's row and on the invoice, or it is empty on both.
+- **Valid From** is not after the date of the invoice. On a purchase, it is not after the date of the supplier's invoice. If 2 rows fit, ERPNext uses the row with the later date.
+- The price is between **Minimum Net Rate** and **Maximum Net Rate**, if the row has a maximum.
+- The template is enabled, and it belongs to the company of the invoice.
+
+The template of the T-shirts has the **Tax Category** In-State, but the invoice has no tax category.
+
+![Taxes table of the T-shirt with the GST 5% template and the Tax Category In-State](./assets/gst_errors_item_taxes.png)
+
+**Fix:**
+
+1. On the **Tax** tab of the item, correct the row under **Taxes**. Then save the item. For the T-shirts, clear the **Tax Category**.
+2. On the invoice, open the item row and select the template in **Item Tax Template**.
+
+The GST on the T-shirts changes to ₹2,000. Check the **Amount** in the taxes table, not the **Tax Rate**. The **Tax Rate** still shows the 9% of the invoice's own tax template.
+
+You do not need a tax category to separate in-state and out-state supplies. India Compliance uses the **Place of Supply** for that. If the invoice has a tax category that you do not need, clear it on the invoice, on the customer or supplier, and on their address. If you need the tax category, add a row with it under **Taxes** on the item.
+
+### Item Row #1: GST Account Output Tax CGST - RT is missing in Item Tax Template GST 5% Apparel - RT {#missing-gst-account}
+
+**Why:** The item tax template has no rate for a GST account on the invoice. For that account, the item gets the rate of the invoice's own tax template. You can still save the invoice, but its GST is wrong.
+
+For example, this template for hoodies has only the IGST account. An invoice in Gujarat uses SGST and CGST, so it charges 18% on the hoodies.
+
+![Item tax template with only an IGST row, and the Fetch GST Accounts button](./assets/gst_errors_fetch_accounts.png)
+
+**Fix:** Open the item tax template and click **Fetch GST Accounts**. It adds each missing account at the right rate. Save the template. ERPNext corrects the invoice the next time you save or submit it.
+
+### Cannot charge GST on Non-Taxable Items.
+
+**Why:** The item tax template is nil-rated, exempted or non-GST, but it does not have the GST accounts that the invoice uses. The item gets the rate of the invoice's own tax template. For example, a printed user guide is exempt, but the invoice charges 18% on it.
+
+**Fix:** Open the item tax template and click **Fetch GST Accounts**. It adds the missing accounts at 0%. Save the template, then save the invoice again.
+
+If the item is taxable, do not change the template. Select a taxable template in the item row.
+
+### No GST is being charged on Taxable Items.
+
+**Why:** The item tax template is taxable, but it does not have the GST accounts that the invoice uses. The invoice's own tax template has these accounts at 0%.
+
+**Fix:** Open the item tax template and click **Fetch GST Accounts**. Save the template, then save the invoice again.
+
+### Row 1: Item Tax template updated as per validity and rate applied
+
+**Why:** The template in the row did not fit the item at this date and price, so ERPNext selected one that fits. For example, a T-shirt has one template for a price up to ₹2,500 and another for a higher price. This message shows when its price goes above ₹2,500.
+
+**Fix:** ERPNext saved the invoice. If the new template is right, do nothing. If it is wrong, correct the rows under **Taxes** on the item.
+
+## GST rows on the invoice
+
+### The invoice has no GST
+
+**Why:** The taxes table is empty. India Compliance leaves it empty [when GST does not apply](../configuration/how_gst_is_applied#tax-templates), and when your tax template is disabled or deleted. You can still save the invoice, but GSTR-1 counts its taxable items as nil-rated.
+
+**Fix:** If GST applies, select the tax template:
+
+- If the state of the seller is the **Place of Supply**, select the in-state template.
+- If the **Place of Supply** is another state, select the out-state template.
+- If you cannot find the template, enable it or [create it again](../configuration/how_gst_is_applied#tax-templates).
+
+### GST is not charged on freight
+
+**Why:** The **Type** of the GST rows is **On Net Total**. That is the total of the items, without the freight.
+
+**Fix:**
+
+1. In the taxes table, move the freight row above the GST rows.
+2. Open each GST row, and select **On Previous Row Total** in **Type**.
+3. In **Reference Row #** of the same row, enter the row number of the freight.
+
+For example, the T-shirts have ₹1,000 of freight. GST is now 5% of ₹41,000, so SGST and CGST are ₹1,025 each.
+
+![Taxes table with freight of ₹1,000 in row 1 and both GST rows set to On Previous Row Total](./assets/gst_errors_freight.png)
+
+### GST amounts do not match the calculated values based on tax rates for the following Item rows
+
+**Why:** The GST in the taxes table is more than ₹1 away from the item's rate on its taxable value. Usually, one GST row includes the freight and the other does not.
+
+**Fix:** Set the same **Type** and the same **Reference Row #** in all the GST rows. If you entered or imported the GST amounts, clear the tax template and select it again. ERPNext then calculates the GST again.
+
+### Tax Row #1: Charge Type is set to Actual.
+
+**Why:** The GST row has an amount but no rate. India Compliance cannot split the amount by item for your returns.
+
+**Fix:** In the GST row, select **On Net Total** in **Type** and enter the **Tax Rate**.
+
+## GST accounts {#proper-gst-account}
+
+### Row #1: Cannot charge CGST/SGST for inter-state supplies
+
+**Why:** Only IGST applies. The state of the seller is not the **Place of Supply**, or the customer or supplier is an SEZ unit. For example, Malnad Silkweave Pvt Ltd is in Karnataka, but its invoice from Gujarat has the in-state tax template.
+
+**Fix:** Check your state and the state of the customer or supplier.
+
+- If both states are right, select the out-state tax template.
+- If the state of the customer or supplier is wrong, correct their address. Then clear the customer or supplier on the invoice, and select it again.
+- If your own state is wrong, select the address of your company in the right state. On a purchase, the **Place of Supply** comes from this address.
+
+If the invoice is a hotel bill from another state, set **Place of Supply** to the state of the hotel. India Compliance then adds the CGST and SGST, and [marks the ITC as restricted](../configuration/purchase_transaction#itc-ineligibility).
+
+### Row #1: Cannot charge IGST for intra-state supplies
+
+**Why:** The state of the seller is the **Place of Supply**, so CGST and SGST apply.
+
+**Fix:** If your state and the state of the customer or supplier are right, select the in-state tax template. If one is wrong, [correct the address](#row-1-cannot-charge-cgst-sgst-for-inter-state-supplies).
+
+### Row #1: Output Tax IGST - RT is not a valid GST account for this transaction
+
+**Why:** A sale uses your output accounts, and a purchase uses your input accounts. This row has an account of the other type. For example, a Purchase Invoice from Frappe Technologies Pvt Ltd has the IGST account for sales.
+
+**Fix:** Clear the tax template and select it again. It adds the right accounts. If you use your own accounts, check that each account has the right **Account Type** in [GST Settings](../configuration/how_gst_is_applied#gst-accounts).
+
+### Cannot charge GST in Row #1 since purchase is from a Supplier without GSTIN
+
+**Why:** A supplier without a GSTIN cannot charge GST, and the invoice is not marked as reverse charge.
+
+**Fix:**
+
+- If the supplier is registered, add the GSTIN to the supplier's address. Then clear the supplier on the invoice, and select it again.
+- If you pay the GST yourself, tick **Is Reverse Charge**.
+- If no GST applies, clear the tax template and delete the GST rows.
+
+### Cannot claim Input GST in Row #1 since purchase is being made from a dealer registered under Composition Scheme
+
+**Why:** A supplier under the Composition Scheme cannot charge GST.
+
+**Fix:** Clear the tax template and delete the GST rows.
+
+### Cannot charge GST in Row #1 since Company GSTIN and Party GSTIN are same
+
+**Why:** You move goods to your own branch with the same GSTIN. This is not a sale.
+
+**Fix:** Clear the tax template and delete the GST rows.
+
+### Cannot charge GST in Row #1 since export is without payment of GST
+
+**Why:** The customer is outside India or is an SEZ unit, and the invoice is not marked as an export with GST.
+
+**Fix:** If you export under an <Term>LUT</Term>, clear the tax template and delete the GST rows. If you pay IGST and claim a refund, tick **Is Export With Payment of GST**.
+
+### Booked reverse charge is not equal to applied tax amount
+
+**Why:** Under reverse charge, the GST that you add and the GST that you deduct need to be equal. They are different when the item tax template has your GST accounts but not your reverse charge accounts. For example, one side is at 5% and the other side is at 18%.
+
+**Fix:** Open the item tax template and click **Fetch GST Accounts**. Save the template, then save the invoice again. If you changed the GST rows yourself, clear the tax template and select the reverse charge tax template again.
+
+## HSN/SAC codes {#hsn-code}
+
+### HSN/SAC code should be 6 or 8 digits long for the following row numbers
+
+**Why:** The code is shorter than **Minimum HSN/SAC Code Digits** in **GST Settings**. For example, 9983 has only 4 digits. You can save a draft with this code, but you cannot submit it. When you submit, the message is "HSN/SAC must exist and should be 6 or 8 digits long". It also shows for a row without a code.
+
+**Fix:** Select a longer code in **HSN/SAC** on the item row. Select it on the item too, so that the next invoice gets it. Your turnover decides [how many digits you need](../configuration/gst_setup#hsn-codes).
+
+## GSTIN and place of supply
+
+### Please set Company Address Name to ensure Company GSTIN is fetched in the transaction.
+
+**Why:** The invoice gets your GSTIN from the address of your company, but no address is selected. On a purchase, the message names the billing address.
+
+**Fix:** Select the address of your company. If the list has no address, [add it with its GSTIN](../configuration/gst_setup#company-gstin-and-address).
+
+### GST Category should be one of Unregistered or Overseas
+
+**Why:** The invoice has a category for registered customers and suppliers, such as **Registered Regular**, but it has no GSTIN.
+
+**Fix:** Open the address of the customer or supplier. If they are registered, add their GSTIN. If not, set **GST Category** to **Unregistered**. Then clear the customer or supplier on the invoice, and select it again.
+
+### GST Category cannot be Unregistered for party with GSTIN
+
+**Why:** The invoice has a GSTIN for the customer or supplier, but the category is **Unregistered**.
+
+**Fix:** Open the address of the customer or supplier. Set **GST Category** to their type of registration, such as **Registered Regular**. Then clear the customer or supplier on the invoice, and select it again.
+
+### Party GSTIN … is cancelled on …
+
+**Why:** On the GST Portal, this GSTIN is cancelled on or before the date of the invoice. When you select the customer, the message is "Billing Address GSTIN is Cancelled from …". When you select the supplier, it is "Supplier GSTIN is Cancelled from …".
+
+**Fix:** Ask the customer or supplier for their current GSTIN. If the GST Portal shows the GSTIN as active again, click the refresh icon below the GSTIN on the invoice. Then save the invoice.
+
+### As per your GST Settings, Bill No is mandatory for Purchase Invoice.
+
+**Why:** **Supplier Invoice No** is empty. India Compliance needs it to find the invoice in GSTR-2B.
+
+**Fix:** In **Supplier Invoice No**, enter the invoice number that the supplier printed on the invoice.
+
+## Invoice numbers
+
+### Naming Series should not exceed 16 characters for GST {#document-name}
+
+**Why:** An invoice number must have 16 characters or fewer. It can have only letters, digits, `-` and `/`.
+<small>Source: [Form GSTR-1 FAQs, GST Portal](https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm) and [Rule 46(b), CGST Rules 2017](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule46_v1.00.html)</small>
+
+The first character needs to be a letter or a digit. For example:
+
+| Series | Invoice number | Characters |
+| --- | --- | --- |
+| `SINV-.YY.-` | SINV-26-00012 | 13 |
+| `ACC-SINV-.YYYY.-` | ACC-SINV-2026-00012 | 19, too long |
+
+**Fix:** In **Document Naming Settings**, change the series so that each number has 14 characters or fewer. An amended invoice has 2 more characters, as in SINV-26-00012-1.
+
+![Document Naming Settings with the 16-character message above the series of the Sales Invoice](./assets/gst_errors_naming_series.png)
+
+If you need all 16 characters, set **Default Amendment Naming** to **Default Naming**. An amended invoice then gets the next number in the series.
+
+You cannot save a Sales Invoice or a credit note with a longer number. It shows the message [Transaction Name must be 16 characters or fewer](../ewaybill-and-einvoice/troubleshooting#transaction-name-must-be-16-characters-or-fewer-to-meet-gst-requirements). The limit also applies to each other document that you generate an e-Waybill from.

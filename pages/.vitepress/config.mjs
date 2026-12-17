@@ -255,7 +255,6 @@ function sidebarDocs() {
             collapsed: true,
             items: [
                 { text: "Other GST reports", link: "/docs/gst-reports/miscellaneous_reports" },
-                { text: "Transaction validations", link: "/docs/miscellaneous/transaction_validations" },
                 { text: "GSTIN verification", link: "/docs/miscellaneous/gstin_verification" },
                 { text: "Audit trail", link: "/docs/miscellaneous/audit_trail" },
                 { text: "e-Invoice and e-Waybill FAQs", link: "/docs/ewaybill-and-einvoice/faqs" },
@@ -266,6 +265,7 @@ function sidebarDocs() {
             collapsible: true,
             collapsed: true,
             items: [
+                { text: "GST errors on invoices", link: "/docs/miscellaneous/transaction_validations" },
                 { text: "e-Invoice and e-Waybill errors", link: "/docs/ewaybill-and-einvoice/troubleshooting" },
                 { text: "GST returns errors", link: "/docs/gst-reports/troubleshooting" },
             ]
