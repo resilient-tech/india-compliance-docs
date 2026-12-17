@@ -87,7 +87,7 @@ The GST Portal shows the challan of 6 Aug 2026 in Table 4 and challan SDW/0214 i
 
 ## If goods come back without processing {#return-of-components}
 
-On the Subcontracting Order, click **Create > Return of Components**. On the Stock Entry, click **Fetch Original Document Reference**, then submit it. ITC-04 shows these goods in Table 5A.
+On the Subcontracting Order, click **Create > Return of Components**. On the Stock Entry, click **Fetch Original Document Reference**, then submit it. India Compliance does not save the Stock Entry without it.
 
 ## If you send finished goods back for rework {#rework}
 
