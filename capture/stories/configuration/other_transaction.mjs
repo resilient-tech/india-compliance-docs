@@ -61,6 +61,8 @@ export default {
         });
         report.render_datatable();
         window.dispatchEvent(new Event("resize"));
+        // Version 16's table does not listen for the resize.
+        report.datatable.style.setBodyStyle();
       }, widths);
       await d.wait(800);
       return (n, col) => page.locator(`.dt-row-${n} .dt-cell--col-${col}`).first();
@@ -85,7 +87,9 @@ export default {
             });
           }
           cur_frm.refresh_field("accounts");
-          erpnext.journal_entry.update_totals(cur_frm);
+          // Version 16 keeps it on the form's script.
+          if (erpnext.journal_entry.update_totals) erpnext.journal_entry.update_totals(cur_frm);
+          else cur_frm.cscript.update_totals(cur_frm.doc);
         });
         await d.wait(1000);
         await d.shot("reversal_type", [head, field("voucher_type"), field("ineligibility_reason"), field("company_gstin")], {

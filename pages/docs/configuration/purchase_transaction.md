@@ -1,5 +1,5 @@
 ---
-description: Record a supplier's GST bill as a Purchase Invoice in ERPNext. India Compliance adds the GST, handles reverse charge, and reverses the ITC that you cannot claim on expenses, stock and assets.
+description: Record a supplier's GST bill as a Purchase Invoice in ERPNext. India Compliance adds the GST, handles reverse charge and the GST that a bank charges on foreign currency, and reverses the ITC that you cannot claim.
 
 og_title : Record a GST purchase - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/configuration/purchase_transaction
@@ -8,7 +8,7 @@ structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
     name: "Record a GST purchase - India Compliance Documentation"
-    description: "Record a supplier's GST bill as a Purchase Invoice in ERPNext. India Compliance adds the GST, handles reverse charge, and reverses the ITC that you cannot claim on expenses, stock and assets."
+    description: "Record a supplier's GST bill as a Purchase Invoice in ERPNext. India Compliance adds the GST, handles reverse charge and the GST that a bank charges on foreign currency, and reverses the ITC that you cannot claim."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/configuration/purchase_transaction"
@@ -18,7 +18,7 @@ structured_data:
 
 When a supplier bills you, record the bill as a Purchase Invoice. India Compliance adds the GST, and your GSTR-3B includes the <Term>ITC</Term>.
 
-<!-- Picture to record: Hosting bill from Frappe, from a new Purchase Invoice to a submitted one with IGST of ₹4,500 (purchase_transaction.webm) -->
+![Hosting bill from Frappe recorded as a Purchase Invoice and submitted with IGST of ₹4,500](./assets/purchase_transaction.webm "The example on this page: Frappe Technologies Pvt Ltd, in Maharashtra, bills Resilient Tech, in Gujarat, ₹25,000 for hosting.")
 
 ## Before you begin
 
@@ -38,24 +38,24 @@ Enter the number on the bill in **Supplier Invoice No**. Enter its date in **Sup
 
 Only a bill from an unregistered supplier does not need the number.
 
-<!-- Picture to record: Purchase Invoice from Frappe Technologies Pvt Ltd with the Supplier Invoice No FT/26-27/0687 (purchase_transaction_bill.png) -->
+![Purchase Invoice from Frappe Technologies Pvt Ltd with the Supplier Invoice No FT/26-27/0687 and the Supplier Invoice Date 01-12-2026](./assets/purchase_transaction_bill.png)
 
 ### Add the items
 
-Select the item. Enter the quantity and the rate. India Compliance selects a tax template from the place of supply, and adds the GST.
+Select the item. Enter the quantity and the rate. India Compliance selects a tax template from the state of the supplier, and adds the GST.
 
 | The supplier is in | Template | GST on ₹25,000 at 18% |
 | --- | --- | --- |
 | Your state | Input GST In-state | CGST ₹2,250 + SGST ₹2,250 |
 | Another state | Input GST Out-state | IGST ₹4,500 |
 
-<!-- Picture to record: Purchase Taxes and Charges with the template Input GST Out-state and IGST of ₹4,500 at 18% (purchase_transaction_taxes.png) -->
+![Purchase Taxes and Charges with the template Input GST Out-state and IGST of ₹4,500 at 18%](./assets/purchase_transaction_taxes.png)
 
 ### Check the GSTINs and the place of supply
 
-Open the **Address & Contact** tab. Check the **Supplier GSTIN**, the **Company GSTIN** and the **Place of Supply**.
+Open the **Address & Contact** tab. Check the **Supplier GSTIN** under **Supplier Address**. Then check the **Company GSTIN** and the **Place of Supply** under **Company Billing Address**.
 
-<!-- Picture to record: Address & Contact tab with the GSTIN of Frappe, the GSTIN of Resilient Tech and the Place of Supply 24-Gujarat (purchase_transaction_gstins.png) -->
+![Company Billing Address with the Company GSTIN of Resilient Tech and the Place of Supply 24-Gujarat](./assets/purchase_transaction_gstins.png)
 
 ### Save and submit
 
@@ -92,6 +92,32 @@ Use this for rent, internet, stationery and other day-to-day costs.
 4. Open the row of the item. Check the account in **Expense Head**.
 
    ![Row of the item Office Rent on a Purchase Invoice with the Expense Head Office Rent - RT](./assets/purchase_transaction_stills_expense.png)
+
+## Record the GST that a bank charges on foreign currency {#bank-gst-on-foreign-currency}
+
+When a client abroad pays you, your bank converts the money to rupees. The bank charges GST on this service, but it does not bill a fee. The GST rules set the value of the service. The bank debits only the GST from your account, and you can claim this GST as ITC.
+
+The rules let a bank use slabs. For up to ₹1,00,000, the value is 1% of the rupees, and at least ₹250. The GST invoice of the bank shows the value.
+<small>Source: [Rule 32 of the CGST Rules, CBIC](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter4/rule32_v1.00.html)</small>
+
+In this example, a client abroad pays Resilient Tech USD 1,000. Aranya Bank Ltd converts it at ₹90, to ₹90,000. The value is 1% of ₹90,000, which is ₹900. So the bank debits GST of ₹162, at 18%.
+
+1. Add the bank as a supplier [with its GSTIN and address](./gst_setup#customers-and-suppliers).
+2. Create an item for the service, such as Forex Conversion Charges, with the SAC 997157. In its **Default Expense Account**, select **Bank Charges**.
+3. [Record the bill](#purchase-invoice) with the number and the date of the GST invoice of the bank. In the row of the item, enter the value in **Rate**: 900.
+
+   ![Items table of the bill from Aranya Bank Ltd with Forex Conversion Charges at ₹900](./assets/purchase_transaction_stills_forex_item.png)
+
+4. India Compliance adds CGST and SGST of ₹81 each. In **Purchase Taxes and Charges**, add a row. Select **Actual** in **Type** and **Bank Charges** in **Account Head**, and enter 900 in **Amount**. Then open the row, and select **Deduct** in **Add or Deduct**. This row takes the ₹900 off again, because the bank did not charge it to you.
+
+   ![Purchase Taxes and Charges with CGST and SGST of ₹81 each and a Bank Charges row that deducts ₹900](./assets/purchase_transaction_stills_forex_taxes.png)
+
+5. Tick **Is Paid**, because the bank has already debited the GST. On the **Payments** tab, select your bank account in **Cash/Bank Account**.
+6. Submit the invoice.
+
+   ![Totals of the bill from Aranya Bank Ltd with a Grand Total of ₹162 and nothing outstanding](./assets/purchase_transaction_stills_forex_totals.png)
+
+The total of the bill is ₹162, the GST alone. The Bank Charges account gets ₹900 and gives back ₹900, so its balance does not change. The ₹162 is ITC in Table 4(A)(5) of GSTR-3B, and the bill matches the invoice that the bank reports in your GSTR-2B.
 
 ## Record a bill under reverse charge {#reverse-charge}
 

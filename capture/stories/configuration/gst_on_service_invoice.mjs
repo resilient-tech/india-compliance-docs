@@ -46,6 +46,12 @@ export default {
         return { ...b, y: b.y + 6, height: b.height - 12 };
       },
     };
+    // Wide enough for the whole account name, as a user drags the column.
+    await page.evaluate(() =>
+      cur_frm.fields_dict.taxes.grid.wrapper
+        .find('.grid-static-col[data-fieldname="account_head"]')
+        .css({ width: 210, flex: "0 0 210px" }),
+    );
     // The small pad leaves out the row of fields above the template.
     await d.shot(
       "taxes",
