@@ -164,6 +164,23 @@ def records():
             {"doctype": "Item Price", "item_code": item_code, "price_list": "Standard Selling", "price_list_rate": rate},
         )
 
+    letter_head()
+
+
+def letter_head():
+    """A plain letter head, so a print reads like a real tax invoice; version 16's default repeats the document's title."""
+    _, _, gstin, _, line1, city, state, pincode, _ = ADDRESSES[0]
+    content = (
+        '<div style="line-height: 1.5;">'
+        f'<div style="font-size: 16px; font-weight: 600;">{COMPANY}</div>'
+        f"<div>{line1}, {city}, {state} {pincode}</div>"
+        # A made-up address, as on the account page: the docs show no real contact.
+        f"<div>GSTIN: {gstin} &middot; accounts@example.com</div>"
+        "</div>"
+    )
+    ensure(COMPANY, {"doctype": "Letter Head", "letter_head_name": COMPANY, "source": "HTML", "content": content, "is_default": 1})
+    frappe.db.set_value("Company", COMPANY, "default_letter_head", COMPANY)
+
 
 # --- purchase-reconciliation/reconciling_purchase: September 2026 purchases and their GSTR-2B ---
 # Sandbox refuses the Returns API, so the 2B goes in through save_gstr_2b, the code a real download runs.
