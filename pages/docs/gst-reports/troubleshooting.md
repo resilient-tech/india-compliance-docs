@@ -26,27 +26,27 @@ If the message is about API credits or the connection to the GSP, see [Fix e-Inv
 
 ### Please set the relevant credentials for GSTIN … in GST Settings to use the GST Returns API
 
-**Why:** The **Credentials** tab in **GST Settings** has no row for this GSTIN with **Service** set to **Returns**. On GSTR-1, the message is "Credentials are missing for GSTIN … for service Returns in GST Settings". GSTR-1 then shows only your books.
+**Why:** the **Credentials** tab in **GST Settings** has no row for this GSTIN with **Service** set to **Returns**. On GSTR-1, the message is "Credentials are missing for GSTIN … for service Returns in GST Settings". GSTR-1 then shows only your books.
 
-**Fix:** Add that row with your GST Portal username. Then do the action again and enter the OTP. See [GST Returns API setup](../purchase-reconciliation/purchase_reconciliation_setup).
+**Fix:** add that row with your GST Portal username. Then do the action again and enter the OTP. See [GST Returns API setup](../purchase-reconciliation/purchase_reconciliation_setup).
 
 ### Sandbox mode not supported for Returns API
 
 **Why:** **Use API in Sandbox Mode?** is ticked in **GST Settings**. The GST Returns API has no sandbox.
 
-**Fix:** Untick **Use API in Sandbox Mode?**. India Compliance then also sends your e-Invoices and e-Waybills to the live portals.
+**Fix:** untick **Use API in Sandbox Mode?**. India Compliance then also sends your e-Invoices and e-Waybills to the live portals.
 
 ### Invalid OTP was provided for GSTIN … Please try again.
 
-**Why:** The GST Portal did not accept the OTP for this GSTIN.
+**Why:** the GST Portal did not accept the OTP for this GSTIN.
 
-**Fix:** Click **Resend OTP**. The GST Portal sends a new OTP to the registered mobile number and email of the GSTIN. Enter it and click **Submit**.
+**Fix:** click **Resend OTP**. The GST Portal sends a new OTP to the registered mobile number and email of the GSTIN. Enter it and click **Submit**.
 
 ### API access is not available or user expiry Duration is less than or equal to auth token expiry duration
 
 **Why:** API access is off for your GSTIN on the GST Portal, or its period is over. You also see this message if the **Returns** row in **GST Settings** has your e-Invoice username.
 
-**Fix:** [Turn on API access and select the GSP and the ASP](../purchase-reconciliation/purchase_reconciliation_setup#configuration-on-gst-portal) again on the GST Portal. Then make sure that the **Returns** row has the username that you use to log in to the GST Portal. See [GST Returns API setup](../purchase-reconciliation/purchase_reconciliation_setup#configuration-on-gst-portal).
+**Fix:** [turn on API access and select the GSP and the ASP](../purchase-reconciliation/purchase_reconciliation_setup#configuration-on-gst-portal) again on the GST Portal. Then make sure that the **Returns** row has the username that you use to log in to the GST Portal. See [GST Returns API setup](../purchase-reconciliation/purchase_reconciliation_setup#configuration-on-gst-portal).
 
 ## Preparing GSTR-1
 
@@ -54,109 +54,109 @@ If the message is about API credits or the connection to the GSP, see [Fix e-Inv
 
 **Why:** India Compliance is already generating GSTR-1 for this GSTIN and period in the background. If the GST Portal puts the download in a queue, the message is "GSTR-1 download is queued and could take some time".
 
-**Fix:** Wait. The **GSTR-1** page (**GSTR-1 Beta** before version 16) loads the data when it is ready.
+**Fix:** wait. The **GSTR-1** page (**GSTR-1 Beta** before version 16) loads the data when it is ready.
 
 ### Books data was updated after the computation of GSTR-1 data. Please generate GSTR-1 again.
 
-**Why:** You submitted or cancelled a document of this period after you generated GSTR-1.
+**Why:** you submitted or cancelled a document of this period after you generated GSTR-1.
 
-**Fix:** Click **Generate**. India Compliance prepares GSTR-1 from your books again.
+**Fix:** click **Generate**. India Compliance prepares GSTR-1 from your books again.
 
 ### Error while preparing GSTR-1 data, please check the error log for more details.
 
-**Why:** The download from the GST Portal failed, so GSTR-1 shows only your books.
+**Why:** the download from the GST Portal failed, so GSTR-1 shows only your books.
 
-**Fix:** Click **check the error log** (**error log** before version 16) in the message. Correct the problem that the log shows. Then click **Generate** again.
+**Fix:** click **check the error log** (**error log** before version 16) in the message. Correct the problem that the log shows. Then click **Generate** again.
 
 ### Document Issued counts some of your purchase invoices
 
-**Why:** If you buy under reverse charge from a supplier with no GSTIN, you issue the invoice yourself. GSTR-1 counts these invoices in the row "Invoices for inward supply from unregistered person".
+**Why:** if you buy under reverse charge from a supplier with no GSTIN, you issue the invoice yourself. GSTR-1 counts these invoices in the row "Invoices for inward supply from unregistered person".
 
-**Fix:** Do nothing. The count is correct.
+**Fix:** do nothing. The count is correct.
 
 ### The HSN summary shows a unit as OTH-OTHERS
 
-**Why:** The unit of the item does not match a GST unit. Services always show OTH-OTHERS, and this is correct.
+**Why:** the unit of the item does not match a GST unit. Services always show OTH-OTHERS, and this is correct.
 
-**Fix:** For goods, add the unit and its GST unit in **UOM Mapping** in **GST Settings**. Then click **Recompute** on the **Books** tab. e-Invoices and e-Waybills use the same mapping.
+**Fix:** for goods, add the unit and its GST unit in **UOM Mapping** in **GST Settings**. Then click **Recompute** on the **Books** tab. e-Invoices and e-Waybills use the same mapping.
 
 ## Uploading and filing GSTR-1
 
 ### Data uploading is completed with errors
 
-**Why:** The GST Portal rejected one or more invoices.
+**Why:** the GST Portal rejected one or more invoices.
 
-**Fix:** Open the **Upload Errors** tab. It shows the error message for each invoice. Correct the invoices and click **Recompute** on the **Books** tab. Then click **Upload** again.
+**Fix:** open the **Upload Errors** tab. It shows the error message for each invoice. Correct the invoices and click **Recompute** on the **Books** tab. Then click **Upload** again.
 
 ### Summary for the following categories has not matched. Please sync with GSTIN.
 
-**Why:** After the upload, some sections on the GST Portal are different from your books. The message lists these sections. This can happen after a change on the GST Portal.
+**Why:** after the upload, some sections on the GST Portal are different from your books. The message lists these sections. This can happen after a change on the GST Portal.
 
-**Fix:** Click **Sync with GSTIN** in the message. Check the **Reconcile** tab, then click **Upload** again.
+**Fix:** click **Sync with GSTIN** in the message. Check the **Reconcile** tab, then click **Upload** again.
 
 ### OTP is either expired or incorrect.
 
-**Why:** The GST Portal did not accept the OTP that you entered to file GSTR-1.
+**Why:** the GST Portal did not accept the OTP that you entered to file GSTR-1.
 
-**Fix:** Click **Resend OTP**. Enter the new OTP and click **File**.
+**Fix:** click **Resend OTP**. Enter the new OTP and click **File**.
 
 ### Latest Summary is not available. Please generate summary and try again.
 
-**Why:** The GST Portal has no current summary of your GSTR-1. This can happen after a change on the GST Portal. The status changes to **Not Filed**.
+**Why:** the GST Portal has no current summary of your GSTR-1. This can happen after a change on the GST Portal. The status changes to **Not Filed**.
 
-**Fix:** Click **Upload** again. When the status is **Ready to File**, click **File**.
+**Fix:** click **Upload** again. When the status is **Ready to File**, click **File**.
 
 ## GSTR-3B and filed periods
 
 ### GSTR-3B Report for November 2026 already exists
 
-**Why:** This GSTIN already has a GSTR-3B for the period.
+**Why:** this GSTIN already has a GSTR-3B for the period.
 
-**Fix:** Open it from the link in the message and click **Regenerate**.
+**Fix:** open it from the link in the message and click **Regenerate**.
 
 ### GSTR-3B is filed for Nov 2026.
 
-**Why:** The **ITC Claim Period** of the document is a month whose GSTR-3B is filed. India Compliance saves the document, but that GSTR-3B does not include its ITC.
+**Why:** the **ITC Claim Period** of the document is a month whose GSTR-3B is filed. India Compliance saves the document, but that GSTR-3B does not include its ITC.
 
-**Fix:** Click **Go to ITC Claim Period** and select the month in which you will claim the ITC. See [ITC claim period](./itc_claim_period).
+**Fix:** click **Go to ITC Claim Period** and select the month in which you will claim the ITC. See [ITC claim period](./itc_claim_period).
 
 ### You are not allowed to submit Sales Invoice as GSTR-1 has been filed upto 30-11-2026
 
 **Why:** **Restrict Changes to Transactions After Filing** is ticked in **GST Settings**, and the GSTR-1 for the posting date is filed. If you cancel or update a document, the message has that word in place of "submit".
 
-**Fix:** Record the change in a period that is not filed, for example as a credit note with the date of today. Or ask a user with the role in **Role Allowed to Modify Transactions** to make the change.
+**Fix:** record the change in a period that is not filed, for example as a credit note with the date of today. Or ask a user with the role in **Role Allowed to Modify Transactions** to make the change.
 
 ## Downloading GSTR-2A and GSTR-2B
 
 ### Some returns are queued for download at GSTN as there may be large data.
 
-**Why:** The GST Portal puts the download of a large return in a queue.
+**Why:** the GST Portal puts the download of a large return in a queue.
 
-**Fix:** Do nothing. India Compliance tries again every few minutes until the download is complete. To see its status, click **Download 2A/2B**.
+**Fix:** do nothing. India Compliance tries again every few minutes until the download is complete. To see its status, click **Download 2A/2B**.
 
 ### Data received seems to be invalid from the GST Portal. Please try again or raise support ticket.
 
-**Why:** The GST Portal sent no data, or sent data for a different GSTIN or period.
+**Why:** the GST Portal sent no data, or sent data for a different GSTIN or period.
 
-**Fix:** Download the return again. If the message shows again, write to India Compliance support with the GSTIN and the period.
+**Fix:** download the return again. If the message shows again, write to India Compliance support with the GSTIN and the period.
 
 ### GSTR 2B download for period 112026 is in progress, due to pending regeneration.
 
-**Why:** The GST Portal has not made the GSTR-2B for that period yet. India Compliance asks the GST Portal to make it, then downloads it.
+**Why:** the GST Portal has not made the GSTR-2B for that period yet. India Compliance asks the GST Portal to make it, then downloads it.
 
-**Fix:** Wait for the download to finish. If you then see "Failed to regenerate GSTR-2B", download that period again later.
+**Fix:** wait for the download to finish. If you then see "Failed to regenerate GSTR-2B", download that period again later.
 
 ### There are no pending downloads for the selected period.
 
-**Why:** You clicked **Download Missing**, but all the periods are already downloaded.
+**Why:** you clicked **Download Missing**, but all the periods are already downloaded.
 
-**Fix:** To download the periods again from the GST Portal, click **Download All**.
+**Fix:** to download the periods again from the GST Portal, click **Download All**.
 
 ### Please make sure you have uploaded the correct file. File Uploaded is not for GSTR-2B
 
-**Why:** The JSON file is not for the return that you selected in **Upload 2A/2B**.
+**Why:** the JSON file is not for the return that you selected in **Upload 2A/2B**.
 
-**Fix:** Attach the JSON file of that return from the GST Portal. Or select the return that your file is for.
+**Fix:** attach the JSON file of that return from the GST Portal. Or select the return that your file is for.
 
 ## Reconciling purchases
 
@@ -166,25 +166,25 @@ To see what each action does, read [Reconcile purchases](../purchase-reconciliat
 
 **Why:** India Compliance matches your bills while the page waits. A full year can take longer than your server allows.
 
-**Fix:** In **Period**, select **Custom**. Enter the dates of 1 month and click **Generate**. Do this for each month, then select the longer period.
+**Fix:** in **Period**, select **Custom**. Enter the dates of 1 month and click **Generate**. Do this for each month, then select the longer period.
 
 ### Accept applies only to matched rows. Rows with one side missing were skipped.
 
-**Why:** Some of the rows that you selected are **Only in 2A/2B** or **Only in Books**. You can accept a row only if it has your bill and the invoice from the supplier.
+**Why:** some of the rows that you selected are **Only in 2A/2B** or **Only in Books**. You can accept a row only if it has your bill and the invoice from the supplier.
 
-**Fix:** Click a skipped row, then click **Link**. If the row is **Only in 2A/2B** and you have no Purchase Invoice for it, click **Create**. Then click **Accept**.
+**Fix:** click a skipped row, then click **Link**. If the row is **Only in 2A/2B** and you have no Purchase Invoice for it, click **Create**. Then click **Accept**.
 
 ### Ignore applies only to rows that are Only in 2A/2B or Only in Books. Matched rows were skipped.
 
-**Why:** You can ignore a row only if one side is missing. India Compliance did not change the matched rows that you selected.
+**Why:** you can ignore a row only if one side is missing. India Compliance did not change the matched rows that you selected.
 
-**Fix:** Use **Accept** or **Pending** for matched rows. To ignore a matched row, click **Unlink** first.
+**Fix:** use **Accept** or **Pending** for matched rows. To ignore a matched row, click **Unlink** first.
 
 ### Pending does not apply to Only in Books rows. They were skipped.
 
-**Why:** An **Only in Books** row has no invoice from the supplier, so there is nothing to keep pending.
+**Why:** an **Only in Books** row has no invoice from the supplier, so there is nothing to keep pending.
 
-**Fix:** Click **Link** to link the row to the invoice from the supplier. If there is no invoice yet, wait until it shows in GSTR-2A or GSTR-2B.
+**Fix:** click **Link** to link the row to the invoice from the supplier. If there is no invoice yet, wait until it shows in GSTR-2A or GSTR-2B.
 
 ## Acting on invoices in IMS
 
@@ -192,24 +192,24 @@ To see when to use each action, read [Invoice Management System](./gst_ims).
 
 ### Some invoices are not allowed to be marked as Pending.
 
-**Why:** The GST Portal does not allow **Pending** for these invoices. India Compliance gets this from the GST Portal with each download.
+**Why:** the GST Portal does not allow **Pending** for these invoices. India Compliance gets this from the GST Portal with each download.
 
-**Fix:** Click **Accept** or **Reject** for these invoices, or keep them at **No Action**.
+**Fix:** click **Accept** or **Reject** for these invoices, or keep them at **No Action**.
 
 ### Some invoices cannot be Accepted. Please ensure they are linked to a purchase.
 
-**Why:** These invoices are **Only in 2A/2B**. They have no link to a purchase in your books.
+**Why:** these invoices are **Only in 2A/2B**. They have no link to a purchase in your books.
 
-**Fix:** Click the invoice. Click **Link** to link it to its Purchase Invoice, or click **Create** to make the Purchase Invoice. Then click **Accept**.
+**Fix:** click the invoice. Click **Link** to link it to its Purchase Invoice, or click **Create** to make the Purchase Invoice. Then click **Accept**.
 
 ### Please download invoices before uploading
 
 **Why:** India Compliance has no IMS data for this GSTIN yet.
 
-**Fix:** Click **Download Invoices** and set your actions. Then click **Upload Invoices**.
+**Fix:** click **Download Invoices** and set your actions. Then click **Upload Invoices**.
 
 ### An error occurred while uploading the data. Please try downloading the data again and re-uploading it.
 
-**Why:** The GST Portal gave an error for the actions that you uploaded.
+**Why:** the GST Portal gave an error for the actions that you uploaded.
 
-**Fix:** Click **Sync and Reupload** in the message. India Compliance downloads the invoices again, then uploads your actions.
+**Fix:** click **Sync and Reupload** in the message. India Compliance downloads the invoices again, then uploads your actions.
