@@ -48,6 +48,10 @@ Do these in order:
 | Cancel an e-Invoice | [Cancel an e-Invoice](../ewaybill-and-einvoice/generating_e_invoice#cancelling-e-invoice) |
 | Get an e-Waybill when you move goods | [Generate an e-Waybill](../ewaybill-and-einvoice/generating_e_waybill) |
 | Update the vehicle number of an e-Waybill, extend it or cancel it | [Update, extend or print an e-Waybill](../ewaybill-and-einvoice/generating_e_waybill#change-an-e-waybill) |
+| Make a credit note or a debit note | [Credit notes and debit notes](../configuration/credit_and_debit_notes) |
+| Pay the GST on a bill under <Term k="rcm">reverse charge</Term> | [Reverse charge](../configuration/reverse_charge) |
+| Make an export invoice, or sell to an SEZ unit | [Export or sell to an SEZ unit](../configuration/exports_and_sez) |
+| Record an import of goods and its Bill of Entry | [Import goods with a Bill of Entry](../configuration/import_and_bill_of_entry) |
 | Deduct TDS on the bill of a supplier | [Deduct TDS on purchases](../configuration/tds_configuration) |
 | Prepare and file your return of sales | [GSTR-1](../gst-reports/gstr1) |
 | Prepare and file the return on which you pay GST | [GSTR-3B](../gst-reports/gstr3b) |
