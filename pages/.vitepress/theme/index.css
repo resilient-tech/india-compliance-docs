@@ -59,6 +59,16 @@ p > img {
   overflow-wrap: anywhere;
 }
 
+/* Text and callouts stop near 75 characters; screenshots, tables, code and example panels keep the whole column.
+   In rem, so a callout's smaller text does not make it narrower than the paragraph above it. */
+:root {
+  --measure: 33rem;
+}
+
+:is(.vp-doc > div, .vp-doc .steps, .vp-doc .example, .vp-doc .error-entry, .vp-doc .plugin-tabs--content) > :is(p:not(:has(> img, > video)), ul, ol, blockquote, .custom-block, details) {
+  max-width: var(--measure);
+}
+
 /* On a phone, less space above a section heading, so step 1 comes sooner. */
 @media (width < 640px) {
   .vp-doc h2 {

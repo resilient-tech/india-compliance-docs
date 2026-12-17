@@ -167,7 +167,7 @@
 
 .vp-doc .blog-outdated {
   margin: 4px 0 0;
-  max-width: 33em;
+  max-width: var(--measure);
 }
 
 .vp-doc .blog-age {
@@ -175,7 +175,7 @@
   align-items: flex-start;
   gap: 8px;
   margin: 0;
-  max-width: 33em;
+  max-width: var(--measure);
   font-size: 14px;
   line-height: 22px;
   color: var(--vp-c-text-2);
@@ -193,10 +193,7 @@
   margin-bottom: 40px;
 }
 
-/* Prose keeps a readable measure; pictures, tables, code and video keep the whole column. */
-.blog-post-page .vp-doc > div > :is(p:not(:has(> img)), ul, ol, blockquote, .custom-block, details) {
-  max-width: 33em;
-}
+/* Prose and callouts take the measure from index.css; pictures, tables, code and video keep the whole column. */
 
 .blog-post-page .vp-doc > div :is(p, li, figcaption) {
   text-wrap: pretty;
