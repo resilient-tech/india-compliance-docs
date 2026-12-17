@@ -68,7 +68,8 @@ let clipsInView: IntersectionObserver | undefined
 let motionOk: MediaQueryList | undefined
 
 function playClipsInView() {
-  const clips = [...document.querySelectorAll<HTMLVideoElement>('.vp-doc video')]
+  // The lead clip waits for its play button.
+  const clips = [...document.querySelectorAll<HTMLVideoElement>('.vp-doc video:not(.clip-lead > video)')]
   const motion = (motionOk ??= matchMedia('(prefers-reduced-motion: no-preference)'))
   // Stop watching the last page's clips, so they can be freed.
   clipsInView?.disconnect()
@@ -82,6 +83,22 @@ function playClipsInView() {
   motion.onchange = () => motion.matches || clips.forEach((clip) => clip.pause())
 }
 
+// The play button opens the lead clip in place and plays it; the tap is the request, so it plays with less motion too.
+function openLeadClip(event: MouseEvent) {
+  const button = (event.target as Element).closest?.('.clip-lead > .clip-play')
+  if (!button) return
+  const figure = button.parentElement!
+  const clip = figure.querySelector('video')!
+  figure.classList.add('is-open')
+  clip.controls = true
+  // A reader who asked for less motion sees the clip once, not on a loop.
+  clip.loop = motionOk?.matches ?? true
+  clip.focus({ preventScroll: true })
+  clip.play().catch(() => {})
+  // From now on it pauses off screen like the other clips; with less motion the observer would stop it at once.
+  if (clip.loop) clipsInView?.observe(clip)
+}
+
 export default {
   extends: DefaultTheme,
   Layout: () => h(DefaultTheme.Layout, null, { 'doc-before': () => h(VersionBanner) }),
@@ -92,6 +109,7 @@ export default {
       if (to) location.replace(to)
     })
     onContentUpdated(playClipsInView)
+    onMounted(() => document.addEventListener('click', openLeadClip))
     watch(
       () => route.path,
       () => nextTick(() => {

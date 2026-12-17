@@ -54,6 +54,8 @@ function jpegSize(jpg) {
 // The paragraph itself turns into the figure, because <figure> is not valid inside <p>.
 function figure(state) {
     const tokens = state.tokens
+    // The first clip of a page leads it when it sits outside steps and lists; it starts as one row so step 1 stays on the first screen.
+    let lead = state.env.relativePath?.startsWith('docs/')
     for (let i = 1; i < tokens.length - 1; i++) {
         const kids = tokens[i].children
         if (tokens[i - 1].type !== 'paragraph_open' || kids?.length !== 1 || kids[0].type !== 'image') continue
@@ -69,13 +71,20 @@ function figure(state) {
         tokens[i - 1].hidden = tokens[i + 1].hidden = false
         const html = (content) => Object.assign(new state.Token('html_inline', '', 0), { content })
 
+        const isLead = isVideo && lead && tokens[i - 1].level === 0
         if (isVideo) {
             // #t=0.001 makes Safari show the first frame before play.
             const label = state.md.utils.escapeHtml(image.content)
-            kids[0] = html(`<video src="${src}#t=0.001" aria-label="${label}" muted loop playsinline controls preload="metadata"></video>`)
+            kids[0] = html(isLead
+                ? `<video src="${src}#t=0.001" aria-label="${label}" muted loop playsinline preload="metadata"></video>`
+                + `<button type="button" class="clip-play"${caption ? ' aria-describedby="lead-clip-caption"' : ''}>Play the recording</button>`
+                : `<video src="${src}#t=0.001" aria-label="${label}" muted loop playsinline controls preload="metadata"></video>`)
         } else {
             image.attrs = image.attrs.filter(([name]) => name !== 'title')
         }
-        if (caption) kids.push(html(`<figcaption>${state.md.utils.escapeHtml(caption)}</figcaption>`))
+        if (isLead) tokens[i - 1].attrSet('class', 'clip-lead')
+        if (isVideo) lead = false
+        const captionId = isLead ? ' id="lead-clip-caption"' : ''
+        if (caption) kids.push(html(`<figcaption${captionId}>${state.md.utils.escapeHtml(caption)}</figcaption>`))
     }
 }
