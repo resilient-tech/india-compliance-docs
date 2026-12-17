@@ -227,7 +227,8 @@ function director(page, events, now, capture, still) {
       const right = Math.max(...boxes.map((b) => b[0] + b[2]));
       if (right - left > STILL_WIDTH) {
         throw new Error(
-          `${name}: targets are ${Math.round(right - left)}px wide; a still is ${STILL_WIDTH}px`,
+          `${name}: targets are ${Math.round(right - left)}px wide; a still is ${STILL_WIDTH}px. ` +
+            `Left and right edges: ${JSON.stringify(boxes.map((b) => [Math.round(b[0]), Math.round(b[0] + b[2])]))}`,
         );
       }
       const x0 = Math.min(

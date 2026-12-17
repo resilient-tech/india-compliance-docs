@@ -33,9 +33,9 @@ If you do not have API access, [use a JSON file](#e-waybill-json-genration).
 
 ![Sales Invoice for 300 m of cotton to Bengaluru with a vehicle, submitted, then its e-Waybill number](./assets/generating_e_waybill.webm "Aarav Textiles Pvt Ltd sells 300 m of cotton fabric to Rangoli Apparels Pvt Ltd for ₹58,275. An e-Waybill is due.")
 
-1. On the **More Info** tab of the Sales Invoice, open **Transporter Info**. For road, enter the **Vehicle No**.
+1. On the **More Info** tab of the Sales Invoice, open **Transporter Info**. For road, enter the **Vehicle No**. In **Distance (in km)**, enter the distance, or 0 to let the e-Waybill portal find it.
 
-   ![Transporter Info on the More Info tab with the Vehicle No entered](./assets/generating_e_waybill_transport.png)
+   ![Transporter Info on the More Info tab with the Vehicle No and the distance entered](./assets/generating_e_waybill_transport.png)
 
 2. Submit the invoice. If an e-Waybill is due, India Compliance gets it. Its number shows in **e-Waybill No.** on the **Details** tab.
 
@@ -72,17 +72,17 @@ If another transporter moves the goods, update the e-Waybill before it expires.
 2. Select the **Transporter**, or enter the **GST Transporter ID**.
 3. Click **Update**.
 
-<!-- Picture to record: Update Transporter dialog with Sahyog Roadlines Pvt Ltd and its GST Transporter ID (e_waybill_menu_transporter.png) -->
+![Update Transporter dialog with Sahyog Roadlines Pvt Ltd and its GST Transporter ID](./assets/e_waybill_menu_transporter.png)
 
 ### Update the vehicle {#update-vehicle-information}
 
 If the vehicle changes, or if the e-Waybill has only Part A, update the vehicle before the e-Waybill expires.
 
 1. Click **e-Waybill > Update Vehicle Info**.
-2. Enter the new **Vehicle No** and select the **Reason**.
+2. Enter the **Place of Change**, its **State** and the new **Vehicle No**. Then select the **Reason**.
 3. Click **Update**.
 
-<!-- Picture to record: Update Vehicle Information dialog with the new vehicle and the reason Due to Break Down (e_waybill_menu_vehicle.png) -->
+![Update Vehicle Information dialog with the new vehicle at Pune and the reason Due to Break Down](./assets/e_waybill_menu_vehicle.png)
 
 ### Extend the validity {#extend-e-waybill-validity}
 
@@ -92,7 +92,7 @@ You can extend an e-Waybill from 8 hours before it expires until 8 hours after i
 2. Enter the **Remaining Distance (in km)** and the place where the goods are now.
 3. Select the **Reason** and click **Extend**.
 
-<!-- Picture to record: Extend Validity dialog with 70 km remaining and the goods at Tumakuru (e_waybill_menu_extend.png) -->
+![Extend Validity dialog with 70 km remaining and the goods at Tumakuru](./assets/e_waybill_menu_extend.png)
 
 If it is too early to extend the e-Waybill, click **Schedule** in place of **Extend**. India Compliance then extends the e-Waybill after it expires.
 
@@ -107,11 +107,11 @@ There are 2 print formats. **e-Waybill Detailed** also shows each item and the t
 
 <div style="display: flex; gap:5px;">
   <div width="50%" style="text-align:center; margin:5px;">
-    <img src="./assets/e_waybill_simplified.png" alt="e-Waybill print format with the QR code, Part A and Part B"  style="border-radius:8px; height:100%;">
+    <img src="./assets/e_waybill_menu_print.png" alt="e-Waybill print format with the QR code, Part A and Part B"  style="border-radius:8px; height:100%;">
     <strong>e-Waybill</strong>
   </div>
   <div width="50%" style="text-align:center; margin:5px;">
-    <img src="./assets/e_waybill_detailed.png" alt="e-Waybill Detailed print format with the addresses, each item and its tax rate"  style="border-radius:8px; height:100%;">
+    <img src="./assets/e_waybill_menu_print_detailed.png" alt="e-Waybill Detailed print format with the addresses, each item and its tax rate"  style="border-radius:8px; height:100%;">
     <strong>e-Waybill Detailed</strong>
   </div>
 </div>
@@ -125,7 +125,7 @@ You can cancel an e-Waybill within 24 hours of generating it.
 2. Select the **Reason**. If you select **Others**, enter a **Remark** too.
 3. Click **Cancel**. India Compliance cancels the e-Waybill on the portal, and deletes its PDF from the document.
 
-<!-- Picture to record: Cancel e-Waybill dialog with the reason Order Cancelled (e_waybill_menu_cancel.png) -->
+![Cancel e-Waybill dialog with the reason Order Cancelled](./assets/e_waybill_menu_cancel.png)
 
 If you do not have API access, cancel the e-Waybill on the e-Waybill portal. Then click **e-Waybill > Mark as Cancelled** to record it.
 
@@ -133,11 +133,11 @@ If you do not have API access, cancel the e-Waybill on the e-Waybill portal. The
 
 Open the **e-Waybill Log**. India Compliance creates one for each e-Waybill, with its validity and its cancellation.
 
-<!-- Picture to record: e-Waybill Log with the validity and the cancellation of an e-Waybill (e_waybill_menu_log.png) -->
+![e-Waybill Log with the validity and the cancellation of an e-Waybill](./assets/e_waybill_menu_log.png)
 
 Each later change is a comment on the log.
 
-<!-- Picture to record: Comment on an e-Waybill Log with the old and the new vehicle (e_waybill_menu_log_comment.png) -->
+![Comment on an e-Waybill Log with the old and the new vehicle](./assets/e_waybill_menu_log_comment.png)
 
 ## Generate e-Waybills in bulk {#bulk-e-waybill-generation}
 
@@ -163,7 +163,7 @@ If you do not have API access, generate the e-Waybills on the e-Waybill portal y
 
 To download 1 JSON file for many Sales Invoices, select the submitted invoices in the **Sales Invoice** list. Then click **Actions > Generate e-Waybill JSON**. You cannot enter transport details here, so add them first with **Actions > Bulk Update Transporter Detail**.
 
-If the document has no **e-Waybill** menu, **Enable API Features** is off in **GST Settings**. You can turn it on only if your site has API access. Until then, download the JSON file from the **Sales Invoice** list, and keep the e-Waybill number outside ERPNext.
+If the document has no **e-Waybill** menu, **Enable API Features** is off in **GST Settings**. You can turn it on only if your site has API access. Until then, download the JSON file from the **Sales Invoice** list.
 
 ## e-Waybill for job work {#e-waybill-for-subcontracting-inward}
 

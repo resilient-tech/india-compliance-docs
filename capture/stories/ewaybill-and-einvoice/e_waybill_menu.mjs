@@ -1,5 +1,7 @@
 // Stills only: what Aarav Textiles can do with an e-Waybill after it is generated. One picture per action in the menu,
 // then the log of an e-Waybill that was cancelled, and the 2 print formats.
+// The prints show the page's shipment with Sahyog Roadlines. Its portal reply comes from pages/e_waybill.py, not the sandbox,
+// which would fill the print with NIC's test GSTINs.
 export default {
   world: "aarav",
   url: "/desk/sales-invoice",
@@ -45,7 +47,8 @@ export default {
 
     await open(`sales-invoice/${data.moving}`);
     await choose("Update Vehicle Info");
-    await d.shot("menu", [head, menuItem("Mark as Cancelled"), field("ewaybill")]);
+    // A small pad ends the still above "Withholding", the second line of the tick box beside the e-Waybill number.
+    await d.shot("menu", [head, menuItem("Mark as Cancelled"), field("ewaybill")], { pad: 5 });
     await take("vehicle", "Update Vehicle Info", {
       place_of_change: "Pune", state: "Maharashtra", vehicle_no: data.new_vehicle, reason: "Due to Break Down",
     });

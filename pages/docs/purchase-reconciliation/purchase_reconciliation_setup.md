@@ -17,7 +17,7 @@ structured_data:
 
 # Set up the GST Returns API
 
-India Compliance uses the GST Returns API to send data to the GST Portal and to get data from it. You need this setup for GSTR-1, GSTR-3B, IMS and purchase reconciliation. If you have more than one GSTIN, do both steps for each GSTIN.
+India Compliance uses the GST Returns API to send data to the GST Portal and to get data from it. You need this setup for GSTR-1, GSTR-3B, IMS and purchase reconciliation. If you have more than one GSTIN, do these steps for each GSTIN.
 
 ## Before you begin
 
@@ -34,10 +34,28 @@ India Compliance uses the GST Returns API to send data to the GST Portal and to 
 2. Click your name at the top right, then click **My Profile**.
 3. Under **Quick Links**, click **Manage API Access**.
 4. For **Enable API Request**, select **Yes**.
-5. In **Duration**, select **30 days**. The GST Portal allows API access for this period.
+5. In **Duration**, select **30 days**.
 6. Click **Confirm**.
 
 ![GST Portal with My Profile in the user menu and Manage API Access under Quick Links](./assets/enable_api_access.png)
+
+### Select the GSP and the ASP {#gsp-asp}
+
+The GST Portal gives API access only to the companies that you select. Resilient Tech makes India Compliance, and it connects to the GST Portal through Adaequare.
+
+1. On the same page, go to **Select Duration, GSP-ASP combination**. Select these values:
+
+   | Field | Value |
+   | --- | --- |
+   | **GSP** | **Adaequare Info Pvt Ltd** |
+   | **ASP** | **Resilient Tech** |
+   | **Duration** | **30 days** |
+
+2. Click **Select**. The GSP and the ASP then show in **GSP/ASP Access History Table**.
+
+![Manage API Access with Adaequare Info Pvt Ltd as the GSP, Resilient Tech as the ASP and a duration of 30 days](./assets/select_gsp_asp.png)
+
+After 30 days, do steps 1 and 2 again.
 
 ### Add your GST Portal username in GST Settings {#update-credentials-in-erp}
 
@@ -77,7 +95,7 @@ The setup is complete. The first time you use the GST Returns API, India Complia
 ::: details API access is not available or user expiry Duration is less than or equal to auth token expiry duration
 **Why:** API access is off for the GSTIN, or its **Duration** is over. This message also shows if the **Returns** row has your e-Invoice username.
 
-**Fix:** do [step 1](#configuration-on-gst-portal) again. Then check the **Username** in the **Returns** row.
+**Fix:** do [steps 1 and 2](#configuration-on-gst-portal) again. Then check the **Username** in the **Returns** row.
 :::
 
 ::: details Sandbox mode not supported for Returns API
