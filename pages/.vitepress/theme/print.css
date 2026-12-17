@@ -1,0 +1,58 @@
+/* On paper the page stands alone: no navigation, the full width of the sheet, and pictures as wide as the text. */
+@page {
+  margin: 15mm;
+}
+
+@media print {
+  /* Navigation, search and links to other pages do nothing on paper; the last updated date stays. */
+  .VPNav,
+  .VPLocalNav,
+  .VPSidebar,
+  .VPDoc .aside,
+  .VPDocFooter > :not(.edit-info),
+  .VPDocFooter .edit-link,
+  .VPFooter {
+    display: none !important;
+  }
+
+  .VPContent,
+  .VPDoc,
+  .VPDoc .content {
+    padding: 0 !important;
+  }
+
+  .VPDoc .container,
+  .VPDoc .content,
+  .VPDoc .content-container {
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  /* A clip cannot play on paper. Its caption is a fact, so it stays as a line of text. */
+  .vp-doc figure > video,
+  .vp-doc .clip-play,
+  .vp-doc .clip-lead::before,
+  .vp-doc .clip-lead::after {
+    display: none;
+  }
+
+  .vp-doc .clip-lead:not(.is-open) {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .vp-doc figure:has(> video) > figcaption {
+    font-size: 14px;
+    text-align: start;
+  }
+
+  /* A picture, a table or a block is never split across 2 sheets, and a heading stays with what follows it. */
+  .vp-doc :is(figure, p > img, table, pre, .custom-block) {
+    break-inside: avoid;
+  }
+
+  .vp-doc :is(h2, h3) {
+    break-after: avoid;
+  }
+}
