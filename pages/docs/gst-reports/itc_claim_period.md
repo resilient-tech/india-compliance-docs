@@ -30,7 +30,9 @@ If your supplier is registered under GST, you can claim the ITC only after the b
 | You accept the bill in [IMS](./gst_ims) | The **GSTR-3B Period** that you selected in IMS |
 | You reject the bill in IMS, or mark it as pending | **Deferred**: no GSTR-3B claims the ITC |
 
-For example, a bill with the posting date 3 Nov 2026 gets `112026`. If it first shows in the GSTR-2B of December, the match changes this to `122026`.
+::: example
+A bill with the posting date 3 Nov 2026 gets `112026`. If it first shows in the GSTR-2B of December, the match changes this to `122026`.
+:::
 
 If you change the posting date of a draft Purchase Invoice or Bill of Entry, its claim period changes too, unless it is **Deferred**. On an ISD Recipient Invoice, change the claim period yourself.
 
@@ -46,7 +48,9 @@ To claim the ITC later, select **Deferred**. The bill then stays out of GSTR-3B.
 
 ## Defer the ITC of a supplier that files every quarter {#quarterly-purchase-invoice-with-itc-deferred-to-next-month}
 
+::: example
 Anand Facility Services files GSTR-1 every quarter. Resilient Tech gets a bill for ₹10,000 from them in November, with CGST ₹900 and SGST ₹900. The bill shows only in the GSTR-2B of December, after Anand Facility Services files for October to December. So Resilient Tech cannot claim the ₹1,800 in November.
+:::
 
 1. Enter the bill in November. In **ITC Claim Period**, select **Deferred**. The GSTR-3B of November then leaves it out.
 
@@ -57,7 +61,9 @@ Anand Facility Services files GSTR-1 every quarter. Resilient Tech gets a bill f
 
 ## Claim the ITC on reverse charge in the next month {#rcm-purchase-invoice-with-itc-claimed-in-a-different-month}
 
+::: example
 In November, Resilient Tech gets a bill from Cirrusfield Cloud Inc in the USA. The bill is under <Term k="rcm">reverse charge</Term>, for ₹40,000 with IGST ₹7,200. The GSTR-3B of November shows the ₹7,200 in 2 rows: 3.1(d) for the tax you owe, and 4(A)(2) for the ITC.
+:::
 
 If you want to claim the ITC only after you pay the tax, [change the ITC claim period](#change-the-itc-claim-period) to `122026`.
 
