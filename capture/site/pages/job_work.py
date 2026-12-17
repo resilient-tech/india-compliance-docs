@@ -36,8 +36,9 @@ TEMPLATE = f"Output GST In-state - {ABBR}"
 def masters():
     # The GST on a job work challan needs this switch, so ITC-04 gets the rates.
     frappe.db.set_single_value("GST Settings", "enable_e_waybill_for_sc", 1)
-    # The browser reads GST Settings from the cache, which set_single_value leaves as it was.
+    # The browser reads GST Settings from the cached boot info, which set_single_value leaves as it was.
     frappe.clear_document_cache("GST Settings", "GST Settings")
+    frappe.cache.delete_key("bootinfo")
     for item_code, hsn, stock, sub_contracted in ITEMS:
         ensure(
             item_code,
