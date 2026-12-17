@@ -212,8 +212,8 @@
   margin-bottom: 0;
 }
 
-/* On phones the rail and indent go, so captures and tables get the full width. */
-@media (width < 640px) {
+/* On phones and on paper the rail and indent go, so captures and tables get the full width. */
+@media print, (width < 640px) {
   .vp-doc .steps {
     padding-left: 0;
   }
