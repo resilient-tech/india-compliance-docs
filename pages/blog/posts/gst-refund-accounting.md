@@ -1,19 +1,13 @@
 ---
 date: 2026-04-20
 title: GST Refund Accounting — Exports and Inverted Duty
-category: Article
-author: Smit Vora
+authors: [smit-vora]
 description: How to record GST refund entries in your books — export with GST, export without GST, and inverted duty structure. Refund receivable accounts, sales invoice set-up, and refund receipt entries.
-tags:
-  - GST
-  - Refund
-  - Exports
-  - Accounting
-
-og_title: Blog | GST Refund Accounting
-og_url: https://docs.indiacompliance.app/blog/posts/gst-refund-accounting
+topics: [refunds, accounting]
+related_docs:
+  - /docs/configuration/how_gst_is_applied#gst-accounts
+  - /docs/configuration/sales_transaction
 ---
-<PostDetail>
 
 GST refunds come in two shapes
 
@@ -125,5 +119,3 @@ If the refund is rejected or partially sanctioned, the portal re-credits the unc
 
 - **On filing (Case 2 only):** Entry Type "Journal Entry". Debit the relevant Refund Receivable account, credit GST Credit Ledger. Posting date = date of filing on the portal.
 - **On receipt (both cases):** Entry Type "Bank Entry". Debit Bank, credit the Refund Receivable account. Posting date = date the refund hits your bank.
-
-</PostDetail>

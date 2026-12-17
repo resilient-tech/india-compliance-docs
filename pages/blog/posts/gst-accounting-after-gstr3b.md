@@ -1,19 +1,13 @@
 ---
 date: 2026-04-15
 title: GST Accounting After Filing GSTR-3B
-category: Article
-author: Smit Vora
+authors: [smit-vora]
 description: How to record GST set-off entries in your books after filing GSTR-3B — input credit, output liability, cash and credit ledgers, and reverse charge.
-tags:
-  - GST
-  - GSTR-3B
-  - Accounting
-  - RCM
-
-og_title: Blog | GST Accounting After Filing GSTR-3B
-og_url: https://docs.indiacompliance.app/blog/posts/gst-accounting-after-gstr3b
+topics: [gstr-3b, accounting]
+related_docs:
+  - /docs/gst-reports/gstr3b
+  - /docs/configuration/how_gst_is_applied#gst-accounts
 ---
-<PostDetail>
 
 Filing GSTR-3B is only half the job. The other half is making sure your books reflect what actually happened — inputs claimed, liability set off, cash paid to the government. Most businesses get the filing right but skip the accounting entries, and that's where the mismatch builds up over time.
 
@@ -180,5 +174,3 @@ Steps 3 through 5 (and RCM entries) are manual — use **Journal Entry** for eac
 ::: tip
 Create a **Journal Entry template** in ERPNext for these recurring entries. Just update the amounts each month.
 :::
-
-</PostDetail>

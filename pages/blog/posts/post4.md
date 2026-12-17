@@ -1,17 +1,13 @@
 ---
 date: 2024-05-27
 title: How to report e-commerce transactions in GSTR-1 using India Compliance
-category: Article
-author: Priyansh Shah
+authors: [priyansh-shah]
 description: This blog guides you to how to report E-commerce transactions in GSTR-1 using India Compliance
-tags:
-- GSTR-1
-- INDIA COMPLIANCE
-
-og_title: Blog | Report E-commerce transactions in GSTR-1
-og_url : https://docs.indiacompliance.app/blog/posts/post4
+topics: [e-commerce, gstr-1]
+related_docs:
+  - /docs/configuration/sales_transaction
+  - /docs/gst-reports/gstr1
 ---
-<PostDetail>
 
 Recently government has introduced a new section in GSTR-1 reporting for Sales through e-commerce operators. This new section is Table 14 in GSTR-1 filing.
 
@@ -66,5 +62,3 @@ Where a supply is made u/s 9(5) under reverse charge, the detailes are required 
 All other supplies are required to be reported under `3.1 Tax on outward and reverse charge inward supplies`.
 
 ![GSTR-3B](../assets/gstr3b_3.1.1.png)
-
-</PostDetail>

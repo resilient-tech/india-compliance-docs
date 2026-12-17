@@ -1,18 +1,12 @@
 ---
 date: 2024-09-25
 title: Subcontracting Workflow in ERPNext for Indian Compliance.
-category: Article
-author: Ninad Parikh
+authors: [ninad-parikh]
 description: Understanding the complete Subcontracting Workflow and different Scenarios for Subcontracting
-tags:
-  - Subcontracting
-  - ITC-04
-
-og_title: Blog | Subcontracting Workflow in ERPNext for Indian Compliance.
-og_url: https://docs.indiacompliance.app/blog/posts/post5
+topics: [subcontracting]
+related_docs:
+  - /docs/gst-reports/miscellaneous_reports#gst-job-work-stock-movement-report
 ---
-
-<PostDetail>
 
 The complete guideline of how subcontracting works in ERPNext is provided
 [here](https://docs.erpnext.com/docs/user/manual/en/subcontracting).
@@ -222,4 +216,3 @@ will be deemed as supply from the effective date. The principal manufacturer
 will have to pay tax on such deemed supply. The challan issued will be treated
 as an invoice for such supply.
 :::
-</PostDetail>

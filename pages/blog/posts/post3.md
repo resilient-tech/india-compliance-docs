@@ -1,16 +1,13 @@
 ---
 date: 2024-04-30
 title: Difference between Nil-Rated, Exempt, Non-GST and Zero-Rated Supplies
-category: Tutorial
-author: Smit Vora
+authors: [smit-vora]
 description: Understanding the difference between Nil-Rated, Exempt, Non-GST and Zero-Rated Supplies and how they are handled in the India Compliance App.
-tags:
-- GST
-
-og_title: Blog | GST Treatments in India Compliance App
-og_url : https://docs.indiacompliance.app/blog/posts/post3
+topics: [tax-rates, gstr-1]
+related_docs:
+  - /docs/configuration/how_gst_is_applied#no-gst
+  - /docs/gst-reports/gstr1
 ---
-<PostDetail>
 
 In India Compliance App, we have different types of GST treatments. These are Nil-Rated, Exempt, Non-GST, Zero Rated and Taxable supplies. In this blog, we'll understand the difference between these treatments and how they are handled in the India Compliance App.
 
@@ -72,5 +69,3 @@ If there is no Taxes charged on the transaction, or is charged by default with z
 - Fully Non Taxable Invoice: If all items are either Nil-Rated, Exempt or Non-GST in the transaction, it is fully displayed in Nil-Exempt section in GSTR-1.
 - Partially Non Taxable Invoice: If some items are Nil-Rated, Exempt or Non-GST, it is split into Taxable and Nil-Exempt sections in GSTR-1. Taxable items will be displayed in B2B or B2C sections as the case may be. Nil-Exempt items will be displayed in Nil-Exempt section.
 - Zero-Rated Invoice: It is displayed in B2B (if SEZ) or Export section in GSTR-1.
-
-</PostDetail>

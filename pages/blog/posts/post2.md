@@ -1,18 +1,13 @@
 ---
 date: 2023-01-03
 title: India Compliance Account Blog
-category: Article
-author: Smit Vora
+authors: [smit-vora]
 description: Want to test the API features? Get started in less than a minute with all API Features and test out the app.
-tags:
-- India Compliance
-- IC Account
-
-og_title :  Blog | India Compliance Account
-og_url : https://docs.indiacompliance.app/blog/posts/post2
+topics: [api-and-account]
+related_docs:
+  - /docs/getting-started/india_compliance_account
+  - /docs/developer-guide/multi-site-setup
 ---
-<PostDetail>
-
 
 Want to test the API features?
 Get started in less than a minute with all API Features and test out the app.
@@ -55,6 +50,3 @@ We give one year's validity with any purchase that you make. However, it immedia
 ## Balance
 Usage of the credits shall be available from within your system from integration request log.
 Credits balance shall be available from My Account Page. However, it’s not live and we update it at interval of 10 minutes.
-
-
-</PostDetail>
