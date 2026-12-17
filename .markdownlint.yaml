@@ -1,0 +1,11 @@
+# Codacy reads this once its markdownlint tool is set to use a configuration file.
+default: true
+# Line length: writers wrap lines where they like.
+MD013: false
+# Inline HTML: pages use <small> source lines and Vue components such as <Term>.
+MD033: false
+# Required headings: each page type has its own template.
+MD043: false
+# Descriptive link text and table column style were off in Codacy before this file; keep them off.
+MD059: false
+MD060: false

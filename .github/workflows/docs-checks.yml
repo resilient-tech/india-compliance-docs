@@ -1,0 +1,50 @@
+name: Docs checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    name: Lint, build and check URLs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history: the lint and the URL check compare with main, and the build reads page dates from git.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: yarn
+
+      # Run the Yarn 1 that package.json pins, as the Cloudflare build does; Yarn 4 rejects the lockfile.
+      - run: corepack enable
+
+      - id: install
+        run: yarn install --frozen-lockfile
+
+      # Each check runs even when the one before it fails, so one run shows every problem.
+      - name: Lint the changed pages
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: yarn docs:lint
+
+      - name: Build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: yarn docs:build
+
+      - name: Check URLs against the base branch
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 scripts/check_urls.py "origin/$BASE_REF"
