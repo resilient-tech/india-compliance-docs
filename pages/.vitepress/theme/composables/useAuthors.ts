@@ -1,29 +1,19 @@
-import type { Ref } from 'vue'
-import { computed, ref } from 'vue'
-import { useData, useRoute } from 'vitepress'
+import { computed } from 'vue'
+import { useRoute } from 'vitepress'
 import type { Author } from './authors.data'
-import { data } from './authors.data'
+import { data as allAuthors } from './authors.data'
+import { routeKey } from './usePosts'
 
 export default () => {
-  const { site } = useData()
-
-  const allAuthors: Ref<Author[]> = ref(data)
-
   const route = useRoute()
 
-  const path = route.path
+  const currentAuthor = computed<Author | undefined>(() =>
+    allAuthors.find(a => a.url === routeKey(route.path)),
+  )
 
   function findByName(name: string): Author | undefined {
-    return allAuthors.value.find(p => p.name === name)
+    return allAuthors.find(a => a.name === name)
   }
 
-  function findCurrentIndex() {
-    return allAuthors.value.findIndex(p => `${site.value.base}blog${p.href}`.replace(".html", "") === route.path)
-  }
-
-  const currentAuthor = computed(() => allAuthors.value[findCurrentIndex()])
-  const nextAuthor = computed(() => allAuthors.value[findCurrentIndex() - 1])
-  const prevAuthor = computed(() => allAuthors.value[findCurrentIndex() + 1])
-
-  return { allAuthors, currentAuthor, nextAuthor, prevAuthor, findByName, path }
+  return { allAuthors, currentAuthor, findByName }
 }

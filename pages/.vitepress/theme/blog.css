@@ -1,0 +1,255 @@
+/* Styles for the blog: the index, a post and an author page. Colours come from the VitePress theme variables. */
+
+/* ---------- Header: meta line, title, lede, author ---------- */
+
+.vp-doc .blog-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* The title comes first for screen readers; the meta line sits above it on screen. */
+.vp-doc .blog-header > .blog-meta {
+  order: -1;
+}
+
+.vp-doc .blog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.vp-doc .blog-lede {
+  margin: 0;
+  max-width: 65ch;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .blog-header h1 {
+  text-wrap: balance;
+}
+
+/* ---------- Author link: small avatar and name ---------- */
+
+.vp-doc a.blog-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+}
+
+.vp-doc a.blog-author:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc .blog-avatar {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--vp-c-bg-soft);
+}
+
+/* ---------- Post list ---------- */
+
+.vp-doc .blog-list {
+  margin-top: 32px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .blog-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .blog-entry > .blog-meta {
+  order: -1;
+  margin-bottom: 4px;
+}
+
+.vp-doc .blog-entry-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.vp-doc .blog-entry-title a {
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vp-doc .blog-entry-title a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc .blog-entry-desc {
+  margin: 8px 0 12px;
+  max-width: 65ch;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .blog-entry > :last-child {
+  margin-bottom: 0;
+}
+
+.vp-doc .blog-empty {
+  color: var(--vp-c-text-2);
+}
+
+/* ---------- Post: the first heading after the header needs no rule above it ---------- */
+
+.vp-doc .blog-post > .blog-header {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  margin-bottom: 32px;
+}
+
+.vp-doc .blog-post > .blog-header + h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* ---------- Post footer: pager like the docs' own, then a way back ---------- */
+
+.vp-doc .blog-post-footer {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .blog-pager {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 640px) {
+  .vp-doc .blog-pager {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 16px;
+  }
+}
+
+.vp-doc .blog-pager-link {
+  display: block;
+  height: 100%;
+  padding: 11px 16px 13px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.vp-doc .blog-pager-link:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+@media (min-width: 640px) {
+  .vp-doc .blog-pager-link.newer {
+    grid-column: 2;
+    text-align: right;
+  }
+}
+
+.vp-doc .blog-pager-link .desc {
+  display: block;
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .blog-pager-link .title {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc a.blog-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.vp-doc a.blog-back:hover {
+  color: var(--vp-c-brand-2);
+}
+
+/* ---------- Author page ---------- */
+
+.vp-doc .blog-author-header {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.vp-doc .blog-author-bio {
+  margin-top: 16px;
+}
+
+.vp-doc .blog-author-bio:empty {
+  display: none;
+}
+
+/* The heading above already draws the rule. */
+.vp-doc .blog-author-page .blog-list {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.vp-doc .blog-author-page .blog-entry-title {
+  font-size: 18px;
+}
+
+/* ---------- Focus and motion ---------- */
+
+.vp-doc .blog-entry-title a:focus-visible,
+.vp-doc a.blog-author:focus-visible,
+.vp-doc a.blog-back:focus-visible,
+.vp-doc .blog-pager-link:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.vp-doc .blog-pager-link:focus-visible {
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vp-doc .blog-entry-title a,
+  .vp-doc a.blog-author,
+  .vp-doc a.blog-back,
+  .vp-doc .blog-pager-link {
+    transition: color 0.25s, border-color 0.25s;
+  }
+}

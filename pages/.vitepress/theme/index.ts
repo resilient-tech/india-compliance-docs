@@ -5,10 +5,7 @@ import mediumZoom from "medium-zoom";
 import { h, nextTick, onMounted, watch } from 'vue';
 import { anu } from 'anu-vue';
 import Posts from './components/blog/Posts.vue';
-import Post from './components/blog/Post.vue';
 import PostDetail from './components/blog/PostDetail.vue';
-import PostIcon from './components/blog/PostIcon.vue';
-import PostAuthor from './components/blog/PostAuthor.vue';
 import AuthorDetail from './components/blog/AuthorDetail.vue';
 import Step from './components/Step.vue'
 import Steps from './components/Steps.vue'
@@ -18,6 +15,7 @@ import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
 
 import './index.css';
 import './blocks.css';
+import './blog.css';
 import 'uno.css';
 
 // An old link keeps its #fragment; send it to the heading that holds the content now.
@@ -91,7 +89,7 @@ export default {
       () => route.path,
       () => nextTick(() => {
         if (inBrowser)
-          mediumZoom(".main img", { background: "var(--vp-c-bg)" })
+          mediumZoom(".main img:not(.blog-avatar)", { background: "var(--vp-c-bg)" })
       }),
       { immediate: true },
     )
@@ -111,10 +109,7 @@ export default {
     })
     
     app.component('Posts', Posts)
-    app.component('Post', Post)
     app.component('PostDetail', PostDetail)
-    app.component('PostIcon', PostIcon)
-    app.component('PostAuthor', PostAuthor)
     app.component('AuthorDetail', AuthorDetail)
     app.component('Step', Step)
     app.component('Steps', Steps)

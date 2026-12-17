@@ -49,6 +49,18 @@ export default defineConfig({
 
     // for specific page  meta(head) tags
     transformPageData(pageData) {
+        const fm = pageData.frontmatter
+        if (pageData.relativePath.startsWith('blog/')) {
+            // A post shows its own date and pager, so the docs footer would repeat them.
+            fm.editLink ??= false
+            fm.lastUpdated ??= false
+            fm.prev ??= false
+            fm.next ??= false
+            // Only a post is long enough to need an outline.
+            if (!pageData.relativePath.startsWith('blog/posts/')) fm.aside ??= false
+            if (pageData.relativePath.startsWith('blog/authors/') && fm.name) pageData.title ||= fm.name
+        }
+
         pageData.frontmatter.head = []
         pageData.frontmatter.head.push(
             ['meta',
@@ -149,11 +161,6 @@ export default defineConfig({
 
         sidebar: {
             "/docs/": sidebarDocs(),
-        },
-
-        blog: {
-            title: 'India Compliance Blog',
-            description: 'Exploring implementation strategies for India',
         },
 
         search: {
