@@ -79,3 +79,33 @@ def self_invoice():
     )
     doc.insert()
     return {"draft": doc.name}
+
+
+# --- Cancel many e-Invoices from the list: 2 invoices to Malnad Silkweave, raised a second time by mistake. ---
+
+# The video filters the list on this order number, so it shows only the invoices of its own run.
+DUPLICATE_PO = "MSW/PO/2612"
+
+
+def list_cancel():
+    """Turn on automatic cancellation, and make 2 invoices with e-Invoices from the sandbox, dated today."""
+    frappe.db.set_single_value(
+        "GST Settings", {"auto_cancel_e_invoice": 1, "reason_for_e_invoice_cancellation": "Duplicate"}
+    )
+    # The browser reads GST Settings from the cached boot info, which set_single_value leaves as it was.
+    frappe.clear_document_cache("GST Settings", "GST Settings")
+    frappe.cache.delete_key("bootinfo")
+    names = []
+    with patch.object(e_invoice, "run_after_response_or_enqueue", lambda *args, **kwargs: None):
+        # The video lists every invoice with this order number, so an earlier run's invoices go first.
+        for name in frappe.get_all("Sales Invoice", filters={"po_no": DUPLICATE_PO, "docstatus": ("!=", 0)}, pluck="name"):
+            doc = frappe.get_doc("Sales Invoice", name)
+            if doc.docstatus == 1:
+                doc.cancel()
+            frappe.delete_doc("Sales Invoice", name, force=True)
+        for _ in range(2):
+            name = sale()
+            frappe.db.set_value("Sales Invoice", name, "po_no", DUPLICATE_PO)
+            e_invoice.generate_e_invoice(name)
+            names.append(name)
+    return {"invoices": names, "po_no": DUPLICATE_PO}

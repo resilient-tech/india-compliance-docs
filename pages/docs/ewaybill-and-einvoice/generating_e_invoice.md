@@ -60,6 +60,22 @@ You can cancel an e-Invoice within 24 hours of generating it.
 
 If the invoice has an e-Waybill too, the button is **Cancel IRN, e-Waybill**. India Compliance then cancels both.
 
+### Cancel many invoices from the list {#cancel-from-the-list}
+
+To cancel many invoices together, let India Compliance cancel the e-Invoice of each invoice that you cancel.
+
+In **GST Settings**, tick **Automatically Cancel e-Invoice on Invoice Cancellation**. In **Default Reason for e-Invoice Cancellation**, select the reason that India Compliance sends to the e-Invoice portal.
+
+![e-Invoice section of GST Settings with Automatically Cancel e-Invoice on Invoice Cancellation ticked and the reason Duplicate](./assets/e_invoice_list_cancel_settings.png)
+
+Then select the invoices in the **Sales Invoice** list, and click **Actions > Cancel**. India Compliance cancels the e-Invoice of each invoice, and its e-Waybill. You see "e-Invoice cancelled successfully" for each invoice.
+
+![2 Sales Invoices to Malnad Silkweave Pvt Ltd selected and cancelled from the list, with their e-Invoices](./assets/e_invoice_list_cancel.webm "Resilient Tech raised 2 invoices to Malnad Silkweave Pvt Ltd a second time by mistake.")
+
+If an e-Invoice is more than 24 hours old, India Compliance cannot cancel it. The invoice is cancelled, but its IRN stays, with the e-Invoice status **Pending Cancellation**. To keep these invoices from being cancelled, also tick **Restrict Cancellation if e-Invoice not Cancellable**.
+
+If **Automatically Cancel e-Invoice on Invoice Cancellation** is off, the list cancels only the invoices. Within 24 hours, open each cancelled invoice and click **e-Invoice > Cancel**.
+
 ### After 24 hours {#cancel-after-24-hours}
 
 An e-Invoice is a legal record, and you cannot cancel it after 24 hours. Keep the Sales Invoice, and make a [credit note or a debit note](../configuration/credit_and_debit_notes) for the difference.

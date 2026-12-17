@@ -135,6 +135,7 @@ These settings are in the **e-Invoice** section of **GST Settings**:
 | **Automatically Generate e-Invoice on Invoice Submission** | Gets the IRN when you submit the invoice. If you turn it off, [generate the e-Invoice yourself](./generating_e_invoice#manual-trigger) | On |
 | **Generate e-Waybill with e-Invoice** | Gets the e-Waybill together with the IRN, if the e-Waybill is due and the invoice has the transport details | On |
 | **Automatically Cancel e-Invoice on Invoice Cancellation** | Cancels the e-Invoice and its e-Waybill when you cancel the invoice within 24 hours of the IRN | Off |
+| **Default Reason for e-Invoice Cancellation** | The reason that India Compliance sends when it cancels an e-Invoice by itself, for example when you [cancel invoices from the list](./generating_e_invoice#cancel-from-the-list) | Data Entry Mistake |
 | **Restrict Cancellation if e-Invoice not Cancellable** | Stops users from cancelling an invoice when its IRN is more than 24 hours old. They can make a credit note | Off |
 
 These settings are in the **e-Waybill** section:
