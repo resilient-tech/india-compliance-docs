@@ -1,81 +1,114 @@
 ---
-description: Learn to efficiently generate and cancel e-Invoices in ERPNext for Indian tax compliance. Follow step-by-step processes for automatic and manual e-Invoice generation, along with cancellation procedures.
+description: Generate the IRN and QR code of a Sales Invoice in ERPNext with India Compliance, cancel an e-Invoice within 24 hours, and generate e-Invoices for reverse charge self-invoices.
 
-og_title : e-Invoice Generation and Cancellation
+og_title : Generate and cancel an e-Invoice - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/ewaybill-and-einvoice/generating_e_invoice
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "e-Invoice Generation and Cancellation - ERPNext Documentation"
-    description: "Learn to efficiently generate and cancel e-Invoices in ERPNext for Indian tax compliance. Follow step-by-step processes for automatic and manual e-Invoice generation, along with cancellation procedures."
+    name: "Generate and cancel an e-Invoice - India Compliance Documentation"
+    description: "Generate the IRN and QR code of a Sales Invoice in ERPNext with India Compliance, cancel an e-Invoice within 24 hours, and generate e-Invoices for reverse charge self-invoices."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/ewaybill-and-einvoice/generating_e_invoice"
 ---
 
-# e-Invoice
+# Generate and cancel an e-Invoice {#e-invoice}
 
-e-Invoice is an electronic invoice required to be generated on [e-Invoice Portal](https://einvoice1.gst.gov.in/) for all invoices except for supplies made to unregistered customers. To comply with the same, India Compliance offers an easy, quick and reliable solution to generate e-Invoice.
+India Compliance gets the <Term>IRN</Term> and the QR code of a Sales Invoice from the [e-Invoice portal](https://einvoice1.gst.gov.in/).
 
-## Prerequisites
-- [GSP credentials in ERPNext](gst_settings#gsp-credentials)
-- [India Compliance Account](../getting-started/india_compliance_account#account-creation)
-- API should be enabled under GST Settings.
-- [e-Invoice Configuration](gst_settings#e-invoice-settings)
+If [e-Invoicing applies to you](./gst_settings#e-invoice-settings), you must have an e-Invoice for each sale to a customer with a GSTIN, and for each export.
+<small>Source: [Steps for e-Invoicing, GST Portal](https://tutorial.gst.gov.in/downloads/news/pamphlet_e_invoice_overview_updated_on_17_08_2023_approved_final.pdf)</small>
 
-## Generating e-Invoice
+## Before you begin {#prerequisites}
 
-e-Invoice would be generated automatically on submission of Invoice if it applies to you. After the generation IRN will be updated on the invoice and QR will be generated.
+- [Connect to the portals and turn on e-Invoicing](./gst_settings).
 
-### Manual Trigger
+## Generate an e-Invoice {#generating-e-invoice}
 
-In case you would like to manually trigger the generation, you can do so after the submission of the Invoice. e-invoice menu options will come up. Once you click on the Generate button, e-Invoice generation will be triggered.
+Submit the Sales Invoice. India Compliance gets the IRN and the QR code from the portal, and the IRN shows on the invoice.
 
-![Generating e-Invoice](./assets/generating_e_invoice.gif)
+![Sales Invoice to Malnad Silkweave Pvt Ltd submitted, then its IRN](./assets/e_invoice_setup.webm "Resilient Tech bills Malnad Silkweave Pvt Ltd ₹1,00,000 and IGST ₹18,000.")
 
-## Cancelling e-Invoice
+If an e-Waybill is due and the invoice has the transport details, India Compliance gets the e-Waybill at the same time. If some transport details are missing, [generate or update the e-Waybill](./generating_e_waybill) after the e-Invoice.
 
-Cancel an e-Invoice from the e-Invoice menu within 24 hours of generating it.
+### Generate it yourself {#manual-trigger}
 
-**Click on e-Invoice menu --> Click Cancel button --> Give reasons for cancellation in the dialog --> and confirm to cancel the e-Invoice.**
+If the invoice has no IRN after you submit it, generate the e-Invoice from the menu. You need this when **Automatically Generate e-Invoice on Invoice Submission** is off, or when the e-Invoice failed.
 
-![Cancelling e-Invoice](./assets/cancelling_e_invoice.gif)
+1. Open the submitted Sales Invoice.
+2. Click **e-Invoice > Generate**.
 
-## e-Invoice for Reverse Charge Self-Invoices
+![e-Invoice menu of a Sales Invoice that has no IRN, with Generate at the top](./assets/e_invoice_menu_generate.png)
 
-From 1 January 2027, a self-invoice for a reverse charge purchase needs an e-Invoice. This applies when you buy from an unregistered supplier, or when you import services. The e-Invoice portal accepts these e-Invoices from 15 December 2026.
+If the menu has no **Generate**, click **e-Invoice > Applicability Status**. It shows why this invoice does not get an e-Invoice.
 
-India Compliance generates the e-Invoice from the Purchase Invoice.
+## Cancel an e-Invoice {#cancelling-e-invoice}
 
-### Which Purchase Invoices Need an e-Invoice
+You can cancel an e-Invoice within 24 hours of generating it.
 
-A Purchase Invoice needs an e-Invoice when all of these are true:
+![e-Invoice of the Sales Invoice to Malnad Silkweave Pvt Ltd cancelled, so the invoice has no IRN](./assets/e_invoice_menu.webm)
 
-- **Is Reverse Charge** is checked.
-- The supplier has no GSTIN: an unregistered supplier, or an overseas supplier of services.
+1. On the Sales Invoice, click **e-Invoice > Cancel**.
+2. Select the **Reason**. If you select **Others**, enter a **Remark** too.
+3. Click **Cancel IRN**.
+
+![Cancel e-Invoice dialog with the IRN and the reason Data Entry Mistake](./assets/e_invoice_menu_cancel.png)
+
+If the invoice has an e-Waybill too, the button is **Cancel IRN, e-Waybill**. India Compliance then cancels both.
+
+### After 24 hours {#cancel-after-24-hours}
+
+An e-Invoice is a legal record, and you cannot cancel it after 24 hours. Keep the Sales Invoice, and make a credit note or a debit note for the difference.
+
+To stop users from cancelling these invoices, turn on **Restrict Cancellation if e-Invoice not Cancellable** in **GST Settings**.
+
+### If you cancelled it on the portal {#cancelled-on-the-portal}
+
+India Compliance does not check the e-Invoice portal for cancelled e-Invoices, so update ERPNext yourself:
+
+1. Cancel the Sales Invoice.
+2. If the IRN still shows, click **e-Invoice > Mark as Cancelled**.
+3. In **Cancelled On**, enter the date and time when you cancelled it. Then click **Update**.
+
+If the e-Invoice is more than 24 hours old, **Restrict Cancellation if e-Invoice not Cancellable** stops step 1. Turn off this setting in **GST Settings**, cancel the invoice, then turn it on again.
+
+## e-Invoice for reverse charge self-invoices {#e-invoice-for-reverse-charge-self-invoices}
+
+A self-invoice is the invoice that you make for a purchase under reverse charge, because the supplier has no GSTIN. If e-Invoicing applies to you, a self-invoice must have an e-Invoice from 1 Jan 2027, in 2 cases:
+
+- You buy from an unregistered supplier.
+- You import services.
+
+The e-Invoice portal accepts a self-invoice only if its date is 15 Dec 2026 or later.
+<small>Source: [Advisory on e-Invoicing for reverse charge, GST Portal](https://services.gst.gov.in/services/advisoryandreleases/read/688)</small>
+
+### Which Purchase Invoices need an e-Invoice {#which-purchase-invoices-need-an-e-invoice}
+
+India Compliance generates the e-Invoice from a Purchase Invoice if all of these are true:
+
+- **Is Reverse Charge** is ticked.
+- The supplier has no GSTIN. This is an unregistered supplier, or an overseas supplier of services.
 - The invoice is not an opening entry.
-- The posting date is on or after **e-Invoice from Purchase Invoice Applicable From** in [GST Settings](gst_settings#e-invoice-settings).
+- The posting date is on or after both **e-Invoice Applicable From** and **e-Invoice from Purchase Invoice Applicable From** in [GST Settings](./gst_settings#e-invoice-settings).
 
-In sandbox mode, the posting date is not checked, so you can test any self-invoice. Delete these test invoices before you switch to production.
+### Before you submit {#before-you-start}
 
-The e-Invoice shows the supplier as the seller with GSTIN `URP`, and your company as the buyer. The supply type is `RCMDOM` for an unregistered supplier and `RCMIMP` for import of services.
+- Set a naming series for these Purchase Invoices. The invoice number can have at most 16 characters: letters, digits, dash (-) and slash (/). For example, `RCM/26-27/0001` is valid, but `ACC-PINV-2026-00001` is too long. You cannot save a self-invoice with an invalid number.
+- Set the **Supplier Address**. If you import services, the e-Invoice shows the country of this address.
 
-### Before You Start
+### Generate and cancel it {#generating-and-cancelling}
 
-- Set a naming series for these Purchase Invoices. The invoice number can have at most 16 characters: letters, digits, dash (-) and slash (/). For example, `RCM/26-27/0001` is valid, but `ACC-PINV-2026-00001` is too long. A self-invoice with an invalid number cannot be saved.
-- Set the **Supplier Address**. For import of services, the country of this address goes on the e-Invoice.
+Submit the Purchase Invoice. India Compliance gets the IRN, as it does for a Sales Invoice. The **e-Invoice** menu, the settings and the 24 hours to cancel are the same too.
 
-### Generating and Cancelling
+![Purchase Invoice from Cirrusfield Cloud Inc under reverse charge, submitted, then its IRN](./assets/e_invoice_reverse_charge.webm "Resilient Tech buys cloud storage from Cirrusfield Cloud Inc in San Francisco for ₹40,000. It pays IGST ₹7,200 under reverse charge.")
 
-A self-invoice follows the same e-Invoice settings as a Sales Invoice:
+- The e-Invoice shows the supplier as the seller with the GSTIN `URP`, and your company as the buyer. `URP` means an unregistered person.
+- The supply type is `RCMDOM` for an unregistered supplier, and `RCMIMP` for an import of services.
+- If you return a self-invoice, the return gets its own e-Invoice as a credit note.
+- India Compliance does not get an e-Waybill with this e-Invoice. If you need one, [generate the e-Waybill](./generating_e_waybill) from the Purchase Invoice.
 
-- The e-Invoice is generated on submission if **Automatically Generate e-Invoice on Invoice Submission** is enabled. Otherwise, use **e-Invoice > Generate** after submission.
-- If the e-Invoice portal is down and **Enable Retry e-Invoice/e-Waybill Generation** is enabled, India Compliance retries the generation.
-- You can cancel the e-Invoice within 24 hours from the **e-Invoice** menu, as for a Sales Invoice.
+## If something goes wrong
 
-A return of a self-invoice gets its own e-Invoice as a credit note.
-
-::: tip
-The e-Waybill is not generated with this e-Invoice. Generate it from the Purchase Invoice as before. See [Generating e-Waybill](generating_e_waybill).
-:::
+Find the message in [Fix e-Invoice and e-Waybill errors](./troubleshooting).
