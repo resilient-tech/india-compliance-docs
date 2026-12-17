@@ -103,7 +103,7 @@ The GSTR-3B on the GST Portal has the same amounts as yours.
 ::: details GSTR-3B Report for November 2026 already exists
 **Why:** this GSTIN already has a GSTR-3B for the period.
 
-**Fix:** open it from the link in the message and click **Regenerate**.
+**Fix:** open it from the link in the message and click **Regenerate**. See [Fix GST returns errors](./troubleshooting#gstr-3b-report-for-november-2026-already-exists).
 :::
 
 ## Change GSTR-3B before you file {#regenerate}

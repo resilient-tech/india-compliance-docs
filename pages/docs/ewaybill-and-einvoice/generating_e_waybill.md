@@ -198,7 +198,7 @@ India Compliance calculates this value from the materials that you received agai
 ::: details The e-Waybill portal does not find the distance
 **Why:** the portal does not have the distance between the 2 PIN codes.
 
-**Fix:** generate the e-Waybill again, and enter your own estimate in **Distance (in km)**.
+**Fix:** generate the e-Waybill again, and enter your own estimate in **Distance (in km)**. See [Fix e-Invoice and e-Waybill errors](./troubleshooting#the-e-waybill-portal-does-not-find-the-distance).
 :::
 
 For any other message, see [Fix e-Invoice and e-Waybill errors](./troubleshooting).

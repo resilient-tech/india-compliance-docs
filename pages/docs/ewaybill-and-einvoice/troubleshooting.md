@@ -18,7 +18,7 @@ structured_data:
 
 # Fix e-Invoice and e-Waybill errors
 
-If an e-Invoice or an e-Waybill fails, search this page for the error code or the first words of the message. The cause and the fix are below each message.
+If an e-Invoice or an e-Waybill fails, copy the message. Open the search at the top of the page and paste the message or its code. The cause and the fix are below each message.
 
 | Section | Read it when |
 | --- | --- |
@@ -29,13 +29,13 @@ If an e-Invoice or an e-Waybill fails, search this page for the error code or th
 | [Changing a submitted invoice](#changing-a-submitted-invoice) | You change the address or the transporter |
 | [Cancelling](#cancelling) | You cancel an e-Invoice, an e-Waybill or the invoice |
 
-Codes on this page: [1017](#_1017-incorrect-user-id-user-does-not-exists), [1018](#_1018-client-id-is-not-mapped-to-this-user), [1019](#_1017-incorrect-user-id-user-does-not-exists), [2273](#_2273-dispatch-from-pin-code-cannot-be-999999), [2300](#_2300-supplier-gstin-should-be-of-type-regular-or-sed-or-casual-taxable-person), [3026](#_3026-e-invoice-options-are-not-enabled-for-this-gstin), [3029](#_3074-gstin-is-cancelled-and-document-date-is-later-than-de-registration-date), [3074](#_3074-gstin-is-cancelled-and-document-date-is-later-than-de-registration-date).
+Codes on this page: [1017](#_1017-incorrect-user-id-user-does-not-exists), [1018](#_1018-client-id-is-not-mapped-to-this-user), [1019](#_1019-incorrect-password), [2150](#_2150-duplicate-irn), [2273](#_2273-dispatch-from-pin-code-cannot-be-999999), [2300](#_2300-supplier-gstin-should-be-of-type-regular-or-sed-or-casual-taxable-person), [3026](#_3026-e-invoice-options-are-not-enabled-for-this-gstin), [3028](#_3028-gstin-is-invalid), [3029](#_3029-gstin-is-inactive-or-cancelled), [3074](#_3074-gstin-is-cancelled-and-document-date-is-later-than-de-registration-date).
 
 ## Connecting to the API
 
 ### Please set the relevant credentials for GSTIN … in GST Settings to use the e-Invoice API
 
-**Why:** the **Credentials** tab in **GST Settings** has no row for this GSTIN with the service **e-Waybill / e-Invoice**. For an e-Waybill, the message names the e-Waybill API.
+**Why:** the **Credentials** tab in **GST Settings** has no row for this GSTIN with the service **e-Waybill / e-Invoice**. For an e-Waybill, the message names the e-Waybill API. When you save **GST Settings** with no row for this service, the message is "Please set credentials for e-Waybill / e-Invoice to use API features".
 
 **Fix:** [add the row](./gst_settings#adding-gsp) with the username and password of your API user.
 
@@ -77,7 +77,7 @@ If you were printing an e-Waybill, print it again when the portal works.
 
 ## Codes from the e-Invoice portal
 
-These codes come from the e-Invoice portal, and show after "Error generating e-Invoice". If your code is not here, find it in the portal's list of [invoice codes and their reasons](https://einvoice1.gst.gov.in/others/geterrorcodes/INV).
+These codes come from the e-Invoice portal. Most of them show after "Error generating e-Invoice". If your code is not here, find it in the portal's list of [invoice codes and their reasons](https://einvoice1.gst.gov.in/others/geterrorcodes/INV).
 
 ### 1017: Incorrect user id/User does not exists
 
@@ -85,13 +85,25 @@ These codes come from the e-Invoice portal, and show after "Error generating e-I
 
 **Fix:** find your API user on the portal, or [create one](./gst_settings#gsp-credentials). Then enter its username and password on the **Credentials** tab.
 
-For "1019: Incorrect Password", enter the current password of this API user.
+### 1019: Incorrect Password
+
+**Why:** the password on the **Credentials** tab of **GST Settings** is not the current password of your API user.
+
+**Fix:** enter the current password of this API user on the **Credentials** tab.
 
 ### 1018: Client Id is not mapped to this user
 
 **Why:** the API user belongs to another GSP, so the portal does not accept it from India Compliance.
 
 **Fix:** [create an API user](./gst_settings#gsp-credentials) with **Adaequare Info Private Limited** as the GSP. Then enter it on the **Credentials** tab.
+
+### 2150: Duplicate IRN
+
+**Why:** the e-Invoice portal already has an IRN for this invoice number. India Compliance gets the details of that e-Invoice. It compares the buyer GSTIN and the invoice amount with your invoice.
+
+**Fix:** if they are the same, do nothing. India Compliance adds the IRN to the invoice. If they are different, you see [An e-Invoice already exists for Invoice No …](#an-e-invoice-already-exists-for-invoice-no-sinv-26-00012-but-with-different-details-compared-to-the-current-invoice). Do the fix for that message.
+
+If the IRN is more than 2 days old, the e-Invoice portal does not give its details. If **Fetch e-Invoice details from GST Portal** is ticked in **GST Settings**, India Compliance gets them from the GST Portal. When you click **e-Invoice > Generate**, enter the OTP that the GST Portal sends. If the setting is not ticked, India Compliance adds the IRN without the check.
 
 ### 3026: E-Invoice Options are not enabled for this GSTIN
 
@@ -114,6 +126,18 @@ If the portal does not let you enable your GSTIN, sync it first, as for [2300](#
 2. Enter your GSTIN and click **Go**. Then click **Update**.
 3. On the invoice, click **e-Invoice > Generate**.
 
+### 3028: GSTIN is invalid
+
+**Why:** the GSTIN is wrong, or the e-Invoice portal does not have it. India Compliance asks the portal to get the GSTIN from the GST Portal, then tries again. You see this message only if the GSTIN is still not active.
+
+**Fix:** check the GSTIN on the address of the customer for a typing error. Then check its status on the GST Portal. If it is cancelled, ask your customer for their current GSTIN.
+
+### 3029: GSTIN is inactive or cancelled
+
+**Why:** on the e-Invoice portal, this GSTIN is not active. India Compliance asks the portal to get the latest status from the GST Portal, then tries again. You see this message only if the GSTIN is still not active.
+
+**Fix:** check the status of the GSTIN on the GST Portal. If it is cancelled, ask your customer for their current GSTIN.
+
 ### 3074: GSTIN is cancelled and document date is later than de-registration date
 
 **Why:** on the e-Invoice portal, this GSTIN was cancelled before the date of the invoice. It is usually the GSTIN of your customer.
@@ -122,8 +146,6 @@ If the portal does not let you enable your GSTIN, sync it first, as for [2300](#
 
 - If it is cancelled, ask your customer for their current GSTIN.
 - If it is active, the e-Invoice portal has old details. Find the GSTIN in [Taxpayer Search](https://einvoice1.gst.gov.in/Others/TaxpayerSearch) and click **Update**. Then generate the e-Invoice again.
-
-"3029: GSTIN is inactive or cancelled" has the same fix.
 
 ### 2273: Dispatch from PIN code cannot be 999999
 
@@ -185,7 +207,7 @@ If the portal does not let you enable your GSTIN, sync it first, as for [2300](#
 
 ### An e-Invoice already exists for Invoice No SINV-26-00012, but with different details compared to the current Invoice
 
-**Why:** the portal already has an IRN for this invoice number, with a different buyer GSTIN or invoice amount. India Compliance does not add that IRN to this invoice.
+**Why:** the portal already has an IRN for this invoice number, with a different buyer GSTIN or invoice amount. The portal code is [2150](#_2150-duplicate-irn). India Compliance does not add that IRN to this invoice.
 
 **Fix:** create a new invoice for this sale. Then cancel the old e-Invoice on the e-Invoice portal. If you cannot cancel it, correct it in GSTR-1, where the portal reports it.
 
@@ -234,6 +256,12 @@ For "e-Waybill auto-generation failed with error", do the same and click **e-Way
 **Why:** the e-Waybill portal already has an e-Waybill for this document number. For example, the first request timed out after the portal generated it. India Compliance searched for it on the document date and on today's date, but did not find it.
 
 **Fix:** click **e-Waybill > Fetch if Generated**. Enter the date when the e-Waybill was generated, and click **Fetch**.
+
+### The e-Waybill portal does not find the distance {#the-e-waybill-portal-does-not-find-the-distance .symptom}
+
+**Why:** the portal does not have the distance between the 2 PIN codes.
+
+**Fix:** generate the e-Waybill again, and enter your own estimate in **Distance (in km)**.
 
 ## Changing a submitted invoice
 
