@@ -122,8 +122,9 @@ ${post.topics.map((t) => `    <category term="${xml(t)}" label="${xml(blog.topic
   </entry>`
   })
   return `<?xml version="1.0" encoding="utf-8"?>
-<?xml-stylesheet type="text/xsl" href="/blog/feed.xsl"?>
+<?xml-stylesheet type="text/css" href="/blog/feed.css"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
+  <a xmlns="http://www.w3.org/1999/xhtml" href="/blog/">Read these posts on the blog</a>
   <title>${BLOG_TITLE}</title>
   <subtitle>${xml(BLOG_LEDE)}</subtitle>
   <link rel="alternate" type="text/html" href="${SITE}/blog/"/>
