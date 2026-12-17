@@ -252,6 +252,7 @@ function sidebarDocs() {
             items: [
                 { text: "Sales transactions", link: "/docs/configuration/sales_transaction" },
                 { text: "Purchase transactions", link: "/docs/configuration/purchase_transaction" },
+                { text: "Reverse charge", link: "/docs/configuration/reverse_charge" },
                 { text: "ITC claim period", link: "/docs/gst-reports/itc_claim_period" },
                 { text: "Other GST transactions", link: "/docs/configuration/other_transaction" },
                 { text: "Credit notes and debit notes", link: "/docs/configuration/credit_and_debit_notes" },
