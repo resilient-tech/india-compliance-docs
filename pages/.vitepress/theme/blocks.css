@@ -555,3 +555,80 @@
   height: 24px;
   transform: translate(-50%, -50%);
 }
+
+/* ---------- Tables on a phone: a card per row, or tighter cells for a table of amounts ---------- */
+
+@media (width < 640px) {
+  .vp-doc th,
+  .vp-doc td {
+    padding: 8px;
+  }
+
+  .vp-doc table.stack {
+    display: block;
+    overflow: visible;
+    mask-image: none;
+    animation: none;
+  }
+
+  /* The headers stay for a screen reader; each cell shows its own. */
+  .vp-doc table.stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .vp-doc table.stack :is(tbody, tr, td) {
+    display: block;
+  }
+
+  .vp-doc table.stack tr {
+    padding: 12px 14px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    background-color: transparent;
+  }
+
+  .vp-doc table.stack tr + tr {
+    margin-top: 12px;
+  }
+
+  .vp-doc table.stack td {
+    padding: 0;
+    border: 0;
+    line-height: 22px;
+  }
+
+  .vp-doc table.stack td:empty {
+    display: none;
+  }
+
+  .vp-doc table.stack td + td {
+    margin-top: 10px;
+  }
+
+  .vp-doc table.stack td:first-child {
+    color: var(--vp-c-text-1);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .vp-doc table.stack td + td::before {
+    content: attr(data-label);
+    /* A screen reader has the header already. */
+    content: attr(data-label) / "";
+    display: block;
+    color: var(--vp-c-text-2);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  /* The two print formats side by side shrink to thumbnails; stack them. */
+  .vp-doc :is(div[style*="display:flex"], div[style*="display: flex"]) {
+    flex-direction: column;
+  }
+}
