@@ -41,7 +41,7 @@ Do this every month, after GSTR-2B comes on the 14th and before you file <Term k
 
 ![Download Data from GSTN dialog with GSTR 2B and 1 Sep to 30 Sep 2026 selected](./assets/reconciling_purchase_stills_download_2b.png "Resilient Tech has the GSTR-2B of September already, so no download is pending.")
 
-If you see **Upload 2A/2B** in place of **Download 2A/2B**, complete the [GST Returns API setup](./purchase_reconciliation_setup) first. Do not upload GSTR-2B. India Compliance saves the file under the wrong month, so its bills do not match.
+If you see **Upload 2A/2B** in place of **Download 2A/2B**, complete the [GST Returns API setup](./purchase_reconciliation_setup) first.
 
 If India Compliance asks for an OTP, enter it. The GST Portal sends it to the registered mobile number and email of the GSTIN.
 

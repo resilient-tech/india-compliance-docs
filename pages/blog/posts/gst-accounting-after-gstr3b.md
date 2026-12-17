@@ -106,9 +106,7 @@ Output GST is now zero. Credit and Cash ledger balances reduce accordingly.
 
 ![Liability Set-Off Journal Entry](../assets/liability-set-off-JV.jpg)
 
-This is what the corresponding GSTR-3B Table 3 payment summary looks like on the portal — the ITC and cash columns should match your journal entry.
-
-![GSTR-3B Table 3 — Liability Payment](../assets/liability-set-off-gstr-3b-gst-portal.jpg)
+![GSTR-3B Table 3: Liability Payment](../assets/liability-set-off-gstr-3b-gst-portal.jpg "This is what the corresponding GSTR-3B Table 3 payment summary looks like on the portal: the ITC and cash columns should match your journal entry.")
 
 ::: tip
 After posting all entries, your GST Cash Ledger and GST Credit Ledger balances should match the GST portal. If they don't, something needs investigating.

@@ -13,10 +13,7 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-# The blog's Atom feed, and the stylesheet that shows it as a page in a browser.
+# The blog's Atom feed. feed.css shows it as a page in a browser.
 # A browser applies the stylesheet to application/xml; with the Atom type some download the file instead.
 /blog/feed.xml
   Content-Type: application/xml; charset=utf-8
-
-/blog/feed.xsl
-  Content-Type: text/xsl; charset=utf-8

@@ -2,7 +2,7 @@
 date: 2024-09-25
 title: Subcontracting workflow in ERPNext with India Compliance
 authors: [ninad-parikh]
-description: Understanding the complete Subcontracting Workflow and different Scenarios for Subcontracting
+description: Follow the subcontracting documents in ERPNext from Purchase Order to Subcontracting Receipt, and report job work in ITC-04.
 topics: [subcontracting]
 related_docs:
   - /docs/gst-reports/miscellaneous_reports#gst-job-work-stock-movement-report
@@ -143,7 +143,7 @@ subcontractor for additional modifications or adjustments.
   References** section of the stock entry return, which will be useful for
   Original Challan Reference that will be used in Table-4 for ITC-04 Reporting.
 
-![Stock Entry Doc References](../assets/stock_entry_doc_references.png)
+![Original Document References of a stock entry return, linked to the stock entry it returns](../assets/stock_entry_doc_references.png)
 
 - Finally, receive the returned goods through the subcontracting receipt to
   complete the process cycle.
@@ -151,7 +151,7 @@ subcontractor for additional modifications or adjustments.
   subcontracting receipt in the **Doc References**.
   This transaction will be included in Table-5 for ITC-04 Reporting.
 
-![Stock Entry Doc References](../assets/subcontracting_receipt_doc_references.png)
+![Original Document References of a Subcontracting Receipt, linked to the subcontracting return and the stock entry](../assets/subcontracting_receipt_doc_references.png)
 
 ### Multilevel subcontracting process
 
