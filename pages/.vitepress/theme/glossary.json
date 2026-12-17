@@ -1,54 +1,54 @@
 {
     "gstin": {
         "name": "GSTIN (GST Identification Number)",
-        "means": "The 15-character registration number of a taxpayer. The first 2 digits are the state code and the next 10 are the PAN."
+        "means": "The 15-character GST registration number of a business. The first 2 digits are the state code and the next 10 characters are the PAN."
     },
     "itc": {
         "name": "ITC (input tax credit)",
-        "means": "GST you paid on purchases, which you set off against the GST you owe on sales."
+        "means": "The GST that you paid on purchases. You subtract it from the GST that you owe on sales."
     },
     "rcm": {
         "name": "RCM (reverse charge mechanism)",
-        "means": "The buyer pays the GST to the government instead of the supplier."
+        "means": "The buyer pays the GST to the government, in place of the supplier."
     },
     "hsn": {
         "name": "HSN (Harmonised System of Nomenclature)",
-        "means": "The code that classifies goods for GST. Services use SAC codes."
+        "means": "The code that shows the type of goods for GST. Services use SAC codes."
     },
     "irn": {
         "name": "IRN (Invoice Reference Number)",
-        "means": "The 64-character number the e-invoice portal gives an invoice when it registers it."
+        "means": "The 64-character number of an e-Invoice. The e-invoice portal gives it when it registers the invoice."
     },
     "e-waybill": {
         "name": "e-Waybill",
-        "means": "The electronic document that travels with goods in transit. The e-Waybill portal issues it."
+        "means": "The electronic document that goes with goods when they move. The e-Waybill portal issues it."
     },
     "gstr-1": {
         "name": "GSTR-1",
-        "means": "The return where you report your sales, monthly or quarterly."
+        "means": "The GST return for your sales. You file it every month or every quarter."
     },
     "gstr-3b": {
         "name": "GSTR-3B",
-        "means": "The summary return where you declare the tax you owe and the input tax credit you claim, then pay the tax."
+        "means": "The summary GST return. You declare the tax that you owe and the input tax credit that you claim, and you pay the tax."
     },
     "gstr-2a": {
         "name": "GSTR-2A",
-        "means": "The GST portal's statement of the purchases your suppliers have reported. It changes as they file."
+        "means": "The purchases that your suppliers reported, as a list on the GST Portal. It changes when a supplier files."
     },
     "gstr-2b": {
         "name": "GSTR-2B",
-        "means": "The statement the GST portal draws up each month from your suppliers' returns. It shows the input tax credit you can claim."
+        "means": "A monthly statement on the GST Portal, from the returns of your suppliers. It shows the input tax credit that you can claim."
     },
     "ims": {
         "name": "IMS (Invoice Management System)",
-        "means": "The GST portal screen where you accept, reject or keep pending each invoice your suppliers report, before it reaches your GSTR-2B."
+        "means": "The GST Portal screen for the invoices that your suppliers report. You accept or reject each invoice, or keep it pending, before it goes to your GSTR-2B."
     },
     "isd": {
         "name": "ISD (Input Service Distributor)",
-        "means": "An office that receives invoices for services used by several branches and passes the credit on to them."
+        "means": "An office that receives the invoices for services that many branches use. It passes the input tax credit to those branches."
     },
     "lut": {
         "name": "LUT (Letter of Undertaking)",
-        "means": "A declaration you file on the GST portal to export without paying IGST."
+        "means": "A declaration that you file on the GST Portal. With it, you can export without payment of IGST."
     }
 }

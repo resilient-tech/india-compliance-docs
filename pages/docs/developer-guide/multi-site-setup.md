@@ -1,70 +1,84 @@
 ---
-description: Learn how to setup same India Compliance Account in multiple sites.
+description: Use 1 India Compliance Account on many ERPNext sites. Log in on each site, or set the API secret once for all the sites on a bench.
 
-og_title : Setup Same India Compliance Account in Multiple Sites
+og_title : Use one India Compliance Account on many sites - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/developer-guide/multi-site-setup
 
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "Setup Same India Compliance Account in Multiple Sites"
-    description: "Learn how to setup same India Compliance Account in .multiple sites"
+    name: "Use one India Compliance Account on many sites - India Compliance Documentation"
+    description: "Use 1 India Compliance Account on many ERPNext sites. Log in on each site, or set the API secret once for all the sites on a bench."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/developer-guide/multi-site-setup"
 ---
 
-# Multi-Site Setup
+# Use one India Compliance Account on many sites
 
-This guide provides instructions on how to setup the same India Compliance account in multiple sites.
+You can use the same India Compliance Account on any number of sites and for any number of GSTINs. An account has only 1 billing GSTIN.
 
-## FAQs
+- If you have a few sites, [log in on each site](#log-in-on-each-site).
+- If you host the sites of many clients, [set the API secret for all sites](#global-config).
 
-### Can I use the same India Compliance account in multiple sites?
-Yes, there is no restriction on using the same India Compliance account for multiple sites/gstins. However, there can be only one registered or billing GSTIN per account.
+## Log in on each site
 
-### How do I setup the same India Compliance account in multiple sites?
-Easy! You can **login** to the same India Compliance account in any number of sites.
+On each site, open **India Compliance Account** and log in with the same email.
 
-### We are a software company and have multiple clients. Is there a better way to manage to set up the same India Compliance account in multiple sites?
-Yes, you can setup the API Secret in global config and disable India Compliance Account for all sites. Follow the steps below to setup the India Compliance account through global config.
+## Set the API secret for all sites {#global-config}
 
-## Setup India Compliance Account through global config
+::: steps
 
-<steps>
-<step title="Create India Compliance Account">
+### Create the account
 
-Create a [new](../getting-started/india_compliance_account#account-creation) India Compliance account in the first site.
-</step>
-<step title="Extract API Secret">
+On the first site, [create an India Compliance Account](../getting-started/india_compliance_account#account-creation).
 
-You can access the API key for your India Compliance account by executing the following in the **System Console**.
+### Get the API secret
+
+On the first site, open the **System Console** and run this code. It prints the API secret.
 
 ```python
 log(frappe.get_doc("GST Settings").get_password("api_secret"))
 ```
-</step>
 
-<step title="Setup API Secret in Global Config">
+### Set the API secret for the bench
 
-Once you have access to this secret, you can just set this secret as the `ic_api_secret` in the site config of all your client installations. Execute the following in the **bench directory**.
+In the bench directory, run this command. Replace `[yourapisecret]` with the API secret.
 
 ```sh
 bench set-config -g ic_api_secret [yourapisecret]
 ```
-</step>
 
-<step title="Disable India Compliance Account">
+All the sites on this bench now use your account. If you have more than one bench, run the command on each bench.
 
-You can disable the India Compliance Account in all your client installations by executing the following in the **bench directory**.
+If a client site is already logged in to its own account, it continues to use that account. To change this, log out on that site.
+
+### Turn off the account page
+
+In the bench directory, run this command for each client site. Replace `[site-name-here]` with the name of the site. It turns off the **India Compliance Account** page.
 
 ```sh
 bench --site [site-name-here] execute india_compliance.install.disable_ic_account_page
 ```
-</step>
 
-<step title="Verify Setup">
+If you install India Compliance on a new site after you set the API secret, you do not need this command. The installation turns off the page.
 
-You can verify the setup by checking if API options are visible in the GST Settings of any site.
-</step>
-</steps>
+### Check the setup
+
+Open **GST Settings** on a client site. If you see **Enable API Features**, the setup works. Tick it and click **Save**, so that the site can use the API.
+
+:::
+
+## If something goes wrong
+
+::: details Server Scripts are disabled. Please enable server scripts from bench configuration.
+**Why:** the **System Console** runs code only if server scripts are on. They are off by default.
+
+**Fix:** in the bench directory, run this command. Then run the code in the **System Console** again.
+
+```sh
+bench set-config -g server_script_enabled true
+```
+
+This turns on server scripts for all the sites on the bench. After you get the API secret, set it to `false`.
+:::

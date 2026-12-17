@@ -277,7 +277,6 @@ function sidebarDocs() {
             items: [
                 { text: "Multi-site setup", link: "/docs/developer-guide/multi-site-setup" },
                 { text: "Migrating from v13", link: "/docs/developer-guide/migrating-from-v13" },
-                { text: "Migration guide", link: "/docs/developer-guide/migration-guide" },
                 { text: "Sandbox", link: "/docs/developer-guide/sandbox" },
                 { text: "e-Invoice QR", link: "/docs/developer-guide/e_invoice_qr" },
             ]

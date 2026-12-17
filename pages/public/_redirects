@@ -14,7 +14,7 @@
 /guide/india_compliance_account /docs/getting-started/india_compliance_account 301
 /guide/installation /docs/getting-started/installation 301
 /guide/introduction /docs/getting-started/introduction 301
-/guide/migration-guide /docs/developer-guide/migration-guide 301
+/guide/migration-guide /docs/configuration/how_gst_is_applied 301
 /guide/other_transaction /docs/configuration/other_transaction 301
 /guide/purchase_transaction /docs/configuration/purchase_transaction 301
 /guide/sales_transaction /docs/configuration/sales_transaction 301
@@ -23,7 +23,7 @@
 /team / 301
 
 # Layout of 2022-12-26 (site root was the repo root; docs/guide/<section>/)
-/docs/guide/developer-option/migration-guide /docs/developer-guide/migration-guide 301
+/docs/guide/developer-option/migration-guide /docs/configuration/how_gst_is_applied 301
 /docs/guide/developer-option/sandbox /docs/developer-guide/sandbox 301
 /docs/guide/e-invoice-and-eway/faqs /docs/ewaybill-and-einvoice/faqs 301
 /docs/guide/e-invoice-and-eway/generating_e_invoice /docs/ewaybill-and-einvoice/generating_e_invoice 301
@@ -41,7 +41,8 @@
 /docs/guide/other-features/transaction_validations /docs/miscellaneous/transaction_validations 301
 
 # Layout of 2022-12-27 to 2023-01-05 (pages/docs/<old section>/)
-/docs/developer-option/migration-guide /docs/developer-guide/migration-guide 301
+/docs/developer-option/migration-guide /docs/configuration/how_gst_is_applied 301
+/docs/developer-guide/migration-guide /docs/configuration/how_gst_is_applied 301
 /docs/developer-option/sandbox /docs/developer-guide/sandbox 301
 /docs/e-invoice-and-eway/faqs /docs/ewaybill-and-einvoice/faqs 301
 /docs/e-invoice-and-eway/generating_e_invoice /docs/ewaybill-and-einvoice/generating_e_invoice 301
