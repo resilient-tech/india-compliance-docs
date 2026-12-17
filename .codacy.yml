@@ -1,0 +1,9 @@
+---
+# With this file in place Codacy skips the ignore rules set in its UI, so every ignore goes here.
+# This file cannot turn rules off: the Markdown rules are in .markdownlint.yaml.
+exclude_paths:
+  # Recording scripts for the screenshots, not part of the site.
+  - "capture/**"
+  # VitePress build output and cache.
+  - "pages/.vitepress/dist/**"
+  - "pages/.vitepress/cache/**"
