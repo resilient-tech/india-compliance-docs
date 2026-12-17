@@ -20,6 +20,16 @@ structured_data:
 
 If you see a message while you prepare, download or reconcile a GST return, search this page for its first words. The cause and the fix are under the message.
 
+| Section | Read it when |
+| --- | --- |
+| [Logging in to the GST Returns API](#logging-in-to-the-gst-returns-api) | You connect to the GST Portal or enter the OTP |
+| [Preparing GSTR-1](#preparing-gstr-1) | You generate GSTR-1, or a number in it looks wrong |
+| [Uploading and filing GSTR-1](#uploading-and-filing-gstr-1) | You upload or file GSTR-1 |
+| [GSTR-3B and filed periods](#gstr-3b-and-filed-periods) | You generate GSTR-3B, or change a document in a filed period |
+| [Downloading GSTR-2A and GSTR-2B](#downloading-gstr-2a-and-gstr-2b) | You download GSTR-2A or GSTR-2B, or upload its JSON file |
+| [Reconciling purchases](#reconciling-purchases) | You match your bills, or click **Accept**, **Ignore** or **Pending** |
+| [Acting on invoices in IMS](#acting-on-invoices-in-ims) | You set actions in IMS, or upload them |
+
 ## Logging in to the GST Returns API
 
 If the message is about API credits or the connection to the GSP, see [Fix e-Invoice and e-Waybill errors](../ewaybill-and-einvoice/troubleshooting#connecting-to-the-api).

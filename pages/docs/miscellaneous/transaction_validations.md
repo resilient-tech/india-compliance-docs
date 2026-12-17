@@ -19,6 +19,15 @@ structured_data:
 
 If an invoice shows a GST error, search this page for the first words of the message, below its title. If there is no message but the GST is wrong, start with [the GST rate](#wrong-gst-amount).
 
+| Section | Read it when |
+| --- | --- |
+| [Item tax templates](#item-tax-templates) | The GST rate on an item is wrong, or the message names an item tax template |
+| [GST rows on the invoice](#gst-rows-on-the-invoice) | The taxes table has no GST, or its GST amounts are wrong |
+| [GST accounts](#proper-gst-account) | The message is about the GST in a row: the tax, the account or reverse charge |
+| [HSN/SAC codes](#hsn-code) | The HSN/SAC code of an item is too short or missing |
+| [GSTIN and place of supply](#gstin-and-place-of-supply) | The message is about your address, a GSTIN, the GST category or **Supplier Invoice No** |
+| [Invoice numbers](#invoice-numbers) | The invoice number is longer than 16 characters |
+
 Orders, receipts and delivery notes show the same messages. For a message about an address, an e-Invoice or an e-Waybill, see [Fix e-Invoice and e-Waybill errors](../ewaybill-and-einvoice/troubleshooting). For a message about a filed period, see [Fix GST returns errors](../gst-reports/troubleshooting#gstr-3b-and-filed-periods).
 
 ## Item tax templates
