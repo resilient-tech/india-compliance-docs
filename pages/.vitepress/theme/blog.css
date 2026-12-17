@@ -48,15 +48,16 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 8px;
+  gap: 4px 12px;
   font-size: 13px;
   line-height: 20px;
   color: var(--vp-c-text-2);
   font-variant-numeric: tabular-nums;
 }
 
+/* A dot that wraps hangs alone at a line end on phones; the gap separates the items. */
 .vp-doc .blog-meta > [aria-hidden] {
-  color: var(--vp-c-text-3);
+  display: none;
 }
 
 /* ---------- Topic chips ---------- */
