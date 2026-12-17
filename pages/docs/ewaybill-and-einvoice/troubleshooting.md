@@ -243,7 +243,7 @@ To see what you can change on a submitted invoice, see [Change a submitted invoi
 
 **Why:** the portal has the place of supply and the addresses from the time when you generated the e-Invoice or e-Waybill.
 
-**Fix:** if the invoice has only an e-Waybill, [cancel the e-Waybill](./generating_e_waybill#cancel-e-waybill). Then change the address and generate a new e-Waybill. If it has an e-Invoice, cancel the invoice and amend it. The e-Invoice portal does not accept the same invoice number again after you cancel its e-Invoice.
+**Fix:** if the invoice has only an e-Waybill, [cancel the e-Waybill](./generating_e_waybill#cancel-e-waybill). Then change the address and generate a new e-Waybill. If it has an e-Invoice, cancel the invoice and amend it within 24 hours of the e-Invoice. The e-Invoice portal does not accept the same invoice number again after you cancel its e-Invoice. After 24 hours, keep the invoice and see [After 24 hours](./generating_e_invoice#cancel-after-24-hours).
 <small>Source: [Error code 2278, e-Invoice Portal](https://einvoice1.gst.gov.in/others/geterrorcodes/INV)</small>
 
 ### Cannot change transporter details after the e-Waybill has been generated without updating the portal.
