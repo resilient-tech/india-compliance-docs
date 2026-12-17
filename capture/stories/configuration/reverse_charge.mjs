@@ -1,90 +1,82 @@
-// Resilient Tech owes ₹9,000 of reverse charge for March 2026: GSTR-3B shows it in 3.1(d), then a Journal Entry records
-// the cash it paid. The other stills of the page, Table 4 included, are in reverse_charge_stills.mjs.
+// Resilient Tech books the ₹10,000 bill of Meera Trivedi, a lawyer, under reverse charge: IC ticks Is Reverse Charge, adds
+// CGST and SGST, then deducts them again in the RCM accounts. The stills of the page are in reverse_charge_stills.mjs.
 export default {
   world: "resilient",
-  url: "/desk/gstr-3b-report/GSTR3B-March-2026-24ABGFR8461H1ZY",
+  url: "/desk/purchase-invoice/new",
   prepare: "reverse_charge.march",
-  async run(d, docs) {
+  async run(d, { bill_no, automatic }) {
     const { field, cell, page } = d;
-    const form = field("gstr3b_form");
-    const row = (text) => form.locator("tr", { hasText: text }).first();
     const primary = () => page.locator(".page-actions .primary-action:visible");
-    await form.locator("table").first().waitFor();
-    await d.wait(800);
 
-    await d.step("March: ₹9,000 of reverse charge to pay");
-    await d.focus(row("Inward Supplies(liable to reverse charge)"), { zoom: 1.6 });
-    await d.hold(2000);
+    // Toasts would cover the form, and the sandbox badge is the demo site's, not the reader's.
+    // The RCM accounts differ from the input accounts only at the end of the name, so the column shows it in full.
+    await page.addStyleTag({
+      content: `.es-toast-container, .ic-sandbox-mode { display: none !important }
+        [data-fieldname="taxes"] .grid-static-col[data-fieldname="account_head"] { flex: 0 0 210px !important; width: 210px !important }`,
+    });
 
-    await d.step("Pay in cash, then debit each RCM account");
-    await page.goto(new URL("/desk/journal-entry/new", page.url()).href);
-    await page.waitForFunction(() => window.cur_frm?.doctype === "Journal Entry" && cur_frm.is_new());
-    // The date of the return, and 4 empty rows, as a user adds them before any amount, so ERPNext fills none in.
-    await page.evaluate((remark) => {
-      cur_frm.set_value({ posting_date: "2026-03-31", user_remark: remark });
-      cur_frm.clear_table("accounts");
-      for (let i = 0; i < 4; i++) cur_frm.add_child("accounts");
-      cur_frm.refresh_field("accounts");
-    }, docs.remark);
-    await d.wait(800);
+    try {
+      await page.evaluate(() => cur_frm.set_value({ set_posting_time: 1, posting_date: "2026-03-05" }));
+      await d.step("Meera Trivedi bills legal fees in March");
+      await d.hold(200);
+      await d.focus(field("supplier"), { zoom: 1.6 });
+      await d.click(field("supplier").locator("input"));
+      await d.type("Meera", 40);
+      await d.pick("Meera Trivedi");
+      await page.waitForFunction(() => cur_frm.doc.is_reverse_charge && cur_frm.doc.taxes_and_charges);
 
-    // By keyboard, as an accountant fills a table, so 4 rows fit in the video: Enter picks the only match, Tab moves on.
-    const fill = async (idx, account, amount) => {
-      await d.click(cell("accounts", idx, "account"));
-      await page.keyboard.type(account, { delay: 20 });
-      await page.locator("ul[role=listbox]:visible [role=option]", { hasText: account }).first().waitFor();
-      await d.wait(150);
-      await page.keyboard.press("Enter");
-      await page.waitForFunction(([idx, account]) => cur_frm.doc.accounts[idx - 1].account?.startsWith(account), [idx, account]);
-      await d.wait(250);
-      if (!amount) return;
-      for (let i = 0; i < 3; i++) await page.keyboard.press("Tab");
-      const on = await page.evaluate(() => document.activeElement?.closest("[data-fieldname]")?.dataset.fieldname);
-      if (on !== "debit_in_account_currency") await d.click(cell("accounts", idx, "debit_in_account_currency"));
+      await d.step("India Compliance ticks Is Reverse Charge");
+      await d.focus(field("is_reverse_charge"), { zoom: 1.7 });
+      await d.hold(1400);
+
+      await d.step("Her fee is ₹10,000");
+      await d.focus(field("items"), { zoom: 1.5 });
+      // Off screen: the number and date of her bill. The purchase page shows how to enter them.
+      await page.evaluate((bill_no) => cur_frm.set_value({ bill_no, bill_date: "2026-03-05" }), bill_no);
+      await d.click(cell("items", 1, "item_code"));
+      await d.type("Legal", 40);
+      await d.pick("Legal Fees");
+      await d.click(cell("items", 1, "rate"));
       await page.keyboard.press("ControlOrMeta+A");
-      await page.keyboard.type(amount, { delay: 30 });
+      await d.type("10000", 40);
+      // Tab in the last cell would add an empty row.
+      await page.evaluate(() => document.activeElement.blur());
+      await page.waitForFunction(() => cur_frm.doc.taxes_and_charges_added === 1800 && cur_frm.doc.grand_total === 10000);
+
+      await d.step("GST added, then deducted in RCM accounts");
+      await d.focus(field("taxes"), { zoom: 1.5 });
+      await d.hold(2600);
+
+      await d.step("Save the bill, then submit it");
+      await d.click(primary());
+      await page.waitForFunction(() => !cur_frm.is_new() && !cur_frm.is_dirty());
+      // Mid-screen, so the last zoom leaves out the header, where a March bill shows as Overdue in December.
+      await d.scrollTo(field("grand_total"), 320, 600);
+      await d.click(primary());
+      await d.click(page.locator(".modal-dialog:visible .btn-modal-primary, .modal-dialog:visible .btn-primary").first());
+      await page.waitForFunction(() => cur_frm.doc.docstatus === 1);
       await d.wait(200);
-    };
-    await d.focus(field("accounts"), { zoom: 1.4 });
-    await fill(1, "Input Tax IGST RCM", "7200");
-    await fill(2, "Input Tax CGST RCM", "900");
-    await fill(3, "Input Tax SGST RCM", "900");
 
-    await d.step("Credit the bank that paid ₹9,000");
-    // On the last row, ERPNext fills in the amount that balances the entry.
-    await fill(4, "Current Account");
-    await page.waitForFunction(() => cur_frm.doc.accounts[3].credit_in_account_currency === 9000);
-    await page.evaluate(() => document.activeElement.blur());
-    await d.hold(900);
-
-    await d.step("Save and submit");
-    await d.click(primary());
-    await page.waitForFunction(() => !cur_frm.is_new() && !cur_frm.is_dirty());
-    await d.wait(300);
-    await d.click(primary());
-    await d.click(page.locator(".modal-dialog:visible .btn-modal-primary, .modal-dialog:visible .btn-primary").first());
-    await page.waitForFunction(() => cur_frm.doc.docstatus === 1);
-    await d.wait(300);
-
-    await d.step("Submitted: the ₹9,000 you owed is paid");
-    await d.focus(field("accounts"), { zoom: 1.4 });
-    await d.hold(1500);
-
-    await d.step(null);
-    await d.hold(400);
-    d.end();
-
-    // The form is then exactly one still wide, so no still cuts a word at its edge.
-    await page.setViewportSize({ width: 1008, height: 1100 });
-    await page.addStyleTag({ content: "#alert-container{display:none!important}" });
-    await page.evaluate(() => cur_frm.sidebar?.sidebar?.parent().hide());
-    // Wide enough for each account name in full, as a user drags the column.
-    await page.evaluate(() =>
-      cur_frm.fields_dict.accounts.grid.wrapper
-        .find('.grid-static-col[data-fieldname="account"]')
-        .css({ width: 300, flex: "0 0 300px" }),
-    );
-    await d.wait(800);
-    await d.shot("journal", [field("accounts"), field("total_debit"), field("total_credit")], { pad: 8 });
+      await d.step("Submitted: the total stays ₹10,000");
+      await d.focus(field("grand_total"), { zoom: 1.5 });
+      await d.hold(1800);
+      // The camera stays on the result to the last frame.
+      d.caption(null);
+      await d.hold(500);
+      d.end();
+    } finally {
+      // The prepare turned off e-Invoice on submit, which other pages use.
+      if (automatic) {
+        await page.evaluate(
+          (value) =>
+            frappe.xcall("frappe.client.set_value", {
+              doctype: "GST Settings",
+              name: "GST Settings",
+              fieldname: { auto_generate_e_invoice: value },
+            }),
+          automatic,
+        );
+      }
+    }
   },
 };

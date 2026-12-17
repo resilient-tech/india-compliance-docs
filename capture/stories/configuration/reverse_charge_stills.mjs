@@ -1,5 +1,5 @@
 // Stills for "Reverse charge" from Resilient Tech's March 2026: the accounts, the lawyer's ledger and GSTR-3B.
-// The video and the still of the payment are in reverse_charge.mjs.
+// The video, which books the lawyer's bill, is in reverse_charge.mjs.
 export default {
   world: "resilient",
   url: "/desk",

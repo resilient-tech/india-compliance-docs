@@ -1,19 +1,21 @@
 """configuration/reverse_charge: Resilient Tech's March 2026, with 2 bills under reverse charge.
 
-Meera Trivedi, a lawyer, bills ₹10,000 and Cirrusfield Cloud Inc ₹40,000, so Resilient Tech owes ₹9,000 of reverse charge.
+Meera Trivedi, a lawyer, bills ₹10,000, and Cirrusfield Cloud Inc USD 500, ₹45,000 at ₹90 to the dollar. So Resilient
+Tech owes ₹9,900 of reverse charge: CGST ₹900, SGST ₹900 and IGST ₹8,100.
 Resilient Tech makes no sale under reverse charge, so the page shows none. Every document is dated in March 2026, the
-only month this page uses. A re-run keeps the submitted documents.
+only month this page uses. The video books the lawyer's bill itself; a re-run of the stills keeps the submitted bills.
 """
 
 import frappe
 from erpnext.controllers.accounts_controller import get_taxes_and_charges
+from erpnext.setup.utils import get_exchange_rate
 from seed import ensure
 from worlds.resilient import ABBR, ADDRESSES, COMPANY, party
 
 YEAR, MONTH = "2026", "March"
 LAWYER, CLOUD = "Meera Trivedi", "Cirrusfield Cloud Inc"
-BANK = f"Current Account - {ABBR}"
-PAID = "Reverse charge for March 2026, paid in cash with GSTR-3B"
+LEGAL_BILL = "MT-009"
+CLOUD_DATE, USD_RATE = "2026-03-10", 90
 ITEMS = [
     # (item_code, sac)
     ("Legal Fees", "998212"),
@@ -22,15 +24,18 @@ ITEMS = [
 
 
 def march():
-    """The video's month: no payment yet, and a GSTR-3B of March to open."""
-    take_back_payment()
-    docs = documents()
-    docs["gstr3b"] = gstr3b()
-    return docs
+    """The video's month: no bill from the lawyer yet, as the video books it."""
+    masters()
+    # The video books the lawyer's bill, so each run starts without it.
+    take_back(LAWYER, LEGAL_BILL)
+    # Sandbox would give the bill an e-Invoice on submit, which the e-Invoice page shows. The video turns it back on.
+    automatic = frappe.db.get_single_value("GST Settings", "auto_generate_e_invoice")
+    frappe.db.set_single_value("GST Settings", "auto_generate_e_invoice", 0)
+    return {"bill_no": LEGAL_BILL, "automatic": automatic}
 
 
 def march_stills():
-    """The stills' month: the same documents, and the payment the video made, if any."""
+    """The stills' month: both bills, the lawyer's as the video left it or made again, and a GSTR-3B of March."""
     docs = documents()
     docs["gstr3b"] = gstr3b()
     return docs
@@ -41,12 +46,12 @@ def documents():
     # Sandbox gives a self-invoice an e-Invoice for any date; the e-Invoice page shows that, not this one.
     automatic = frappe.db.get_single_value("GST Settings", "auto_generate_e_invoice")
     frappe.db.set_single_value("GST Settings", "auto_generate_e_invoice", 0)
-    legal = bill(LAWYER, "MT-009", "2026-03-05", "Legal Fees", 10000, "Input GST RCM In-state",
+    legal = bill(LAWYER, LEGAL_BILL, "2026-03-05", "Legal Fees", 10000, "Input GST RCM In-state",
                  expense_account=f"Legal Expenses - {ABBR}")
-    cloud = bill(CLOUD, "CF-86517", "2026-03-10", "Cloud Backup Storage", 40000, "Input GST RCM Out-state",
-                 expense_account=f"Miscellaneous Expenses - {ABBR}")
+    cloud = bill(CLOUD, "CF-86517", CLOUD_DATE, "Cloud Backup Storage", 500, "Input GST RCM Out-state",
+                 currency="USD", expense_account=f"Miscellaneous Expenses - {ABBR}")
     frappe.db.set_single_value("GST Settings", "auto_generate_e_invoice", automatic)
-    return {"legal": legal, "cloud": cloud, "bank": BANK, "remark": PAID}
+    return {"legal": legal, "cloud": cloud}
 
 
 def masters():
@@ -79,16 +84,6 @@ def masters():
             "links": [{"link_doctype": "Supplier", "link_name": LAWYER}],
         },
     )
-    ensure(
-        BANK,
-        {
-            "doctype": "Account",
-            "account_name": "Current Account",
-            "parent_account": f"Bank Accounts - {ABBR}",
-            "account_type": "Bank",
-            "company": COMPANY,
-        },
-    )
     for item_code, sac in ITEMS:
         ensure(
             item_code,
@@ -103,12 +98,33 @@ def masters():
                 "taxes": [{"item_tax_template": f"GST 18% - {ABBR}"}],
             },
         )
+    # A supplier abroad bills in dollars, at the rate an accountant records for the day.
+    ensure(
+        {"date": CLOUD_DATE, "from_currency": "USD", "to_currency": "INR"},
+        {
+            "doctype": "Currency Exchange",
+            "date": CLOUD_DATE,
+            "from_currency": "USD",
+            "to_currency": "INR",
+            "exchange_rate": USD_RATE,
+            "for_buying": 1,
+            "for_selling": 1,
+        },
+    )
+    # The video picks the item on a new bill, so the item brings the expense account that the ledger shows.
+    if not frappe.db.exists("Item Default", {"parent": "Legal Fees", "company": COMPANY}):
+        item = frappe.get_doc("Item", "Legal Fees")
+        item.append("item_defaults", {"company": COMPANY, "expense_account": f"Legal Expenses - {ABBR}"})
+        item.save()
 
 
-def bill(supplier, bill_no, date, item_code, rate, template, **item):
+def bill(supplier, bill_no, date, item_code, rate, template, currency="INR", **item):
     """A submitted bill under reverse charge, made once."""
-    if name := frappe.db.get_value("Purchase Invoice", {"supplier": supplier, "bill_no": bill_no, "docstatus": 1}):
+    filters = {"supplier": supplier, "bill_no": bill_no, "currency": currency, "docstatus": 1}
+    if name := frappe.db.get_value("Purchase Invoice", filters):
         return name
+    # The same bill in another currency is from an earlier version of this page.
+    take_back(supplier, bill_no)
 
     template = f"{template} - {ABBR}"
     doc = frappe.get_doc(
@@ -121,6 +137,8 @@ def bill(supplier, bill_no, date, item_code, rate, template, **item):
             "due_date": "2026-03-31",
             "bill_no": bill_no,
             "bill_date": date,
+            "currency": currency,
+            "conversion_rate": get_exchange_rate(currency, "INR", date, "for_buying"),
             "is_reverse_charge": 1,
             "items": [{"item_code": item_code, "qty": 1, "rate": rate, **item}],
             "taxes_and_charges": template,
@@ -150,10 +168,10 @@ def gstr3b():
     return doc.name
 
 
-def take_back_payment():
-    """The video records the payment, so each run starts without it."""
-    for name in frappe.get_all("Journal Entry", {"user_remark": PAID}, pluck="name"):
-        doc = frappe.get_doc("Journal Entry", name)
+def take_back(supplier, bill_no):
+    """Cancel and delete a bill, and a draft of it that a failed run left."""
+    for name in frappe.get_all("Purchase Invoice", {"supplier": supplier, "bill_no": bill_no}, pluck="name"):
+        doc = frappe.get_doc("Purchase Invoice", name)
         if doc.docstatus == 1:
             doc.cancel()
-        frappe.delete_doc("Journal Entry", name, force=True)
+        frappe.delete_doc("Purchase Invoice", name, force=True)
