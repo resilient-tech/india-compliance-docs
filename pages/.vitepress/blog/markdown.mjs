@@ -9,6 +9,8 @@ const AMOUNT = /^[-−+(]?\s*₹?\s*\d[\d,]*(\.\d+)?\s*%?\)?$/
 
 export function blogMarkdown(md) {
   md.core.ruler.push('blog_layout', (state) => {
+    // VitePress 2 renders a container's title as inline markdown with the page's env; wrap the page only.
+    if (state.inlineMode) return
     const page = state.env.relativePath ?? ''
     const layout = LAYOUTS.find(([pattern]) => pattern.test(page))
     if (!layout) return

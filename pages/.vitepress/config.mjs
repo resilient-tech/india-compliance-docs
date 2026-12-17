@@ -1,5 +1,4 @@
 import { defineConfig } from 'vitepress'
-import { version } from '../../package.json'
 import { blocks } from './blocks.mjs'
 import { loadBlog } from './blog/data.mjs'
 import { blogMarkdown } from './blog/markdown.mjs'
@@ -121,7 +120,8 @@ export default defineConfig({
     },
 
     markdown: {
-        image: { lazyLoading: true },
+        // VitePress 2 renamed lazyLoading to lazyLoad.
+        image: { lazyLoad: true },
         config: (md) => {
             blocks(md)
             blogMarkdown(md)
@@ -153,6 +153,11 @@ export default defineConfig({
             pattern:
                 "https://github.com/resilient-tech/india-compliance-docs/edit/main/pages/:path",
             text: "Edit this page on GitHub",
+        },
+
+        // VitePress 2 shows a longer date by default; keep the short one.
+        lastUpdated: {
+            formatOptions: { dateStyle: 'short', timeStyle: 'short' },
         },
 
         socialLinks: [
@@ -189,9 +194,6 @@ export default defineConfig({
     },
 
     vite: {
-        build: {
-            ssr: false,
-        },
         plugins: [{
             // The build writes the feed as a file; the dev server makes it on request.
             name: 'blog-feed',
