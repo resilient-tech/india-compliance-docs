@@ -74,6 +74,32 @@
 /blog/pages/archives /blog/ 301
 /blog/pages/about /blog/ 301
 
+# Posts first published as post1 to post5 (2023-2024); the app links to post5.
+/blog/posts/post1 /blog/posts/migrating-from-erpnext-version-13 301
+/blog/posts/post1.html /blog/posts/migrating-from-erpnext-version-13 301
+/blog/posts/post2 /blog/posts/india-compliance-account 301
+/blog/posts/post2.html /blog/posts/india-compliance-account 301
+/blog/posts/post3 /blog/posts/nil-rated-exempt-non-gst-zero-rated 301
+/blog/posts/post3.html /blog/posts/nil-rated-exempt-non-gst-zero-rated 301
+/blog/posts/post4 /blog/posts/e-commerce-in-gstr-1 301
+/blog/posts/post4.html /blog/posts/e-commerce-in-gstr-1 301
+/blog/posts/post5 /blog/posts/subcontracting-workflow 301
+/blog/posts/post5.html /blog/posts/subcontracting-workflow 301
+
+# Blog topics merged in Dec 2026, when 6 of 9 topics had one post each.
+/blog/topics/gstr-1 /blog/topics/returns 301
+/blog/topics/gstr-1.html /blog/topics/returns 301
+/blog/topics/gstr-3b /blog/topics/returns 301
+/blog/topics/gstr-3b.html /blog/topics/returns 301
+/blog/topics/e-commerce /blog/topics/returns 301
+/blog/topics/e-commerce.html /blog/topics/returns 301
+/blog/topics/refunds /blog/topics/accounting 301
+/blog/topics/refunds.html /blog/topics/accounting 301
+/blog/topics/migration /blog/topics/setup 301
+/blog/topics/migration.html /blog/topics/setup 301
+/blog/topics/api-and-account /blog/topics/setup 301
+/blog/topics/api-and-account.html /blog/topics/setup 301
+
 # Guessed URLs published by third parties (Docusaurus-style /docs/category/...)
 /docs/category/e-invoice /docs/ewaybill-and-einvoice/generating_e_invoice 301
 /docs/category/e-waybill /docs/ewaybill-and-einvoice/generating_e_waybill 301

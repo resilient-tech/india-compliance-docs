@@ -1,0 +1,21 @@
+# Blog topics. A post takes 1 or 2 of them by key, such as `topics: [returns]`.
+# The order here is the order of the topic links on the blog; a topic shows there once it has 2 posts.
+# Use a topic that exists before you add one; keep the list to about 5.
+# docs: optional, the docs page for the whole topic. Set it only when one page covers it.
+
+returns:
+  label: Returns
+  description: GSTR-1, GSTR-3B and the sales that need their own table, such as e-commerce.
+accounting:
+  label: Accounting and refunds
+  description: The journal entries that keep your books the same as the GST portal, refunds included.
+tax-rates:
+  label: Tax rates
+  description: GST rates, nil-rated and exempt supplies, and rate changes on items.
+  docs: /docs/configuration/how_gst_is_applied#item-tax-templates
+subcontracting:
+  label: Subcontracting
+  description: Job work, ITC-04, and the subcontracting documents in ERPNext.
+setup:
+  label: Setup and migration
+  description: Your India Compliance Account, API credits, and moving from an older version.

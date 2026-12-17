@@ -230,7 +230,7 @@ To file ITC-04:
 
 If a receipt has no **Original Challan No**, like the 30 T-shirts here, the file does not include it. Open the Subcontracting Receipt and click **Fetch Original Document Reference** before you submit it. If you already submitted it, cancel and amend it.
 
-If job work is new to you, read [how subcontracting works](/blog/posts/post5) in ERPNext.
+If job work is new to you, read [how subcontracting works](/blog/posts/subcontracting-workflow) in ERPNext.
 
 ## GSTINs and API requests
 

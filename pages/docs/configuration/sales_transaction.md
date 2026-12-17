@@ -82,5 +82,5 @@ India Compliance saves these amounts in the invoice, and your GST returns use th
 ## Other kinds of sale {#e-commerce-sales-transaction-through-e-commerce-operators}
 
 - If the customer is abroad or is an SEZ unit, first turn on **Enable SEZ / Overseas Transactions** in [GST Settings](./gst_setup#general-settings).
-- If you sell through an e-commerce operator, see [how to report e-commerce sales in GSTR-1](/blog/posts/post4.md).
+- If you sell through an e-commerce operator, see [how to report e-commerce sales in GSTR-1](/blog/posts/e-commerce-in-gstr-1.md).
 - If GST does not cover the sale, such as goods that you buy and sell abroad, see [Out of Scope of GST](./out_of_scope_of_gst).

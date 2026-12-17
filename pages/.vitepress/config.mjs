@@ -1,9 +1,14 @@
 import { defineConfig } from 'vitepress'
 import { blocks } from './blocks.mjs'
+import { loadBlog } from './blog/data.mjs'
+import { blogMarkdown } from './blog/markdown.mjs'
+import { atomFeed, blogPage, writeFeed } from './blog/meta.mjs'
 
 
 // Pages for writers: they show in `yarn docs:dev` and stay out of the published site.
 const writerPages = ['docs/blocks.md', 'docs/glossary.md']
+// Notes for blog writers; never a page.
+const blogNotes = ['blog/_template.md', 'blog/README.md']
 
 export default defineConfig({
     // Algolia records carry en-UK and VitePress filters search by this value; change both together.
@@ -43,14 +48,14 @@ export default defineConfig({
     og_url:"https://docs.indiacompliance.app/",
 
     lastUpdated: true,
-    srcExclude: process.env.NODE_ENV === 'production' ? writerPages : [],
+    srcExclude: process.env.NODE_ENV === 'production' ? [...writerPages, ...blogNotes] : blogNotes,
     cleanUrls: "without-subfolders",
 
     // for specific page  meta(head) tags
     transformPageData(pageData) {
         const fm = pageData.frontmatter
         if (pageData.relativePath.startsWith('blog/')) {
-            // A post shows its own date and pager, so the docs footer would repeat them.
+            // A post shows its own dates and links on, so the docs footer would repeat them.
             fm.editLink ??= false
             fm.lastUpdated ??= false
             // VitePress reads the git date before this hook runs, so clear it as well.
@@ -58,8 +63,14 @@ export default defineConfig({
             fm.prev ??= false
             fm.next ??= false
             // Only a post is long enough to need an outline.
-            if (!pageData.relativePath.startsWith('blog/posts/')) fm.aside ??= false
-            if (pageData.relativePath.startsWith('blog/authors/') && fm.name) pageData.title ||= fm.name
+            const isPost = pageData.relativePath.startsWith('blog/posts/')
+            if (!isPost) {
+                fm.aside ??= false
+                fm.outline ??= false
+            }
+            fm.pageClass ??= isPost ? 'blog-post-page' : 'blog-list-page'
+            fm.head = blogPage(pageData, loadBlog())
+            return
         }
 
         pageData.frontmatter.head = []
@@ -111,7 +122,10 @@ export default defineConfig({
     markdown: {
         // VitePress 2 renamed lazyLoading to lazyLoad.
         image: { lazyLoad: true },
-        config: blocks,
+        config: (md) => {
+            blocks(md)
+            blogMarkdown(md)
+        },
         container: {
             tipLabel: "Tip",
             infoLabel: "Info",
@@ -173,6 +187,23 @@ export default defineConfig({
             }
         }
 
+    },
+
+    buildEnd(siteConfig) {
+        writeFeed(siteConfig.outDir, loadBlog())
+    },
+
+    vite: {
+        plugins: [{
+            // The build writes the feed as a file; the dev server makes it on request.
+            name: 'blog-feed',
+            configureServer(server) {
+                server.middlewares.use('/blog/feed.xml', (req, res) => {
+                    res.setHeader('Content-Type', 'application/xml; charset=utf-8')
+                    res.end(atomFeed(loadBlog()))
+                })
+            },
+        }],
     },
 
 })

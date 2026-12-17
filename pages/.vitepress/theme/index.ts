@@ -3,11 +3,11 @@ import DefaultTheme from 'vitepress/theme';
 import { inBrowser, onContentUpdated, useRoute } from 'vitepress';
 import mediumZoom from "medium-zoom";
 import { h, nextTick, onMounted, watch } from 'vue';
-import Posts from './components/blog/Posts.vue';
-import PostDetail from './components/blog/PostDetail.vue';
-import AuthorDetail from './components/blog/AuthorDetail.vue';
-import Step from './components/Step.vue'
-import Steps from './components/Steps.vue'
+import BlogAuthor from './components/blog/BlogAuthor.vue'
+import BlogIndex from './components/blog/BlogIndex.vue'
+import BlogPostFooter from './components/blog/BlogPostFooter.vue'
+import BlogPostHeader from './components/blog/BlogPostHeader.vue'
+import BlogTopic from './components/blog/BlogTopic.vue'
 import Term from './components/Term.vue'
 import VersionBanner from './components/VersionBanner.vue'
 import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
@@ -96,7 +96,7 @@ export default {
       () => route.path,
       () => nextTick(() => {
         if (inBrowser)
-          mediumZoom(".main img:not(.blog-avatar)", { background: "var(--vp-c-bg)" })
+          mediumZoom(".main img:not(.blog-avatar, .blog-lead-image)", { background: "var(--vp-c-bg)" })
       }),
       { immediate: true },
     )
@@ -111,11 +111,12 @@ export default {
       return false
     }
 
-    app.component('Posts', Posts)
-    app.component('PostDetail', PostDetail)
-    app.component('AuthorDetail', AuthorDetail)
-    app.component('Step', Step)
-    app.component('Steps', Steps)
+    // The blog's markdown plugin puts these around a blog page by its path.
+    app.component('BlogIndex', BlogIndex)
+    app.component('BlogPostHeader', BlogPostHeader)
+    app.component('BlogPostFooter', BlogPostFooter)
+    app.component('BlogAuthor', BlogAuthor)
+    app.component('BlogTopic', BlogTopic)
     app.component('Term', Term)
     enhanceAppWithTabs(app)
   },

@@ -1,6 +1,6 @@
-/* Styles for the blog: the index, a post and an author page. Colours come from the VitePress theme variables. */
+/* The blog: posts, the index, topic pages and author pages. Colours come from the VitePress theme variables. */
 
-/* ---------- Header: meta line, title, lede, author ---------- */
+/* ---------- Header: breadcrumb, meta line, title, lede, byline ---------- */
 
 .vp-doc .blog-header {
   display: flex;
@@ -9,58 +9,97 @@
   gap: 12px;
 }
 
-/* The title comes first for screen readers; the meta line sits above it on screen. */
+.vp-doc .blog-header h1 {
+  text-wrap: balance;
+}
+
+/* The title comes first for screen readers; the breadcrumb and meta line sit above it on screen. */
+.vp-doc .blog-header > .blog-crumb {
+  order: -2;
+}
+
 .vp-doc .blog-header > .blog-meta {
   order: -1;
+}
+
+.vp-doc .blog-crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vp-doc .blog-crumb a:hover {
+  text-decoration: underline;
+}
+
+.vp-doc .blog-lede {
+  margin: 0;
+  max-width: 30em;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--vp-c-text-2);
+  text-wrap: pretty;
 }
 
 .vp-doc .blog-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 8px;
-  margin: 0;
+  align-items: center;
+  gap: 4px 12px;
   font-size: 13px;
   line-height: 20px;
-  font-weight: 500;
   color: var(--vp-c-text-2);
   font-variant-numeric: tabular-nums;
 }
 
-.vp-doc .blog-lede {
+/* A date wraps with the reading time beside it, never a lone "4 min read". */
+.vp-doc .blog-meta-when {
+  white-space: nowrap;
+}
+
+/* A dot that wraps hangs alone at a line end on phones; the gap separates the items. */
+.vp-doc .blog-meta > [aria-hidden] {
+  display: none;
+}
+
+/* ---------- Topic chips ---------- */
+
+.vp-doc .blog-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin: 0;
-  max-width: 65ch;
-  font-size: 16px;
-  line-height: 26px;
-  color: var(--vp-c-text-2);
+  padding: 0;
+  list-style: none;
 }
 
-@media (min-width: 768px) {
-  .vp-doc .blog-lede {
-    font-size: 18px;
-    line-height: 28px;
-  }
+.vp-doc .blog-chips li {
+  margin: 0;
 }
 
-.vp-doc .blog-header h1 {
-  text-wrap: balance;
-}
-
-/* ---------- Author link: small avatar and name ---------- */
-
-.vp-doc a.blog-author {
+.vp-doc a.blog-chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   min-height: 24px;
-  font-size: 14px;
+  padding: 0 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  font-size: 12px;
   font-weight: 500;
+  line-height: 22px;
   color: var(--vp-c-text-2);
   text-decoration: none;
 }
 
-.vp-doc a.blog-author:hover {
+.vp-doc a.blog-chip:hover {
+  border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
 }
+
+/* ---------- Avatar and byline ---------- */
 
 .vp-doc .blog-avatar {
   display: block;
@@ -70,27 +109,410 @@
   background-color: var(--vp-c-bg-soft);
 }
 
-/* ---------- Post list ---------- */
+.vp-doc .blog-avatar-initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size);
+  height: var(--size);
+  font-size: calc(var(--size) * 0.38);
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  background-color: var(--vp-c-default-soft);
+}
 
-.vp-doc .blog-list {
-  margin-top: 32px;
+.vp-doc .blog-byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.vp-doc .blog-byline-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vp-doc a.blog-byline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+}
+
+.vp-doc a.blog-byline-link:hover .blog-byline-name {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+}
+
+.vp-doc .blog-byline-role,
+.vp-doc .blog-author-role {
+  color: var(--vp-c-text-2);
+}
+
+/* ---------- Freshness: scope line, out-of-date callout, old-post note ---------- */
+
+.vp-doc .blog-scope {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .blog-outdated {
+  margin: 4px 0 0;
+  max-width: 33em;
+}
+
+.vp-doc .blog-age {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  max-width: 33em;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--vp-c-text-2);
+  text-wrap: pretty;
+}
+
+.vp-doc .blog-age svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* ---------- Post body ---------- */
+
+.blog-post-page .vp-doc .blog-post-header {
+  margin-bottom: 40px;
+}
+
+/* Prose keeps a readable measure; pictures, tables, code and video keep the whole column. */
+.blog-post-page .vp-doc > div > :is(p:not(:has(> img)), ul, ol, blockquote, .custom-block, details) {
+  max-width: 33em;
+}
+
+.blog-post-page .vp-doc > div :is(p, li, figcaption) {
+  text-wrap: pretty;
+}
+
+.blog-post-page .vp-doc > div > h2 {
+  margin-top: 56px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.blog-post-page .vp-doc .blog-post-header + h2 {
+  margin-top: 0;
+}
+
+/* Figures and their captions follow the docs' own rules in blocks.css, edge included. */
+
+.blog-post-page .vp-doc .blog-table {
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+.blog-post-page .vp-doc .blog-table table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Post footer: docs, more posts, the author, a way back ---------- */
+
+.vp-doc .blog-post-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 64px;
+  padding-top: 32px;
   border-top: 1px solid var(--vp-c-divider);
 }
 
-.vp-doc .blog-entry {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 24px 0;
+.vp-doc .blog-post-footer h2 {
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+.vp-doc .blog-docs ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .blog-docs li {
+  margin: 0;
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
-.vp-doc .blog-entry > .blog-meta {
-  order: -1;
-  margin-bottom: 4px;
+.vp-doc .blog-docs a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 16px;
+  min-height: 48px;
+  padding: 12px 0;
+  text-decoration: none;
 }
 
-.vp-doc .blog-entry-title {
+.vp-doc .blog-docs-title {
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.vp-doc .blog-docs-page {
+  grid-row: 2;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .blog-docs svg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.vp-doc .blog-docs a:hover .blog-docs-title {
+  text-decoration: underline;
+}
+
+.vp-doc .blog-author-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc .blog-author-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.vp-doc .blog-author-card .blog-author-card-name {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc .blog-author-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+
+.vp-doc a.blog-author-card-posts {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 14px;
+}
+
+.vp-doc a.blog-back {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vp-doc a.blog-back:hover {
+  text-decoration: underline;
+}
+
+.vp-doc .blog-written-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .blog-written-by > span {
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc .blog-written-by > .blog-avatar {
+  margin-right: -6px;
+}
+
+/* ---------- Author links ---------- */
+
+.vp-doc .blog-author-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc .blog-author-links li {
+  margin: 0;
+}
+
+.vp-doc .blog-author-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+}
+
+.vp-doc .blog-author-links-icons a {
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+  border-color: transparent;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .blog-author-links a:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+/* ---------- Index, topic and author pages ---------- */
+
+/* These pages have no outline, so the bar that would hold it stays away too. */
+.blog-list-page .VPLocalNav {
+  display: none;
+}
+
+.vp-doc .blog-index-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 12px 24px;
+}
+
+.vp-doc .blog-index-header .blog-lede {
+  grid-column: 1 / -1;
+  max-width: none;
+}
+
+.vp-doc a.blog-subscribe {
+  grid-row: 1;
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vp-doc a.blog-subscribe:hover {
+  text-decoration: underline;
+}
+
+.vp-doc .blog-filter ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc .blog-filter li {
+  margin: 0;
+}
+
+.vp-doc .blog-filter a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+}
+
+.vp-doc .blog-filter a:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.vp-doc .blog-filter a[aria-current] {
+  border-color: transparent;
+  color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-brand-soft);
+}
+
+/* Two lines at most on a phone: tighter links, and the counts the topic pages show anyway. */
+@media (max-width: 639px) {
+  .vp-doc .blog-filter ul {
+    gap: 6px;
+  }
+
+  .vp-doc .blog-filter a {
+    padding: 0 10px;
+  }
+
+  .vp-doc .blog-filter-count {
+    display: none;
+  }
+}
+
+.vp-doc .blog-filter-count {
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.vp-doc .blog-lead {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 176px;
+  align-items: start;
+  gap: 8px 24px;
+  padding: 4px 0 16px;
+}
+
+.vp-doc .blog-lead-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.vp-doc .blog-lead-title {
+  position: static;
   margin: 0;
   padding: 0;
   border: 0;
@@ -100,163 +522,312 @@
   text-wrap: balance;
 }
 
-.vp-doc .blog-entry-title a {
+.vp-doc .blog-lead-title a {
   color: var(--vp-c-text-1);
   font-weight: 600;
   text-decoration: none;
 }
 
-.vp-doc .blog-entry-title a:hover {
+/* The title link covers the lead, picture included; the topic and author links sit above it. */
+.vp-doc .blog-lead-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.vp-doc .blog-lead :is(.blog-chips, .blog-byline) {
+  position: relative;
+  z-index: 1;
+}
+
+.vp-doc .blog-lead:hover .blog-lead-title a {
   color: var(--vp-c-brand-1);
 }
 
-.vp-doc .blog-entry-desc {
-  margin: 8px 0 12px;
-  max-width: 65ch;
-  font-size: 15px;
-  line-height: 24px;
+.vp-doc .blog-lead-desc {
+  display: -webkit-box;
+  margin: 0;
+  max-width: 33em;
+  overflow: hidden;
   color: var(--vp-c-text-2);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  text-wrap: pretty;
 }
 
-.vp-doc .blog-entry > :last-child {
-  margin-bottom: 0;
-}
-
-.vp-doc .blog-empty {
-  color: var(--vp-c-text-2);
-}
-
-/* ---------- Post: the first heading after the header needs no rule above it ---------- */
-
-.vp-doc .blog-post > .blog-header {
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--vp-c-divider);
-  margin-bottom: 32px;
-}
-
-.vp-doc .blog-post > .blog-header + h2 {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
-}
-
-/* ---------- Post footer: pager like the docs' own, then a way back ---------- */
-
-.vp-doc .blog-post-footer {
-  margin-top: 64px;
-  padding-top: 24px;
-  border-top: 1px solid var(--vp-c-divider);
-}
-
-.vp-doc .blog-pager {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-
-@media (min-width: 640px) {
-  .vp-doc .blog-pager {
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: 16px;
-  }
-}
-
-.vp-doc .blog-pager-link {
-  display: block;
-  height: 100%;
-  padding: 11px 16px 13px;
+.vp-doc .blog-lead-image {
+  width: 100%;
+  height: auto;
+  margin-top: 4px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 8px;
-  text-decoration: none;
 }
 
-.vp-doc .blog-pager-link:hover {
-  border-color: var(--vp-c-brand-1);
-}
+/* On a phone the card would only repeat the title above it, a screen tall; the posts come first. */
+@media (max-width: 639px) {
+  .vp-doc .blog-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-@media (min-width: 640px) {
-  .vp-doc .blog-pager-link.newer {
-    grid-column: 2;
-    text-align: right;
+  .vp-doc .blog-lead-image {
+    display: none;
   }
 }
 
-.vp-doc .blog-pager-link .desc {
-  display: block;
-  font-size: 12px;
-  line-height: 20px;
-  font-weight: 500;
-  color: var(--vp-c-text-2);
+.vp-doc .blog-skip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.vp-doc .blog-pager-link .title {
-  display: block;
+.vp-doc .blog-skip:focus-visible {
+  position: static;
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  margin-top: 16px;
+  clip-path: none;
   font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-  color: var(--vp-c-brand-1);
+  font-weight: 600;
 }
 
-.vp-doc a.blog-back {
+.vp-doc .blog-years:focus {
+  outline: none;
+}
+
+.vp-doc .blog-topic-docs {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 32px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
 }
 
-.vp-doc a.blog-back:hover {
-  color: var(--vp-c-brand-2);
+.vp-doc .blog-topic-docs:hover {
+  text-decoration: underline;
+}
+
+.vp-doc .blog-year-heading {
+  margin: 20px 0 4px;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: normal;
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Post rows ---------- */
+
+.vp-doc .blog-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc .blog-rows-flat {
+  margin-top: 24px;
+}
+
+.vp-doc .blog-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 4px 16px;
+  margin: 0 -12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+/* The rule stays inside the text column; only the hover fill reaches past it. */
+.vp-doc .blog-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 12px;
+  left: 12px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .blog-row-full {
+  grid-template-columns: 96px 1fr;
+}
+
+.vp-doc .blog-row:hover {
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc .blog-row-date {
+  font-size: 13px;
+  line-height: 24px;
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vp-doc .blog-row-title {
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+
+.vp-doc .blog-row-title a {
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vp-doc .blog-row-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.vp-doc .blog-row:hover .blog-row-title a {
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc .blog-row-desc {
+  display: -webkit-box;
+  max-width: 38em;
+  margin: 2px 0 6px;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--vp-c-text-2);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  text-wrap: pretty;
+}
+
+.vp-doc .blog-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--vp-c-text-2);
+}
+
+/* Above the row's stretched link, so each topic stays its own target. */
+.vp-doc .blog-row .blog-chips {
+  position: relative;
+  z-index: 1;
+}
+
+.vp-doc .blog-row .blog-chip {
+  min-height: 22px;
+  line-height: 20px;
+}
+
+@media (max-width: 639px) {
+  .vp-doc .blog-row,
+  .vp-doc .blog-row-full {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- Author page ---------- */
 
 .vp-doc .blog-author-header {
-  flex-direction: row;
-  align-items: center;
-  gap: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.vp-doc .blog-author-header h1 {
+  margin: 4px 0 0;
+}
+
+.vp-doc .blog-author-header-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.vp-doc .blog-author-header-body p {
+  margin: 0;
 }
 
 .vp-doc .blog-author-bio {
-  margin-top: 16px;
+  max-width: 30em;
+  text-wrap: pretty;
 }
 
-.vp-doc .blog-author-bio:empty {
-  display: none;
+.vp-doc .blog-author-header .blog-author-links {
+  margin-top: 4px;
 }
 
-/* The heading above already draws the rule. */
-.vp-doc .blog-author-page .blog-list {
-  margin-top: 0;
-  border-top: 0;
-}
+/* ---------- Phones: the first paragraph of a post shows on the first screen ---------- */
 
-.vp-doc .blog-author-page .blog-entry-title {
-  font-size: 18px;
+@media (max-width: 639px) {
+  .vp-doc .blog-header {
+    gap: 8px;
+  }
+
+  .vp-doc .blog-lede {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .blog-post-page .vp-doc .blog-post-header {
+    margin-bottom: 32px;
+  }
+
+  .vp-doc .blog-author-header {
+    gap: 16px;
+  }
+
+  .vp-doc .blog-author-card {
+    padding: 16px;
+  }
 }
 
 /* ---------- Focus and motion ---------- */
 
-.vp-doc .blog-entry-title a:focus-visible,
-.vp-doc a.blog-author:focus-visible,
-.vp-doc a.blog-back:focus-visible,
-.vp-doc .blog-pager-link:focus-visible {
+:is(.blog-post-page, .blog-list-page) .vp-doc a:focus-visible {
   outline: 2px solid var(--vp-c-brand-1);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-.vp-doc .blog-pager-link:focus-visible {
+.vp-doc .blog-row-title a:focus-visible {
+  outline: none;
+}
+
+.vp-doc :is(.blog-row-title, .blog-lead-title) a:focus-visible {
+  outline: none;
+}
+
+.vp-doc :is(.blog-row-title, .blog-lead-title) a:focus-visible::after {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: -2px;
   border-radius: 8px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .vp-doc .blog-entry-title a,
-  .vp-doc a.blog-author,
-  .vp-doc a.blog-back,
-  .vp-doc .blog-pager-link {
-    transition: color 0.25s, border-color 0.25s;
+  .vp-doc .blog-row,
+  .vp-doc a.blog-chip,
+  .vp-doc .blog-filter a,
+  .vp-doc .blog-author-links a {
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
   }
 }

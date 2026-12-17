@@ -1,23 +1,17 @@
 ---
 date: 2026-04-15
-title: GST Accounting After Filing GSTR-3B
-category: Article
-author: Smit Vora
-description: How to record GST set-off entries in your books after filing GSTR-3B — input credit, output liability, cash and credit ledgers, and reverse charge.
-tags:
-  - GST
-  - GSTR-3B
-  - Accounting
-  - RCM
-
-og_title: Blog | GST Accounting After Filing GSTR-3B
-og_url: https://docs.indiacompliance.app/blog/posts/gst-accounting-after-gstr3b
+title: GST accounting after filing GSTR-3B
+authors: [smit-vora]
+description: "How to record GST set-off entries in your books after filing GSTR-3B: input credit, output liability, cash and credit ledgers, and reverse charge."
+topics: [accounting, returns]
+related_docs:
+  - /docs/gst-reports/gstr3b
+  - /docs/configuration/how_gst_is_applied#gst-accounts
 ---
-<PostDetail>
 
 Filing GSTR-3B is only half the job. The other half is making sure your books reflect what actually happened — inputs claimed, liability set off, cash paid to the government. Most businesses get the filing right but skip the accounting entries, and that's where the mismatch builds up over time.
 
-## The Accounts You Need
+## The accounts you need
 
 A typical GST setup in your books will have:
 
@@ -27,15 +21,11 @@ A typical GST setup in your books will have:
 
 **RCM Accounts** — needed only if you have purchases under Reverse Charge. These track tax liability you owe directly to the government instead of the supplier collecting it.
 
-![Input GST Accounts](../assets/gst-input-accounts.jpg)
+![Input GST Accounts](../assets/gst-input-accounts.jpg "Input GST group under Current Assets")
 
-*Input GST group under Current Assets*
+![Output GST and RCM Accounts](../assets/gst-output-accounts.jpg "Output GST and RCM Payable groups under Current Liabilities → Duties and Taxes")
 
-![Output GST and RCM Accounts](../assets/gst-output-accounts.jpg)
-
-*Output GST and RCM Payable groups under Current Liabilities → Duties and Taxes*
-
-## Government Ledgers — and Why You Should Mirror Them
+## Government ledgers, and why you should mirror them
 
 The GST portal maintains ledgers for every GSTIN, visible under Services → Ledger (or summary on the dashboard):
 
@@ -45,19 +35,15 @@ The GST portal maintains ledgers for every GSTIN, visible under Services → Led
 
 If you create matching accounts in your books (GST Credit Ledger, GST Cash Ledger), you can reconcile your balances with the portal at any time. Deviations become immediately visible.
 
-![GST Cash and Credit Ledger — Books](../assets/gst-cash-credit-accounts.jpg)
+![GST Cash and Credit Ledger: Books](../assets/gst-cash-credit-accounts.jpg "GST Cash Ledger and GST Credit Ledger under Current Assets - value held with the government")
 
-*GST Cash Ledger and GST Credit Ledger under Current Assets - value held with the government*
-
-![GST Portal — Ledger Balance](../assets/gst-portal-ledgers.jpg)
-
-*The GST portal's Ledger Balance page — your book balances should match these*
+![GST Portal: Ledger Balance](../assets/gst-portal-ledgers.jpg "The GST portal's Ledger Balance page: your book balances should match these")
 
 ::: info
 The government also maintains an **Electronic Liability Register** — this records what you've declared as payable in GSTR-3B Table 3.1 (output liability + RCM). Ideally, this matches your Output GST + RCM Payable balances. You can optionally maintain a Liability account in your books too, where Output and RCM move into Liability first, and then Liability is set off against Credit and Cash. For most businesses, directly setting off Output and RCM against Credit and Cash (as shown below) is simpler and works just fine.
 :::
 
-## The Entries
+## The entries
 
 Let's say in a given month:
 
@@ -68,7 +54,7 @@ Let's say in a given month:
 
 This main example covers regular output liability only (no RCM). A combined regular + RCM case is shown in the RCM section later.
 
-### 1. Input GST on Purchase
+### 1. Input GST on purchase
 
 Posted automatically when you book a purchase invoice.
 
@@ -77,7 +63,7 @@ Posted automatically when you book a purchase invoice.
 | Input GST | 100 | |
 | Creditor (Supplier) | | 100 |
 
-### 2. Output GST on Sale
+### 2. Output GST on sale
 
 Posted automatically when you create a sales invoice.
 
@@ -86,7 +72,7 @@ Posted automatically when you create a sales invoice.
 | Debtor (Customer) | 200 | |
 | Output GST | | 200 |
 
-### 3. Cash Deposited with Government
+### 3. Cash deposited with government
 
 You deposit money via GST challan before filing. This goes into the Electronic Cash Ledger on the portal.
 
@@ -95,7 +81,7 @@ You deposit money via GST challan before filing. This goes into the Electronic C
 | GST Cash Ledger | 150 | |
 | Bank | | 150 |
 
-### 4. Claiming Input Credit (per GSTR-3B)
+### 4. Claiming input credit (per GSTR-3B)
 
 You declare how much input credit you're claiming in GSTR-3B. This may differ from what's in your books — it depends on how your suppliers have filed their returns and what shows up in your GSTR-2B.
 
@@ -106,7 +92,7 @@ Here, you claim ₹50 out of ₹100 available. The remaining ₹50 stays in Inpu
 | GST Credit Ledger | 50 | |
 | Input GST | | 50 |
 
-### 5. Setting Off Liability (per GSTR-3B)
+### 5. Setting off liability (per GSTR-3B)
 
 Output liability of ₹200 is set off using credit and cash.
 
@@ -120,19 +106,17 @@ Output GST is now zero. Credit and Cash ledger balances reduce accordingly.
 
 ![Liability Set-Off Journal Entry](../assets/liability-set-off-JV.jpg)
 
-This is what the corresponding GSTR-3B Table 3 payment summary looks like on the portal — the ITC and cash columns should match your journal entry.
-
-![GSTR-3B Table 3 — Liability Payment](../assets/liability-set-off-gstr-3b-gst-portal.jpg)
+![GSTR-3B Table 3: Liability Payment](../assets/liability-set-off-gstr-3b-gst-portal.jpg "This is what the corresponding GSTR-3B Table 3 payment summary looks like on the portal: the ITC and cash columns should match your journal entry.")
 
 ::: tip
 After posting all entries, your GST Cash Ledger and GST Credit Ledger balances should match the GST portal. If they don't, something needs investigating.
 :::
 
-## Reverse Charge (RCM)
+## Reverse charge (RCM)
 
 Two additional entries if you have RCM purchases.
 
-### RCM on Purchase
+### RCM on purchase
 
 You get the input credit but also take on the liability to pay tax directly.
 
@@ -141,7 +125,7 @@ You get the input credit but also take on the liability to pay tax directly.
 | Input GST | 50 | |
 | RCM Payable | | 50 |
 
-### RCM Liability Set-Off
+### RCM liability set-off
 
 RCM liability is paid from your Cash Ledger when filing GSTR-3B.
 
@@ -156,7 +140,7 @@ RCM liability is paid from your Cash Ledger when filing GSTR-3B.
 Your total cash deposit needs to cover both regular liability and RCM. In this example, the actual bank payment would be ₹200 (₹150 regular + ₹50 RCM), not ₹150.
 :::
 
-## After All Entries Are Posted
+## After all entries are posted
 
 Verify these balances:
 
@@ -166,7 +150,7 @@ Verify these balances:
 - **GST Cash Ledger** — matches the portal's Electronic Cash Ledger
 - **GST Credit Ledger** — matches the portal's Electronic Credit Ledger
 
-## Recording These in ERPNext / India Compliance App
+## Recording these in ERPNext / India Compliance app
 
 Steps 1 and 2 (purchase and sales GST) are posted automatically when you submit invoices.
 
@@ -180,5 +164,3 @@ Steps 3 through 5 (and RCM entries) are manual — use **Journal Entry** for eac
 ::: tip
 Create a **Journal Entry template** in ERPNext for these recurring entries. Just update the amounts each month.
 :::
-
-</PostDetail>
