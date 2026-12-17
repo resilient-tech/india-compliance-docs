@@ -1,3 +1,5 @@
+/* stylelint-disable selector-class-pattern, declaration-no-important -- VitePress names its parts in PascalCase, and its scoped styles win over a plain rule. */
+
 /* On paper the page stands alone: no navigation, the full width of the sheet, and pictures as wide as the text. */
 @page {
   margin: 15mm;
