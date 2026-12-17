@@ -65,10 +65,11 @@ export default {
     await d.focus(page.locator(".dt-row-0").first(), { zoom: 1.4 });
     await d.hold(2200);
 
-    await d.step("Export the file for the GST Portal");
+    // The video stops before the click: Export JSON fails on a stock UOM that is not a GST unit code (app issue).
+    await d.step("Export JSON makes the file to upload");
     const exportButton = visible('.page-actions button, .page-head button', "Export JSON");
     await d.focus(exportButton, { zoom: 1.6 });
-    await d.click(exportButton);
+    await d.move(exportButton);
     await d.hold(1500);
     await d.step(null);
     await d.hold(500);
