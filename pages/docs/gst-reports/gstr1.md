@@ -134,7 +134,7 @@ The status changes to **Filed**. India Compliance downloads the filed GSTR-1. Th
 
 **Fix:** correct the invoice. Click **Recompute** on the **Books** tab, then click **Upload** again.
 
-![Upload Errors tab with error RT028, GSTIN is invalid, on invoice SINV-26-00015](./assets/gstr1_stills_errors.png)
+![Upload Errors tab with error RT028, GSTIN is invalid, on invoice SINV-26-00002](./assets/gstr1_stills_errors.png)
 :::
 
 ::: details Summary for the following categories has not matched. Please sync with GSTIN.
