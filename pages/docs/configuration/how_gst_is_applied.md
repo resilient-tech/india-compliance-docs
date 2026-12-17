@@ -33,6 +33,7 @@ India Compliance compares the state of the seller with the place of supply. Then
 - If the 2 states are the same, the in-state template adds CGST and SGST.
 - If the 2 states are different, or if you buy from or sell to an SEZ unit, the out-state template adds IGST.
 
+::: example
 Resilient Tech is in Gujarat:
 
 | Transaction | Template | GST |
@@ -40,6 +41,7 @@ Resilient Tech is in Gujarat:
 | Invoice of ₹1,00,000 to Tanvi Agro Foods LLP in Gujarat | Output GST In-state | CGST ₹9,000 + SGST ₹9,000 |
 | Invoice of ₹1,00,000 to Malnad Silkweave Pvt Ltd in Karnataka | Output GST Out-state | IGST ₹18,000 |
 | Bill of ₹25,000 from Frappe Technologies Pvt Ltd in Maharashtra | Input GST Out-state | IGST ₹4,500 |
+:::
 
 ![Output GST In-state template with output CGST and SGST at 9% each](./assets/how_gst_is_applied_tax_templates.png)
 

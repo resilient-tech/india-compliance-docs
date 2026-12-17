@@ -67,6 +67,7 @@ Click the name of a section, for example **B2B Regular**. Check the documents in
 
 ![B2B Regular with the invoices to Tanvi Agro Foods LLP and Malnad Silkweave Pvt Ltd](./assets/gstr1_stills_b2b.png)
 
+::: example
 Resilient Tech has 4 documents in October:
 
 | Document | GSTR-1 section | Taxable value | GST |
@@ -76,6 +77,7 @@ Resilient Tech has 4 documents in October:
 | Invoice to Harbourline Logistics Ltd, an [export](../configuration/exports_and_sez) under <Term>LUT</Term> | Export Without Payment of Tax | ₹60,000 | None |
 | Credit note to Malnad Silkweave Pvt Ltd for a discount | Credit/Debit Notes (Registered) | -₹20,000 | IGST -₹3,600 |
 | **Total Liability** | | ₹2,40,000 | IGST ₹14,400, CGST ₹9,000, SGST ₹9,000 |
+:::
 
 ### Compare the total with your GST accounts
 
