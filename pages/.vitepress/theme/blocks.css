@@ -513,7 +513,13 @@
   cursor: help;
 }
 
-/* Reaches 24px tall without changing the line height. */
+/* The box reaches 24px: the padding above is taken back by the margin, so the line keeps its height and the underline stays put. */
+.vp-doc .term {
+  margin-top: -4px;
+  padding-top: 4px;
+}
+
+/* A wider reach still, past the box. */
 .vp-doc .term::before {
   content: "";
   position: absolute;
