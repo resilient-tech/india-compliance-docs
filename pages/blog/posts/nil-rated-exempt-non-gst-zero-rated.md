@@ -1,6 +1,6 @@
 ---
 date: 2024-04-30
-title: Difference between Nil-Rated, Exempt, Non-GST and Zero-Rated Supplies
+title: Difference between nil-rated, exempt, non-GST and zero-rated supplies
 authors: [smit-vora]
 description: Understanding the difference between Nil-Rated, Exempt, Non-GST and Zero-Rated Supplies and how they are handled in the India Compliance App.
 topics: [tax-rates, gstr-1]
@@ -11,13 +11,13 @@ related_docs:
 
 In India Compliance App, we have different types of GST treatments. These are Nil-Rated, Exempt, Non-GST, Zero Rated and Taxable supplies. In this blog, we'll understand the difference between these treatments and how they are handled in the India Compliance App.
 
-## GST Treatments
+## GST treatments
 
 Following table summarizes the GST treatments:
 
 ![GST Treatments](../assets/gst_treatments.png)
 
-### Nil-Rated
+### Nil-rated
 
 Nil-rated supplies are those supplies on which the GST rate is 0%. They may include daily essentials. Input tax credit is not available on the purchase of goods or services that are used to make nil-rated supplies.
 
@@ -29,7 +29,7 @@ Exempt supplies are those supplies that are not taxed under GST in Public Intere
 
 Non-GST supplies are those supplies that are not covered under GST. Input tax credit is not available on the purchase of goods or services that are used to make non-GST supplies.
 
-### Zero-Rated
+### Zero-rated
 
 Supplies that are made to SEZ (Special Economic Zone) or made overseas come under zero-rated supplies. The supplier can claim input tax credit on the purchase of goods or services that are used to make zero-rated supplies. This is irrespective of the fact that the supply is taxable or exempt or nil-rated. 
 
@@ -37,12 +37,12 @@ Supplies that are made to SEZ (Special Economic Zone) or made overseas come unde
 
 Other supplies, which are taxed under GST, are considered taxable supplies.
 
-## What is the key difference between Nil-Rated and Exempt Supplies?
+## What is the key difference between nil-rated and exempt supplies?
 
 - Nil-Rated: Applies to a specific list of goods and services on which the GST rate is 0%. *Central Board of Direct Taxes* (CBDT) has the authority to decide which goods and services are nil-rated and notify the amendments in the rates.
 - Exempted: Applies to goods and services that are not taxed under GST in public interest. The *government* (on recommendations of CBDT) can exempt certain goods and services from GST. Exemption may also be granted to certain transactions or persons.
 
-## How are these treatments handled in the India Compliance App?
+## How are these treatments handled in the India Compliance app?
 
 ### Transactions
 
@@ -50,11 +50,11 @@ In the India Compliance App, there is a `GST Treatment` field in the Item Tax te
 
 Based on Item Tax template, the GST treatment is fetched in the Transactions.
 
-#### How is Zero-Rated applied to transactions?
+#### How is zero-rated applied to transactions?
 
 If the transaction is Export or supplies to SEZ, the GST treatment is set to Zero-Rated for all items.
 
-#### Default GST Treatment for Transactions
+#### Default GST treatment for transactions
 
 If there is no Taxes charged on the transaction, or is charged by default with zero percent, the GST treatment is set to Nil-Rated. Else, it is set to Taxable.
 

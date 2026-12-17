@@ -2,7 +2,7 @@
 date: 2024-05-27
 title: How to report e-commerce transactions in GSTR-1 using India Compliance
 authors: [priyansh-shah]
-description: This blog guides you to how to report E-commerce transactions in GSTR-1 using India Compliance
+description: This post shows how to report e-commerce transactions in GSTR-1 using India Compliance.
 topics: [e-commerce, gstr-1]
 related_docs:
   - /docs/configuration/sales_transaction
@@ -11,7 +11,7 @@ related_docs:
 
 Recently government has introduced a new section in GSTR-1 reporting for Sales through e-commerce operators. This new section is Table 14 in GSTR-1 filing.
 
-## Understanding E-commerce Transactions
+## Understanding e-commerce transactions
 
 When a supplier sells goods or services through an e-commerce operator, he is required to report such transactions in Table 14 of GSTR-1. This is in addition to the regular reporting of sales in GSTR-1 under existing categories (eg: B2B or B2C).
 
@@ -22,7 +22,7 @@ This is further divided into two categories:
 - Section 9(5): The e-commerce operator is required to pay tax on behalf of the supplier. The Liability to pay GST is on E-commerce Operator. Hence, the supplier is required to ssues invoice to the e-commerce operator under Reverse Charge Mechanism. eg: Sales through Uber, Swiggy, etc.
 
 
-## Recording E-commerce Transactions in India Compliance
+## Recording e-commerce transactions in India Compliance
 
 ### Setup
 
@@ -30,7 +30,7 @@ First, you need to enable `Enable Sales through E-commerce Operators` in GST See
 
 ![GST Settings](../assets/e_commerce_gst_settings.png)
 
-### Creating Transactions
+### Creating transactions
 
 You can create Sales Transactions as per regular workflow.
 

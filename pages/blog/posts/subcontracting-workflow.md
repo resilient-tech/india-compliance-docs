@@ -1,6 +1,6 @@
 ---
 date: 2024-09-25
-title: Subcontracting Workflow in ERPNext for Indian Compliance.
+title: Subcontracting workflow in ERPNext with India Compliance
 authors: [ninad-parikh]
 description: Understanding the complete Subcontracting Workflow and different Scenarios for Subcontracting
 topics: [subcontracting]
@@ -15,7 +15,7 @@ In this blog we will explore the various documents involved in the
 subcontracting process and delve into different scenarios, offering a clear
 understanding of its practical applications and workflows for Indian Compliance.
 
-## What is Subcontracting ??
+## What is subcontracting?
 
 Subcontracting, or job work, allows businesses to send raw materials or semi-
 finished goods to external vendors for further processing or assembly, enabling
@@ -23,7 +23,7 @@ efficient resource utilization. This approach helps companies focus on core
 activities while leveraging external expertise to reduce production costs and
 increase flexibility in scaling operations.
 
-## ITC-04 Reporting for Subcontracting
+## ITC-04 reporting for subcontracting
 
 Form GST ITC-04 must be submitted by the principal every quarter. He must
 include the details of challans in respect of the following-
@@ -53,7 +53,7 @@ challans must be mentioned.
 Refer [here](https://docs.indiacompliance.app/docs/gst-reports/miscellaneous_reports#gst-job-work-stock-movement-report)
 to learn how ITC-04 reporting is managed in ERPNext for Indian Compliance.
 
-## Subcontracting Workflow
+## Subcontracting workflow
 
 ### Items
 
@@ -121,9 +121,9 @@ Refer
 to learn how to enable e-Waybill generation for Subcontracting in ERPNext for
 Indian Complaince.
 
-## Subcontracting Scenarios
+## Subcontracting scenarios
 
-### Resend the Finished Good for Rework
+### Resend the finished good for rework
 
 When the finished goods are received back from the supplier and require some
 rework, they must be sent back to the supplier for further processing. This
@@ -153,7 +153,7 @@ subcontractor for additional modifications or adjustments.
 
 ![Stock Entry Doc References](../assets/subcontracting_receipt_doc_references.png)
 
-### Multilevel Subcontracting Process
+### Multilevel subcontracting process
 
 Multi-Level Subcontracting refers to a complex manufacturing process where
 multiple subcontractors are involved in the production of a final product. In
@@ -190,7 +190,7 @@ Here's how the multi-level subcontracting process can be implemented in ERPNext:
 This process effectively completes the multi-level subcontracting workflow in
 ERPNext
 
-### Excess Raw Materials Return
+### Excess raw materials return
 
 When all raw materials sent to a job worker are not utilized, they need to be
 returned. This process can be managed in ERPNext using Stock Entry Returns.

@@ -1,8 +1,8 @@
 ---
 date: 2023-01-03
-title: Migrating from ERPNext Version 13
+title: Migrating from ERPNext version 13
 authors: [smit-vora]
-description: Migrations are never easy, with a lot of uncertainties attached to them.To simplify this, we have a guide for changes we have made to version 13 and how you can tackle them.
+description: Migrations are never easy, with a lot of uncertainties attached to them. To simplify this, we have a guide for changes we have made to version 13 and how you can tackle them.
 topics: [migration]
 related_docs:
   - /docs/developer-guide/migrating-from-v13
@@ -18,7 +18,7 @@ This guide is particular to changes with India Compliance App.
 We have appropriate patches to ensure a smooth migration, but there can be some ambiguity, which we have not touched. Make sure you have got all this right before you start using your systems.
 :::
 
-## First Steps
+## First steps
 
 First, you shall be required to upgrade your ERPNext site from version 13 to version 14.
 
@@ -35,13 +35,13 @@ There has been a complete revamp of GST Settings and its features. Kindly review
 
 For more details, refer to the GST settings documentation.
 
-## Company Setup
+## Company setup
 
 It is newly introduced to v14. You may please refer to the documentation here and make necessary changes if needed.
 
 Please check that GSTIN and GST Category are present in the company and address doctypes. It will ensure appropriate validations apply at the transaction level.
 
-## GST Accounts
+## GST accounts
 
 There is a slight change in how this works in v14 instead of v13. We have brought standardisation in implementing Tax Accounts for organisations of all sizes. You may refer to the documentation here and make appropriate changes.
 
@@ -53,7 +53,7 @@ There is a slight change in how this works in v14 instead of v13. We have brough
 
 With this standardisation, you will see a lot of improvements in validations and how taxes are implemented in v14.
 
-## Party and Address Doctypes
+## Party and Address doctypes
 
 There has been a change in how GST details are saved in party and address doctypes. Also, there is a slight difference in how they are auto-populated. You may refer to the documentation here and make appropriate changes.
 
@@ -97,17 +97,17 @@ It has been deprecated. These have been moved to GST Settings. Make sure you hav
 
 It has been migrated to Integration Request.
 
-### e-Invoice Fields Restructuring
+### e-Invoice fields restructuring
 
 Sales Invoice is now much lighter with fewer and most necessary e-Invoice fields.
 
 Fields like Acknowledgement No and Date and other relevant fields have been moved to e-Invoice Log, which is lined to Sales Invoice.
 
-### e-Invoice QR and Print Format
+### e-Invoice QR and print format
 
 e-Invoice QR was getting attached to the Sales Invoice, which was unnecessary and could cause problems. If you use one, you must fix your custom print format, and you can check the newer implementation [here](../../docs/developer-guide/e_invoice_qr.md).
 
-## Doctypes and Reports Deprecated
+## Doctypes and reports deprecated
 
 ::: danger
 Following reports and doctypes have been deprecated starting v14

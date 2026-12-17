@@ -1,6 +1,6 @@
 ---
 date: 2023-01-03
-title: India Compliance Account Blog
+title: India Compliance account
 authors: [smit-vora]
 description: Want to test the API features? Get started in less than a minute with all API Features and test out the app.
 topics: [api-and-account]
@@ -12,7 +12,7 @@ related_docs:
 Want to test the API features?
 Get started in less than a minute with all API Features and test out the app.
 
-## Account Creation
+## Account creation
 To use API features,you need an Account.
 **Follow these steps for sign up.**
 
@@ -32,11 +32,11 @@ Credits are the API Requests you purchase. 1 Credit = 1 API Request. This is one
 ## Pricing
 We have a simple pricing plan offered with pay-per-use model. Minimum purchase plan is also with as low as 1000 requests per annum and any additional in multiples of 1000. For further details on the pricing plan, [click here](mailto:hello@indiacompliance.app).
 
-## Free Trial
+## Free trial
 For New-users we are providing **500 free credits** with 3 months validity.
 Free credits gets activated on e-mail verification.
 
-## Purchase Credits
+## Purchase credits
 **Follow these steps for purchasing credits.**
 - Login in to the India Compliance Account.
 - Specify the credits.
