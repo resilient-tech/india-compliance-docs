@@ -79,7 +79,7 @@ p > img {
   align-items: center;
   gap: 0 12px;
   font-size: 0.875rem;
-  line-height: 2.2857143;
+  line-height: 2.2857;
 }
 
 .copy-markdown button {
@@ -99,11 +99,11 @@ p > img {
   width: 1em;
   height: 1em;
   margin-inline-end: 0.5rem;
-  background-color: currentColor;
+  background-color: currentcolor;
   mask: var(--vp-icon-copy) no-repeat center / contain;
 }
 
-.copy-markdown button.copied::before {
+.copy-markdown .copied::before {
   mask-image: var(--vp-icon-copied);
 }
 
