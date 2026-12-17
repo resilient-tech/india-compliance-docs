@@ -193,8 +193,6 @@
   margin-bottom: 40px;
 }
 
-/* Prose and callouts take the measure from index.css; pictures, tables, code and video keep the whole column. */
-
 .blog-post-page .vp-doc > div :is(p, li, figcaption) {
   text-wrap: pretty;
 }
@@ -543,7 +541,7 @@
 .vp-doc .blog-lead-desc {
   display: -webkit-box;
   margin: 0;
-  max-width: 33em;
+  max-width: var(--measure);
   overflow: hidden;
   color: var(--vp-c-text-2);
   -webkit-box-orient: vertical;

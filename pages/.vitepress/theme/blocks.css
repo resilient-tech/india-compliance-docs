@@ -527,7 +527,9 @@
   /* Chrome keeps a button inline-block, so nowrap stops it wrapping inside its own box. */
   position: relative;
   max-width: 100%;
-  padding: 0;
+  /* The box reaches 24px: the margin takes back the padding above, so the line keeps its height and the underline stays put. */
+  margin-top: -4px;
+  padding: 4px 0 0;
   border: 0;
   border-bottom: 1px dashed var(--vp-c-text-3);
   border-radius: 0;
@@ -538,12 +540,6 @@
   text-align: inherit;
   white-space: nowrap;
   cursor: help;
-}
-
-/* The box reaches 24px: the padding above is taken back by the margin, so the line keeps its height and the underline stays put. */
-.vp-doc .term {
-  margin-top: -4px;
-  padding-top: 4px;
 }
 
 /* A wider reach still, past the box. */
