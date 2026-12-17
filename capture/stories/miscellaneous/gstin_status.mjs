@@ -12,7 +12,7 @@ export default {
     const dialog = page.locator(".modal-dialog:visible .modal-content").first();
     await page.addStyleTag({ content: hide });
     await page.waitForFunction(() => cur_frm?.doctype === "Purchase Invoice" && window.gst_settings);
-    // The setting is on by default on a reader's site; the demo site has it off. On in this page only, never saved.
+    // New sites have the setting off; the page asks the reader to tick it. On in this page only, never saved.
     await page.evaluate(() => (gst_settings.validate_gstin_status = 1));
 
     await d.step("Enter a bill from Sarthak Printers");
