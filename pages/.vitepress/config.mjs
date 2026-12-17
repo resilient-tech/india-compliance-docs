@@ -1,5 +1,4 @@
 import { defineConfig } from 'vitepress'
-import { version } from '../../package.json'
 import { blocks } from './blocks.mjs'
 
 
@@ -110,7 +109,8 @@ export default defineConfig({
     },
 
     markdown: {
-        image: { lazyLoading: true },
+        // VitePress 2 renamed lazyLoading to lazyLoad.
+        image: { lazyLoad: true },
         config: blocks,
         container: {
             tipLabel: "Tip",
@@ -141,6 +141,11 @@ export default defineConfig({
             text: "Edit this page on GitHub",
         },
 
+        // VitePress 2 shows a longer date by default; keep the short one.
+        lastUpdated: {
+            formatOptions: { dateStyle: 'short', timeStyle: 'short' },
+        },
+
         socialLinks: [
             {
                 icon: "github",
@@ -168,12 +173,6 @@ export default defineConfig({
             }
         }
 
-    },
-
-    vite: {
-        build: {
-            ssr: false,
-        },
     },
 
 })

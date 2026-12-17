@@ -1,6 +1,6 @@
 import * as path from 'path'
 import * as fs from 'fs'
-import useBlogFile from './useBlogFile'
+import useBlogFile from './useBlogFile.ts'
 
 const { folderDir, readFrontMatter } = useBlogFile()
 
