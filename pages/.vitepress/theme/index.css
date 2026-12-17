@@ -124,13 +124,14 @@ p > img {
   overflow-wrap: anywhere;
 }
 
-/* Text and callouts stop near 75 characters; screenshots, tables, code and example panels keep the whole column.
-   In rem, so a callout's smaller text does not make it narrower than the paragraph above it. */
+/* Lines of text stop at the measure, about 66 characters of body text; a screenshot, table, code block or example panel keeps the whole column wherever it sits.
+   So the cap goes only on a block that holds text alone. In rem, so a callout's smaller text gets the same edge as the paragraph. */
 :root {
   --measure: 33rem;
 }
 
-:is(.vp-doc > div, .vp-doc .steps, .vp-doc .example, .vp-doc .error-entry, .vp-doc .plugin-tabs--content) > :is(p:not(:has(> img, > video)), ul, ol, blockquote, .custom-block, details) {
+/* The blog's own headers, footers and post lists lay out their text themselves. */
+.vp-doc :where(p, li, blockquote, .custom-block):not(:has(img, video, iframe, table, pre, figure, .example), :where(.blog-list-page-body, .blog-post-header, .blog-post-footer) *) {
   max-width: var(--measure);
 }
 
