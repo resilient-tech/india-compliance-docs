@@ -23,7 +23,7 @@ If you see a message while you prepare, download or reconcile a GST return, sear
 | Section | Read it when |
 | --- | --- |
 | [Logging in to the GST Returns API](#logging-in-to-the-gst-returns-api) | You connect to the GST Portal or enter the OTP |
-| [Preparing GSTR-1](#preparing-gstr-1) | You generate GSTR-1, or a number in it looks wrong |
+| [Preparing GSTR-1](#preparing-gstr-1) | You generate GSTR-1, or a count or a unit in it looks wrong |
 | [Uploading and filing GSTR-1](#uploading-and-filing-gstr-1) | You upload or file GSTR-1 |
 | [GSTR-3B and filed periods](#gstr-3b-and-filed-periods) | You generate GSTR-3B, or change a document in a filed period |
 | [Downloading GSTR-2A and GSTR-2B](#downloading-gstr-2a-and-gstr-2b) | You download or upload GSTR-2A or GSTR-2B |
