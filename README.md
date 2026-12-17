@@ -15,7 +15,8 @@ pages
 │   ├── config.mjs        site settings and the sidebar
 │   └── theme
 ├── blog
-│   ├── authors/*.md
+│   ├── authors.yml       blog authors
+│   ├── topics.yml        blog topics
 │   └── posts/*.md
 └── docs
     └── <section>         e.g. configuration, gst-reports
@@ -40,62 +41,9 @@ pages
 
 For more help see the [VitePress documentation](https://vitepress.dev/).
 
-## Creating Blog Posts
+## Writing for the Blog
 
-To create a blog post, create a new Markdown file in the appropriate directory:
-
-```sh
-pages/blog/posts/*.md
-```
-
-Include blog information at the beginning of the file using the following format:
-
-```
----
-date: 2023-03-31
-title: Blog Title
-category: Tutorial
-author: Author Name
-description: Short Description of blog.
-tags:
-- Tag 1
-- Tag 2
----
-
-Start your blog here
-```
-
-The post's date, title, category, author, and description should be replaced with the appropriate values. You can also include tags to help organize and find the post.
-
-## Creating Author for Blog Posts
-
-To create a author post, create a new Markdown file in the appropriate directory:
-
-```sh
-pages/blog/authors/*.md
-```
-
-Include author information at the beginning of the file using the following format:
-
-```md
----
-author: {
-  name: Author Name,
-  avatar: https://example.com/avatar.png,
-}
----
-
-<AuthorDetail>
-  
-  ## Author Name
-  
-  Description of author and their expertise.
-  
-  [Github Link](https://github.com/example)
-  
-</AuthorDetail>
-
-```
+[`pages/blog/README.md`](pages/blog/README.md) explains how to add a post, an author or a topic. Start a post from [`pages/blog/_template.md`](pages/blog/_template.md).
 
 ## License
 

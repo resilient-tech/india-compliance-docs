@@ -8,7 +8,8 @@ from pathlib import Path
 
 ROOT = "pages"
 REDIRECTS = f"{ROOT}/public/_redirects"
-SKIP = re.compile(r"^pages/(blog/authors|\.vitepress)/")
+# Generated blog pages come from [slug].md; the blog notes for writers are never pages.
+SKIP = re.compile(r"^pages/(blog/authors/|blog/topics/|blog/_template\.md|blog/README\.md|\.vitepress/)")
 
 
 def git(*args):
