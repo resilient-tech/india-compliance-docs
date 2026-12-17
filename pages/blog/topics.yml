@@ -1,0 +1,31 @@
+# Blog topics. A post takes 1 or 2 of them by key, such as `topics: [gstr-1]`.
+# The order here is the order of the topic links on the blog.
+# Use a topic that exists before you add one; keep the list under 10.
+
+gstr-1:
+  label: GSTR-1
+  description: Outward supplies and how they reach each table of GSTR-1.
+gstr-3b:
+  label: GSTR-3B
+  description: The monthly summary return, and what to do in your books after you file it.
+accounting:
+  label: GST accounting
+  description: The journal entries that keep your books the same as the GST portal.
+refunds:
+  label: Refunds
+  description: Refunds of GST on exports and on accumulated input tax credit.
+tax-rates:
+  label: Tax rates
+  description: GST rates, nil-rated and exempt supplies, and rate changes on items.
+e-commerce:
+  label: E-commerce
+  description: Sales through e-commerce operators, and how to report them.
+subcontracting:
+  label: Subcontracting
+  description: Job work, ITC-04, and the subcontracting documents in ERPNext.
+migration:
+  label: Migration
+  description: Moving to a new version of ERPNext and India Compliance.
+api-and-account:
+  label: API and account
+  description: Your India Compliance Account, API credits and how they are used.

@@ -1,0 +1,28 @@
+# Blog authors. A post names its authors by the key, such as `authors: [smit-vora]`.
+# name: required. role and bio: optional, one line each.
+# avatar: a square photo in authors/assets/, at least 144 by 144 pixels.
+# links: github, linkedin and x take a username; website takes an https URL.
+
+karm-soni:
+  name: Karm Soni
+  avatar: authors/assets/karm-soni.jpg
+  links:
+    github: karm1000
+
+ninad-parikh:
+  name: Ninad Parikh
+  avatar: authors/assets/ninad-parikh.jpg
+  links:
+    github: ninad1306
+
+priyansh-shah:
+  name: Priyansh Shah
+  avatar: authors/assets/priyansh-shah.jpg
+  links:
+    github: priyanshshah2442
+
+smit-vora:
+  name: Smit Vora
+  avatar: authors/assets/smit-vora.jpg
+  links:
+    github: vorasmit
