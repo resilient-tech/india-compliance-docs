@@ -31,7 +31,7 @@ You pay no GST on the goods that you send for job work, but you report them in I
 
 ## Before you begin
 
-- Tick **Enable e-Waybill Generation for Subcontracting and Material Transfer** in [GST Settings](../ewaybill-and-einvoice/gst_settings#e-waybill-settings). Without it, the challans have no GST.
+- [Set up e-Waybill](../ewaybill-and-einvoice/gst_settings), and tick **Enable e-Waybill Generation for Subcontracting and Material Transfer** in its documents. Without it, the challans have no GST.
 - Set up the job work in ERPNext: the finished item, its BOM and a Subcontracting Order. If this is new to you, read [the subcontracting workflow](/blog/posts/subcontracting-workflow).
 
 ## Send goods, get them back and file ITC-04

@@ -46,6 +46,8 @@ export default {
     await d.step("ITC-04 links it to the original challan");
     await page.evaluate(() => frappe.set_route("query-report", "GST Job Work Stock Movement"));
     await page.waitForFunction(() => frappe.query_report?.report_name === "GST Job Work Stock Movement");
+    // The report opens on the last half-year; the documents are in April to September 2026.
+    await page.evaluate(() => frappe.query_report.set_filter_value({ from_date: "2026-04-01", to_date: "2026-09-30" }));
     await d.ready();
     await page.addStyleTag({ content: hideSandbox });
     // The receipt's form stays in the page, hidden, with a Company GSTIN of its own.

@@ -1,4 +1,5 @@
 // Stills for the job work page: the challan's GST, the receipt's original challan and both ITC-04 lists.
+// The report gets the half-year of the documents, April to September 2026, so the stills hold after its default moves on.
 const hideSandbox = ".ic-sandbox-mode, [data-fieldname] .help-box, .page-head .page-icon-group { display: none !important }";
 // As on the reports page: each filter as wide as its text, so no filter is cut in a still one page wide.
 const FIT = `
@@ -52,7 +53,7 @@ export default {
     const report = async (shot, category, columns) => {
       await open("query-report/GST Job Work Stock Movement");
       await page.addStyleTag({ content: FIT });
-      await page.evaluate((category) => frappe.query_report.set_filter_value({ company_gstin: "24AANCA0000J1Z8", category }), category);
+      await page.evaluate((category) => frappe.query_report.set_filter_value({ company_gstin: "24AANCA0000J1Z8", from_date: "2026-04-01", to_date: "2026-09-30", category }), category);
       await d.ready();
       await page.evaluate((columns) => {
         const report = frappe.query_report;
