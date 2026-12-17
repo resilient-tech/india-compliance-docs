@@ -181,12 +181,15 @@ function showSidebarLink(animate: boolean, frames = 30) {
 // A tap there shows it at the size it was captured, to pan with a finger; a tap, Escape or Back closes it.
 const zoomable = '.main img:not(.blog-avatar, .blog-lead-image)'
 let shotViewer: HTMLDialogElement | undefined
+// While the screenshot's own history entry is the current one.
+let shotEntry = false
 let leavingShot = false
 let pageState: unknown
+let pageHref = ''
 
 // A second tap before Back lands would leave the page too.
 function leaveShot() {
-  if (leavingShot) return
+  if (!shotEntry || leavingShot) return
   leavingShot = true
   history.back()
 }
@@ -207,6 +210,8 @@ function openShot(event: MouseEvent) {
       e.preventDefault()
       leaveShot()
     })
+    // Android Back, or a repeated Escape, can close the dialog with no cancel to stop; its history entry goes too.
+    shotViewer.addEventListener('close', leaveShot)
     document.body.append(shotViewer)
   }
   const big = shotViewer.querySelector('img')!
@@ -218,17 +223,23 @@ function openShot(event: MouseEvent) {
   shotViewer.showModal()
   shotViewer.querySelector('.shot-viewer-pan')!.scrollTo(0, 0)
   // An entry of its own, so the Back gesture closes the screenshot and not the page.
-  // The router skips a Back to an entry with no state; with one it would reload the page and scroll to the top.
+  // The router skips an entry with no state, on Back and on a later Forward; with one it would reload the page at the top.
   pageState = history.state
+  pageHref = location.href
   history.replaceState(null, '')
-  history.pushState({ shotViewer: true }, '')
+  history.pushState(null, '')
+  shotEntry = true
+  leavingShot = false
 }
 
+// Any move off the screenshot's entry is a Back from it, as the entry is the newest.
 function closeShot() {
-  if (!shotViewer?.open) return
+  if (!shotEntry) return
+  shotEntry = false
   leavingShot = false
-  shotViewer.close()
-  history.replaceState(pageState, '')
+  if (shotViewer?.open) shotViewer.close()
+  // The page's entry gets its state back, with where the reader is now, for a later Back or Forward to it.
+  if (location.href === pageHref) history.replaceState({ ...(pageState as object), scrollPosition: scrollY }, '')
 }
 
 export default {
