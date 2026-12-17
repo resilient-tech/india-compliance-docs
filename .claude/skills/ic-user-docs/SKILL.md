@@ -40,6 +40,9 @@ sees the result, and finishes the task on this page.**
    the same party and numbers.
 8. **Tell it as a story.** One example runs through the page and its video:
    Resilient Tech's own month, with Frappe as a supplier. Every number adds up.
+   A worked case with a named party and numbers goes in the `::: example`
+   block, so a skimming reader can tell it from the steps. An instruction
+   never goes in it.
 9. **The law is a small source line.** Write the rule that matters in plain
    words. Put the link to the official page under it in `<small>`.
 10. **Our own data only.** The repo is public: Resilient Tech and Frappe appear
