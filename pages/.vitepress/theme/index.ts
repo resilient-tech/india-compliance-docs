@@ -153,6 +153,27 @@ function keepSearchHit() {
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] })
 }
 
+// The sidebar opens at its top, so on a page low in the list, such as an error page, it scrolls to show the current link.
+function showSidebarLink(animate: boolean, frames = 30) {
+  // VitePress opens the group of the current page a moment after the page shows; until then the link has no place.
+  if (frames && document.querySelector('.VPSidebar .VPSidebarItem.collapsed.has-active')) {
+    requestAnimationFrame(() => showSidebarLink(animate, frames - 1))
+    return
+  }
+  const bar = document.querySelector<HTMLElement>('.VPSidebar')
+  const link = bar?.querySelector<HTMLElement>('.VPSidebarItem.is-link.is-active > .item')
+  if (!bar || !link || bar.scrollHeight <= bar.clientHeight) return
+  const box = bar.getBoundingClientRect()
+  const top = Math.max(box.top, document.querySelector('.VPNav')?.getBoundingClientRect().bottom ?? 0)
+  const at = link.getBoundingClientRect()
+  if (at.top >= top + 8 && at.bottom <= box.bottom - 8) return
+  // A third of the way down, so the group heading above the link shows too.
+  bar.scrollTo({
+    top: bar.scrollTop + at.top - top - (box.bottom - top) / 3,
+    behavior: animate && matchMedia('(prefers-reduced-motion: no-preference)').matches ? 'smooth' : 'auto',
+  })
+}
+
 export default {
   extends: DefaultTheme,
   Layout: () => h(DefaultTheme.Layout, null, {
@@ -172,6 +193,11 @@ export default {
       addEventListener('afterprint', () => afterPrint?.())
     })
     onMounted(keepSearchHit)
+    onMounted(() => nextTick(() => requestAnimationFrame(() => showSidebarLink(false))))
+    watch(
+      () => route.path,
+      () => nextTick(() => requestAnimationFrame(() => showSidebarLink(true))),
+    )
     watch(
       () => route.path,
       () => nextTick(() => {
