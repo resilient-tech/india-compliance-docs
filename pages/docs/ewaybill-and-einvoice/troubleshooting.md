@@ -237,6 +237,8 @@ For "e-Waybill auto-generation failed with error", do the same and click **e-Way
 
 ## Changing a submitted invoice
 
+To see what you can change on a submitted invoice, see [Change a submitted invoice](../configuration/change_submitted_invoice).
+
 ### Cannot change the Place of Supply or address after the e-Waybill or e-Invoice has been generated. Cancel it first.
 
 **Why:** the portal has the place of supply and the addresses from the time when you generated the e-Invoice or e-Waybill.
