@@ -136,14 +136,8 @@ export default defineConfig({
         ],
 
         footer: {
-            message: "<a href=https://www.resilient.tech/> Powered by Resilient Tech <a> ",
+            message: "<a href=https://www.resilient.tech/> Powered by Resilient Tech </a> ",
             copyright: `Copyright © ${new Date().getFullYear()}`,
-        },
-
-        comment: {
-            repo: 'resilient-tech/india-compliance',
-            themes: 'github-light',
-            issueTerm: 'pathname'
         },
 
         nav: nav(),
@@ -188,7 +182,7 @@ function nav() {
             link: "/docs/getting-started/introduction",
             activeMatch: "/docs/",
         },
-        { text: "Blog", link: "blog/index", activeMatch: "/blog/" }
+        { text: "Blog", link: "/blog/", activeMatch: "/blog/" }
     ];
 }
 
@@ -196,7 +190,6 @@ function sidebarDocs() {
     return [
         {
             text: "Get started",
-            collapsible: true,
             items: [
                 { text: "Introduction", link: "/docs/getting-started/introduction" },
                 { text: "Install India Compliance", link: "/docs/getting-started/installation" },
@@ -206,7 +199,6 @@ function sidebarDocs() {
         },
         {
             text: "Set up",
-            collapsible: true,
             items: [
                 { text: "GST setup", link: "/docs/configuration/gst_setup" },
                 { text: "How GST is picked", link: "/docs/configuration/how_gst_is_applied" },
@@ -217,7 +209,6 @@ function sidebarDocs() {
         },
         {
             text: "Transactions",
-            collapsible: true,
             items: [
                 { text: "Sales transactions", link: "/docs/configuration/sales_transaction" },
                 { text: "Purchase transactions", link: "/docs/configuration/purchase_transaction" },
@@ -232,7 +223,6 @@ function sidebarDocs() {
         },
         {
             text: "Returns",
-            collapsible: true,
             collapsed: true,
             items: [
                 { text: "GSTR-1", link: "/docs/gst-reports/gstr1" },
@@ -242,7 +232,6 @@ function sidebarDocs() {
         },
         {
             text: "Reconciliation",
-            collapsible: true,
             collapsed: true,
             items: [
                 { text: "Reconcile purchases", link: "/docs/purchase-reconciliation/reconciling_purchase" },
@@ -252,7 +241,6 @@ function sidebarDocs() {
         },
         {
             text: "Reports and checks",
-            collapsible: true,
             collapsed: true,
             items: [
                 { text: "Find a GST report", link: "/docs/gst-reports/miscellaneous_reports" },
@@ -263,7 +251,6 @@ function sidebarDocs() {
         },
         {
             text: "Troubleshooting",
-            collapsible: true,
             collapsed: true,
             items: [
                 { text: "GST errors on invoices", link: "/docs/miscellaneous/transaction_validations" },
@@ -273,7 +260,6 @@ function sidebarDocs() {
         },
         {
             text: "Developer guide",
-            collapsible: true,
             collapsed: true,
             items: [
                 { text: "Multi-site setup", link: "/docs/developer-guide/multi-site-setup" },

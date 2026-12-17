@@ -38,6 +38,21 @@ export default {
     await d.hold(700);
     d.end();
 
+    // The ring runs along the row's borders, so it clears the text of the header.
+    const gstRow = field("taxes").locator('.grid-row[data-idx="1"]').first();
+    const inRow = {
+      boundingBox: async () => {
+        const b = await gstRow.boundingBox();
+        return { ...b, y: b.y + 6, height: b.height - 12 };
+      },
+    };
+    // Wide enough for the whole account name, as a user drags the column.
+    await page.evaluate(() =>
+      cur_frm.fields_dict.taxes.grid.wrapper
+        .find('.grid-static-col[data-fieldname="account_head"]')
+        .css({ width: 210, flex: "0 0 210px" }),
+    );
+    // The small pad leaves out the row of fields above the template.
     await d.shot(
       "taxes",
       [
@@ -45,7 +60,7 @@ export default {
         field("taxes"),
         field("total_taxes_and_charges"),
       ],
-      { ring: field("taxes") },
+      { pad: 8, ring: inRow },
     );
     await tab("Address & Contact").click();
     await d.shot(
@@ -53,5 +68,26 @@ export default {
       [field("customer_address"), field("territory"), field("place_of_supply")],
       { ring: field("place_of_supply") },
     );
+
+    // India Compliance works out the GST of each item on save, so save a draft for this still, then delete it.
+    await page.evaluate(() => cur_frm.set_value({ set_posting_time: 1, posting_date: "2026-12-10", due_date: "2026-12-31" }));
+    await page.evaluate(() => cur_frm.save());
+    try {
+      await tab("Details").click();
+      // The form of a row scrolls in itself, so make the page tall enough for all of it. White behind it, so no word is cut.
+      await page.setViewportSize({ width: 1008, height: 2600 });
+      await page.addStyleTag({
+        content: "#alert-container{display:none!important} #freeze{opacity:1!important;background:#fff!important}",
+      });
+      await page.evaluate(() => {
+        cur_frm.fields_dict.items.grid.grid_rows[0].toggle_view(true);
+        cur_frm.cur_grid.grid_form.fields_dict.gst_details_section.collapse(false);
+      });
+      await d.wait(1000);
+      const gst = page.locator(".form-in-grid:visible .form-section", { has: page.locator('[data-fieldname="igst_rate"]') });
+      await d.shot("item", gst.first(), { pad: 0 });
+    } finally {
+      await page.evaluate(() => frappe.xcall("frappe.client.delete", { doctype: cur_frm.doctype, name: cur_frm.docname }));
+    }
   },
 };
