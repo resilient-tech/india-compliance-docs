@@ -18,11 +18,11 @@ export function blocks(md) {
     // A worked case set apart from the steps. The label names it for a screen reader and stays out of the outline.
     md.use(container, 'example', {
         render(tokens, i, options, env) {
-            if (tokens[i].nesting !== 1) return '</section>\n'
+            if (tokens[i].nesting !== 1) return '</div>\n'
             const label = tokens[i].info.trim().slice('example'.length).trim()
             const id = `example-label-${(env.exampleCount = (env.exampleCount ?? 0) + 1)}`
             const name = label ? `<span class="example-kind">Example:</span> ${md.utils.escapeHtml(label)}` : '<span class="example-kind">Example</span>'
-            return `<section class="example" aria-labelledby="${id}"><p class="example-label" id="${id}"><span>${name}</span></p>\n`
+            return `<div class="example" role="group" aria-labelledby="${id}"><p class="example-label" id="${id}"><span>${name}</span></p>\n`
         },
     })
     md.core.ruler.push('image_size', imageSize)

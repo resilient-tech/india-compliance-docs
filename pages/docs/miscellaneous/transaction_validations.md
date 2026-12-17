@@ -128,11 +128,9 @@ If the item is taxable, do not change the template. Select a taxable template in
 2. Open each GST row, and select **On Previous Row Total** in **Type**.
 3. In **Reference Row #** of the same row, enter the row number of the freight.
 
-::: example Resilient Tech
-The T-shirts have ₹1,000 of freight. GST is now 5% of ₹41,000, so SGST and CGST are ₹1,025 each.
+For example, the T-shirts have ₹1,000 of freight. GST is now 5% of ₹41,000, so SGST and CGST are ₹1,025 each.
 
 ![Taxes table with freight of ₹1,000 in row 1 and both GST rows set to On Previous Row Total](./assets/gst_errors_freight.png)
-:::
 
 ### GST amounts do not match the calculated values based on tax rates for the following Item rows
 

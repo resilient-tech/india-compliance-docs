@@ -75,13 +75,13 @@
 .vp-doc .example {
   margin: 20px 0;
   padding: 14px 20px 18px;
+  /* The edge shows when a reader's system removes backgrounds, and in print. */
+  border: 1px solid transparent;
   border-radius: 8px;
   background-color: var(--vp-c-bg-soft);
-  font-size: 15px;
-  line-height: 26px;
 }
 
-.vp-doc .example-label {
+.vp-doc .example > .example-label {
   margin: 0 0 6px;
   color: var(--vp-c-text-1);
   font-size: 14px;
@@ -106,17 +106,17 @@
   margin-bottom: 0;
 }
 
-/* Each case is its own panel, with room between them, so 2 cases in a row do not join into one. */
-.vp-doc .example + .example {
-  margin-top: 16px;
-}
-
 /* A table, still or clip sits on the page's own surface, so it reads as a thing in the case and not a second box. */
 .vp-doc .example table {
   margin: 12px 0;
 }
 
 .vp-doc .example :is(tr, tr:nth-child(2n), th) {
+  background-color: var(--vp-c-bg);
+}
+
+/* Inline code keeps the contrast it has on the page. */
+.vp-doc .example :not(pre) > code {
   background-color: var(--vp-c-bg);
 }
 
@@ -148,7 +148,7 @@
 /* A background does not print by default; a border does. */
 @media print {
   .vp-doc .example {
-    border: 1px solid var(--vp-c-divider);
+    border-color: var(--vp-c-divider);
     break-inside: avoid;
   }
 
