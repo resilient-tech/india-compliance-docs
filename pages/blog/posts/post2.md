@@ -2,6 +2,7 @@
 date: 2023-01-03
 title: India Compliance Account Blog
 category: Article
+author: Smit Vora
 description: Want to test the API features? Get started in less than a minute with all API Features and test out the app.
 tags:
 - India Compliance
