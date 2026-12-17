@@ -674,11 +674,11 @@
 
 /* Why and Fix hang in a column of their own, so the eye runs down the labels. */
 @media (width >= 640px) {
-  .error-list .vp-doc .error-entry > :not(h3) {
+  .error-list .vp-doc .error-entry > :is(.error-label, .error-label ~ *) {
     margin-left: 56px;
   }
 
-  .error-list .vp-doc .error-entry > p > strong:first-child {
+  .error-list .vp-doc .error-entry > .error-label > strong:first-child {
     float: left;
     width: 48px;
     margin-left: -56px;

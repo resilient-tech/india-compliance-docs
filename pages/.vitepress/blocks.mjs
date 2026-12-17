@@ -59,6 +59,8 @@ function figure(state) {
     // The first clip of a page leads it when it sits outside steps and lists; it starts as one row so step 1 stays on the first screen.
     let lead = state.env.relativePath?.startsWith('docs/')
     for (let i = 1; i < tokens.length - 1; i++) {
+        // A clip under a later heading shows its own task, so it stays in view.
+        if (tokens[i].type === 'heading_open' && tokens[i].tag === 'h2') lead = false
         const kids = tokens[i].children
         if (tokens[i - 1].type !== 'paragraph_open' || kids?.length !== 1 || kids[0].type !== 'image') continue
 
@@ -139,14 +141,19 @@ function errorEntries(state) {
     const html = (content) => Object.assign(new state.Token('html_block', '', 0), { content })
     const out = []
     let open = false
-    for (const token of state.tokens) {
+    state.tokens.forEach((token, i) => {
         if (token.type === 'heading_open' && token.level === 0) {
             if (open) out.push(html('</section>\n'))
             open = token.tag === 'h3'
             if (open) out.push(html('<section class="error-entry">\n'))
         }
+        // Only a paragraph that opens with Why: or Fix: has a label; other bold words stay in their sentence.
+        const kids = (state.tokens[i + 1]?.children ?? []).filter((kid) => kid.type !== 'text' || kid.content)
+        if (open && token.type === 'paragraph_open' && token.level === 0 && kids[0]?.type === 'strong_open' && /^(Why|Fix):$/.test(kids[1]?.content ?? '')) {
+            token.attrJoin('class', 'error-label')
+        }
         out.push(token)
-    }
+    })
     if (open) out.push(html('</section>\n'))
     state.tokens = out
 }
