@@ -26,7 +26,7 @@ If you see a message while you prepare, download or reconcile a GST return, sear
 | [Preparing GSTR-1](#preparing-gstr-1) | You generate GSTR-1, or a number in it looks wrong |
 | [Uploading and filing GSTR-1](#uploading-and-filing-gstr-1) | You upload or file GSTR-1 |
 | [GSTR-3B and filed periods](#gstr-3b-and-filed-periods) | You generate GSTR-3B, or change a document in a filed period |
-| [Downloading GSTR-2A and GSTR-2B](#downloading-gstr-2a-and-gstr-2b) | You download GSTR-2A or GSTR-2B, or upload its JSON file |
+| [Downloading GSTR-2A and GSTR-2B](#downloading-gstr-2a-and-gstr-2b) | You download or upload GSTR-2A or GSTR-2B |
 | [Reconciling purchases](#reconciling-purchases) | You match your bills, or click **Accept**, **Ignore** or **Pending** |
 | [Acting on invoices in IMS](#acting-on-invoices-in-ims) | You set actions in IMS, or upload them |
 

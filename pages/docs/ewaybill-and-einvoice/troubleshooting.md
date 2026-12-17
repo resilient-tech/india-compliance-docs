@@ -22,11 +22,11 @@ If an e-Invoice or an e-Waybill fails, search this page for the error code or th
 
 | Section | Read it when |
 | --- | --- |
-| [Connecting to the API](#connecting-to-the-api) | The message is about credentials, API credits or the connection |
-| [Codes from the e-Invoice portal](#codes-from-the-e-invoice-portal) | The message has a code from the e-Invoice portal |
+| [Connecting to the API](#connecting-to-the-api) | The message is about the API or the portal |
+| [Codes from the e-Invoice portal](#codes-from-the-e-invoice-portal) | The message has a code from the portal |
 | [Generating an e-Invoice](#generating-an-e-invoice) | You submit an invoice or generate its e-Invoice |
 | [Generating an e-Waybill](#generating-an-e-waybill) | You generate an e-Waybill |
-| [Changing a submitted invoice](#changing-a-submitted-invoice) | You change an address or the transport after you generate it |
+| [Changing a submitted invoice](#changing-a-submitted-invoice) | You change the address or the transporter |
 | [Cancelling](#cancelling) | You cancel an e-Invoice, an e-Waybill or the invoice |
 
 Codes on this page: [1017](#_1017-incorrect-user-id-user-does-not-exists), [1018](#_1018-client-id-is-not-mapped-to-this-user), [1019](#_1017-incorrect-user-id-user-does-not-exists), [2273](#_2273-dispatch-from-pin-code-cannot-be-999999), [2300](#_2300-supplier-gstin-should-be-of-type-regular-or-sed-or-casual-taxable-person), [3026](#_3026-e-invoice-options-are-not-enabled-for-this-gstin), [3029](#_3074-gstin-is-cancelled-and-document-date-is-later-than-de-registration-date), [3074](#_3074-gstin-is-cancelled-and-document-date-is-later-than-de-registration-date).
