@@ -32,7 +32,8 @@ If you file every month, the due date is the 11th of the next month. If you file
 ## Before you begin
 
 - Submit the Sales Invoices of the period.
-- Sign up for an [India Compliance Account](../getting-started/india_compliance_account). Generating, uploading and filing GSTR-1 use its API credits.
+- Sign up for an [India Compliance Account](../getting-started/india_compliance_account).
+- Have [API credits](../getting-started/india_compliance_account#credits). Generating, uploading and filing GSTR-1 use them.
 - Complete the [GST Returns API setup](../purchase-reconciliation/purchase_reconciliation_setup). Then tick **Enable GSTR-1 API Features** in **GST Settings**.
 
 If you do not have API access, [file with a JSON file](#file-with-json).
