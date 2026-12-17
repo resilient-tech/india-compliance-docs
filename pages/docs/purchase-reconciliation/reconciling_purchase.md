@@ -30,13 +30,9 @@ Do this every month, after GSTR-2B comes on the 14th and before you file <Term k
 
 ## Reconcile a month {#reconciliation}
 
-:::: steps
+::: steps
 
 ### Download GSTR-2B
-
-::: warning An uploaded GSTR-2B goes under the wrong month
-If you see **Upload 2A/2B** in place of **Download 2A/2B**, complete the [GST Returns API setup](./purchase_reconciliation_setup) first. Do not upload GSTR-2B. India Compliance saves the file under the wrong month, so its bills do not match.
-:::
 
 1. In **Purchase Reconciliation Tool**, click **Download 2A/2B**. Keep **GSTR 2B** in **GST Return Type**.
 2. In **Period**, select **Custom**. In **Date Range**, select the first and the last day of the month.
@@ -44,6 +40,8 @@ If you see **Upload 2A/2B** in place of **Download 2A/2B**, complete the [GST Re
 4. Wait for the message **Successfully Imported**.
 
 ![Download Data from GSTN dialog with GSTR 2B and 1 Sep to 30 Sep 2026 selected](./assets/reconciling_purchase_stills_download_2b.png "Resilient Tech has the GSTR-2B of September already, so no download is pending.")
+
+If you see **Upload 2A/2B** in place of **Download 2A/2B**, complete the [GST Returns API setup](./purchase_reconciliation_setup) first.
 
 If India Compliance asks for an OTP, enter it. The GST Portal sends it to the registered mobile number and email of the GSTIN.
 
@@ -75,7 +73,7 @@ Find the status of each row in this table. Then do what the last column says.
 
 India Compliance saves every match and action. The next time you click **Generate**, you continue from there.
 
-::::
+:::
 
 To download and compare on fixed days of the week, [turn on auto reconciliation](./auto_reconcile).
 

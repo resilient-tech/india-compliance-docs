@@ -103,7 +103,7 @@ After the upload, India Compliance compares each section on the GST Portal with 
 
 ### File with the EVC OTP
 
-::: danger
+::: warning
 You cannot undo the filing.
 :::
 

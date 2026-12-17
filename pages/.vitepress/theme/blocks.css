@@ -773,3 +773,16 @@
   }
 }
 
+
+/* A symptom is the reader's own words, so it is a plain heading with no message box. */
+.error-list .vp-doc .error-entry.symptom > h3 {
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.error-list .vp-doc .error-entry.symptom > h3 > .header-anchor {
+  top: 0;
+}
