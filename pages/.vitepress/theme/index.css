@@ -63,3 +63,11 @@ p > img {
   text-overflow: clip;
   overflow-wrap: anywhere;
 }
+
+/* On a phone, less space above a section heading, so step 1 comes sooner. */
+@media (width < 640px) {
+  .vp-doc h2 {
+    margin-top: 32px;
+    padding-top: 20px;
+  }
+}

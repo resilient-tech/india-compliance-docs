@@ -187,6 +187,10 @@ One row per setting, each with a "when" in the reader's words.
 Readers paste the message into search, so the heading is the message. Find the
 code that shows it first: list an error only where the reader can meet it.
 
+If the reader sees a problem but no message, the heading names the problem.
+Add `.symptom` and keep its id, so it shows without the message box:
+`### The invoice has no GST {#the-invoice-has-no-gst .symptom}`.
+
 ### FAQ
 
 ```markdown

@@ -1,4 +1,6 @@
 ---
+pageClass: error-list
+outline: 2
 description: The messages India Compliance shows when an e-Invoice or e-Waybill fails, why each message shows, and how to fix it.
 
 og_title : Fix e-Invoice and e-Waybill errors - India Compliance Documentation
@@ -17,6 +19,17 @@ structured_data:
 # Fix e-Invoice and e-Waybill errors
 
 If an e-Invoice or an e-Waybill fails, search this page for the error code or the first words of the message. The cause and the fix are below each message.
+
+| Section | Read it when |
+| --- | --- |
+| [Connecting to the API](#connecting-to-the-api) | The message is about the API or the portal |
+| [Codes from the e-Invoice portal](#codes-from-the-e-invoice-portal) | The message has a code from the portal |
+| [Generating an e-Invoice](#generating-an-e-invoice) | You submit an invoice or generate its e-Invoice |
+| [Generating an e-Waybill](#generating-an-e-waybill) | You generate an e-Waybill |
+| [Changing a submitted invoice](#changing-a-submitted-invoice) | You change the address or the transporter |
+| [Cancelling](#cancelling) | You cancel an e-Invoice, an e-Waybill or the invoice |
+
+Codes on this page: [1017](#_1017-incorrect-user-id-user-does-not-exists), [1018](#_1018-client-id-is-not-mapped-to-this-user), [1019](#_1017-incorrect-user-id-user-does-not-exists), [2273](#_2273-dispatch-from-pin-code-cannot-be-999999), [2300](#_2300-supplier-gstin-should-be-of-type-regular-or-sed-or-casual-taxable-person), [3026](#_3026-e-invoice-options-are-not-enabled-for-this-gstin), [3029](#_3074-gstin-is-cancelled-and-document-date-is-later-than-de-registration-date), [3074](#_3074-gstin-is-cancelled-and-document-date-is-later-than-de-registration-date).
 
 ## Connecting to the API
 

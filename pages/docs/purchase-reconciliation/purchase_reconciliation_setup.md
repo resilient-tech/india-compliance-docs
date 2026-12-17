@@ -26,7 +26,7 @@ India Compliance uses the GST Returns API to send data to the GST Portal and to 
 
 ## Steps
 
-::: steps
+:::: steps
 
 ### Turn on API access on the GST Portal {#configuration-on-gst-portal}
 
@@ -55,7 +55,9 @@ The GST Portal gives API access only to the companies that you select. Resilient
 
 ![Manage API Access with Adaequare Info Pvt Ltd as the GSP, Resilient Tech as the ASP and a duration of 30 days](./assets/select_gsp_asp.png)
 
+::: warning API access ends after 30 days
 After 30 days, do steps 1 and 2 again.
+:::
 
 ### Add your GST Portal username in GST Settings {#update-credentials-in-erp}
 
@@ -76,7 +78,7 @@ After 30 days, do steps 1 and 2 again.
 
 Do not use your e-Invoice and e-Waybill username here. You do not have to create a new user for the GST Returns API.
 
-:::
+::::
 
 ::: check
 The setup is complete. The first time you use the GST Returns API, India Compliance asks for an OTP. The GST Portal sends it to the registered mobile number and email of the GSTIN. Enter the OTP and click **Submit**. A login lasts about 6 hours. After that, India Compliance asks for a new OTP.

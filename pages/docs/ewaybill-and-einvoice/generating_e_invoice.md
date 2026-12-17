@@ -46,7 +46,9 @@ If the menu has no **Generate**, click **e-Invoice > Applicability Status**. It 
 
 ## Cancel an e-Invoice {#cancelling-e-invoice}
 
+::: warning
 You can cancel an e-Invoice within 24 hours of generating it.
+:::
 
 ![e-Invoice of the Sales Invoice to Malnad Silkweave Pvt Ltd cancelled, so the invoice has no IRN](./assets/e_invoice_menu.webm)
 

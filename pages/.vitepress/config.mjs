@@ -1,5 +1,4 @@
 import { defineConfig } from 'vitepress'
-import { version } from '../../package.json'
 import { blocks } from './blocks.mjs'
 import { loadBlog } from './blog/data.mjs'
 import { blogMarkdown } from './blog/markdown.mjs'
@@ -121,7 +120,8 @@ export default defineConfig({
     },
 
     markdown: {
-        image: { lazyLoading: true },
+        // VitePress 2 renamed lazyLoading to lazyLoad.
+        image: { lazyLoad: true },
         config: (md) => {
             blocks(md)
             blogMarkdown(md)
@@ -155,6 +155,11 @@ export default defineConfig({
             text: "Edit this page on GitHub",
         },
 
+        // VitePress 2 shows a longer date by default; keep the short one.
+        lastUpdated: {
+            formatOptions: { dateStyle: 'short', timeStyle: 'short' },
+        },
+
         socialLinks: [
             {
                 icon: "github",
@@ -178,7 +183,14 @@ export default defineConfig({
             options: {
                 appId: "RFULW5EJJD",
                 apiKey: "1037e3c97bcd3fc44e18ce6ddcac5965",
-                indexName: "indiacompliance"
+                indexName: "indiacompliance",
+                // DocSearch puts the query in quotes after noResultsText, so the advice comes first.
+                translations: {
+                    modal: {
+                        searchBox: { placeholderText: "Type a word or paste the error message" },
+                        noResultsScreen: { noResultsText: "Try a shorter word or the exact error message. No results for" },
+                    },
+                },
             }
         }
 
@@ -189,9 +201,6 @@ export default defineConfig({
     },
 
     vite: {
-        build: {
-            ssr: false,
-        },
         plugins: [{
             // The build writes the feed as a file; the dev server makes it on request.
             name: 'blog-feed',
