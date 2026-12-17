@@ -136,6 +136,7 @@ function tableCards(state) {
 }
 
 // On a page with `pageClass: error-list`, each ### message and its Why and Fix become one <section>, so they can be set as a unit.
+// A ### with `.symptom` names a problem the reader sees, not a message, so its section drops the message box.
 function errorEntries(state) {
     if (!String(state.env.frontmatter?.pageClass ?? '').split(' ').includes('error-list')) return
     const html = (content) => Object.assign(new state.Token('html_block', '', 0), { content })
@@ -145,7 +146,8 @@ function errorEntries(state) {
         if (token.type === 'heading_open' && token.level === 0) {
             if (open) out.push(html('</section>\n'))
             open = token.tag === 'h3'
-            if (open) out.push(html('<section class="error-entry">\n'))
+            const symptom = token.attrGet('class')?.split(' ').includes('symptom')
+            if (open) out.push(html(`<section class="error-entry${symptom ? ' symptom' : ''}">\n`))
         }
         // Only a paragraph that opens with Why: or Fix: has a label; other bold words stay in their sentence.
         const kids = (state.tokens[i + 1]?.children ?? []).filter((kid) => kid.type !== 'text' || kid.content)
