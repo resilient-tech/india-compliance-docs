@@ -15,6 +15,7 @@ import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
 import './index.css';
 import './blocks.css';
 import './blog.css';
+import './vitepress2.css';
 
 // An old link keeps its #fragment; send it to the heading that holds the content now.
 const reports = '/docs/gst-reports/miscellaneous_reports'

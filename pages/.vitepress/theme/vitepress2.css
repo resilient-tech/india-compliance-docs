@@ -1,0 +1,28 @@
+/* VitePress 2 changed these defaults; keep the spacing the site had on VitePress 1. */
+
+/* Line heights became ratios, so smaller text such as table cells and source lines got tighter. */
+body {
+  line-height: 24px;
+}
+
+.vp-doc p {
+  line-height: 28px;
+}
+
+.vp-doc .custom-block p {
+  line-height: 24px;
+}
+
+/* VitePress 2 adds a margin to every image, which also pushed the blog avatars down. */
+.vp-doc img {
+  margin: 0;
+}
+
+/* VitePress 2 drops the paragraph margins inside list items, which tightened the loose lists. */
+.vp-doc li > p:first-child {
+  margin-top: 16px;
+}
+
+.vp-doc li > p:last-child {
+  margin-bottom: 16px;
+}
