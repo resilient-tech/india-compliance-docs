@@ -73,6 +73,8 @@ One company's month, so a reader meets the same names on every page.
 - **Only we appear as ourselves.** Resilient Tech and Frappe use their real
   names and GSTINs, which are public. Every other party has a made-up name,
   and a GSTIN whose PAN has the digits `0000`, so it belongs to nobody.
+- **A party abroad trades in its own currency.** Show the foreign amount, then
+  its value in rupees: £500 at ₹120 is ₹60,000. An SEZ unit pays in rupees.
 - **A software firm moves few goods.** For e-Waybill, Bill of Entry and job
   work, use the goods company in `capture/site/worlds/`.
 
