@@ -7,7 +7,7 @@ const { blog } = useBlog()
 </script>
 
 <template>
-  <ul class="blog-chips">
+  <ul v-if="topics.length" class="blog-chips">
     <li v-for="slug in topics" :key="slug">
       <a class="blog-chip" :href="withBase(blog.topics[slug].url)">{{ blog.topics[slug].label }}</a>
     </li>

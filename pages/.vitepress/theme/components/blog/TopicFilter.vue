@@ -4,7 +4,8 @@ import { useBlog } from '../../composables/useBlog'
 
 defineProps<{ current?: string }>()
 const { blog } = useBlog()
-const topics = Object.values(blog.topics).filter((topic) => topic.count)
+// A topic with one post has its page, but a filter for it would only repeat that post.
+const topics = Object.values(blog.topics).filter((topic) => topic.count >= 2)
 </script>
 
 <template>

@@ -37,7 +37,7 @@ If you do not have API access, [file with a JSON file](#file-with-json).
 
 ## Generate, upload and file {#file-gstr-1}
 
-::: steps
+:::: steps
 
 ### Select the period
 
@@ -103,17 +103,21 @@ After the upload, India Compliance compares each section on the GST Portal with 
 
 ### File with the EVC OTP
 
+::: warning
+You cannot undo the filing.
+:::
+
 1. Click **File**.
 2. Compare the **Total Liability** with your books. These amounts come from the GST Portal.
 3. In **Authorised PAN**, enter the PAN of the authorised signatory. The first time, this field shows the PAN of your company.
 4. Click **Get OTP**. The GST Portal sends a new OTP.
 5. Enter the new OTP in **EVC OTP**. It is your electronic signature.
-6. Tick the confirmation. You cannot undo the filing.
+6. Tick the confirmation.
 7. Click **File**.
 
 ![File GSTR-1 dialog with the Total Liability, the Authorised PAN and the EVC OTP](./assets/gstr1_file.png)
 
-:::
+::::
 
 ::: check
 The status changes to **Filed**. India Compliance downloads the filed GSTR-1. The **Reconcile** tab compares it with your books.

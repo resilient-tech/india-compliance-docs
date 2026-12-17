@@ -8,6 +8,11 @@ import PostRow from './PostRow.vue'
 
 const { author, postsBy } = useBlog()
 const posts = computed(() => (author.value ? postsBy(author.value.slug) : []))
+const heading = computed(() => {
+  const [newest, oldest] = [posts.value[0]?.date.year, posts.value.at(-1)?.date.year]
+  if (posts.value.length === 1) return '1 post'
+  return `${posts.value.length} posts, ${oldest === newest ? newest : `${oldest} to ${newest}`}`
+})
 </script>
 
 <template>
@@ -27,7 +32,7 @@ const posts = computed(() => (author.value ? postsBy(author.value.slug) : []))
 
     <section class="blog-author-posts" aria-label="Posts">
       <h2 class="blog-year-heading">
-        {{ author.count === 1 ? '1 post' : `${author.count} posts` }} since {{ author.since }}
+        {{ heading }}
       </h2>
       <ol class="blog-rows blog-rows-flat">
         <PostRow v-for="post in posts" :key="post.slug" :post="post" full-date />

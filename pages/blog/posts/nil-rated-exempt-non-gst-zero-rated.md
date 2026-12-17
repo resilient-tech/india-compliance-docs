@@ -2,8 +2,8 @@
 date: 2024-04-30
 title: Difference between nil-rated, exempt, non-GST and zero-rated supplies
 authors: [smit-vora]
-description: Understanding the difference between Nil-Rated, Exempt, Non-GST and Zero-Rated Supplies and how they are handled in the India Compliance App.
-topics: [tax-rates, gstr-1]
+description: Tell nil-rated, exempt, non-GST and zero-rated supplies apart, and see how India Compliance shows each in e-Invoice and GSTR-1.
+topics: [tax-rates, returns]
 related_docs:
   - /docs/configuration/how_gst_is_applied#no-gst
   - /docs/gst-reports/gstr1

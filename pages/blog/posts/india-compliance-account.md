@@ -2,8 +2,8 @@
 date: 2023-01-03
 title: India Compliance account
 authors: [smit-vora]
-description: Want to test the API features? Get started in less than a minute with all API Features and test out the app.
-topics: [api-and-account]
+description: Sign up for an India Compliance Account, buy API credits, and check how many credits you have left.
+topics: [setup]
 related_docs:
   - /docs/getting-started/india_compliance_account
   - /docs/developer-guide/multi-site-setup

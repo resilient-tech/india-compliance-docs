@@ -86,8 +86,37 @@
 /blog/posts/post5 /blog/posts/subcontracting-workflow 301
 /blog/posts/post5.html /blog/posts/subcontracting-workflow 301
 
+# Blog topics merged in Dec 2026, when 6 of 9 topics had one post each.
+/blog/topics/gstr-1 /blog/topics/returns 301
+/blog/topics/gstr-1.html /blog/topics/returns 301
+/blog/topics/gstr-3b /blog/topics/returns 301
+/blog/topics/gstr-3b.html /blog/topics/returns 301
+/blog/topics/e-commerce /blog/topics/returns 301
+/blog/topics/e-commerce.html /blog/topics/returns 301
+/blog/topics/refunds /blog/topics/accounting 301
+/blog/topics/refunds.html /blog/topics/accounting 301
+/blog/topics/migration /blog/topics/setup 301
+/blog/topics/migration.html /blog/topics/setup 301
+/blog/topics/api-and-account /blog/topics/setup 301
+/blog/topics/api-and-account.html /blog/topics/setup 301
+
 # Guessed URLs published by third parties (Docusaurus-style /docs/category/...)
 /docs/category/e-invoice /docs/ewaybill-and-einvoice/generating_e_invoice 301
 /docs/category/e-waybill /docs/ewaybill-and-einvoice/generating_e_waybill 301
 /docs/category/gst-settings /docs/ewaybill-and-einvoice/gst_settings 301
 /docs/category/gstr-1 /docs/gst-reports/gstr1 301
+
+# Short addresses a reader types; each goes to the page that owns the topic.
+/einvoice /docs/ewaybill-and-einvoice/generating_e_invoice 301
+/e-invoice /docs/ewaybill-and-einvoice/generating_e_invoice 301
+/eway /docs/ewaybill-and-einvoice/generating_e_waybill 301
+/ewaybill /docs/ewaybill-and-einvoice/generating_e_waybill 301
+/e-waybill /docs/ewaybill-and-einvoice/generating_e_waybill 301
+/gstr1 /docs/gst-reports/gstr1 301
+/gstr-1 /docs/gst-reports/gstr1 301
+/gstr3b /docs/gst-reports/gstr3b 301
+/gstr-3b /docs/gst-reports/gstr3b 301
+/itc /docs/gst-reports/itc_claim_period 301
+/tds /docs/configuration/tds_configuration 301
+/reconciliation /docs/purchase-reconciliation/reconciling_purchase 301
+/errors /docs/miscellaneous/transaction_validations 301

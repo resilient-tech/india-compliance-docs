@@ -118,8 +118,10 @@ There are 2 print formats. **e-Waybill Detailed** also shows each item and the t
 
 ## Cancel an e-Waybill {#cancel-e-waybill}
 
+::: warning
 You can cancel an e-Waybill within 24 hours of generating it.
 <small>Source: [Rule 138 of the CGST Rules, CBIC](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter16/rule138_v1.00.html)</small>
+:::
 
 1. Click **e-Waybill > Cancel**.
 2. Select the **Reason**. If you select **Others**, enter a **Remark** too.

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
 import { useBlog } from '../../composables/useBlog'
+import AgeNote from './AgeNote.vue'
 import Byline from './Byline.vue'
 import PostMeta from './PostMeta.vue'
 
@@ -28,12 +29,6 @@ const { post } = useBlog()
         <a v-if="post.outdated.link" :href="withBase(post.outdated.link)">Read the current guide</a>
       </p>
     </div>
-    <p v-else-if="post.stale" class="blog-stale">
-      Published more than a year ago, so it may not show the current GST rules or screens.
-      <template v-if="post.relatedDocs.length">
-        For the current steps, see
-        <a :href="withBase(post.relatedDocs[0].link)">{{ post.relatedDocs[0].section || post.relatedDocs[0].title }}</a>.
-      </template>
-    </p>
+    <AgeNote v-else :post="post" />
   </header>
 </template>
