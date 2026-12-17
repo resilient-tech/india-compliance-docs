@@ -253,6 +253,8 @@ function sidebarDocs() {
                 { text: "Sales transactions", link: "/docs/configuration/sales_transaction" },
                 { text: "Export or sell to an SEZ unit", link: "/docs/configuration/exports_and_sez" },
                 { text: "Purchase transactions", link: "/docs/configuration/purchase_transaction" },
+                { text: "Reverse charge", link: "/docs/configuration/reverse_charge" },
+                { text: "Import goods with a Bill of Entry", link: "/docs/configuration/import_and_bill_of_entry" },
                 { text: "ITC claim period", link: "/docs/gst-reports/itc_claim_period" },
                 { text: "Other GST transactions", link: "/docs/configuration/other_transaction" },
                 { text: "Credit notes and debit notes", link: "/docs/configuration/credit_and_debit_notes" },
