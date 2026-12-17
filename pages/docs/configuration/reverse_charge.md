@@ -28,7 +28,7 @@ Under <Term k="rcm">reverse charge</Term>, you pay the GST on a purchase to the 
 | Buy a service that the law lists, such as legal services from an advocate or transport from a goods transport agency (GTA) | Meera Trivedi, a lawyer, bills Resilient Tech ₹10,000 | Tick **Reverse Charge Applicable** on the supplier |
 | Buy a service from a supplier abroad | Cirrusfield Cloud Inc in San Francisco bills Resilient Tech ₹40,000 for cloud storage | Tick **Reverse Charge Applicable** on the supplier |
 | Buy from a supplier without a GSTIN, if the law makes you pay its GST | A real estate promoter buys some goods from a supplier without a GSTIN | Turn on **Enable Reverse Charge for Purchase from Unregistered Supplier** in [GST Settings](./gst_setup#general-settings) |
-| Sell a service that the law lists, so your customer pays the GST | Malnad Silkweave Pvt Ltd pays ₹30,000 to sponsor Resilient Tech's ERPNext meetup | [Make the sale under reverse charge](#sale) |
+| Sell a service that the law lists, so your customer pays the GST | A goods transport agency that has not opted to pay the GST itself | [Make the sale under reverse charge](#sale) |
 
 <small>Source: [Reverse Charge Mechanism, GST flyer](https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Reverse%20charge%20Mechanism.pdf) and [Notification 07/2019-Central Tax (Rate)](https://gstcouncil.gov.in/sites/default/files/2024-05/download_2024-05-17t161749.785.pdf), GST Council</small>
 
@@ -57,14 +57,12 @@ On 5 Mar 2026, Meera Trivedi bills Resilient Tech ₹10,000 for legal services. 
 
 ### A sale under reverse charge {#sale}
 
-Turn on **Enable Reverse Charge in Sales Transactions** in [GST Settings](./gst_setup#general-settings). Then tick **Is Reverse Charge** on the Sales Invoice. India Compliance adds the GST in your output account. Then it deducts the GST again in your **Sales Reverse Charge** account. Your customer pays you the value only.
+A goods transport agency that has not opted to pay the GST itself sells under reverse charge, and so does an advocate who bills a business.
+<small>Source: [Reverse Charge Mechanism, GST flyer](https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Reverse%20charge%20Mechanism.pdf) and [Notification 05/2022-Central Tax (Rate)](https://gstcouncil.gov.in/sites/default/files/2024-05/05_2022-ctr-eng_1.pdf), GST Council</small>
 
-Malnad Silkweave Pvt Ltd pays ₹30,000 to sponsor Resilient Tech's ERPNext meetup. Resilient Tech is a partnership firm, and Malnad Silkweave Pvt Ltd is a company. So this sponsorship is under reverse charge. The invoice adds IGST of ₹5,400 and deducts it again. Its total is ₹30,000.
-<small>Source: [Notification 07/2025-Central Tax (Rate), GST Council](https://gstcouncil.gov.in/sites/default/files/2025-01/ctr07-2025.pdf)</small>
+If you make such sales, turn on **Enable Reverse Charge in Sales Transactions** in [GST Settings](./gst_setup#general-settings). Then tick **Is Reverse Charge** on the Sales Invoice. India Compliance adds the GST in your output account. Then it deducts the GST again in your **Sales Reverse Charge** account. Your customer pays you the value only.
 
-![Sales Taxes and Charges of the invoice to Malnad Silkweave Pvt Ltd with IGST of ₹5,400 added and then deducted in Output Tax IGST RCM](./assets/reverse_charge_stills_sale.png)
-
-After you file GSTR-1, India Compliance suggests a Journal Entry. It debits Output Tax IGST and credits Output Tax IGST RCM by ₹5,400. Then neither account has a balance for this sale. See [After you file](../gst-reports/gstr1#after-you-file).
+After you file GSTR-1, India Compliance suggests a Journal Entry. It debits your output account and credits your **Sales Reverse Charge** account by the same GST. Then neither account has a balance for these sales. See [After you file](../gst-reports/gstr1#after-you-file).
 
 ## Pay the tax {#pay}
 
@@ -109,7 +107,9 @@ Resilient Tech has paid the ₹9,000 that it owed for March. Its reverse charge 
 | A listed service from a supplier with a GSTIN | Not in your GSTR-1. The supplier reports it, and it shows in your GSTR-2B. | 3.1(d), and the ITC in 4(A)(3) |
 | A bill from a supplier without a GSTIN, such as Meera Trivedi | **Document Issued**, as an invoice for inward supply from an unregistered person | 3.1(d), and the ITC in 4(A)(3) |
 | A service from abroad, such as Cirrusfield Cloud Inc | **Document Issued**, in the same row | 3.1(d), and the ITC in 4(A)(2) |
-| A sale under reverse charge, such as the sponsorship | **B2B Reverse Charge**, with the GST that your customer pays | 3.1(a), with the value only |
+| A sale under reverse charge | **B2B Reverse Charge**, with the GST that your customer pays | 3.1(a). India Compliance puts the value there, with no tax. |
+
+<small>Source: [Form GSTR-3B FAQs, GST Portal](https://tutorial.gst.gov.in/userguide/returns/GSTR3B.htm)</small>
 
 ![Table 4 of GSTR-3B for March 2026 with IGST ₹7,200 in 4(A)(2), and CGST and SGST of ₹900 each in 4(A)(3)](./assets/reverse_charge_stills_gstr3b_itc.png)
 

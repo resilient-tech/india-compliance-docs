@@ -1,8 +1,8 @@
-"""configuration/reverse_charge: Resilient Tech's March 2026, with 2 bills and 1 sale under reverse charge.
+"""configuration/reverse_charge: Resilient Tech's March 2026, with 2 bills under reverse charge.
 
 Meera Trivedi, a lawyer, bills ₹10,000 and Cirrusfield Cloud Inc ₹40,000, so Resilient Tech owes ₹9,000 of reverse charge.
-Malnad Silkweave Pvt Ltd sponsors Resilient Tech's ERPNext meetup for ₹30,000 and pays its IGST of ₹5,400 itself.
-Every document is dated in March 2026, the only month this page uses. A re-run keeps the submitted documents.
+Resilient Tech makes no sale under reverse charge, so the page shows none. Every document is dated in March 2026, the
+only month this page uses. A re-run keeps the submitted documents.
 """
 
 import frappe
@@ -11,14 +11,13 @@ from seed import ensure
 from worlds.resilient import ABBR, ADDRESSES, COMPANY, party
 
 YEAR, MONTH = "2026", "March"
-LAWYER, CLOUD, SPONSOR = "Meera Trivedi", "Cirrusfield Cloud Inc", "Malnad Silkweave Pvt Ltd"
+LAWYER, CLOUD = "Meera Trivedi", "Cirrusfield Cloud Inc"
 BANK = f"Current Account - {ABBR}"
 PAID = "Reverse charge for March 2026, paid in cash with GSTR-3B"
 ITEMS = [
-    # (item_code, sac, is_sales_item)
-    ("Legal Fees", "998212", 0),
-    ("Cloud Backup Storage", "998315", 0),
-    ("Event Sponsorship", "998397", 1),
+    # (item_code, sac)
+    ("Legal Fees", "998212"),
+    ("Cloud Backup Storage", "998315"),
 ]
 
 
@@ -47,7 +46,7 @@ def documents():
     cloud = bill(CLOUD, "CF-86517", "2026-03-10", "Cloud Backup Storage", 40000, "Input GST RCM Out-state",
                  expense_account=f"Miscellaneous Expenses - {ABBR}")
     frappe.db.set_single_value("GST Settings", "auto_generate_e_invoice", automatic)
-    return {"legal": legal, "cloud": cloud, "sale": sale(), "bank": BANK, "remark": PAID}
+    return {"legal": legal, "cloud": cloud, "bank": BANK, "remark": PAID}
 
 
 def masters():
@@ -90,7 +89,7 @@ def masters():
             "company": COMPANY,
         },
     )
-    for item_code, sac, is_sales_item in ITEMS:
+    for item_code, sac in ITEMS:
         ensure(
             item_code,
             {
@@ -100,8 +99,7 @@ def masters():
                 "stock_uom": "Nos",
                 "gst_hsn_code": sac,
                 "is_stock_item": 0,
-                "is_sales_item": is_sales_item,
-                "is_purchase_item": int(not is_sales_item),
+                "is_sales_item": 0,
                 "taxes": [{"item_tax_template": f"GST 18% - {ABBR}"}],
             },
         )
@@ -127,32 +125,6 @@ def bill(supplier, bill_no, date, item_code, rate, template, **item):
             "items": [{"item_code": item_code, "qty": 1, "rate": rate, **item}],
             "taxes_and_charges": template,
             "taxes": get_taxes_and_charges("Purchase Taxes and Charges Template", template),
-        }
-    )
-    doc.insert()
-    doc.submit()
-    return doc.name
-
-
-def sale():
-    """Sponsorship from a firm to a company is under reverse charge, so Malnad pays the IGST, not Resilient Tech."""
-    filters = {"customer": SPONSOR, "posting_date": "2026-03-18", "is_reverse_charge": 1, "docstatus": 1}
-    if name := frappe.db.get_value("Sales Invoice", filters):
-        return name
-
-    template = f"Output GST RCM Out-state - {ABBR}"
-    doc = frappe.get_doc(
-        {
-            "doctype": "Sales Invoice",
-            "company": COMPANY,
-            "customer": SPONSOR,
-            "set_posting_time": 1,
-            "posting_date": "2026-03-18",
-            "due_date": "2026-03-31",
-            "is_reverse_charge": 1,
-            "items": [{"item_code": "Event Sponsorship", "qty": 1, "rate": 30000}],
-            "taxes_and_charges": template,
-            "taxes": get_taxes_and_charges("Sales Taxes and Charges Template", template),
         }
     )
     doc.insert()

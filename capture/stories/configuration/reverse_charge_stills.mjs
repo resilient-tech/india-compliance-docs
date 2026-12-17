@@ -1,4 +1,4 @@
-// Stills for "Reverse charge" from Resilient Tech's March 2026: the accounts, the lawyer's ledger, the sale and GSTR-3B.
+// Stills for "Reverse charge" from Resilient Tech's March 2026: the accounts, the lawyer's ledger and GSTR-3B.
 // The video and the still of the payment are in reverse_charge.mjs.
 export default {
   world: "resilient",
@@ -16,7 +16,6 @@ export default {
     const field = (name) => page.locator(`.frappe-control[data-fieldname="${name}"]:visible`).first();
     const head = page.locator(".page-head:visible").first();
     const tab = (name) => page.getByRole("tab", { name, exact: true }).first();
-    const gridRow = (table, idx) => field(table).locator(`.grid-body .grid-row[data-idx="${idx}"]`).first();
     // Without its vertical padding, so the ring runs along the row's borders and clears the rows next to it.
     const text = (row, inset = 6) => ({
       boundingBox: async () => {
@@ -99,13 +98,6 @@ export default {
         pad: 12,
         ring: [text(cell(first, 0), 9), text(cell(last, 4), 9)],
       });
-    });
-
-    await still("sale", async () => {
-      await open("sales-invoice", docs.sale);
-      await columns("taxes", { account_head: 230 });
-      await d.wait(500);
-      await d.shot("sale", [field("taxes_and_charges"), field("taxes")], { pad: 16, ring: text(gridRow("taxes", 2)) });
     });
 
     await still("gstr3b", async () => {
