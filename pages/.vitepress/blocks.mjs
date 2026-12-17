@@ -128,7 +128,10 @@ function tableCards(state) {
         const rows = []
         table.forEach((t, i) => {
             if (t.type === 'tr_open' && table[i + 1].type === 'td_open') rows.push([])
-            if (t.type === 'td_open') rows.at(-1).push(text(table[i + 1]))
+            if (t.type !== 'td_open') return
+            rows.at(-1).push(text(table[i + 1]))
+            // Figures line up only in an amount; in text, Inter's tabular hyphen spreads "e-Invoice" and "GSTR-1".
+            if (amount.test(rows.at(-1).at(-1))) t.attrJoin('class', 'num')
         })
         const amountColumns = heads.filter((_, c) => rows.filter((row) => amount.test(row[c] ?? '')).length * 2 >= rows.length).length
         const long = rows.some((row) => row.some((cell) => cell.length > 40))

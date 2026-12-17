@@ -597,7 +597,8 @@
 
 /* ---------- Tables: a fade marks the edge a wide table still scrolls past ---------- */
 
-.vp-doc td {
+/* Only an amount cell, marked by blocks.mjs: in text, tabular figures widen the hyphen. */
+.vp-doc td.num {
   font-variant-numeric: tabular-nums;
 }
 
