@@ -75,7 +75,7 @@
   --badge: 28px;
 
   position: relative;
-  margin: 24px 0 32px;
+  margin: 16px 0 32px;
   padding-left: calc(var(--badge) + 16px);
   counter-reset: step;
 }
@@ -163,6 +163,103 @@
   aspect-ratio: auto 16 / 9;
 }
 
+/* The lead clip waits as one row: its first frame, the play button and the caption. The play button opens it in place. */
+.vp-doc .clip-lead:not(.is-open) {
+  --thumb: 128px;
+  --pad: 6px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--thumb) 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 16px;
+  margin-top: 16px;
+  padding: var(--pad);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+.vp-doc .clip-lead:not(.is-open):hover,
+.vp-doc .clip-lead:not(.is-open):has(.clip-play:focus-visible) {
+  border-color: var(--vp-c-brand-1);
+}
+
+.vp-doc .clip-lead:not(.is-open):has(.clip-play:focus-visible) {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.vp-doc .clip-lead:not(.is-open) > video {
+  grid-row: 1 / 3;
+  width: var(--thumb);
+  border-radius: 4px;
+}
+
+/* A play mark over the first frame, so the row reads as a recording before the label is read. */
+.vp-doc .clip-lead:not(.is-open)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--pad) + var(--thumb) * 9 / 32 - 16px);
+  left: calc(var(--pad) + var(--thumb) / 2 - 16px);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
+
+.vp-doc .clip-lead:not(.is-open)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--pad) + var(--thumb) * 9 / 32 - 9px);
+  left: calc(var(--pad) + var(--thumb) / 2 - 7px);
+  width: 18px;
+  height: 18px;
+  background-color: #fff;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l10.5-6.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.vp-doc .clip-play {
+  justify-self: start;
+  min-height: 24px;
+  padding: 0;
+  color: var(--vp-c-brand-1);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.vp-doc .clip-play:focus-visible {
+  outline: none;
+}
+
+/* The whole row is the button. */
+.vp-doc .clip-play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.vp-doc .clip-lead:not(.is-open) > figcaption {
+  margin-top: 2px;
+  text-align: start;
+}
+
+.vp-doc .clip-lead.is-open > .clip-play {
+  display: none;
+}
+
+@media (width < 640px) {
+  .vp-doc .clip-lead:not(.is-open) {
+    --thumb: 104px;
+
+    column-gap: 12px;
+  }
+}
+
 /* An image without a caption stays in its paragraph, and gets the same edge. */
 .vp-doc p > img {
   border: 1px solid var(--vp-c-divider);
@@ -183,8 +280,20 @@
   --vp-c-brand-1: currentcolor;
 
   display: block;
+  margin-top: 6px;
   color: var(--vp-c-text-2);
   font-size: 13px;
+  line-height: 20px;
+}
+
+/* A short rule above the source, as a footnote has, marks the sentence above as a rule of law with its citation. */
+.vp-doc small::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 1px;
+  margin-bottom: 5px;
+  background-color: var(--vp-c-text-3);
 }
 
 /* ---------- Accordion: ::: details, joined when they follow each other ---------- */
@@ -459,4 +568,119 @@
   width: 24px;
   height: 24px;
   transform: translate(-50%, -50%);
+}
+
+/* ---------- Tables on a phone: a card per row, or tighter cells for a table of amounts ---------- */
+
+@media (width < 640px) {
+  .vp-doc th,
+  .vp-doc td {
+    padding: 8px;
+  }
+
+  .vp-doc table.stack {
+    display: block;
+    overflow: visible;
+    mask-image: none;
+    animation: none;
+  }
+
+  /* The headers stay for a screen reader; each cell shows its own. */
+  .vp-doc table.stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .vp-doc table.stack :is(tbody, tr, td) {
+    display: block;
+  }
+
+  .vp-doc table.stack tr {
+    padding: 12px 14px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    background-color: transparent;
+  }
+
+  .vp-doc table.stack tr + tr {
+    margin-top: 12px;
+  }
+
+  .vp-doc table.stack td {
+    padding: 0;
+    border: 0;
+    line-height: 22px;
+  }
+
+  .vp-doc table.stack td:empty {
+    display: none;
+  }
+
+  .vp-doc table.stack td + td {
+    margin-top: 10px;
+  }
+
+  .vp-doc table.stack td:first-child {
+    color: var(--vp-c-text-1);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .vp-doc table.stack td + td::before {
+    content: attr(data-label);
+    /* A screen reader has the header already. */
+    content: attr(data-label) / "";
+    display: block;
+    color: var(--vp-c-text-2);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  /* The two print formats side by side shrink to thumbnails; stack them. */
+  .vp-doc :is(div[style*="display:flex"], div[style*="display: flex"]) {
+    flex-direction: column;
+  }
+}
+
+/* ---------- Error pages (pageClass: error-list): each ### is a message quoted from the screen ---------- */
+
+.error-list .vp-doc .error-entry {
+  margin-top: 32px;
+}
+
+.error-list .vp-doc .error-entry > h3 {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background-color: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Level with the first line of the message, inside the box's padding. */
+.error-list .vp-doc .error-entry > h3 > .header-anchor {
+  top: 10px;
+}
+
+/* Why and Fix hang in a column of their own, so the eye runs down the labels. */
+@media (width >= 640px) {
+  .error-list .vp-doc .error-entry > :is(.error-label, .error-label ~ *) {
+    margin-left: 56px;
+  }
+
+  .error-list .vp-doc .error-entry > .error-label > strong:first-child {
+    float: left;
+    width: 48px;
+    margin-left: -56px;
+  }
 }

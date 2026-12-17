@@ -183,7 +183,14 @@ export default defineConfig({
             options: {
                 appId: "RFULW5EJJD",
                 apiKey: "1037e3c97bcd3fc44e18ce6ddcac5965",
-                indexName: "indiacompliance"
+                indexName: "indiacompliance",
+                // DocSearch puts the query in quotes after noResultsText, so the advice comes first.
+                translations: {
+                    modal: {
+                        searchBox: { placeholderText: "Type a word or paste the error message" },
+                        noResultsScreen: { noResultsText: "Try a shorter word or the exact error message. No results for" },
+                    },
+                },
             }
         }
 

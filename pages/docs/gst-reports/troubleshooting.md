@@ -1,4 +1,6 @@
 ---
+pageClass: error-list
+outline: 2
 description: Find the message that India Compliance shows for GSTR-1, GSTR-3B, GSTR-2A, GSTR-2B, purchase reconciliation or IMS. See its cause and how to fix it.
 
 og_title : Fix GST returns errors - India Compliance Documentation

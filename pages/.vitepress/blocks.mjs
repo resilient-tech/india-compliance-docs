@@ -17,6 +17,8 @@ export function blocks(md) {
     })
     md.core.ruler.push('image_size', imageSize)
     md.core.ruler.push('figure', figure)
+    md.core.ruler.push('table_cards', tableCards)
+    md.core.ruler.push('error_entries', errorEntries)
 }
 
 // A picture's size holds its place while it loads, so a link to a heading below it lands on the heading.
@@ -54,7 +56,11 @@ function jpegSize(jpg) {
 // The paragraph itself turns into the figure, because <figure> is not valid inside <p>.
 function figure(state) {
     const tokens = state.tokens
+    // The first clip of a page leads it when it sits outside steps and lists; it starts as one row so step 1 stays on the first screen.
+    let lead = state.env.relativePath?.startsWith('docs/')
     for (let i = 1; i < tokens.length - 1; i++) {
+        // A clip under a later heading shows its own task, so it stays in view.
+        if (tokens[i].type === 'heading_open' && tokens[i].tag === 'h2') lead = false
         const kids = tokens[i].children
         if (tokens[i - 1].type !== 'paragraph_open' || kids?.length !== 1 || kids[0].type !== 'image') continue
 
@@ -69,13 +75,85 @@ function figure(state) {
         tokens[i - 1].hidden = tokens[i + 1].hidden = false
         const html = (content) => Object.assign(new state.Token('html_inline', '', 0), { content })
 
+        const isLead = isVideo && lead && tokens[i - 1].level === 0
         if (isVideo) {
             // #t=0.001 makes Safari show the first frame before play.
             const label = state.md.utils.escapeHtml(image.content)
-            kids[0] = html(`<video src="${src}#t=0.001" aria-label="${label}" muted loop playsinline controls preload="metadata"></video>`)
+            kids[0] = html(isLead
+                ? `<video src="${src}#t=0.001" aria-label="${label}" muted loop playsinline preload="metadata"></video>`
+                + `<button type="button" class="clip-play"${caption ? ' aria-describedby="lead-clip-caption"' : ''}>Play the recording</button>`
+                : `<video src="${src}#t=0.001" aria-label="${label}" muted loop playsinline controls preload="metadata"></video>`)
         } else {
             image.attrs = image.attrs.filter(([name]) => name !== 'title')
         }
-        if (caption) kids.push(html(`<figcaption>${state.md.utils.escapeHtml(caption)}</figcaption>`))
+        if (isLead) tokens[i - 1].attrSet('class', 'clip-lead')
+        if (isVideo) lead = false
+        const captionId = isLead ? ' id="lead-clip-caption"' : ''
+        if (caption) kids.push(html(`<figcaption${captionId}>${state.md.utils.escapeHtml(caption)}</figcaption>`))
     }
+}
+
+// A cell that is only an amount: ₹1,800, IGST ₹4,500, -₹20,000, 18%, 250 m.
+const amount = /^[-−]?(?:(?:IGST|CGST|SGST|cess)\s+[-−]?)?₹|^[-−]?[\d,.]+\s?%?$|^[\d,.]+ [a-z]{1,2}$/i
+
+// On a phone a table becomes one card per row when it has 4 columns, or 3 with a cell over 40 characters.
+// A table where most columns are amounts keeps its columns, so the reader can compare down them.
+// Each cell takes its label from its header; the roles keep it a table for a screen reader once CSS stacks it.
+function tableCards(state) {
+    const tokens = state.tokens
+    const text = (inline) => (inline.children ?? []).filter((t) => t.type === 'text' || t.type === 'code_inline').map((t) => t.content).join('').trim()
+    for (let start = 0; start < tokens.length; start++) {
+        if (tokens[start].type !== 'table_open') continue
+        const end = tokens.findIndex((t, i) => i > start && t.type === 'table_close')
+        const table = tokens.slice(start, end + 1)
+        const heads = table.flatMap((t, i) => (t.type === 'th_open' ? [text(table[i + 1])] : []))
+        const rows = []
+        table.forEach((t, i) => {
+            if (t.type === 'tr_open' && table[i + 1].type === 'td_open') rows.push([])
+            if (t.type === 'td_open') rows.at(-1).push(text(table[i + 1]))
+        })
+        const amountColumns = heads.filter((_, c) => rows.filter((row) => amount.test(row[c] ?? '')).length * 2 >= rows.length).length
+        const long = rows.some((row) => row.some((cell) => cell.length > 40))
+        const stack = amountColumns * 2 <= heads.length && (heads.length >= 4 || (heads.length === 3 && long))
+        if (!stack) continue
+
+        tokens[start].attrJoin('class', 'stack')
+        tokens[start].attrSet('role', 'table')
+        let column = 0
+        for (const t of table) {
+            if (t.type === 'thead_open' || t.type === 'tbody_open') t.attrSet('role', 'rowgroup')
+            if (t.type === 'tr_open') {
+                t.attrSet('role', 'row')
+                column = 0
+            }
+            if (t.type === 'th_open') t.attrSet('role', 'columnheader')
+            if (t.type === 'td_open') {
+                t.attrSet('role', 'cell')
+                t.attrSet('data-label', heads[column++])
+            }
+        }
+    }
+}
+
+// On a page with `pageClass: error-list`, each ### message and its Why and Fix become one <section>, so they can be set as a unit.
+function errorEntries(state) {
+    if (!String(state.env.frontmatter?.pageClass ?? '').split(' ').includes('error-list')) return
+    const html = (content) => Object.assign(new state.Token('html_block', '', 0), { content })
+    const out = []
+    let open = false
+    state.tokens.forEach((token, i) => {
+        if (token.type === 'heading_open' && token.level === 0) {
+            if (open) out.push(html('</section>\n'))
+            open = token.tag === 'h3'
+            if (open) out.push(html('<section class="error-entry">\n'))
+        }
+        // Only a paragraph that opens with Why: or Fix: has a label; other bold words stay in their sentence.
+        const kids = (state.tokens[i + 1]?.children ?? []).filter((kid) => kid.type !== 'text' || kid.content)
+        if (open && token.type === 'paragraph_open' && token.level === 0 && kids[0]?.type === 'strong_open' && /^(Why|Fix):$/.test(kids[1]?.content ?? '')) {
+            token.attrJoin('class', 'error-label')
+        }
+        out.push(token)
+    })
+    if (open) out.push(html('</section>\n'))
+    state.tokens = out
 }
