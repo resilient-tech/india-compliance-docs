@@ -147,7 +147,7 @@ In May, Resilient Tech paid Bill of Entry 4417205, for headsets. Bill of Entry 4
 
 ![Bill of Entry Summary for May 2026 with a payment Journal Entry for BOE 4417205 and none for BOE 4483912](./assets/miscellaneous_reports_bill_of_entry.png)
 
-The report uses the date of the Bill of Entry, not the date of the supplier's bill. If an import has no Bill of Entry yet, the report does not show it.
+The report uses the date of the Bill of Entry, not the date of the supplier's bill. If an import has no Bill of Entry yet, the report does not show it. To record an import and pay customs, see [Import goods with a Bill of Entry](../configuration/import_and_bill_of_entry).
 
 ### ISD Invoice Register {#isd-invoice-register-report}
 

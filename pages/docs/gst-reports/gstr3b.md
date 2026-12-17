@@ -124,6 +124,7 @@ This table shows where you find other documents in GSTR-3B:
 | Sale of a non-GST item | 3.1(e) |
 | Advance from a customer | 3.1(a), less the advances that you adjust against invoices |
 | Sale to an unregistered customer, a composition dealer or a UIN holder in another state | 3.1(a), and again in 3.2 for each state |
+| Bill of Entry for an [import of goods](../configuration/import_and_bill_of_entry#returns) | 4(A)(1) |
 | Purchase of a nil-rated, exempted or non-GST item | Table 5 |
 | Purchase from a composition dealer | Table 5 |
 | Bill for an item with **Is Ineligible for Input Tax Credit** ticked | 4(A), and again in 4(B) |
