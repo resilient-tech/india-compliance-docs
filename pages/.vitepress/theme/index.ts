@@ -95,7 +95,7 @@ export default {
       () => route.path,
       () => nextTick(() => {
         if (inBrowser)
-          mediumZoom(".main img:not(.blog-avatar)", { background: "var(--vp-c-bg)" })
+          mediumZoom(".main img:not(.blog-avatar, .blog-lead-image)", { background: "var(--vp-c-bg)" })
       }),
       { immediate: true },
     )
