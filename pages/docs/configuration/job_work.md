@@ -40,11 +40,9 @@ You pay no GST on the goods that you send for job work, but you report them in I
 
 ### Send the materials to the job worker
 
-On the submitted Subcontracting Order, click **Transfer > Material to Supplier**. ERPNext creates a Stock Entry, the challan for the goods. India Compliance fills in your GSTIN and the GSTIN of the job worker from the order.
+On the submitted Subcontracting Order, click **Transfer > Material to Supplier**. ERPNext creates a Stock Entry, the challan for the goods.
 
-In **Taxes and Charges Template**, select the GST template for the state of the job worker. India Compliance calculates the **Estimated Taxes** at the GST rate of each item. Then submit the Stock Entry.
-
-ITC-04 shows the GST rate of each item, so the challan needs the template. You do not pay this GST.
+In **Taxes and Charges Template**, select the GST template for the state of the job worker. ITC-04 shows the GST rate of each item, so the challan needs the template. You do not pay this GST. Then submit the Stock Entry.
 
 ::: example
 On 6 Aug 2026, Aarav Textiles sends 1,000 m of grey cotton fabric at ₹90 to Shreeji Dyeing Works, in Surat. The challan is for ₹90,000, with CGST of ₹2,250 and SGST of ₹2,250 at 5%.
@@ -52,13 +50,14 @@ On 6 Aug 2026, Aarav Textiles sends 1,000 m of grey cotton fabric at ₹90 to Sh
 ![Taxes section of the Stock Entry with Output GST In-state selected, CGST and SGST of ₹2,250 each, and a Grand Total of ₹94,500](./assets/job_work_stills_challan.png)
 :::
 
-If the goods are worth more than ₹50,000, generate an [e-Waybill for job work](../ewaybill-and-einvoice/generating_e_waybill#e-waybill-for-subcontracting-inward) from the Stock Entry.
+If the goods are worth more than ₹50,000, generate an [e-Waybill for job work](../ewaybill-and-einvoice/generating_e_waybill#e-waybill-for-subcontracting-inward) from the Stock Entry. If the job worker is in another state, you must generate it at any value.
+<small>Source: [Rule 138 of the CGST Rules, CBIC](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter16/rule138_v1.00.html)</small>
 
 ### Receive the finished goods
 
 On the Subcontracting Order, click **Create > Subcontracting Receipt**. In **Job Worker Delivery Note**, enter the number of the challan that came with the goods.
 
-On the **Other Info** tab, click **Fetch Original Document Reference**. India Compliance adds the Stock Entry that sent the materials to **Original Document References**. ITC-04 needs this link to show which challan the goods came back on. Then submit the receipt.
+On the **Other Info** tab, click **Fetch Original Document Reference**. India Compliance adds the Stock Entry that sent the materials to **Original Document References**. ITC-04 needs this link to match the goods to the challan that sent them. Then submit the receipt.
 
 ::: example
 On 20 Aug 2026, the 1,000 m come back dyed, with challan SDW/0214 from Shreeji Dyeing Works.
@@ -70,7 +69,7 @@ On 20 Aug 2026, the 1,000 m come back dyed, with challan SDW/0214 from Shreeji D
 
 Open **GST Job Work Stock Movement**. It opens on the last half-year. If you file once a year, set **From Date** and **To Date** to the financial year. Select your **Company GSTIN**.
 
-Select each list in **Invoice Category**, and compare it with your challans. **Sent for Job Work (Table 4)** has the goods that you sent. **Received back from Job Worker (Table 5A)** has the goods that came back.
+Select each list in **Invoice Category**, and compare it with your challans.
 
 ![Sent for Job Work (Table 4) with the Stock Entry of 6 Aug 2026 for 1,000 m of Grey Cotton Fabric, a taxable value of ₹90,000 and CGST and SGST of ₹2,250 each](./assets/job_work_stills_table_4.png)
 
@@ -109,7 +108,7 @@ On the Subcontracting Receipt, click **Create > Subcontract Return**. ITC-04 sho
 :::
 
 ::: details Date range does not belong to any Quarterly, Half Yearly or Annual Returns.
-**Why:** **From Date** and **To Date** are not a full half-year or a full financial year.
+**Why:** **From Date** and **To Date** are in 2 different financial years.
 
 **Fix:** set the dates to 1 Apr and 30 Sep, to 1 Oct and 31 Mar, or to the full financial year.
 :::
