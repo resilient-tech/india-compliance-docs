@@ -15,6 +15,9 @@ from worlds.resilient import ABBR, ADDRESSES, COMPANY, party
 from india_compliance.gst_india.utils import e_invoice
 
 LONDON = "Harbourline Logistics Ltd"
+# Harbourline pays in pounds: £500 at ₹120 is the ₹60,000 the returns show. Other pages bill it in rupees, so the
+# invoice, not the customer, carries the currency.
+POUNDS, POUND_RATE, SUPPORT_IN_POUNDS = "GBP", 120, 500
 # Made up: an SEZ unit in GIFT City, so the reader sees IGST on a sale inside Gujarat.
 SEZ_UNIT, SEZ_GSTIN = "Tarangini Analytics Pvt Ltd", "24AAKCT0000N1ZK"
 EXPORTED_ON, SEZ_BILLED_ON, E_INVOICE_ON = "2026-02-10", "2026-02-16", "2026-12-17"
@@ -35,9 +38,25 @@ def fiscal_year():
     )
 
 
+def pound_rate():
+    """The rate of the export's day; with stale rates allowed, as on a new site, later invoices read it too."""
+    ensure(
+        {"from_currency": POUNDS, "to_currency": "INR", "date": EXPORTED_ON},
+        {
+            "doctype": "Currency Exchange",
+            "date": EXPORTED_ON,
+            "from_currency": POUNDS,
+            "to_currency": "INR",
+            "exchange_rate": POUND_RATE,
+            "for_selling": 1,
+        },
+    )
+
+
 def february():
     """The video submits a new export to London; take back the one an earlier run submitted."""
     fiscal_year()
+    pound_rate()
     take_back({"customer": LONDON, "posting_date": ("between", FEBRUARY)})
     return {"date": EXPORTED_ON}
 
@@ -45,18 +64,19 @@ def february():
 def stills():
     """The SEZ unit, its sale under LUT, an export with its e-Invoice, and GSTR-3B for February."""
     fiscal_year()
+    pound_rate()
     sez_unit()
     take_back({"customer": SEZ_UNIT})
     take_back({"customer": LONDON, "posting_date": E_INVOICE_ON})
 
     # The video books the export; a still run before it books the same one.
     if not frappe.db.exists("Sales Invoice", {"customer": LONDON, "posting_date": ("between", FEBRUARY), "docstatus": 1}):
-        sale(LONDON, EXPORTED_ON, "Annual Support", 60000)
+        sale(LONDON, EXPORTED_ON, "Annual Support", SUPPORT_IN_POUNDS, POUNDS)
     sez = sale(SEZ_UNIT, SEZ_BILLED_ON, "ERPNext Implementation", 100000)
 
     # bench execute has no response to run a portal call after, and the demo bench no worker.
     with patch.object(e_invoice, "run_after_response_or_enqueue", lambda *args, **kwargs: None):
-        export = sale(LONDON, E_INVOICE_ON, "Annual Support", 60000)
+        export = sale(LONDON, E_INVOICE_ON, "Annual Support", SUPPORT_IN_POUNDS, POUNDS)
         e_invoice.generate_e_invoice(export)
 
     gstr1()
@@ -73,7 +93,17 @@ def stills():
         }
     ).insert()
 
-    return {"sez_unit": SEZ_UNIT, "sez": sez, "e_invoice": export, "gstr3b": gstr3b.name, "month": MONTH, "year": YEAR}
+    return {
+        "sez_unit": SEZ_UNIT,
+        "sez": sez,
+        "e_invoice": export,
+        "gstr3b": gstr3b.name,
+        "month": MONTH,
+        "year": YEAR,
+        "currency": POUNDS,
+        "rate": POUND_RATE,
+        "support": SUPPORT_IN_POUNDS,
+    }
 
 
 def gstr1():
@@ -162,8 +192,8 @@ def sez_unit():
     )
 
 
-def sale(customer, date, item_code, rate):
-    """A submitted sale under LUT: India Compliance leaves the taxes empty."""
+def sale(customer, date, item_code, rate, currency="INR"):
+    """A submitted sale under LUT: India Compliance leaves the taxes empty. ERPNext reads the rate of a foreign currency."""
     doc = frappe.get_doc(
         {
             "doctype": "Sales Invoice",
@@ -172,6 +202,7 @@ def sale(customer, date, item_code, rate):
             "set_posting_time": 1,
             "posting_date": date,
             "due_date": date,
+            "currency": currency,
             "taxes_and_charges": None,
             "taxes": [],
             "items": [{"item_code": item_code, "qty": 1, "rate": rate}],

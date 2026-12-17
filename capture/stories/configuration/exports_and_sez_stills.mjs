@@ -29,7 +29,7 @@ export default {
       await page.goto(new URL(path, page.url()).href);
       await d.ready();
       // The "Saved" toast would sit over the page.
-      await page.addStyleTag({ content: "#alert-container,.tooltip{display:none!important}" });
+      await page.addStyleTag({ content: "#alert-container,.es-toast-container,.tooltip{display:none!important}" });
       await page.evaluate(() => window.cur_frm?.sidebar?.sidebar?.parent().hide());
       await d.wait(700);
     };
@@ -44,14 +44,25 @@ export default {
           .find('.grid-static-col[data-fieldname="account_head"]')
           .css({ width: 210, flex: "0 0 210px" }),
       );
-    // A new invoice in February 2026, filled in as a user does: the customer, the item, then the tick.
-    const invoice = async (customer, item_code, rate, gst) => {
+    const currencySection = page
+      .locator(".form-section:visible", { has: page.locator(".section-head", { hasText: "Currency and Price List" }) })
+      .first();
+    // A new invoice in February 2026, filled in as a user does: the customer, the currency, the item, then the tick.
+    const invoice = async (customer, item_code, rate, gst, currency) => {
       await goto("/desk/sales-invoice/new");
       await page.waitForFunction(() => cur_frm?.doc?.company);
       await page.evaluate(() => cur_frm.set_value({ set_posting_time: 1, posting_date: "2026-02-20" }));
       await page.evaluate((customer) => cur_frm.set_value("customer", customer), customer);
       await page.waitForFunction(() => cur_frm.doc.place_of_supply && cur_frm.doc.customer_address);
       await d.wait(800);
+      if (currency) {
+        const head = currencySection.locator(".section-head");
+        if (await head.evaluate((el) => el.classList.contains("collapsed"))) await head.click();
+        await page.evaluate((currency) => cur_frm.set_value("currency", currency), currency);
+        // ERPNext reads the rate from the Currency Exchange record of the day.
+        await page.waitForFunction((rate) => cur_frm.doc.conversion_rate === rate, data.rate);
+        await d.wait(800);
+      }
       await page.evaluate((item_code) => {
         const row = cur_frm.doc.items[0] || cur_frm.add_child("items");
         frappe.model.set_value(row.doctype, row.name, "item_code", item_code);
@@ -92,9 +103,10 @@ export default {
       });
 
       await still("igst", async () => {
-        await invoice("Harbourline Logistics Ltd", "Annual Support", 60000, 10800);
-        // The top of the form: the taxes it adds are in the still of the SEZ unit.
-        await d.shot("igst", visible(".form-section", "Is Export With Payment of GST"), {
+        // £500 at ₹120: IGST of £90 is ₹10,800.
+        await invoice("Harbourline Logistics Ltd", "Annual Support", data.support, (data.support * 18) / 100, data.currency);
+        // The top of the form and its currency: the taxes it adds are in the still of the SEZ unit.
+        await d.shot("igst", [visible(".form-section", "Is Export With Payment of GST"), currencySection], {
           pad: 8,
           ring: field("is_export_with_gst"),
         });
