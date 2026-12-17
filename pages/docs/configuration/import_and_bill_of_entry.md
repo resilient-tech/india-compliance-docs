@@ -67,11 +67,11 @@ Click **Save**, then click **Submit**. India Compliance books the customs duty i
 
 ### Pay customs
 
-On the submitted Bill of Entry, click **Create > Journal Entry for Payment**. India Compliance fills a Bank Entry for the **Total Amount Payable**. The first row clears **Customs Duty Payable**. The second row has your default bank or cash account: change it to the account that paid customs. Enter the reference of the payment in **Reference Number** and **Reference Date**. Then submit the Journal Entry.
+On the submitted Bill of Entry, click **Create > Journal Entry for Payment**. India Compliance fills a Bank Entry for the **Total Amount Payable**. The first row clears **Customs Duty Payable**. The second row has your default bank or cash account. Change it to the account that paid customs. Enter the reference of the payment in **Reference Number** and **Reference Date**. Then submit the Journal Entry.
 
 ![Journal Entry with ₹20,800 debited to Customs Duty Payable and credited to Current Account](./assets/import_and_bill_of_entry_stills_payment.png)
 
-If a courier or a customs broker pays customs for you, you owe the amount to the broker. In the second row, select your **Creditors** account. Then select **Supplier** in **Party Type** and the broker in **Party**. Record the fees of the broker on a Purchase Invoice of its own.
+If a courier or a customs broker pays customs for you, you owe the amount to the broker. In the second row, select your **Creditors** account. Then select **Supplier** in **Party Type** and the broker in **Party**.
 
 :::
 
@@ -123,7 +123,7 @@ In January, Resilient Tech also imports 10 label printers at ₹8,000 each, to s
 
 ERPNext moves the ₹8,000 out of **Customs Duty Expense** and into the value of the stock. Each printer now costs ₹8,800.
 
-If you cannot claim the IGST on the goods, the voucher adds the IGST too. See [Record ITC that you cannot claim](./purchase_transaction#which-accounts-are-affected-in-case-of-itc-reversal-is-done-automatically).
+If you cannot claim the IGST on the goods, the voucher adds the IGST too. See [Record ITC that you cannot claim](./purchase_transaction#itc-ineligibility).
 
 ## If something goes wrong
 
@@ -136,7 +136,7 @@ If you cannot claim the IGST on the goods, the voucher adds the IGST too. See [R
 ::: details The Purchase Invoice has no Create > Bill of Entry
 **Why:** **Is BOE Applicable** is not ticked, or all the goods have a Bill of Entry already. India Compliance ticks it only for goods from a supplier with **Overseas** or **SEZ** in **GST Category**, on a bill with no GST.
 
-**Fix:** cancel the invoice and amend it. If the GST Category is wrong, correct it on the address of the supplier first. Delete the GST rows, then submit the amended invoice.
+**Fix:** if the GST Category is wrong, correct it on the address of the supplier. Then cancel the invoice and amend it. Delete the GST rows, then submit the amended invoice.
 :::
 
 ::: details No items found for Landed Cost Voucher
