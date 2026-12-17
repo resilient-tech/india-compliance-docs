@@ -40,7 +40,7 @@ If the invoice has no IRN after you submit it, generate the e-Invoice from the m
 1. Open the submitted Sales Invoice.
 2. Click **e-Invoice > Generate**.
 
-<!-- Picture to record: e-Invoice menu of a Sales Invoice that has no IRN, with Generate at the top (e_invoice_menu_generate.png) -->
+![e-Invoice menu of a Sales Invoice that has no IRN, with Generate at the top](./assets/e_invoice_menu_generate.png)
 
 If the menu has no **Generate**, click **e-Invoice > Applicability Status**. It shows why this invoice does not get an e-Invoice.
 
@@ -48,13 +48,13 @@ If the menu has no **Generate**, click **e-Invoice > Applicability Status**. It 
 
 You can cancel an e-Invoice within 24 hours of generating it.
 
-<!-- Picture to record: e-Invoice of a Sales Invoice cancelled, so the invoice has no IRN (e_invoice_menu.webm) -->
+![e-Invoice of the Sales Invoice to Malnad Silkweave Pvt Ltd cancelled, so the invoice has no IRN](./assets/e_invoice_menu.webm)
 
 1. On the Sales Invoice, click **e-Invoice > Cancel**.
 2. Select the **Reason**. If you select **Others**, enter a **Remark** too.
 3. Click **Cancel IRN**.
 
-<!-- Picture to record: Cancel e-Invoice dialog with the IRN and the reason Data Entry Mistake (e_invoice_menu_cancel.png) -->
+![Cancel e-Invoice dialog with the IRN and the reason Data Entry Mistake](./assets/e_invoice_menu_cancel.png)
 
 If the invoice has an e-Waybill too, the button is **Cancel IRN, e-Waybill**. India Compliance then cancels both.
 
@@ -93,8 +93,6 @@ India Compliance generates the e-Invoice from a Purchase Invoice if all of these
 - The invoice is not an opening entry.
 - The posting date is on or after both **e-Invoice Applicable From** and **e-Invoice from Purchase Invoice Applicable From** in [GST Settings](./gst_settings#e-invoice-settings).
 
-In sandbox mode, India Compliance does not check the posting date, so you can test any self-invoice. Delete these test invoices before you turn off sandbox mode.
-
 ### Before you submit {#before-you-start}
 
 - Set a naming series for these Purchase Invoices. The invoice number can have at most 16 characters: letters, digits, dash (-) and slash (/). For example, `RCM/26-27/0001` is valid, but `ACC-PINV-2026-00001` is too long. You cannot save a self-invoice with an invalid number.
@@ -103,6 +101,8 @@ In sandbox mode, India Compliance does not check the posting date, so you can te
 ### Generate and cancel it {#generating-and-cancelling}
 
 Submit the Purchase Invoice. India Compliance gets the IRN, as it does for a Sales Invoice. The **e-Invoice** menu, the settings and the 24 hours to cancel are the same too.
+
+![Purchase Invoice from Cirrusfield Cloud Inc under reverse charge, submitted, then its IRN](./assets/e_invoice_reverse_charge.webm "Resilient Tech buys cloud storage from Cirrusfield Cloud Inc in San Francisco for ₹40,000. It pays IGST ₹7,200 under reverse charge.")
 
 - The e-Invoice shows the supplier as the seller with the GSTIN `URP`, and your company as the buyer. `URP` means an unregistered person.
 - The supply type is `RCMDOM` for an unregistered supplier, and `RCMIMP` for an import of services.
