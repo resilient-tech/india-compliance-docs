@@ -68,13 +68,13 @@ If the message is about API credits or the connection to the GSP, see [Fix e-Inv
 
 **Fix:** click **check the error log** (**error log** before version 16) in the message. Correct the problem that the log shows. Then click **Generate** again.
 
-### Document Issued counts some of your purchase invoices
+### Document Issued counts some of your purchase invoices {#document-issued-counts-some-of-your-purchase-invoices .symptom}
 
 **Why:** if you buy under reverse charge from a supplier with no GSTIN, you issue the invoice yourself. GSTR-1 counts these invoices in the row "Invoices for inward supply from unregistered person".
 
 **Fix:** do nothing. The count is correct.
 
-### The HSN summary shows a unit as OTH-OTHERS
+### The HSN summary shows a unit as OTH-OTHERS {#the-hsn-summary-shows-a-unit-as-oth-others .symptom}
 
 **Why:** the unit of the item does not match a GST unit. Services always show OTH-OTHERS, and this is correct.
 

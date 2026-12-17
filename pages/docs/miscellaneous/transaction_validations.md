@@ -23,7 +23,7 @@ Orders, receipts and delivery notes show the same messages. For a message about 
 
 ## Item tax templates
 
-### The GST rate on the invoice is wrong {#wrong-gst-amount}
+### The GST rate on the invoice is wrong {#wrong-gst-amount .symptom}
 
 India Compliance shows no message for this. For example, Resilient Tech sells 100 event T-shirts for ₹40,000. The GST rate for T-shirts is 5%, so the correct GST is ₹2,000. The invoice has ₹7,200, which is 18%.
 
@@ -43,7 +43,7 @@ If the rate for an HSN code changes, you can [update all the items with that cod
 
 If you already submitted the invoice, cancel it and amend it. Then correct the new draft. If its e-Invoice is [more than 24 hours old](../ewaybill-and-einvoice/troubleshooting#e-invoice-can-only-be-cancelled-upto-24-hours-after-it-is-generated), create a credit note and a new invoice.
 
-### ERPNext does not select the item tax template {#template-not-picked}
+### ERPNext does not select the item tax template {#template-not-picked .symptom}
 
 **Why:** no template under **Taxes** fits the invoice. ERPNext looks on the item first, then on its item group, then on the groups above that group. If no template fits, the item gets the rate of the invoice's own tax template.
 
@@ -99,7 +99,7 @@ If the item is taxable, do not change the template. Select a taxable template in
 
 ## GST rows on the invoice
 
-### The invoice has no GST
+### The invoice has no GST {#the-invoice-has-no-gst .symptom}
 
 **Why:** the taxes table is empty. India Compliance leaves it empty [when GST does not apply](../configuration/how_gst_is_applied#tax-templates), and when your tax template is disabled or deleted. You can still save the invoice, but GSTR-1 counts its taxable items as nil-rated.
 
@@ -109,7 +109,7 @@ If the item is taxable, do not change the template. Select a taxable template in
 - If the **Place of Supply** is another state, select the out-state template.
 - If you cannot find the template, enable it or [create it again](../configuration/how_gst_is_applied#tax-templates).
 
-### GST is not charged on freight
+### GST is not charged on freight {#gst-is-not-charged-on-freight .symptom}
 
 **Why:** the **Type** of the GST rows is **On Net Total**. That is the total of the items, without the freight.
 
