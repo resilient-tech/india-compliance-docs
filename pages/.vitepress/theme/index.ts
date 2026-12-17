@@ -8,6 +8,8 @@ import BlogIndex from './components/blog/BlogIndex.vue'
 import BlogPostFooter from './components/blog/BlogPostFooter.vue'
 import BlogPostHeader from './components/blog/BlogPostHeader.vue'
 import BlogTopic from './components/blog/BlogTopic.vue'
+import NotFound from './components/NotFound.vue'
+import SearchDocs from './components/SearchDocs.vue'
 import Term from './components/Term.vue'
 import VersionBanner from './components/VersionBanner.vue'
 import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
@@ -16,6 +18,7 @@ import './index.css';
 import './blocks.css';
 import './blog.css';
 import './vitepress2.css';
+import './home.css';
 
 // An old link keeps its #fragment; send it to the heading that holds the content now.
 const reports = '/docs/gst-reports/miscellaneous_reports'
@@ -101,7 +104,7 @@ function openLeadClip(event: MouseEvent) {
 
 export default {
   extends: DefaultTheme,
-  Layout: () => h(DefaultTheme.Layout, null, { 'doc-before': () => h(VersionBanner) }),
+  Layout: () => h(DefaultTheme.Layout, null, { 'doc-before': () => h(VersionBanner), 'not-found': () => h(NotFound) }),
   setup() {
     const route = useRoute()
     onMounted(() => {
@@ -136,6 +139,7 @@ export default {
     app.component('BlogAuthor', BlogAuthor)
     app.component('BlogTopic', BlogTopic)
     app.component('Term', Term)
+    app.component('SearchDocs', SearchDocs)
     enhanceAppWithTabs(app)
   },
 } satisfies Theme

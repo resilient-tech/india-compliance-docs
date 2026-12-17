@@ -241,6 +241,8 @@ If only a label is different between versions, write 1 sentence instead of tabs.
 
 Use cards for links to the next task, at the end of a page or on the first page of a section. Write a list of links, with 1 line below each link.
 
+If the reader must do the tasks in order, write a numbered list. The cards then show in 1 column, with their numbers.
+
 ```md
 ::: cards
 
