@@ -1,4 +1,3 @@
-import Unocss from 'unocss/vite'
 import { defineConfig } from 'vitepress'
 import { version } from '../../package.json'
 import { blocks } from './blocks.mjs'
@@ -175,11 +174,6 @@ export default defineConfig({
     },
 
     vite: {
-        plugins: [
-            Unocss({
-                configFile: '../../unocss.config.ts',
-            }),
-        ],
         build: {
             ssr: false,
         },

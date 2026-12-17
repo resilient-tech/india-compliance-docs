@@ -3,7 +3,6 @@ import DefaultTheme from 'vitepress/theme';
 import { inBrowser, onContentUpdated, useRoute } from 'vitepress';
 import mediumZoom from "medium-zoom";
 import { h, nextTick, onMounted, watch } from 'vue';
-import { anu } from 'anu-vue';
 import Posts from './components/blog/Posts.vue';
 import PostDetail from './components/blog/PostDetail.vue';
 import AuthorDetail from './components/blog/AuthorDetail.vue';
@@ -16,7 +15,6 @@ import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
 import './index.css';
 import './blocks.css';
 import './blog.css';
-import 'uno.css';
 
 // An old link keeps its #fragment; send it to the heading that holds the content now.
 const reports = '/docs/gst-reports/miscellaneous_reports'
@@ -104,10 +102,6 @@ export default {
       return false
     }
 
-    app.use(anu, {
-      registerComponents: true,
-    })
-    
     app.component('Posts', Posts)
     app.component('PostDetail', PostDetail)
     app.component('AuthorDetail', AuthorDetail)
