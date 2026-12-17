@@ -183,7 +183,7 @@
 }
 
 /* Prose keeps a readable measure; pictures, tables, code and video keep the whole column. */
-.blog-post-page .vp-doc > div > :is(p, ul, ol, blockquote, .custom-block, details) {
+.blog-post-page .vp-doc > div > :is(p:not(:has(> img)), ul, ol, blockquote, .custom-block, details) {
   max-width: 33em;
 }
 
@@ -201,26 +201,7 @@
   margin-top: 0;
 }
 
-.blog-post-page .vp-doc figure {
-  margin: 24px 0;
-}
-
-.blog-post-page .vp-doc figure img {
-  border-radius: 8px;
-}
-
-.blog-post-page .vp-doc figcaption {
-  max-width: 33em;
-  margin-top: 8px;
-  font-size: 14px;
-  line-height: 22px;
-  color: var(--vp-c-text-2);
-}
-
-/* A screenshot on a light ground needs an edge on the dark page. */
-.dark .blog-post-page .vp-doc :is(figure, p) > img {
-  border: 1px solid var(--vp-c-divider);
-}
+/* Figures and their captions follow the docs' own rules in blocks.css, edge included. */
 
 .blog-post-page .vp-doc .blog-table {
   margin: 20px 0;
@@ -596,6 +577,7 @@
 
 .vp-doc .blog-row-desc {
   display: -webkit-box;
+  max-width: 38em;
   margin: 2px 0 8px;
   overflow: hidden;
   font-size: 14px;
