@@ -14,9 +14,9 @@ sees the result, and finishes the task on this page.**
 ## Principles
 
 1. **First action on the first screen.** Before step 1, write only what the
-   page does, when the reader needs it (a due date, a limit), the video or the
-   finished document, and the prerequisites. A prerequisite is 1 line with 1
-   link to the page that sets it up.
+   page does, when the reader needs it (a due date, a limit), the video of its
+   main task or the finished document, and the prerequisites. A prerequisite
+   is 1 line with 1 link to the page that sets it up.
 2. **One page, one job.** Pick the page type and start from its template. What
    the reader does and how India Compliance works go on separate pages. Extend
    the page that owns a topic, and link to it from everywhere else.
@@ -30,10 +30,10 @@ sees the result, and finishes the task on this page.**
    changes the action: a quarterly filer reads about the quarter at the
    **Month/Quarter** field. An error goes under "If something goes wrong".
 6. **Say it once, and only if the reader needs it.** Pick the best place for
-   each fact: text, picture, caption or table. Leave out what the app checks,
-   what the screen shows and what every accountant knows. Teach only what
-   India Compliance does and needs: leave out advice on the reader's own
-   business, books or test data.
+   each fact: text, picture, caption or table. Leave out what the app does or
+   checks by itself, how it works inside, what the screen shows and what every
+   accountant knows. Teach only what India Compliance does and needs: leave
+   out advice on the reader's own business, books or test data.
 7. **A picture earns its place.** Every numbered step that names a screen has a
    still. Anywhere else, use one when the reader must recognise a screen, find
    something hard to find, or compare numbers. The text and the picture show
@@ -50,6 +50,9 @@ sees the result, and finishes the task on this page.**
     nothing comes from a client's site.
 11. **Versions by feature.** Say only what a version adds or removes: "version
     16 onwards". Readers find any screen from the search bar (Ctrl+G).
+12. **A gap in the app is an app issue.** Before you document a workaround,
+    check the app's develop and hotfix branches for a fix. If there is none,
+    draft an issue for the app and show it to the reviewer.
 
 ## Check
 
