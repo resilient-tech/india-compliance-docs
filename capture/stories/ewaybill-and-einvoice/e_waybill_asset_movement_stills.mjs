@@ -28,6 +28,8 @@ export default {
     await d.shot("addresses", [tabs, section("bill_from_address")], { pad: 0, top: 96, ring: [field("bill_to_address"), field("bill_to_gstin")] });
 
     await page.setViewportSize({ width: 1008, height: 1100 });
+    // A still is wider than the dialog: a white backdrop keeps the cut words of the form out of it.
+    await page.addStyleTag({ content: ".modal-backdrop.show { opacity: 1 !important; background: #fff !important; }" });
     await page.locator('.inner-group-button[data-label="e-Waybill"]:visible button').first().click();
     await page.getByRole("menuitem", { name: "Generate", exact: true }).first().click();
     await page.waitForFunction(() => window.cur_dialog?.display);
