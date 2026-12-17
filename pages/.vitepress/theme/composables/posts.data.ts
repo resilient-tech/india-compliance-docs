@@ -1,11 +1,7 @@
 import * as path from "path";
 import * as fs from "fs";
-import type { MarkdownRenderer } from "vitepress";
-import { createMarkdownRenderer } from "vitepress";
-import { formatDistance } from "date-fns";
 import useBlogFile from "./useBlogFile";
 
-let md: MarkdownRenderer;
 const { folderDir, readFrontMatter } = useBlogFile();
 
 const dir = folderDir("posts");
@@ -13,25 +9,25 @@ const dir = folderDir("posts");
 export interface Post {
     title: string;
     author: string;
-    href: string;
+    url: string;
+    category: string;
     date: {
         time: number;
-        string: string;
-        since: string;
+        iso: string;
+        text: string;
     };
-    excerpt: string | undefined;
+    minutes: number;
     data: Record<string, any>;
 }
 
 declare const data: Post[];
 export { data };
 
-async function load(): Promise<Post[]>;
-async function load() {
-    md = md || (await createMarkdownRenderer(process.cwd()));
+async function load(): Promise<Post[]> {
     return fs
         .readdirSync(dir)
-        .map((file) => getPost(file, dir))
+        .filter((file) => file.endsWith(".md"))
+        .map(getPost)
         .sort((a, b) => b.date.time - a.date.time);
 }
 
@@ -40,42 +36,50 @@ export default {
     load,
 };
 
-const cache = new Map();
+function getPost(file: string): Post {
+    const { data, content } = readFrontMatter(file, dir);
 
-function getPost(file: string, postDir: string): Post {
-    const fullPath = path.join(postDir, file);
-    const timestamp = fs.statSync(fullPath).mtimeMs;
-
-    const { data, excerpt } = readFrontMatter(file, postDir, cache);
-
-    const post: Post = {
+    return {
         title: data.title,
-        author: data.author ? data.author : "Unknown",
-        href: `/posts/${file.replace(/\.md$/, ".html")}`,
+        author: data.author || "Unknown",
+        url: `/blog/posts/${file.replace(/\.md$/, "")}`,
+        category: data.category || "Article",
         date: formatDate(data.date),
-        excerpt: excerpt && md.render(excerpt),
+        minutes: readingMinutes(content),
         data,
     };
-
-    cache.set(fullPath, {
-        timestamp,
-        post,
-    });
-    return post;
 }
+
+// Formatted at build time as an absolute date, so it never goes stale.
+const dateFormat = new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+});
 
 function formatDate(date: string | Date): Post["date"] {
     if (!(date instanceof Date)) date = new Date(date);
 
+    // Noon UTC keeps the calendar day the same in every time zone.
     date.setUTCHours(12);
 
     return {
         time: +date,
-        string: date.toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-        }),
-        since: formatDistance(date, new Date(), { addSuffix: true }),
+        iso: date.toISOString().slice(0, 10),
+        // en-IN writes September as "Sept"; three letters keep every month the same width.
+        text: dateFormat
+            .formatToParts(date)
+            .map(({ type, value }) => (type === "month" ? value.slice(0, 3) : value))
+            .join(""),
     };
+}
+
+function readingMinutes(markdown: string): number {
+    const words = markdown
+        .replace(/<[^>]+>/g, " ")
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+        .split(/\s+/)
+        .filter((word) => /\w/.test(word)).length;
+    return Math.max(1, Math.round(words / 200));
 }
