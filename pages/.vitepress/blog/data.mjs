@@ -56,6 +56,7 @@ function readTopics(errors) {
   const topics = {}
   for (const [slug, data] of Object.entries(readYaml('topics.yml'))) {
     if (!data?.label || !data?.description) errors.push(`topics.yml: ${slug} needs a label and a description`)
+    checkScriptEnd(data, `topics.yml: ${slug}`, errors)
     topics[slug] = {
       slug,
       label: String(data?.label ?? slug),
@@ -70,6 +71,7 @@ function readAuthors(errors) {
   const authors = {}
   for (const [slug, data] of Object.entries(readYaml('authors.yml'))) {
     const where = `authors.yml: ${slug}`
+    checkScriptEnd(data, where, errors)
     const name = String(data?.name ?? '')
     if (!name) errors.push(`${where}: name is missing`)
     if (data?.avatar && !fs.existsSync(path.join(BLOG, data.avatar))) errors.push(`${where}: no file ${data.avatar}`)
@@ -107,6 +109,7 @@ function readPost(file, { authors, topics, cards }, errors, warnings) {
   const { data, content } = matter(fs.readFileSync(path.join(POSTS, file), 'utf8'))
 
   for (const field of REQUIRED) if (!list(data[field]).length) errors.push(`${where}: ${field} is missing`)
+  checkScriptEnd(data, where, errors)
   for (const author of list(data.authors)) {
     if (!authors[author]) errors.push(`${where}: unknown author "${author}"; add it to pages/blog/authors.yml`)
   }
@@ -204,6 +207,11 @@ function readDate(value, where, errors) {
   date.setUTCHours(12, 0, 0, 0)
   const day = `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`
   return { time: +date, iso: date.toISOString().slice(0, 10), year: date.getUTCFullYear(), day, text: `${day} ${date.getUTCFullYear()}` }
+}
+
+// VitePress puts page data in a script block, so this text would end it and the page would not compile.
+function checkScriptEnd(data, where, errors) {
+  if (/<\/script/i.test(JSON.stringify(data ?? ''))) errors.push(`${where}: holds </script>; write it another way`)
 }
 
 function list(value) {
