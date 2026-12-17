@@ -2,7 +2,7 @@
 date: 2024-09-25
 title: Subcontracting workflow in ERPNext with India Compliance
 authors: [ninad-parikh]
-description: Understanding the complete Subcontracting Workflow and different Scenarios for Subcontracting
+description: Follow the subcontracting documents in ERPNext from Purchase Order to Subcontracting Receipt, and report job work in ITC-04.
 topics: [subcontracting]
 related_docs:
   - /docs/gst-reports/miscellaneous_reports#gst-job-work-stock-movement-report
