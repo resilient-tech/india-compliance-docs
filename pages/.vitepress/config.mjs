@@ -220,6 +220,7 @@ function sidebarDocs() {
             items: [
                 { text: "Sales transactions", link: "/docs/configuration/sales_transaction" },
                 { text: "Purchase transactions", link: "/docs/configuration/purchase_transaction" },
+                { text: "ITC claim period", link: "/docs/gst-reports/itc_claim_period" },
                 { text: "Other GST transactions", link: "/docs/configuration/other_transaction" },
                 { text: "Out of scope of GST", link: "/docs/configuration/out_of_scope_of_gst" },
                 { text: "Input service distribution", link: "/docs/configuration/input_service_distribution" },
@@ -235,7 +236,6 @@ function sidebarDocs() {
             items: [
                 { text: "GSTR-1", link: "/docs/gst-reports/gstr1" },
                 { text: "GSTR-3B", link: "/docs/gst-reports/gstr3b" },
-                { text: "ITC claim period", link: "/docs/gst-reports/itc_claim_period" },
                 { text: "GSTR-9", link: "/docs/gst-reports/gstr9" },
             ]
         },
