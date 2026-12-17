@@ -288,6 +288,7 @@ function sidebarDocs() {
             items: [
                 { text: "Reconcile purchases", link: "/docs/purchase-reconciliation/reconciling_purchase" },
                 { text: "Auto reconcile", link: "/docs/purchase-reconciliation/auto_reconcile" },
+                { text: "Export GSTR-2A or GSTR-2B", link: "/docs/purchase-reconciliation/gst_return_export" },
                 { text: "Invoice Management System", link: "/docs/gst-reports/gst_ims" },
             ]
         },
