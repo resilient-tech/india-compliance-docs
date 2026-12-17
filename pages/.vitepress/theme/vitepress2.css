@@ -26,3 +26,8 @@ body {
 .vp-doc li > p:last-child {
   margin-bottom: 16px;
 }
+
+/* VitePress 2 drops the space between "Last updated:" and the date. */
+.VPLastUpdated time {
+  margin-inline-start: 0.25em;
+}
