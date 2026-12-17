@@ -11,11 +11,6 @@
   z-index: 21;
 }
 
-/* An old link sent to its new heading scrolls natively; keep the heading clear of the nav bar. */
-html {
-  scroll-padding-top: 134px;
-}
-
 p > img {
   border-radius: 8px;
 }
