@@ -71,7 +71,7 @@ Open **GST Settings**. On the **General** tab, tick the settings for your busine
 
 | If you | Tick |
 | --- | --- |
-| Export, import or sell to an SEZ unit | **Enable SEZ / Overseas Transactions** |
+| [Export or sell to an SEZ unit](./exports_and_sez), or import | **Enable SEZ / Overseas Transactions** |
 | Have sales where your customer pays the GST | **Enable Reverse Charge in Sales Transactions** |
 | Sell through an e-commerce operator | **Enable Sales through E-commerce Operators** |
 | Want each GST amount in full rupees, on invoices in rupees | **Round Off GST Values** |

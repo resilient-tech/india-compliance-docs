@@ -242,6 +242,7 @@ function sidebarDocs() {
             text: "Transactions",
             items: [
                 { text: "Sales transactions", link: "/docs/configuration/sales_transaction" },
+                { text: "Export or sell to an SEZ unit", link: "/docs/configuration/exports_and_sez" },
                 { text: "Purchase transactions", link: "/docs/configuration/purchase_transaction" },
                 { text: "ITC claim period", link: "/docs/gst-reports/itc_claim_period" },
                 { text: "Other GST transactions", link: "/docs/configuration/other_transaction" },
