@@ -22,6 +22,9 @@ const gstr3b = '/docs/gst-reports/gstr3b'
 const claimPeriod = '/docs/gst-reports/itc_claim_period'
 const setup = '/docs/configuration/gst_setup'
 const picks = '/docs/configuration/how_gst_is_applied'
+const faqs = '/docs/ewaybill-and-einvoice/faqs'
+const eInvoice = '/docs/ewaybill-and-einvoice/generating_e_invoice'
+const eSettings = '/docs/ewaybill-and-einvoice/gst_settings'
 const movedAnchors: Record<string, string> = {
   '/docs/gst-reports/gstr3b#gst-balance-report': `${reports}#gst-balance-report`,
   // The old GST Reports page held 3 reports; its redirect lands on GSTR-3B.
@@ -52,6 +55,11 @@ const movedAnchors: Record<string, string> = {
   // Headings of the page before its rewrite.
   [`${setup}#setting-up`]: `${setup}#print-format`,
   [`${setup}#update-company-and-masters`]: `${setup}#company-gstin-and-address`,
+  // FAQs that moved to the page that owns the answer.
+  [`${faqs}#e-invoice-and-e-waybill-both-are-applicable-to-us-how-do-these-settings-interact-with-each-other`]: `${eSettings}#additional-api-specific-settings`,
+  [`${faqs}#what-should-we-do-if-the-validity-of-e-invoice-has-expired-and-still-we-would-like-to-cancel-it`]: `${eInvoice}#cancel-after-24-hours`,
+  [`${faqs}#we-cancelled-the-e-invoice-on-the-portal-how-do-we-update-erpnext`]: `${eInvoice}#cancelled-on-the-portal`,
+  [`${faqs}#can-we-generate-e-invoice-for-an-invoice-that-contains-only-nil-rated-or-exempted-items`]: `${eSettings}#nil-exempt-and-non-gst-items`,
 }
 
 // Clips play only while on screen, and stay still for readers who ask for less motion.

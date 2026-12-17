@@ -31,7 +31,9 @@ sees the result, and finishes the task on this page.**
    **Month/Quarter** field. An error goes under "If something goes wrong".
 6. **Say it once, and only if the reader needs it.** Pick the best place for
    each fact: text, picture, caption or table. Leave out what the app checks,
-   what the screen shows and what every accountant knows.
+   what the screen shows and what every accountant knows. Teach only what
+   India Compliance does and needs: leave out advice on the reader's own
+   business, books or test data.
 7. **A picture earns its place.** Every numbered step that names a screen has a
    still. Anywhere else, use one when the reader must recognise a screen, find
    something hard to find, or compare numbers. The text and the picture show

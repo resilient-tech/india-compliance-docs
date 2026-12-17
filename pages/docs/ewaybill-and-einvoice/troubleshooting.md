@@ -1,5 +1,5 @@
 ---
-description: The messages India Compliance shows when an e-Invoice or e-Waybill fails, why each one appears, and how to fix it.
+description: The messages India Compliance shows when an e-Invoice or e-Waybill fails, why each message shows, and how to fix it.
 
 og_title : Fix e-Invoice and e-Waybill errors - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/ewaybill-and-einvoice/troubleshooting
@@ -8,7 +8,7 @@ structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
     name: "Fix e-Invoice and e-Waybill errors - India Compliance Documentation"
-    description: "The messages India Compliance shows when an e-Invoice or e-Waybill fails, why each one appears, and how to fix it."
+    description: "The messages India Compliance shows when an e-Invoice or e-Waybill fails, why each message shows, and how to fix it."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/ewaybill-and-einvoice/troubleshooting"
@@ -16,184 +16,246 @@ structured_data:
 
 # Fix e-Invoice and e-Waybill errors
 
-An e-Invoice or e-Waybill failed? Search this page for its error code, or the first words of its message.
-The cause and the fix are right under it.
+If an e-Invoice or an e-Waybill fails, search this page for the error code or the first words of the message. The cause and the fix are below each message.
 
 ## Connecting to the API
 
 ### Please set the relevant credentials for GSTIN … in GST Settings to use the e-Invoice API
 
-**Why:** The **Credentials** tab in **GST Settings** has no row for this GSTIN with **Service** set to **e-Waybill / e-Invoice**. For an e-Waybill, the message names the e-Waybill API.
-**Fix:** Add that row with your GSP username and password. See [e-Invoice and e-Waybill setup](./gst_settings).
+**Why:** the **Credentials** tab in **GST Settings** has no row for this GSTIN with the service **e-Waybill / e-Invoice**. For an e-Waybill, the message names the e-Waybill API.
+
+**Fix:** [add the row](./gst_settings#adding-gsp) with the username and password of your API user.
 
 ### Your India Compliance API credits have exhausted
 
-**Why:** The India Compliance account this site is logged in to has no API credits left.
-**Fix:** Buy credits for that account. On Frappe Cloud, log out of it instead, and your site uses the API access that comes with Frappe Cloud. See [API Credits Exhausted](../getting-started/india_compliance_account#api-credits-exhausted).
+**Why:** your site is logged in to an India Compliance account, and this account has no API credits left.
+
+**Fix:** buy credits for this account. If your site is on Frappe Cloud, log out of the account instead. Your site then uses the API access that comes with Frappe Cloud. See [If you run out](../getting-started/india_compliance_account#api-credits-exhausted).
 
 ### Your India Compliance API key is invalid
 
-**Why:** The key this site saved when you logged in to your India Compliance account no longer works.
-**Fix:** Open **India Compliance Account** and log in again, which saves a new key. If the page stays blank, reload it.
+**Why:** your site saved an API key when you logged in to your India Compliance account. This key does not work now.
+
+**Fix:** open **India Compliance Account** and log in again. Your site then saves a new key. If the page stays blank, reload it.
 
 ### The Scheduler is currently inactive, which needs to be active to use e-Invoicing and e-Waybill features.
 
-**Why:** Scheduled jobs are off on your site, so nothing is generated on submission either.
-**Fix:** Ask your server administrator to turn on the scheduler and to check that the site isn't in maintenance mode. Then select the invoices you missed in the Sales Invoice list, and click **Actions > Enqueue Bulk e-Invoice Generation**.
+**Why:** the scheduled jobs are off on your site. India Compliance then generates nothing when you submit an invoice.
+
+**Fix:**
+
+1. Ask your server administrator to turn on the scheduler, and to check that the site is not in maintenance mode.
+2. In the **Sales Invoice** list, select the invoices that have no e-Invoice.
+3. Click **Actions > Enqueue Bulk e-Invoice Generation**.
 
 ### Error establishing connection to GSP.
 
-**Why:** The GSP refused the request from India Compliance.
-**Fix:** Click the support address in the message and send the email it opens. The error's already in it.
+**Why:** the GST Suvidha Provider (GSP) refused the request from India Compliance.
+
+**Fix:** click the support address in the message. An email opens with the error in it. Send this email.
 
 ### Government services are currently slow/down. We apologize for the inconvenience caused.
 
-**Why:** The e-Invoice or e-Waybill portal is down or not answering.
-**Fix:** With **Enable Retry e-Invoice/e-Waybill Generation** on in **GST Settings**, India Compliance retries every 5 minutes and sets the status to **Auto-Retry**. Otherwise, generate it again later from the **e-Invoice** or **e-Waybill** menu. If it stopped an e-Waybill from printing, print it once the portal is back.
+**Why:** the e-Invoice portal or the e-Waybill portal is down, or it does not answer.
+
+**Fix:** if **Enable Retry e-Invoice/e-Waybill Generation** is on in **GST Settings**, wait. India Compliance sets the status to **Auto-Retry** and tries again every 5 minutes. If it is off, or if the e-Waybill is not for a Sales Invoice, generate it again later from its menu.
+
+If you were printing an e-Waybill, print it again when the portal works.
 
 ## Codes from the e-Invoice portal
 
-These come from the portal itself, after "Error generating e-Invoice". Yours not here? The portal lists [the invoice codes and their reasons](https://einvoice1.gst.gov.in/others/geterrorcodes/INV).
+These codes come from the e-Invoice portal, and show after "Error generating e-Invoice". If your code is not here, find it in the portal's list of [invoice codes and their reasons](https://einvoice1.gst.gov.in/others/geterrorcodes/INV).
 
 ### 1017: Incorrect user id/User does not exists
 
-**Why:** The username on the **Credentials** tab of **GST Settings** isn't an API user. Your portal login doesn't work here.
-**Fix:** Find or create your API user on the portal, and enter its username and password on that tab. See [e-Invoice and e-Waybill setup](./gst_settings). For "1019: Incorrect Password", enter that user's current password.
+**Why:** the username on the **Credentials** tab of **GST Settings** is not an API user. Your portal login does not work here.
+
+**Fix:** find your API user on the portal, or [create one](./gst_settings#gsp-credentials). Then enter its username and password on the **Credentials** tab.
+
+For "1019: Incorrect Password", enter the current password of this API user.
 
 ### 1018: Client Id is not mapped to this user
 
-**Why:** The API user was created for another GSP, so the portal doesn't accept it from India Compliance.
-**Fix:** Create an API user with **Adaequare Info Private Limited** as its GSP, and enter it on the **Credentials** tab. See [e-Invoice and e-Waybill setup](./gst_settings).
+**Why:** the API user belongs to another GSP, so the portal does not accept it from India Compliance.
+
+**Fix:** [create an API user](./gst_settings#gsp-credentials) with **Adaequare Info Private Limited** as the GSP. Then enter it on the **Credentials** tab.
 
 ### 3026: E-Invoice Options are not enabled for this GSTIN
 
-**Why:** e-Invoicing is off for your GSTIN on the e-Invoice portal. Turning it on in India Compliance doesn't change that.
-**Fix:** On the [e-Invoice portal](https://einvoice1.gst.gov.in), open **Registration > e-Invoice Enablement** and enable your GSTIN. Then click **Generate** in the **e-Invoice** menu. If the portal doesn't let you enable it, sync your GSTIN first, as for 2300 below.
+**Why:** e-Invoicing is off for your GSTIN on the e-Invoice portal. The setting in India Compliance does not change this.
+
+**Fix:**
+
+1. On the [e-Invoice portal](https://einvoice1.gst.gov.in), open **Registration > e-Invoice Enablement** and enable your GSTIN.
+2. On the invoice, click **e-Invoice > Generate**.
+
+If the portal does not let you enable your GSTIN, sync it first, as for [2300](#_2300-supplier-gstin-should-be-of-type-regular-or-sed-or-casual-taxable-person).
 
 ### 2300: Supplier GSTIN should be of type Regular or SED or Casual Taxable Person
 
-**Why:** e-Invoicing is off for your GSTIN on the e-Invoice portal, or the portal hasn't synced your details from the GST Portal.
-**Fix:** Enable your GSTIN, as for [3026](#_3026-e-invoice-options-are-not-enabled-for-this-gstin). Already enabled? Sync it once: open [Taxpayer Search](https://einvoice1.gst.gov.in/Others/TaxpayerSearch) on the portal, enter your GSTIN, click **Go**, then **Update**. Then generate again.
+**Why:** e-Invoicing is off for your GSTIN on the e-Invoice portal, or the portal does not have your latest details from the GST Portal.
+
+**Fix:** enable your GSTIN, as for [3026](#_3026-e-invoice-options-are-not-enabled-for-this-gstin). If it is already enabled, sync it one time:
+
+1. Open [Taxpayer Search](https://einvoice1.gst.gov.in/Others/TaxpayerSearch) on the e-Invoice portal.
+2. Enter your GSTIN and click **Go**. Then click **Update**.
+3. On the invoice, click **e-Invoice > Generate**.
 
 ### 3074: GSTIN is cancelled and document date is later than de-registration date
 
-**Why:** The portal has this GSTIN, usually your customer's, as cancelled before the invoice date.
-**Fix:** Check its status on the GST Portal. If it's cancelled, ask your customer for their current GSTIN. If it's active, the e-Invoice portal has old details: find the GSTIN in its [Taxpayer Search](https://einvoice1.gst.gov.in/Others/TaxpayerSearch), click **Update**, and generate again. "3029: GSTIN is inactive or cancelled" has the same fix.
+**Why:** on the e-Invoice portal, this GSTIN was cancelled before the date of the invoice. It is usually the GSTIN of your customer.
+
+**Fix:** check the status of the GSTIN on the GST Portal.
+
+- If it is cancelled, ask your customer for their current GSTIN.
+- If it is active, the e-Invoice portal has old details. Find the GSTIN in [Taxpayer Search](https://einvoice1.gst.gov.in/Others/TaxpayerSearch) and click **Update**. Then generate the e-Invoice again.
+
+"3029: GSTIN is inactive or cancelled" has the same fix.
 
 ### 2273: Dispatch from PIN code cannot be 999999
 
-**Why:** The invoice's **Dispatch Address Name** is an address outside India, which goes to the portal with PIN code 999999. Only an export can have that.
-**Fix:** Pick the address in India the goods leave from, and generate again.
+**Why:** the address in **Dispatch Address Name** is outside India. India Compliance sends PIN code 999999 for it, and the portal accepts this code only for an export.
+
+**Fix:** select the address in India that the goods leave from. Then generate the e-Invoice again.
 
 ## Generating an e-Invoice
 
 ### Customer Address is a mandatory field for generating e-Invoices
 
-**Why:** The invoice has no **Customer Address**, and the e-Invoice takes the buyer's GSTIN and address from it.
-**Fix:** Select the customer's address in **Customer Address**, then save or submit again.
+**Why:** the invoice has no **Customer Address**. The e-Invoice gets the GSTIN and the address of the buyer from it.
+
+**Fix:** select the address of the customer in **Customer Address**. Then save or submit the invoice again.
 
 ### City/Town is missing in Address Resilient Tech-Billing. Please update it and try again.
 
-**Why:** India Compliance sends every address on the document to the e-Invoice or e-Waybill portal, and this one lacks a field it needs.
-**Fix:** Open the address from the message, fill in the field it names, save it, and generate again.
+**Why:** India Compliance sends each address on the document to the portal. This address does not have a field that the portal needs.
+
+**Fix:** open the address from the message. Enter the missing field and save the address. Then generate the e-Invoice or e-Waybill again.
 
 ### Postal Code 560001 for address Resilient Tech-Billing is not associated with Gujarat.
 
-**Why:** The first 3 digits of the **Postal Code** don't belong to the address's **State/Province**, as per the e-Invoice master codes.
-**Fix:** Correct the **Postal Code** or the **State/Province** on the address, save it, and generate again.
+**Why:** the first 3 digits of the **Postal Code** do not belong to the **State/Province** of the address, in the e-Invoice master codes.
+
+**Fix:** correct the **Postal Code** or the **State/Province** and save the address. Then generate the e-Invoice or e-Waybill again.
 
 ### HSN/SAC must exist and should be 4, 6 or 8 digits long for the following row numbers
 
-**Why:** An item row listed in the message has no **HSN/SAC**, or one of another length. On an e-Invoice, the message starts with "Since HSN/SAC Code is mandatory for generating e-Invoices".
-**Fix:** Set **HSN/SAC** on those rows. Set it on the Item too, so the next invoice gets it.
+**Why:** an item row in the message has no **HSN/SAC**, or its **HSN/SAC** has another length. For an e-Invoice, the message starts with "Since HSN/SAC Code is mandatory for generating e-Invoices".
+
+**Fix:** set **HSN/SAC** on these rows. Set it on the Item too, so the next invoice gets it.
 
 ### Transaction Name must be 16 characters or fewer to meet GST requirements
 
-**Why:** The invoice number goes to the portal unchanged, and the GST format allows at most 16 characters.
-**Fix:** Pick a shorter **Series** on the invoice, such as `SINV-.YY.-`, and save. Add a series in **Document Naming Settings** if none fits.
+**Why:** India Compliance sends the invoice number to the portal. In GST, an invoice number can have at most 16 characters.
+
+**Fix:** select a shorter **Series** on the invoice, such as `SINV-.YY.-`, and save the invoice. If no series is short enough, add one in **Document Naming Settings**.
 
 ### e-Invoice is not applicable for invoices before 01-04-2026 as per your GST Settings
 
-**Why:** The **Posting Date** is before **e-Invoice Applicable From** in **GST Settings**, or before the company's date in **e-Invoice Applicable Companies**.
-**Fix:** If e-Invoicing applied to you on the posting date, correct that date in **GST Settings**. Then click **Generate** in the **e-Invoice** menu.
+**Why:** the **Posting Date** is before **e-Invoice Applicable From** in **GST Settings**. If you use **e-Invoice Applicable Companies**, it is before the date of this company.
+
+**Fix:** if e-Invoicing applied to you on the posting date, correct the date in **GST Settings**. Then click **e-Invoice > Generate** on the invoice.
 
 ### e-Invoice cannot be generated because the posting date exceeds the reporting time limit of 30 days as specified in GST Settings.
 
-**Why:** More days have passed since the **Posting Date** than **e-Invoice Reporting Time Limit (in Days)** in **GST Settings** allows. It's 30 unless you change it.
-**Fix:** Check that the **Posting Date** is right. If your limit differs, change the setting, or leave it empty to turn the check off.
+**Why:** the **Posting Date** is older than **e-Invoice Reporting Time Limit (in Days)** in **GST Settings** allows. The limit is 30 days unless you change it.
+
+**Fix:** check that the **Posting Date** is correct. If your limit is different, change the setting. To stop this check, leave the setting empty.
 
 ### Error generating e-Invoice
 
-**Why:** The e-Invoice portal rejected the invoice. The lines after the message give its error code and reason.
-**Fix:** Look for the code under [Codes from the e-Invoice portal](#codes-from-the-e-invoice-portal). If it isn't there, correct the field the reason names. Then click **Generate** in the **e-Invoice** menu. "Error generating e-Waybill" comes from the e-Waybill portal and has the same fix.
+**Why:** the e-Invoice portal rejected the invoice. The error code and the reason are below the message.
+
+**Fix:** find the code in [Codes from the e-Invoice portal](#codes-from-the-e-invoice-portal). If it is not there, correct the field that the reason names. Then click **e-Invoice > Generate**.
+
+"Error generating e-Waybill" comes from the e-Waybill portal, and has the same fix.
 
 ### An e-Invoice already exists for Invoice No SINV-26-00012, but with different details compared to the current Invoice
 
-**Why:** The portal already has an IRN for this invoice number with a different buyer GSTIN or invoice amount, so India Compliance doesn't attach it to this invoice.
-**Fix:** Create a new invoice for this sale. Then cancel the old e-Invoice on the e-Invoice portal, or correct it in GSTR-1, where the portal reports it.
+**Why:** the portal already has an IRN for this invoice number, with a different buyer GSTIN or invoice amount. India Compliance does not add that IRN to this invoice.
+
+**Fix:** create a new invoice for this sale. Then cancel the old e-Invoice on the e-Invoice portal. If you cannot cancel it, correct it in GSTR-1, where the portal reports it.
 
 ### e-Invoice auto-generation failed with error
 
-**Why:** **Automatically Generate e-Invoice on Invoice Submission** is on, and the e-Invoice failed after you submitted the invoice. The error follows the message.
-**Fix:** Find that error on this page and fix it. Then click **Generate** in the **e-Invoice** menu. "e-Waybill auto-generation failed with error" works the same way.
+**Why:** **Automatically Generate e-Invoice on Invoice Submission** is on, and the e-Invoice failed after you submitted the invoice. The error is below the message.
+
+**Fix:** find that error on this page and fix it. Then click **e-Invoice > Generate**.
+
+For "e-Waybill auto-generation failed with error", do the same and click **e-Waybill > Generate**.
 
 ## Generating an e-Waybill
 
 ### e-Waybill cannot be generated because all items have service HSN codes
 
-**Why:** Every item's **HSN/SAC** starts with 99, a service code, and an e-Waybill covers goods. India Compliance sets **e-Waybill Status** to **Not Applicable**.
-**Fix:** For a supply of services, do nothing. If a row is goods, correct its **HSN/SAC**.
+**Why:** the **HSN/SAC** of each item starts with 99. This is a code for services, and an e-Waybill is for goods. India Compliance sets **e-Waybill Status** to **Not Applicable**.
+
+**Fix:** if you sold services, do nothing. If a row is goods, correct its **HSN/SAC**.
 
 ### Either GST Transporter ID or Mode of Transport is required to generate e-Waybill
 
-**Why:** The document has neither a **GST Transporter ID** nor a **Mode of Transport**.
-**Fix:** In the **e-Waybill** menu, click **Generate**. Enter the **GST Transporter ID** to generate Part A only, or the **Mode Of Transport** with its vehicle or transport receipt details.
+**Why:** the document has no **GST Transporter ID** and no **Mode of Transport**.
+
+**Fix:** click **e-Waybill > Generate**. To generate only Part A, enter the **GST Transporter ID**. To generate the full e-Waybill, select the **Mode Of Transport** and enter its vehicle or transport receipt.
 
 ### Vehicle Number is required to generate e-Waybill for supply via Road
 
-**Why:** **Mode of Transport** is Road and **Vehicle No** is empty.
-**Fix:** Enter the **Vehicle No**. If you don't have it yet, generate Part A with the **GST Transporter ID** and add the vehicle later with **Update Vehicle Info**.
+**Why:** the **Mode of Transport** is Road, and the **Vehicle No** is empty.
+
+**Fix:** enter the **Vehicle No**. If you do not have it yet, generate Part A with the **GST Transporter ID**. Add the vehicle later with **e-Waybill > Update Vehicle Info**.
 
 ### Bill No is mandatory to generate e-Waybill for Purchase Invoice
 
-**Why:** The Purchase Invoice is from a registered supplier and has no **Supplier Invoice No**.
-**Fix:** Cancel and amend the Purchase Invoice, enter the supplier's invoice number in **Supplier Invoice No**, and submit it. Then generate the e-Waybill.
+**Why:** the Purchase Invoice is from a registered supplier, and it has no **Supplier Invoice No**.
+
+**Fix:** cancel and amend the Purchase Invoice. Enter the supplier's invoice number in **Supplier Invoice No** and submit it. Then generate the e-Waybill.
 
 ### Distance should be less than 100km when the PIN Code is same for Dispatch and Shipping Address
 
-**Why:** The dispatch and shipping addresses have the same PIN code, and **Distance (in km)** is over 100.
-**Fix:** Enter the real distance, up to 100 km, or 0. With 0, India Compliance sends 1 km.
+**Why:** the dispatch address and the shipping address have the same PIN code, but **Distance (in km)** is more than 100.
+
+**Fix:** enter the real distance, up to 100 km, or enter 0. If you enter 0, India Compliance sends 1 km.
 
 ### E-way bill(s) are already generated for the same document number, you cannot generate again on same document number
 
-**Why:** The e-Waybill portal already has an e-Waybill for this document number, for example from an earlier attempt that timed out. India Compliance searched for it on the document date and today, and didn't find it.
-**Fix:** In the **e-Waybill** menu, click **Fetch if Generated** and enter the date the e-Waybill was generated.
+**Why:** the e-Waybill portal already has an e-Waybill for this document number. For example, the first request timed out after the portal generated it. India Compliance searched for it on the document date and on today's date, but did not find it.
+
+**Fix:** click **e-Waybill > Fetch if Generated**. Enter the date when the e-Waybill was generated, and click **Fetch**.
 
 ## Changing a submitted invoice
 
 ### Cannot change the Place of Supply or address after the e-Waybill or e-Invoice has been generated. Cancel it first.
 
-**Why:** The portal keeps the place of supply and addresses the e-Invoice or e-Waybill was generated with.
-**Fix:** Cancel the e-Invoice or e-Waybill from its menu, change the address, and generate it again. Cancelling the e-Invoice cancels its e-Waybill too.
+**Why:** the portal has the place of supply and the addresses from the time when you generated the e-Invoice or e-Waybill.
+
+**Fix:** cancel the e-Invoice or e-Waybill from its menu. If you cancel the e-Invoice, India Compliance cancels its e-Waybill too. Then change the address and generate it again.
 
 ### Cannot change transporter details after the e-Waybill has been generated without updating the portal.
 
-**Why:** You edited transport details on a submitted document that has an e-Waybill, and the portal still holds the old ones.
-**Fix:** Reload the document to drop the edit. In the **e-Waybill** menu, use **Update Vehicle Info** or **Update Transporter**, which update the portal and the document together.
+**Why:** you changed the transport details on a submitted document that has an e-Waybill. The portal still has the old details.
+
+**Fix:** reload the document to remove your change. Then click **e-Waybill > Update Vehicle Info** or **e-Waybill > Update Transporter**. These change the portal and the document together.
 
 ## Cancelling
 
 ### e-Invoice can only be cancelled upto 24 hours after it is generated
 
-**Why:** An e-Invoice can be cancelled only within 24 hours of its acknowledgement, and this one is older. India Compliance checks this before it asks the portal.
-**Fix:** Create a credit note against the invoice from **Create** > **Return / Credit Note**. If you cancel the invoice anyway, the IRN stays active and you exclude it by hand when you file your GST returns.
+**Why:** you can cancel an e-Invoice only within 24 hours of its acknowledgement, and this e-Invoice is older. India Compliance checks this before it asks the portal.
+
+**Fix:** click **Create > Return / Credit Note** on the invoice, and create a credit note.
+
+If you cancel the invoice instead, the IRN stays active. You then need to exclude it yourself when you file your GST returns.
 
 ### This document cannot be cancelled because the associated e-Invoice is not cancellable.
 
-**Why:** **Restrict Cancellation if e-Invoice not Cancellable** is on in **GST Settings**, and the 24 hours to cancel the e-Invoice have passed.
-**Fix:** Create a credit note against the invoice from **Create** > **Return / Credit Note**.
+**Why:** **Restrict Cancellation if e-Invoice not Cancellable** is on in **GST Settings**, and the 24 hours to cancel the e-Invoice are over.
+
+**Fix:** click **Create > Return / Credit Note** on the invoice, and create a credit note.
 
 ### e-Waybill can be cancelled only within 24 Hours of its generation
 
-**Why:** More than 24 hours have passed since the e-Waybill was generated.
-**Fix:** India Compliance can no longer cancel it on the portal. If you cancel the document, India Compliance warns you and the e-Waybill stays active. If the e-Waybill was cancelled outside India Compliance, record it with **Mark as Cancelled** in the **e-Waybill** menu.
+**Why:** more than 24 hours have passed since the e-Waybill was generated. India Compliance cannot cancel it on the portal.
+
+**Fix:** you cannot cancel this e-Waybill now. If you cancel the document, India Compliance shows a warning, and the e-Waybill stays active.
+
+If you cancelled the e-Waybill outside India Compliance, click **e-Waybill > Mark as Cancelled** to record it.
