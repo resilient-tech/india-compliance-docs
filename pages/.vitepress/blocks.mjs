@@ -18,6 +18,7 @@ export function blocks(md) {
     md.core.ruler.push('image_size', imageSize)
     md.core.ruler.push('figure', figure)
     md.core.ruler.push('table_cards', tableCards)
+    md.core.ruler.push('error_entries', errorEntries)
 }
 
 // A picture's size holds its place while it loads, so a link to a heading below it lands on the heading.
@@ -130,4 +131,22 @@ function tableCards(state) {
             }
         }
     }
+}
+
+// On a page with `pageClass: error-list`, each ### message and its Why and Fix become one <section>, so they can be set as a unit.
+function errorEntries(state) {
+    if (!String(state.env.frontmatter?.pageClass ?? '').split(' ').includes('error-list')) return
+    const html = (content) => Object.assign(new state.Token('html_block', '', 0), { content })
+    const out = []
+    let open = false
+    for (const token of state.tokens) {
+        if (token.type === 'heading_open' && token.level === 0) {
+            if (open) out.push(html('</section>\n'))
+            open = token.tag === 'h3'
+            if (open) out.push(html('<section class="error-entry">\n'))
+        }
+        out.push(token)
+    }
+    if (open) out.push(html('</section>\n'))
+    state.tokens = out
 }

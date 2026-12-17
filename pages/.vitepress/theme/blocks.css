@@ -632,3 +632,41 @@
     flex-direction: column;
   }
 }
+
+/* ---------- Error pages (pageClass: error-list): each ### is a message quoted from the screen ---------- */
+
+.error-list .vp-doc .error-entry {
+  margin-top: 32px;
+}
+
+.error-list .vp-doc .error-entry > h3 {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background-color: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Level with the first line of the message, inside the box's padding. */
+.error-list .vp-doc .error-entry > h3 > .header-anchor {
+  top: 10px;
+}
+
+/* Why and Fix hang in a column of their own, so the eye runs down the labels. */
+@media (width >= 640px) {
+  .error-list .vp-doc .error-entry > :not(h3) {
+    margin-left: 56px;
+  }
+
+  .error-list .vp-doc .error-entry > p > strong:first-child {
+    float: left;
+    width: 48px;
+    margin-left: -56px;
+  }
+}
