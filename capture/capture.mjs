@@ -1,4 +1,5 @@
 // yarn capture <section/name> [--framed] [--publish] | yarn capture:setup [world] [--bench P] [--site S] [-- bench new-site args]
+// yarn capture:mp4 [--force]
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -11,6 +12,7 @@ import { record } from "./lib/director.mjs";
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const LOCAL = path.join(ROOT, "local.json");
 const OUT = path.join(ROOT, "out");
+const DOCS = path.join(ROOT, "..", "pages", "docs");
 
 const stop = (msg) => {
   throw Object.assign(new Error(msg), { plain: true });
@@ -96,6 +98,40 @@ function preflight(local) {
   return { python, font, ffmpeg: registry.findExecutable("ffmpeg").executablePath() };
 }
 
+// Playwright's ffmpeg encodes only VP8, so the MP4 needs a full ffmpeg: "ffmpeg" in local.json, or the one on PATH.
+function h264Ffmpeg(local) {
+  return [local.ffmpeg, "ffmpeg"].find((ffmpeg) => {
+    const r = ffmpeg && spawnSync(ffmpeg, ["-hide_banner", "-encoders"], { encoding: "utf8" });
+    return r?.status === 0 && r.stdout.includes("libx264");
+  });
+}
+
+const noMp4 = 'no ffmpeg with libx264: install ffmpeg or set "ffmpeg" in capture/local.json';
+
+// The MP4 is for phones that cannot play WebM: H.264 at 720p fills a phone screen, and its index comes first so it starts at once.
+function toMp4(ffmpeg, webm) {
+  const mp4 = webm.replace(/\.webm$/, ".mp4");
+  const r = spawnSync(
+    ffmpeg,
+    ["-y", "-loglevel", "error", "-i", webm, "-vf", "scale=-2:720", "-c:v", "libx264", "-preset", "slow", "-crf", "23",
+     "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", mp4],
+    { stdio: "inherit" },
+  );
+  if (r.status !== 0) stop(`ffmpeg could not write ${mp4}`);
+  console.log(path.relative(process.cwd(), mp4), `${(fs.statSync(mp4).size / 1e6).toFixed(2)} MB`);
+}
+
+// Writes the MP4 of every published clip that has none, or of every clip with --force.
+async function mp4All(args) {
+  const local = exists(LOCAL) ? JSON.parse(fs.readFileSync(LOCAL, "utf8")) : {};
+  const ffmpeg = h264Ffmpeg(local) ?? stop(noMp4);
+  const clips = fs
+    .readdirSync(DOCS, { recursive: true })
+    .filter((f) => f.endsWith(".webm") && (args.includes("--force") || !exists(path.join(DOCS, f.replace(/\.webm$/, ".mp4")))));
+  for (const clip of clips) toMp4(ffmpeg, path.join(DOCS, clip));
+  console.log(`${clips.length} MP4 written`);
+}
+
 async function capture(args) {
   const story = args.find((a) => !a.startsWith("--"));
   if (!story) stop("usage: yarn capture <section/name> [--framed] [--publish]");
@@ -108,6 +144,8 @@ async function capture(args) {
   const site = siteOf(local, s.world);
   if (!exists(path.join(local.bench, "sites", site))) stop(`no site ${site}: run yarn capture:setup ${s.world}`);
   const { python, font, ffmpeg } = preflight(local);
+  const h264 = h264Ffmpeg(local);
+  if (!h264) console.warn(`${noMp4}; this video gets no MP4 until you run yarn capture:mp4`);
 
   const base = `http://localhost:${local.port}`;
   const answers = () => fetch(`${base}/api/method/ping`).then((r) => r.ok, () => false);
@@ -157,17 +195,21 @@ async function capture(args) {
       });
       if (r.status !== 0) stop("render.py failed");
     }
+    // An MP4 from an earlier run would show phones the old video.
+    fs.rmSync(path.join(dir, `${name}.mp4`), { force: true });
+    if (h264 && exists(path.join(dir, `${name}.webm`))) toMp4(h264, path.join(dir, `${name}.webm`));
 
     if (args.includes("--publish")) {
-      const assets = path.join(ROOT, "..", "pages", "docs", section, "assets");
+      const assets = path.join(DOCS, section, "assets");
       fs.mkdirSync(assets, { recursive: true });
       const files = fs
         .readdirSync(dir)
-        .filter((f) => f === `${name}.webm` || (f.startsWith(`${name}_`) && f.endsWith(".png")));
+        .filter((f) => [`${name}.webm`, `${name}.mp4`].includes(f) || (f.startsWith(`${name}_`) && f.endsWith(".png")));
       for (const f of files) {
         fs.copyFileSync(path.join(dir, f), path.join(assets, f));
         console.log(`published ${path.relative(process.cwd(), path.join(assets, f))}`);
       }
+      if (!files.includes(`${name}.mp4`)) fs.rmSync(path.join(assets, `${name}.mp4`), { force: true });
     }
   } finally {
     cleanup();
@@ -175,7 +217,7 @@ async function capture(args) {
 }
 
 const [cmd, ...rest] = process.argv.slice(2);
-(cmd === "setup" ? setup(rest) : capture([cmd, ...rest].filter(Boolean))).catch((e) => {
+(cmd === "setup" ? setup(rest) : cmd === "mp4" ? mp4All(rest) : capture([cmd, ...rest].filter(Boolean))).catch((e) => {
   console.error(e.plain ? e.message : e);
   process.exitCode = 1;
 });

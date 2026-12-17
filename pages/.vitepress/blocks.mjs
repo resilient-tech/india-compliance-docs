@@ -87,12 +87,10 @@ function figure(state) {
 
         const isLead = isVideo && lead && tokens[i - 1].level === 0
         if (isVideo) {
-            // #t=0.001 makes Safari show the first frame before play.
             const label = state.md.utils.escapeHtml(image.content)
-            kids[0] = html(isLead
-                ? `<video src="${src}#t=0.001" aria-label="${label}" muted loop playsinline preload="metadata"></video>`
-                + `<button type="button" class="clip-play"${caption ? ' aria-describedby="lead-clip-caption"' : ''}>Play the recording</button>`
-                : `<video src="${src}#t=0.001" aria-label="${label}" muted loop playsinline controls preload="metadata"></video>`)
+            const attrs = `aria-label="${label}" muted loop playsinline${isLead ? '' : ' controls'} preload="metadata"`
+            kids[0] = html(`<video ${attrs}>${clipSources(state, src)}</video>`
+                + (isLead ? `<button type="button" class="clip-play"${caption ? ' aria-describedby="lead-clip-caption"' : ''}>Play the recording</button>` : ''))
         } else {
             image.attrs = image.attrs.filter(([name]) => name !== 'title')
         }
@@ -101,6 +99,16 @@ function figure(state) {
         const captionId = isLead ? ' id="lead-clip-caption"' : ''
         if (caption) kids.push(html(`<figcaption${captionId}>${state.md.utils.escapeHtml(caption)}</figcaption>`))
     }
+}
+
+// The capture kit writes an MP4 beside each WebM for phones that cannot play WebM; the browser plays the first source it can.
+// #t=0.001 makes Safari show the first frame before play.
+function clipSources(state, src) {
+    const mp4 = src.replace(/\.webm$/, '.mp4')
+    const hasMp4 = mp4 !== src && fs.existsSync(path.resolve(path.dirname(state.env.path), mp4))
+    return [src, ...(hasMp4 ? [mp4] : [])]
+        .map((file) => `<source src="${file}#t=0.001" type="video/${file.endsWith('.mp4') ? 'mp4' : 'webm'}">`)
+        .join('')
 }
 
 // A cell that is only an amount: ₹1,800, IGST ₹4,500, -₹20,000, 18%, 250 m.
