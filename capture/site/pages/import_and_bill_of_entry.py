@@ -1,4 +1,4 @@
-"""configuration/import_and_bill_of_entry: Resilient Tech's imports from Lumenport Devices in January 2026.
+"""configuration/import_and_bill_of_entry: Resilient Tech's imports from Lumenport Devices in January 2026, billed in USD.
 
 The headsets are an office expense. The label printers go into stock, so a Landed Cost Voucher adds their customs duty.
 January 2026 is in the year before the one the GSTR-9 page reads, so these documents stay on the site.
@@ -23,9 +23,11 @@ ITEMS = [
     ("Headset", "85183000", {"is_stock_item": 0}),
     ("Label Printer", "84433290", {"is_stock_item": 1, "is_sales_item": 1}),
 ]
-# Each import: (bill no, bill date, item, qty, rate, Bill of Entry no, its date, customs duty)
-HEADSETS = ("LD-2163", "2026-01-05", "Headset", 20, 2500, "4213876", "2026-01-12", 10000)
-PRINTERS = ("LD-2171", "2026-01-14", "Label Printer", 10, 8000, "4226519", "2026-01-20", 8000)
+# Rupees to the US dollar in January 2026: the Bill of Entry values each bill in rupees at this rate.
+USD_RATE = 90
+# Each import: (bill no, bill date, item, qty, rate in USD, Bill of Entry no, its date, customs duty in rupees)
+HEADSETS = ("LD-2163", "2026-01-05", "Headset", 20, 30, "4213876", "2026-01-12", 10800)
+PRINTERS = ("LD-2171", "2026-01-14", "Label Printer", 10, 100, "4226519", "2026-01-20", 9000)
 GSTR3B = f"GSTR3B-January-2026-{ADDRESSES[0][2]}"
 # A fixed name far above the series, so the video's url opens the bill for the headsets.
 HEADSETS_BILL = "PINV-26-00601"
@@ -77,6 +79,8 @@ def january():
 
 
 def masters():
+    # The bills are in USD, and Lumenport stays in the rupee Creditors account.
+    frappe.db.set_single_value("Accounts Settings", "allow_multi_currency_invoices_against_single_party_account", 1)
     # The site starts in April 2026, and January 2026 is in the year before.
     ensure(
         "2025-2026",
@@ -142,6 +146,8 @@ def import_bill(bill_no, date, item_code, qty, rate, name=None, **fields):
             "supplier": OOS_SUPPLIER,
             "supplier_address": SUPPLIER_ADDRESS,
             "billing_address": COMPANY_ADDRESS,
+            "currency": "USD",
+            "conversion_rate": USD_RATE,
             "set_posting_time": 1,
             "posting_date": date,
             "due_date": date,

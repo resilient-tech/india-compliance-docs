@@ -1,4 +1,4 @@
-// Resilient Tech creates the Bill of Entry for 20 headsets from Lumenport's bill: duty ₹10,000, then IGST ₹10,800 at 18%.
+// Resilient Tech creates the Bill of Entry for 20 headsets from Lumenport's bill of USD 600 (₹54,000): duty ₹10,800, then IGST ₹11,664 at 18%.
 export default {
   world: "resilient",
   url: "/desk/purchase-invoice/PINV-26-00601", // HEADSETS_BILL in the page's data file
@@ -57,24 +57,24 @@ export default {
     await typeDate("posting_date");
     await d.hold(300);
 
-    await d.step("Customs charged ₹10,000 of duty");
+    await d.step("Customs charged ₹10,800 of duty");
     await d.focus(field("items"), { zoom: 1.4 });
     await d.click(cell("items", 1, "customs_duty"));
     await page.keyboard.press("ControlOrMeta+A");
     await d.type(String(duty), 60);
     // Tab in the last cell would add an empty row.
     await page.evaluate(() => document.activeElement.blur());
-    await page.waitForFunction(() => cur_frm.doc.total_taxes === 10800);
+    await page.waitForFunction(() => cur_frm.doc.total_taxes === 11664);
     await page.evaluate(() => frappe.ui.form.editable_row?.toggle_editable_row(false));
     await d.move(cell("items", 1, "taxable_value"));
     await d.hold(900);
 
-    await d.step("IGST at 18% of ₹60,000 is ₹10,800");
+    await d.step("IGST at 18% of ₹64,800 is ₹11,664");
     await d.focus(field("taxes"), { zoom: 1.5 });
     await d.move(cell("taxes", 1, "tax_amount"));
     await d.hold(1100);
 
-    await d.step("Submit: ₹20,800 to pay customs");
+    await d.step("Submit: ₹22,464 to pay customs");
     await d.click(primary("Save"));
     await page.waitForFunction(() => !cur_frm.is_new() && !cur_frm.is_dirty());
     await primary("Submit").waitFor();
