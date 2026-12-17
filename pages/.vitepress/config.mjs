@@ -3,6 +3,7 @@ import { blocks } from './blocks.mjs'
 import { loadBlog } from './blog/data.mjs'
 import { blogMarkdown } from './blog/markdown.mjs'
 import { atomFeed, blogPage, writeFeed } from './blog/meta.mjs'
+import { hasCopy, serveLlms, writeLlms } from './llms.mjs'
 
 
 // Pages for writers: they show in `yarn docs:dev` and stay out of the published site.
@@ -59,7 +60,7 @@ export default defineConfig({
     cleanUrls: "without-subfolders",
 
     // for specific page  meta(head) tags
-    transformPageData(pageData) {
+    transformPageData(pageData, { siteConfig }) {
         const fm = pageData.frontmatter
         if (pageData.relativePath.startsWith('blog/')) {
             // A post shows its own dates and links on, so the docs footer would repeat them.
@@ -80,6 +81,7 @@ export default defineConfig({
             return
         }
 
+        pageData.markdownCopy = hasCopy(siteConfig, pageData.relativePath, writerPages)
         pageData.frontmatter.head = []
         pageData.frontmatter.head.push(
             ['meta',
@@ -203,6 +205,7 @@ export default defineConfig({
 
     buildEnd(siteConfig) {
         writeFeed(siteConfig.outDir, loadBlog())
+        writeLlms(siteConfig, writerPages)
     },
 
     vite: {
@@ -214,6 +217,11 @@ export default defineConfig({
                     res.setHeader('Content-Type', 'application/xml; charset=utf-8')
                     res.end(atomFeed(loadBlog()))
                 })
+            },
+        }, {
+            name: 'llms',
+            configureServer(server) {
+                server.middlewares.use((req, res, next) => serveLlms(server.config.vitepress, writerPages, req, res, next))
             },
         }],
     },

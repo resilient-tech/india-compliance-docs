@@ -63,9 +63,11 @@ Select **Overview** in **Summary By**. In October, Resilient Tech has 2 invoices
 
 This report shows the e-Invoice status of each invoice. Check it every week, to find an invoice without an <Term>IRN</Term> before the [30-day limit](../ewaybill-and-einvoice/gst_settings#e-invoice-settings).
 
+::: example
 In May, the e-Invoice for Malnad Silkweave Pvt Ltd is generated. The e-Invoice of ₹1,18,000 for Tanvi Agro Foods LLP failed.
 
 ![e-Invoice Summary for May 2026 with the invoice to Malnad Silkweave Pvt Ltd Generated and the invoice to Tanvi Agro Foods LLP Failed](./assets/miscellaneous_reports_e_invoice.png)
+:::
 
 - Keep **e-Invoice Status** empty. An invoice without an e-Invoice can be **Pending**, **Failed** or **Auto-Retry**. If you select 1 status, the report hides the others.
 - If the status is **Failed**, [find the error and its fix](../ewaybill-and-einvoice/troubleshooting).
@@ -86,9 +88,11 @@ For sales from May 2025, GSTR-1 needs B2B and B2C sales in separate HSN tables. 
 
 If you paid GST on an advance from a customer, your later invoices use that GST. This report shows how much of it is left.
 
+::: example
 In May, Malnad Silkweave Pvt Ltd paid an advance of ₹1,18,000, with IGST of ₹18,000 in it. The first invoice used ₹9,000, so ₹9,000 is left.
 
 ![GST Advance Detail with the ₹1,18,000 advance from Malnad Silkweave Pvt Ltd, GST paid of ₹18,000 and GST allocated of ₹9,000](./assets/miscellaneous_reports_advances.png)
+:::
 
 To see the advances of a past month, tick **Show For Period** and set **From Date**. If it is not ticked, the report shows only the advances that have an amount left today. **To Date** does not change this.
 
@@ -98,7 +102,9 @@ To record an advance, see [GST on advance payments](../configuration/other_trans
 
 3 of these reports count a bill in its [ITC claim period](./itc_claim_period), not in the month of its posting date: GST Purchase Register, Summary of ITC Availed and HSN-wise-summary of inward supplies.
 
-For example, Resilient Tech posted a housekeeping bill of ₹10,000 in November and deferred its <Term>ITC</Term>. These reports do not show the bill in November.
+::: example
+Resilient Tech posted a housekeeping bill of ₹10,000 in November and deferred its <Term>ITC</Term>. These reports do not show the bill in November.
+:::
 
 To see all the bills that you posted in a month, select **Posting Date** in **Filter By**. GST Account-wise Summary always uses the posting date.
 

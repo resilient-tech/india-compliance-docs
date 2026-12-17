@@ -212,8 +212,7 @@ For an [import](./import_and_bill_of_entry#landed-cost-voucher), open the Bill o
 
 ![Landed Cost Voucher for imported earbuds with ₹4,000 in Customs Duty Expense and ₹7,920 in GST Expense](./assets/purchase_transaction_stills_landed_cost.png)
 
-### Example {#example-use-case-with-purchase-invoice}
-
+::: example
 Rudra Facility Services Pvt Ltd bills Resilient Tech for housekeeping and for a team lunch. The law blocks the ITC on the lunch.
 
 ![Purchase Invoice with Housekeeping at ₹10,000 and Team Lunch at ₹8,000](./assets/purchase_transaction_stills_blocked_bill.png)
@@ -226,6 +225,7 @@ Rudra Facility Services Pvt Ltd bills Resilient Tech for housekeeping and for a 
 Entertainment Expenses takes the lunch and its GST: ₹8,400. Each input account gets ₹1,100 and gives back ₹200. So it keeps ₹900, the GST on the housekeeping.
 
 ![General Ledger of the invoice with ₹8,400 in Entertainment Expenses and ₹200 credited to each input account](./assets/purchase_transaction_stills_ledger.png)
+:::
 
 ## If something goes wrong
 

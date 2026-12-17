@@ -10,6 +10,7 @@ import BlogPostHeader from './components/blog/BlogPostHeader.vue'
 import BlogTopic from './components/blog/BlogTopic.vue'
 import NotFound from './components/NotFound.vue'
 import SearchDocs from './components/SearchDocs.vue'
+import CopyMarkdown from './components/CopyMarkdown.vue'
 import Term from './components/Term.vue'
 import VersionBanner from './components/VersionBanner.vue'
 import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
@@ -19,6 +20,7 @@ import './blocks.css';
 import './blog.css';
 import './vitepress2.css';
 import './home.css';
+import './print.css';
 
 // An old link keeps its #fragment; send it to the heading that holds the content now.
 const reports = '/docs/gst-reports/miscellaneous_reports'
@@ -102,9 +104,33 @@ function openLeadClip(event: MouseEvent) {
   if (clip.loop) clipsInView?.observe(clip)
 }
 
+// Paper is white, so a page in the dark theme prints in the light one, and every answer prints open.
+// A browser can send beforeprint twice before afterprint, so only the first one changes the page.
+let afterPrint: (() => void) | undefined
+
+function preparePrint() {
+  if (afterPrint) return
+  // A picture below the screen waits to load until it is near, so on paper it would be an empty box.
+  document.querySelectorAll<HTMLImageElement>('.vp-doc img[loading="lazy"]').forEach((img) => (img.loading = 'eager'))
+  const root = document.documentElement
+  const dark = root.classList.contains('dark')
+  const closed = [...document.querySelectorAll<HTMLDetailsElement>('.vp-doc details:not([open])')]
+  root.classList.remove('dark')
+  closed.forEach((answer) => (answer.open = true))
+  afterPrint = () => {
+    root.classList.toggle('dark', dark)
+    closed.forEach((answer) => (answer.open = false))
+    afterPrint = undefined
+  }
+}
+
 export default {
   extends: DefaultTheme,
-  Layout: () => h(DefaultTheme.Layout, null, { 'doc-before': () => h(VersionBanner), 'not-found': () => h(NotFound) }),
+  Layout: () => h(DefaultTheme.Layout, null, {
+    'doc-before': () => h(VersionBanner),
+    'doc-footer-before': () => h(CopyMarkdown),
+    'not-found': () => h(NotFound),
+  }),
   setup() {
     const route = useRoute()
     onMounted(() => {
@@ -113,6 +139,10 @@ export default {
     })
     onContentUpdated(playClipsInView)
     onMounted(() => document.addEventListener('click', openLeadClip))
+    onMounted(() => {
+      addEventListener('beforeprint', preparePrint)
+      addEventListener('afterprint', () => afterPrint?.())
+    })
     watch(
       () => route.path,
       () => nextTick(() => {
