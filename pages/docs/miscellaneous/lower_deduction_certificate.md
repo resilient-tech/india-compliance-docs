@@ -32,18 +32,22 @@ While the certificate is valid, you must deduct TDS at its rate. If it is a nil 
 3. Enter the other details from the certificate. If it is a nil certificate, enter 0 in **Rate Of TDS As Per Certificate**.
 4. Click **Save**.
 
+::: example Chirag Chauhan
 ![Chirag Chauhan's certificate at 0.5% with a limit of ₹1,00,000, valid from 20 Aug 2026 to 31 Mar 2027](./assets/lower_deduction_certificate_record.png)
 
 This is the certificate of Chirag Chauhan, a contractor with a normal rate of 1%. It allows 0.5% on a total of ₹1,00,000, from 20 Aug 2026 to 31 Mar 2027.
+:::
 
 ## Enter the bills {#using-lower-deduction-certificate}
 
 [Enter each bill](../configuration/tds_configuration#tds-in-a-purchase-invoice) as a Purchase Invoice. India Compliance finds the certificate by the PAN of the supplier.
 
+::: example Chirag Chauhan, August 2026
 | Bill | Amount | At 0.5% | At 1% | TDS | You pay |
 | --- | --- | --- | --- | --- | --- |
 | 24 Aug 2026 | ₹40,000 | ₹40,000 | None | ₹200 | ₹39,800 |
 | 31 Aug 2026 | ₹80,000 | ₹60,000 | ₹20,000 | ₹500 | ₹79,500 |
+:::
 
 ### If the bill is within the limit {#use-in-purchase-invoice}
 

@@ -28,7 +28,7 @@ If one office gets the bills for services that your other GSTINs use, that offic
 
 ## Distribute a bill to your branches {#distribution-from-purchase-invoice}
 
-::: steps
+:::: steps
 
 ### Record the bill on the ISD address
 
@@ -60,6 +60,7 @@ In **Turnover Amount (Prev. Yr.)**, enter the turnover of the branch in the prev
 
 ![Turnover of 3 branches, with ratios of 30%, 20% and 50%](./assets/input_service_distribution_stills_turnover.png)
 
+::: example Aarav Textiles Pvt Ltd
 The ISD office is in Gujarat. A branch in the same state gets CGST and SGST. A branch in another state gets the same amount as IGST.
 
 | Branch | Turnover | Share | ITC |
@@ -68,6 +69,7 @@ The ISD office is in Gujarat. A branch in the same state gets CGST and SGST. A b
 | Tiruppur, Tamil Nadu | ₹2,00,00,000 | 20% | IGST ₹3,600 |
 | Aarav Textiles Pvt Ltd, Gujarat | ₹5,00,00,000 | 50% | CGST ₹4,500 + SGST ₹4,500 |
 | **Total** | ₹10,00,00,000 | 100% | ₹18,000 |
+:::
 
 If a branch had no turnover in that year, use the last quarter for which you know the turnover of all the branches.
 
@@ -96,7 +98,7 @@ Open the draft and check these parts:
 
 Then submit the draft. India Compliance creates and submits an ISD Recipient Invoice for the branch.
 
-:::
+::::
 
 ::: check
 The **Connections** tab shows the ISD Recipient Invoice of the branch. The ITC is in Table 4(A)(4) of the GSTR-3B of the branch.
@@ -115,7 +117,9 @@ Use this to create the invoice of 1 branch yourself.
 3. In **Purchase Invoice**, select the bill. India Compliance fills **Source Invoices** and the ISD address.
 4. In **Recipient Branch Turnover**, enter the turnover of the branch in the previous financial year. In **Total Turnover**, enter the total for all the branches that used the service.
 
-   In this example, a second advertising bill of ₹40,000 has GST of ₹7,200. Only Bhiwandi and Tiruppur used the service. Their turnovers are ₹3,00,00,000 and ₹2,00,00,000, so the **Total Turnover** is ₹5,00,00,000. Bhiwandi gets 60% of the GST, as IGST ₹4,320.
+   ::: example Aarav Textiles Pvt Ltd
+   A second advertising bill of ₹40,000 has GST of ₹7,200. Only Bhiwandi and Tiruppur used the service. Their turnovers are ₹3,00,00,000 and ₹2,00,00,000, so the **Total Turnover** is ₹5,00,00,000. Bhiwandi gets 60% of the GST, as IGST ₹4,320.
+   :::
 
 5. Check **Source Invoices** and **Taxes**.
 
