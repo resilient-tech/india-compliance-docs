@@ -23,6 +23,11 @@
     padding: 0 !important;
   }
 
+  /* Text runs the width of the sheet, as the pictures do. */
+  :root {
+    --measure: none;
+  }
+
   .VPDoc .container,
   .VPDoc .content,
   .VPDoc .content-container {

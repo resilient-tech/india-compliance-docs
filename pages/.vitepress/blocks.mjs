@@ -88,9 +88,14 @@ function figure(state) {
         const isLead = isVideo && lead && tokens[i - 1].level === 0
         if (isVideo) {
             const label = state.md.utils.escapeHtml(image.content)
+            // A clip opens on an empty form, so the lead's thumbnail is a frame a third of the way in, with the form filled.
+            const seconds = isLead ? clipSeconds(state, src) : null
+            // The length shows on the thumbnail, as a video site shows it; the brackets are for a screen reader.
+            const length = seconds ? ` <span class="clip-length"><span class="clip-length-sr">(</span>${Math.floor(Math.round(seconds) / 60)}:${String(Math.round(seconds) % 60).padStart(2, '0')}<span class="clip-length-sr">)</span></span>` : ''
+            const poster = seconds ? (seconds / 3).toFixed(1) : '0.001'
             const attrs = `aria-label="${label}" muted loop playsinline${isLead ? '' : ' controls'} preload="metadata"`
-            kids[0] = html(`<video ${attrs}>${clipSources(state, src)}</video>`
-                + (isLead ? `<button type="button" class="clip-play"${caption ? ' aria-describedby="lead-clip-caption"' : ''}>Play the recording</button>` : ''))
+            kids[0] = html(`<video ${attrs}>${clipSources(state, src, poster)}</video>`
+                + (isLead ? `<button type="button" class="clip-play"${caption ? ' aria-describedby="lead-clip-caption"' : ''}>Play the recording${length}</button>` : ''))
         } else {
             image.attrs = image.attrs.filter(([name]) => name !== 'title')
         }
@@ -103,12 +108,51 @@ function figure(state) {
 
 // The capture kit writes an MP4 beside each WebM for phones that cannot play WebM; the browser plays the first source it can.
 // #t=0.001 makes Safari show the first frame before play.
-function clipSources(state, src) {
+function clipSources(state, src, at = '0.001') {
     const mp4 = src.replace(/\.webm$/, '.mp4')
     const hasMp4 = mp4 !== src && fs.existsSync(path.resolve(path.dirname(state.env.path), mp4))
     return [src, ...(hasMp4 ? [mp4] : [])]
-        .map((file) => `<source src="${file}#t=0.001" type="video/${file.endsWith('.mp4') ? 'mp4' : 'webm'}">`)
+        .map((file) => `<source src="${file}#t=${at}" type="video/${file.endsWith('.mp4') ? 'mp4' : 'webm'}">`)
         .join('')
+}
+
+// The length of a WebM clip in seconds, from the Duration in its Segment Info; null when the file has none.
+function clipSeconds(state, src) {
+    const file = path.resolve(path.dirname(state.env.path), src)
+    if (!/\.webm$/i.test(src) || !fs.existsSync(file)) return null
+    const webm = fs.readFileSync(file)
+    // An EBML size: its leading zero bits say how many bytes follow the first.
+    const size = (at) => {
+        let bytes = 1
+        while (bytes < 8 && !(webm[at] & (0x80 >> (bytes - 1)))) bytes++
+        let value = webm[at] & (0xff >> bytes)
+        for (let k = 1; k < bytes; k++) value = value * 256 + webm[at + k]
+        return { bytes, value }
+    }
+    const infoId = Buffer.from([0x15, 0x49, 0xa9, 0x66])
+    // The Seek Head names the Info ID too, so try each match until one holds a Duration.
+    for (let info = webm.indexOf(infoId); info >= 0; info = webm.indexOf(infoId, info + 1)) {
+        const head = size(info + 4)
+        const end = info + 4 + head.bytes + head.value
+        let scale = 1e6
+        let duration = null
+        try {
+            for (let at = info + 4 + head.bytes; at < end && at < webm.length;) {
+                const idBytes = webm[at] >= 0x80 ? 1 : webm[at] >= 0x40 ? 2 : webm[at] >= 0x20 ? 3 : 4
+                const id = webm.readUIntBE(at, idBytes)
+                const body = size(at + idBytes)
+                const data = at + idBytes + body.bytes
+                if (id === 0x2ad7b1) scale = webm.readUIntBE(data, body.value)
+                if (id === 0x4489) duration = body.value === 4 ? webm.readFloatBE(data) : webm.readDoubleBE(data)
+                at = data + body.value
+            }
+        } catch {
+            // A match inside other data reads past the file; the next match is tried.
+            continue
+        }
+        if (duration) return (duration * scale) / 1e9
+    }
+    return null
 }
 
 // A cell that is only an amount: ₹1,800, IGST ₹4,500, -₹20,000, 18%, 250 m.
@@ -128,7 +172,10 @@ function tableCards(state) {
         const rows = []
         table.forEach((t, i) => {
             if (t.type === 'tr_open' && table[i + 1].type === 'td_open') rows.push([])
-            if (t.type === 'td_open') rows.at(-1).push(text(table[i + 1]))
+            if (t.type !== 'td_open') return
+            rows.at(-1).push(text(table[i + 1]))
+            // Figures line up only in an amount; in text, Inter's tabular hyphen spreads "e-Invoice" and "GSTR-1".
+            if (amount.test(rows.at(-1).at(-1))) t.attrJoin('class', 'num')
         })
         const amountColumns = heads.filter((_, c) => rows.filter((row) => amount.test(row[c] ?? '')).length * 2 >= rows.length).length
         const long = rows.some((row) => row.some((cell) => cell.length > 40))
