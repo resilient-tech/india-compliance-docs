@@ -52,9 +52,11 @@ export default {
         // A filter is 1 width whatever it holds: widen the ones that cut their value.
         const pen = document.createElement("canvas").getContext("2d");
         document.querySelectorAll(".page-form .frappe-control :is(input, select)").forEach((filter) => {
-          pen.font = getComputedStyle(filter).font;
+          // The `font` shorthand comes back empty for this font, so build it from its parts.
+          const { fontWeight, fontSize, fontFamily } = getComputedStyle(filter);
+          pen.font = `${fontWeight} ${fontSize} ${fontFamily}`;
           const text = filter.selectedOptions?.[0]?.text ?? filter.value;
-          const cut = pen.measureText(text).width + (filter.selectedOptions ? 44 : 20) - filter.clientWidth;
+          const cut = pen.measureText(text).width + (filter.selectedOptions ? 48 : 28) - filter.clientWidth;
           if (cut <= 0 || !filter.clientWidth) return;
           const control = filter.closest(".frappe-control");
           const width = `${Math.ceil(control.offsetWidth + cut)}px`;
