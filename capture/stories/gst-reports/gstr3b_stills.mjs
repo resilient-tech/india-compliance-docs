@@ -49,6 +49,8 @@ export default {
     await d.shot("import", [form.locator("h5", { hasText: "Eligible ITC" }).first(), row("Net ITC Available")], {
       pad: 12,
       ring: text(row("Import of services")),
+      // These rows carry IGST alone, so the phone still leaves out the other tax columns.
+      phone: { css: '[data-fieldname="gstr3b_form"] :is(td, th):nth-child(n + 3) { display: none }' },
     });
 
     // A shorter page scrolls the closed sections above GST Details out of the still.

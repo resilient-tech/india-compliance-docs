@@ -8,6 +8,11 @@ import BlogIndex from './components/blog/BlogIndex.vue'
 import BlogPostFooter from './components/blog/BlogPostFooter.vue'
 import BlogPostHeader from './components/blog/BlogPostHeader.vue'
 import BlogTopic from './components/blog/BlogTopic.vue'
+import NotFound from './components/NotFound.vue'
+import SearchDocs from './components/SearchDocs.vue'
+import HomeTimeline from './components/HomeTimeline.vue'
+import HomeFooter from './components/HomeFooter.vue'
+import WhatsNewList from './components/WhatsNewList.vue'
 import CopyMarkdown from './components/CopyMarkdown.vue'
 import Term from './components/Term.vue'
 import VersionBanner from './components/VersionBanner.vue'
@@ -17,6 +22,7 @@ import './index.css';
 import './blocks.css';
 import './blog.css';
 import './vitepress2.css';
+import './home.css';
 import './print.css';
 
 // An old link keeps its #fragment; send it to the heading that holds the content now.
@@ -96,6 +102,9 @@ function openLeadClip(event: MouseEvent) {
   // A reader who asked for less motion sees the clip once, not on a loop.
   clip.loop = motionOk?.matches ?? true
   clip.focus({ preventScroll: true })
+  // The thumbnail is a frame from later on; the recording plays from its start.
+  const fromStart = () => { clip.currentTime = 0 }
+  clip.readyState ? fromStart() : clip.addEventListener('loadeddata', fromStart, { once: true })
   clip.play().catch(() => {})
   // From now on it pauses off screen like the other clips; with less motion the observer would stop it at once.
   if (clip.loop) clipsInView?.observe(clip)
@@ -121,11 +130,131 @@ function preparePrint() {
   }
 }
 
+// DocSearch scrolls back to where it opened when it closes, so a hit on the same page lands at the old place; go to the hit again.
+function keepSearchHit() {
+  let openedAt = ''
+  new MutationObserver(() => {
+    const open = document.body.classList.contains('DocSearch--active')
+    if (open) {
+      openedAt ||= location.href
+      return
+    }
+    const moved = openedAt && openedAt !== location.href
+    openedAt = ''
+    const target = moved && location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    if (!target) return
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }))
+    // VitePress then gives focus back to the search button; on a phone the button is at the top of the page, so the page goes there.
+    // The hit keeps the focus, as a link to a heading does, and the page stays on it.
+    const refocus = (event: FocusEvent) => {
+      if (!(event.target as Element).closest?.('.VPNavBarSearch')) return
+      stop()
+      if (!target.hasAttribute('tabindex')) {
+        target.setAttribute('tabindex', '-1')
+        target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true })
+      }
+      target.focus({ preventScroll: true })
+      target.scrollIntoView({ block: 'start' })
+    }
+    const stop = () => removeEventListener('focusin', refocus, true)
+    addEventListener('focusin', refocus, true)
+    setTimeout(stop, 1000)
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'] })
+}
+
+// The sidebar opens at its top, so on a page low in the list, such as an error page, it scrolls to show the current link.
+function showSidebarLink(animate: boolean, frames = 30) {
+  // VitePress opens the group of the current page a moment after the page shows; until then the link has no place.
+  if (frames && document.querySelector('.VPSidebar .VPSidebarItem.collapsed.has-active')) {
+    requestAnimationFrame(() => showSidebarLink(animate, frames - 1))
+    return
+  }
+  const bar = document.querySelector<HTMLElement>('.VPSidebar')
+  const link = bar?.querySelector<HTMLElement>('.VPSidebarItem.is-link.is-active > .item')
+  if (!bar || !link || bar.scrollHeight <= bar.clientHeight) return
+  const box = bar.getBoundingClientRect()
+  const top = Math.max(box.top, document.querySelector('.VPNav')?.getBoundingClientRect().bottom ?? 0)
+  const at = link.getBoundingClientRect()
+  if (at.top >= top + 8 && at.bottom <= box.bottom - 8) return
+  // A third of the way down, so the group heading above the link shows too.
+  bar.scrollTo({
+    top: bar.scrollTop + at.top - top - (box.bottom - top) / 3,
+    behavior: animate && matchMedia('(prefers-reduced-motion: no-preference)').matches ? 'smooth' : 'auto',
+  })
+}
+
+// On a phone medium-zoom enlarges a screenshot only to the screen width, which it already has.
+// A tap there shows it at the size it was captured, to pan with a finger; a tap, Escape or Back closes it.
+const zoomable = '.main img:not(.blog-avatar, .blog-lead-image)'
+let shotViewer: HTMLDialogElement | undefined
+// While the screenshot's own history entry is the current one.
+let shotEntry = false
+let leavingShot = false
+let pageState: unknown
+let pageHref = ''
+
+// A second tap before Back lands would leave the page too.
+function leaveShot() {
+  if (!shotEntry || leavingShot) return
+  leavingShot = true
+  history.back()
+}
+
+function openShot(event: MouseEvent) {
+  const shot = event.target as HTMLImageElement
+  if (innerWidth >= 640 || !shot.matches?.(zoomable) || !shot.naturalWidth) return
+  // Before medium-zoom, which listens on the image itself.
+  event.preventDefault()
+  event.stopPropagation()
+  if (!shotViewer) {
+    shotViewer = document.createElement('dialog')
+    shotViewer.className = 'shot-viewer'
+    shotViewer.innerHTML = '<button type="button" class="shot-viewer-close">Close</button><div class="shot-viewer-pan" tabindex="-1" autofocus><img alt=""></div>'
+    // A drag pans and sends no click, so any click is a request to close.
+    shotViewer.addEventListener('click', leaveShot)
+    shotViewer.addEventListener('cancel', (e) => {
+      e.preventDefault()
+      leaveShot()
+    })
+    // Android Back, or a repeated Escape, can close the dialog with no cancel to stop; its history entry goes too.
+    shotViewer.addEventListener('close', leaveShot)
+    document.body.append(shotViewer)
+  }
+  const big = shotViewer.querySelector('img')!
+  // The picture the reader tapped, so a phone crop enlarges as the crop.
+  big.src = shot.currentSrc || shot.src
+  big.alt = shot.alt
+  // The capture kit records at 2 pixels to the point, so half the file width is the screen at its real size.
+  big.style.width = `${Math.min(shot.naturalWidth, Math.max(shot.clientWidth * 2, shot.naturalWidth / 2))}px`
+  shotViewer.setAttribute('aria-label', shot.alt || 'Screenshot')
+  shotViewer.showModal()
+  shotViewer.querySelector('.shot-viewer-pan')!.scrollTo(0, 0)
+  // An entry of its own, so the Back gesture closes the screenshot and not the page.
+  // The router skips an entry with no state, on Back and on a later Forward; with one it would reload the page at the top.
+  pageState = history.state
+  pageHref = location.href
+  history.replaceState(null, '')
+  history.pushState(null, '')
+  shotEntry = true
+  leavingShot = false
+}
+
+// Any move off the screenshot's entry is a Back from it, as the entry is the newest.
+function closeShot() {
+  if (!shotEntry) return
+  shotEntry = false
+  leavingShot = false
+  if (shotViewer?.open) shotViewer.close()
+  // The page's entry gets its state back, with where the reader is now, for a later Back or Forward to it.
+  if (location.href === pageHref) history.replaceState({ ...(pageState as object), scrollPosition: scrollY }, '')
+}
+
 export default {
   extends: DefaultTheme,
   Layout: () => h(DefaultTheme.Layout, null, {
     'doc-before': () => h(VersionBanner),
     'doc-footer-before': () => h(CopyMarkdown),
+    'not-found': () => h(NotFound),
   }),
   setup() {
     const route = useRoute()
@@ -139,11 +268,21 @@ export default {
       addEventListener('beforeprint', preparePrint)
       addEventListener('afterprint', () => afterPrint?.())
     })
+    onMounted(keepSearchHit)
+    onMounted(() => {
+      addEventListener('click', openShot, { capture: true })
+      addEventListener('popstate', closeShot)
+    })
+    onMounted(() => nextTick(() => requestAnimationFrame(() => showSidebarLink(false))))
+    watch(
+      () => route.path,
+      () => nextTick(() => requestAnimationFrame(() => showSidebarLink(true))),
+    )
     watch(
       () => route.path,
       () => nextTick(() => {
         if (inBrowser)
-          mediumZoom(".main img:not(.blog-avatar, .blog-lead-image)", { background: "var(--vp-c-bg)" })
+          mediumZoom(zoomable, { background: "var(--vp-c-bg)" })
       }),
       { immediate: true },
     )
@@ -165,6 +304,10 @@ export default {
     app.component('BlogAuthor', BlogAuthor)
     app.component('BlogTopic', BlogTopic)
     app.component('Term', Term)
+    app.component('SearchDocs', SearchDocs)
+    app.component('HomeTimeline', HomeTimeline)
+    app.component('HomeFooter', HomeFooter)
+    app.component('WhatsNewList', WhatsNewList)
     enhanceAppWithTabs(app)
   },
 } satisfies Theme

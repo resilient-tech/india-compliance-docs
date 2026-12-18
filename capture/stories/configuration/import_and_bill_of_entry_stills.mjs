@@ -74,6 +74,13 @@ export default {
       await d.shot("duty", [field("items"), field("total_taxable_value"), field("taxes")], {
         pad: 8,
         ring: text(gridRow("items", 1)),
+        phone: {
+          css: [
+            d.only("items", "total_taxable_value", "taxes"),
+            d.columns("items", { assessable_value: 110, customs_duty: 120, taxable_value: 110 }),
+            d.columns("taxes", { account_head: 160, rate: 60, tax_amount: 120 }),
+          ].join("\n"),
+        },
       });
     });
 
@@ -90,7 +97,11 @@ export default {
       await open("journal-entry", docs.payment);
       // Party Type and Party stay empty for a payment from the bank.
       await columns("Journal Entry Account", { account: 300, debit_in_account_currency: 180, credit_in_account_currency: 180 });
-      await d.shot("payment", [field("accounts"), field("cheque_no")], { ring: text(gridRow("accounts", 2)) });
+      await d.shot("payment", [field("accounts"), field("cheque_no")], {
+        ring: text(gridRow("accounts", 2)),
+        // A little wider, so the account name and both amounts show in full.
+        phone: { width: 440, css: d.columns("accounts", { account: 190, debit_in_account_currency: 95, credit_in_account_currency: 95 }) },
+      });
     });
 
     await still("gstr3b", async () => {
@@ -101,6 +112,8 @@ export default {
       await d.shot("gstr3b", [form.locator("h5", { hasText: "Eligible ITC" }).first(), row("Net ITC Available")], {
         pad: 12,
         ring: text(row("Import of goods")),
+        // Import of goods carries IGST alone, so the phone still leaves out the other tax columns.
+        phone: { css: '[data-fieldname="gstr3b_form"] :is(td, th):nth-child(n + 3) { display: none }' },
       });
     });
 
@@ -108,7 +121,16 @@ export default {
       await open("landed-cost-voucher", docs.landed_cost);
       await columns("Landed Cost Item", { item_code: 200, qty: 90, amount: 170, applicable_charges: 200 });
       await columns("Landed Cost Taxes and Charges", { expense_account: 260, description: 200, amount: 170 });
-      await d.shot("landed_cost", [field("items"), field("taxes")], { ring: text(gridRow("taxes", 1)) });
+      await d.shot("landed_cost", [field("items"), field("taxes")], {
+        ring: text(gridRow("taxes", 1)),
+        phone: {
+          css: [
+            d.only("items", "taxes"),
+            d.columns("items", { item_code: 160, qty: 60, amount: 120 }),
+            d.columns("taxes", { expense_account: 200, amount: 140 }),
+          ].join("\n"),
+        },
+      });
     });
 
     if (failed.length) throw new Error(failed.join("\n"));

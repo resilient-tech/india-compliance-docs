@@ -1,4 +1,4 @@
-// yarn capture <section/name> [--framed] [--publish] | yarn capture:setup [world] [--bench P] [--site S] [-- bench new-site args]
+// yarn capture <section/name> [--framed] [--publish] [--stills] | yarn capture:setup [world] [--bench P] [--site S] [-- bench new-site args]
 // yarn capture:mp4 [--force]
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -140,7 +140,7 @@ async function mp4All(args) {
 
 async function capture(args) {
   const story = args.find((a) => !a.startsWith("--"));
-  if (!story) stop("usage: yarn capture <section/name> [--framed] [--publish]");
+  if (!story) stop("usage: yarn capture <section/name> [--framed] [--publish] [--stills]");
   const file = path.join(ROOT, "stories", `${story}.mjs`);
   if (!exists(file)) stop(`no story capture/stories/${story}.mjs`);
   const { default: s } = await import(pathToFileURL(file));
@@ -194,7 +194,9 @@ async function capture(args) {
     const dir = path.join(OUT, section, name);
     await record({ base, sid, dir, name, story: s, data });
 
-    for (const extra of args.includes("--framed") ? [[], ["--framed"]] : [[]]) {
+    // --stills renders no video, so --publish leaves the published video as it is.
+    const renders = args.includes("--stills") ? [] : args.includes("--framed") ? [[], ["--framed"]] : [[]];
+    for (const extra of renders) {
       const r = spawnSync(python, [path.join(ROOT, "lib", "render.py"), dir, ...extra], {
         env: { ...process.env, FFMPEG: ffmpeg, CAPTION_FONT: font },
         stdio: "inherit",
@@ -202,8 +204,10 @@ async function capture(args) {
       if (r.status !== 0) stop("render.py failed");
     }
     // An MP4 from an earlier run would show phones the old video.
-    fs.rmSync(path.join(dir, `${name}.mp4`), { force: true });
-    if (h264 && exists(path.join(dir, `${name}.webm`))) toMp4(h264, path.join(dir, `${name}.webm`));
+    if (renders.length) {
+      fs.rmSync(path.join(dir, `${name}.mp4`), { force: true });
+      if (h264 && exists(path.join(dir, `${name}.webm`))) toMp4(h264, path.join(dir, `${name}.webm`));
+    }
 
     if (args.includes("--publish")) {
       const assets = path.join(DOCS, section, "assets");
@@ -215,7 +219,7 @@ async function capture(args) {
         fs.copyFileSync(path.join(dir, f), path.join(assets, f));
         console.log(`published ${path.relative(process.cwd(), path.join(assets, f))}`);
       }
-      if (!files.includes(`${name}.mp4`)) fs.rmSync(path.join(assets, `${name}.mp4`), { force: true });
+      if (renders.length && !files.includes(`${name}.mp4`)) fs.rmSync(path.join(assets, `${name}.mp4`), { force: true });
     }
   } finally {
     cleanup();
