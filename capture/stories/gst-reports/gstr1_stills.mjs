@@ -118,20 +118,33 @@ export default {
     await page.evaluate(() => $(".tab-back-button:visible").first().trigger("click"));
     await d.wait(500);
 
-    await d.shot("ledgers", [tabs, visible(".gst-ledger-difference"), await collapse()], {
+    const closeButton = await collapse();
+    // On a phone the GST accounts sit above the tabs; the still keeps the description and the 3 taxes, a little wider so each shows in full.
+    await d.shot("ledgers", [tabs, visible(".gst-ledger-difference"), closeButton], {
       pad: 8,
       ring: [text(total(0)), text(total(6))],
+      phone: {
+        width: 480,
+        css: d.reportColumns({ 1: 125, 4: 95, 5: 90, 6: 90 }),
+        targets: [visible(".gst-ledger-difference"), tabs, closeButton],
+        ring: [text(total(1)), text(total(6))],
+      },
     });
 
     await tab("reconcile").click();
     await pane(".tab-title-text", "Books vs Unfiled").waitFor();
     await d.wait(800);
-    await d.shot("reconcile", [tabs, await collapse()], { pad: 8, ring: [text(cell(0, 0)), text(cell(6, 4))] });
+    await d.shot("reconcile", [tabs, await collapse()], {
+      pad: 8,
+      ring: [text(cell(0, 0)), text(cell(6, 4))],
+      phone: { width: 420, css: d.reportColumns({ 1: 250, 3: 115 }), ring: [text(cell(1, 0)), text(cell(3, 4))] },
+    });
 
     await tab("filed").click();
     await d.wait(500);
     await fit();
-    await d.shot("mark_filed", [tabs, pane(".dt-header")], { pad: 2, ring: tabButton("Mark as Filed") });
+    // A narrow page hides the button, so this still has no phone copy; its crop made by hand stays.
+    await d.shot("mark_filed", [tabs, pane(".dt-header")], { pad: 2, ring: tabButton("Mark as Filed"), phone: false });
 
     // Submitting an October invoice now would send this note from the server; deliver it without one.
     await page.evaluate((period) => {
@@ -147,10 +160,15 @@ export default {
     await tab("errors").click();
     await fit();
     await d.wait(600);
-    await d.shot("errors", [tabs, cell(5, 0)], { ring: [text(cell(0, 0)), text(cell(5, 0))] });
+    await d.shot("errors", [tabs, cell(5, 0)], {
+      ring: [text(cell(0, 0)), text(cell(5, 0))],
+      // Wider, so the code, the message and the invoice each show in full.
+      phone: { width: 520, css: d.reportColumns({ 2: 65, 3: 245, 4: 130 }), targets: [tabs, cell(4, 0)], ring: [text(cell(2, 0)), text(cell(4, 0))] },
+    });
 
     await show("ready");
-    await d.shot("ready", [head, tab("filed")], { ring: status("Ready to File") });
+    // On a phone the File tab sits far below, so the phone still ends at the period, as the uploaded one does.
+    await d.shot("ready", [head, tab("filed")], { ring: status("Ready to File"), phone: { targets: [head, field("month_or_quarter")] } });
     // Only the confirmation: Escape cancels, so nothing reaches the portal.
     await action("Reset").click();
     await visible(".modal-dialog .modal-content", "reset").waitFor();

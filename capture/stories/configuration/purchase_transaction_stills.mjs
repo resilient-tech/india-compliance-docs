@@ -100,6 +100,12 @@ export default {
         await d.shot("reverse_charge", [field("taxes_and_charges"), field("taxes"), field("total_taxes_and_charges")], {
           pad: 8,
           ring: [text(gridRow("taxes", 3)), text(gridRow("taxes", 4))],
+          phone: {
+            css: [
+              d.only("taxes_and_charges", "taxes", "total_taxes_and_charges"),
+              d.columns("taxes", { account_head: 180, tax_amount: 75, total: 90 }),
+            ].join("\n"),
+          },
         });
       });
 
@@ -108,7 +114,22 @@ export default {
         await openTab("Accounts");
         await columns("gst_accounts", { company: 0, account_type: 185 });
         const rcm = field("gst_accounts").locator(".grid-body .grid-row", { hasText: "Purchase Reverse Charge" }).first();
-        await d.shot("accounts", [head, field("gst_accounts")], { ring: text(rcm) });
+        // On a phone the row is too narrow for 3 account names, so the phone still shows the row opened, as a tap opens it.
+        const rowForm = page.locator(".grid-row-open .form-in-grid:visible").first();
+        await d.shot("accounts", [head, field("gst_accounts")], {
+          ring: text(rcm),
+          phone: {
+            before: async () => {
+              await page.evaluate(() =>
+                cur_frm.fields_dict.gst_accounts.grid.grid_rows.find((r) => r.doc.account_type === "Purchase Reverse Charge").toggle_view(true),
+              );
+              await d.wait(900);
+            },
+            targets: [rowForm],
+            ring: null,
+            after: () => page.evaluate(() => frappe.ui.form.close_grid_form()).then(() => d.wait(600)),
+          },
+        });
       });
 
       await still("template", async () => {
@@ -138,6 +159,7 @@ export default {
         await d.wait(1000);
         await d.shot("template", [head, field("title"), field("taxes")], {
           ring: [text(gridRow("taxes", 3)), text(gridRow("taxes", 4))],
+          phone: { css: d.columns("taxes", { account_head: 220, add_deduct_tax: 120 }) },
         });
       });
 
@@ -173,7 +195,11 @@ export default {
 
       await still("blocked_bill", async () => {
         await open("purchase-invoice", docs.blocked);
-        await d.shot("blocked_bill", field("items"), { pad: 8, ring: text(gridRow("items", 2)) });
+        await d.shot("blocked_bill", field("items"), {
+          pad: 8,
+          ring: text(gridRow("items", 2)),
+          phone: { css: d.columns("items", { item_code: 200, amount: 140 }) },
+        });
       });
 
       await still("ledger", async () => {
@@ -206,6 +232,8 @@ export default {
         await d.shot("ledger", [page.locator(".dt-header").first(), cell(rows - 2, 4)], {
           pad: 12,
           ring: [text(cell(food, 0), 9), text(cell(food, 4), 9)],
+          // The phone still leaves out the date, so the account shows in full with its debit and credit.
+          phone: { css: d.reportColumns({ 2: 170, 3: 100, 4: 100 }), ring: [text(cell(food, 2), 9), text(cell(food, 4), 9)] },
         });
       });
 
@@ -228,7 +256,11 @@ export default {
           cur_frm.fields_dict.taxes.grid.reset_grid();
         });
         await d.wait(1000);
-        await d.shot("forex_taxes", [field("taxes_and_charges"), field("taxes")], { pad: 8, ring: text(gridRow("taxes", 3)) });
+        await d.shot("forex_taxes", [field("taxes_and_charges"), field("taxes")], {
+          pad: 8,
+          ring: text(gridRow("taxes", 3)),
+          phone: { css: d.columns("taxes", { account_head: 170, tax_amount: 90, add_deduct_tax: 80 }) },
+        });
       });
 
       await still("forex_totals", async () => {
@@ -249,6 +281,13 @@ export default {
         await d.shot("landed_cost", [field("items"), field("taxes")], {
           pad: 8,
           ring: [text(gridRow("taxes", 1)), text(gridRow("taxes", 2))],
+          phone: {
+            css: [
+              d.only("items", "taxes"),
+              d.columns("items", { item_code: 160, qty: 60, amount: 120 }),
+              d.columns("taxes", { expense_account: 200, amount: 140 }),
+            ].join("\n"),
+          },
         });
       });
     } finally {

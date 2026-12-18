@@ -96,7 +96,10 @@ export default {
       await page.waitForFunction(() => cur_frm.doc.total_taxes_and_charges === -540);
       await page.evaluate(() => cur_frm.refresh_fields());
       await settle();
-      await d.shot("purchase_return", [head, field("bill_date")], { ring: field("bill_no") });
+      await d.shot("purchase_return", [head, field("bill_date")], {
+        ring: field("bill_no"),
+        phone: { css: d.only("supplier", "is_return", "return_against", "bill_no", "bill_date") },
+      });
     });
 
     if (failed.length) throw new Error(failed.join("\n"));

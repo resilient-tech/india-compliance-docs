@@ -63,6 +63,8 @@ export default {
       const row = (type) => field("gst_accounts").locator(".grid-body .grid-row", { hasText: type }).first();
       await d.shot("accounts", [head, field("gst_accounts")], {
         ring: [text(row("Purchase Reverse Charge")), text(row("Sales Reverse Charge"))],
+        // On a phone the row type and its CGST account show the pattern; the full screenshot has all 3 accounts.
+        phone: { width: 440, css: d.columns("gst_accounts", { account_type: 180, cgst_account: 200 }) },
       });
     });
 
@@ -97,9 +99,15 @@ export default {
       await d.shot("ledger", [page.locator(".dt-header").first(), cell(rows - 2, 4)], {
         pad: 12,
         ring: [text(cell(first, 0), 9), text(cell(last, 4), 9)],
+        // The phone still leaves out the date, so the account shows in full with its debit and credit.
+        phone: { css: d.reportColumns({ 2: 170, 3: 100, 4: 100 }), ring: [text(cell(first, 2), 9), text(cell(last, 4), 9)] },
       });
     });
 
+    // CSS for a phone still of a GSTR-3B table: no columns from `from` on, and narrower cells.
+    const gstr3bPhone = (from) =>
+      `[data-fieldname="gstr3b_form"] :is(td, th):nth-child(n + ${from}) { display: none }\n` +
+      `[data-fieldname="gstr3b_form"] :is(td, th) { padding: 6px 4px !important }`;
     await still("gstr3b", async () => {
       await page.setViewportSize({ width: 1008, height: 1100 });
       await open("gstr-3b-report", `GSTR3B-March-2026-24ABGFR8461H1ZY`);
@@ -108,10 +116,13 @@ export default {
       const row = (label) => form.locator("tr", { hasText: label }).first();
       await d.shot("gstr3b_rcm", [form.locator(".gstr3b-report > div").first(), form.locator("table").first()], {
         ring: text(row("Inward Supplies(liable to reverse charge)")),
+        // No cess here, so the phone still leaves out that column, and is a little wider so the 3 taxes fit.
+        phone: { width: 460, css: gstr3bPhone(6) },
       });
       await d.shot("gstr3b_itc", [form.locator("h5", { hasText: "Eligible ITC" }).first(), row("Net ITC Available")], {
         pad: 12,
         ring: [text(row("Import of services")), text(row("Inward supplies liable to reverse charge (other than"))],
+        phone: { css: gstr3bPhone(5) },
       });
     });
 

@@ -91,11 +91,13 @@ async function stills(d) {
   await page.getByRole("menuitem", { name: "ISD Distribution Invoices" }).click();
   await row("Haryana").waitFor();
   await d.wait(1000);
-  await d.shot("branches", visible(".modal-dialog .modal-content"), { pad: 0 });
+  // On a phone the dialog shows each branch by its address and state.
+  const branches = d.columns("distribution_table", { address: 200, gst_state: 140 });
+  await d.shot("branches", visible(".modal-dialog .modal-content"), { pad: 0, phone: { css: branches } });
 
   await row("Haryana").locator(".grid-row-check").click();
   await d.wait(400);
-  await d.shot("delete", table, { pad: 12, ring: inner(row("Haryana")) });
+  await d.shot("delete", table, { pad: 12, ring: inner(row("Haryana")), phone: { css: branches } });
   await visible(".modal-dialog .grid-remove-rows").click();
   await row("Haryana").waitFor({ state: "detached" });
   for (const [state, turnover] of [["Tamil Nadu", "20000000"], ["Maharashtra", "30000000"], ["Gujarat", "50000000"]]) {
@@ -106,7 +108,10 @@ async function stills(d) {
   // Off the rows: a hovered one is grey.
   await page.mouse.move(500, 900);
   await d.wait(500);
-  await d.shot("turnover", [table, visible('.modal-dialog [data-fieldname="total_turnover"]')], { pad: 10 });
+  await d.shot("turnover", [table, visible('.modal-dialog [data-fieldname="total_turnover"]')], {
+    pad: 10,
+    phone: { css: d.columns("distribution_table", { address: 140, turnover_amount: 130, distribution_ratio: 70 }) },
+  });
 
   await button("Create ISD Distribution Invoices").click();
   await button("View Invoices").waitFor();
@@ -125,7 +130,18 @@ async function stills(d) {
   });
   await page.waitForFunction(() => cur_frm?.doc?.party_address === "Bhiwandi Branch-Billing");
   await d.ready();
-  await d.shot("draft", [section("party_address"), section("purchase_invoice"), section("grand_total")], { pad: 0 });
+  // The phone stills of the invoices keep the turnover, the items and the taxes.
+  const invoice = (...fields) => ({
+    css: [
+      d.only(...fields, "branch_turnover", "total_turnover", "distribution_ratio", "source_items", "taxes"),
+      d.columns("source_items", { item_code: 180, distributed_igst: 160 }),
+      d.columns("taxes", { account_head: 200, tax_amount: 140 }),
+    ].join("\n"),
+  });
+  await d.shot("draft", [section("party_address"), section("purchase_invoice"), section("grand_total")], {
+    pad: 0,
+    phone: { ...invoice("party_address", "purchase_invoice"), targets: [section("party_address"), section("taxes")] },
+  });
 
   await action("Submit").click();
   await button("Yes").waitFor();
@@ -147,7 +163,7 @@ async function stills(d) {
   await enter(field("total_turnover").locator("input"), "50000000");
   await closeRow();
   await d.wait(500);
-  await d.shot("direct", [section("party_address"), section("taxes")], { pad: 0 });
+  await d.shot("direct", [section("party_address"), section("taxes")], { pad: 0, phone: invoice("party_address", "purchase_invoice") });
   await submit();
 
   await open("ISD Recipient Invoice");
@@ -169,6 +185,10 @@ async function stills(d) {
   await d.wait(800);
   await closeRow();
   await d.wait(500);
-  await d.shot("external", [section("company_address"), section("taxes")], { pad: 0, ring: field("external_isd_invoice_number") });
+  await d.shot("external", [section("company_address"), section("taxes")], {
+    pad: 0,
+    ring: field("external_isd_invoice_number"),
+    phone: invoice("company_address", "party", "external_isd_invoice_number"),
+  });
   await submit();
 }
