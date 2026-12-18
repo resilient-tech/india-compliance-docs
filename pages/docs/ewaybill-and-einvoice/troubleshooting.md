@@ -265,7 +265,7 @@ For "e-Waybill auto-generation failed with error", do the same and click **e-Way
 
 ## Changing a submitted invoice
 
-To see what you can change on a submitted invoice, see [Change a submitted invoice](../configuration/change_submitted_invoice).
+To correct the address on a submitted invoice with no e-Invoice or e-Waybill, see [The address on a submitted invoice is wrong](../miscellaneous/transaction_validations#wrong-address-on-submitted-invoice).
 
 ### Cannot change the Place of Supply or address after the e-Waybill or e-Invoice has been generated. Cancel it first.
 

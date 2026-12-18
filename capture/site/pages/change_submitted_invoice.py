@@ -1,6 +1,7 @@
-"""configuration/change_submitted_invoice: a bill from Vistaar Coworking, booked against the wrong office of the supplier.
+"""miscellaneous/change_submitted_invoice: a consulting bill from Vistaar Consulting, booked against the wrong office of the supplier.
 
-The bill came from the Bengaluru office, but it was submitted with the Mumbai address. Both are in other states, so the tax stays IGST
+The bill came from the Bengaluru office, but it was submitted with the Mumbai address. Consulting is supplied where the buyer is, Gujarat,
+so from either office the tax stays IGST
 and India Compliance lets the address change after submit. Every run puts the Mumbai address back.
 """
 
@@ -8,7 +9,7 @@ import frappe
 from seed import ensure
 from worlds.resilient import ABBR, ADDRESSES, COMPANY, party
 
-SUPPLIER = "Vistaar Coworking Pvt Ltd"
+SUPPLIER = "Vistaar Consulting Pvt Ltd"
 # The same company in 2 states, so 2 GSTINs on 1 PAN.
 MUMBAI, BENGALURU = f"{SUPPLIER}-Billing", f"{SUPPLIER}-Office"
 OFFICES = [
@@ -16,7 +17,7 @@ OFFICES = [
     ("Billing", "27AAECV0000K1ZO", "7th Floor, Kamala Mills Compound, Lower Parel", "Mumbai", "Maharashtra", "400013", 1),
     ("Office", "29AAECV0000K1ZK", "3rd Floor, 80 Feet Road, Indiranagar", "Bengaluru", "Karnataka", "560038", 0),
 ]
-ITEM = "Meeting Room Booking"
+ITEM = "Management Consulting"
 BILL = "PINV-26-01201"
 BILL_NO, BILL_DATE, AMOUNT = "VC/BLR/1182", "2026-12-04", 20000
 
@@ -49,7 +50,7 @@ def masters():
             "item_group": "Services",
             "stock_uom": "Nos",
             "is_stock_item": 0,
-            "gst_hsn_code": "997212",
+            "gst_hsn_code": "998311",
             "taxes": [{"item_tax_template": f"GST 18% - {ABBR}"}],
         },
     )
@@ -57,6 +58,12 @@ def masters():
 
 def bill():
     """Submit the bill once with the Mumbai address; on a re-run, put the Mumbai address back."""
+    # An earlier version of this page billed a meeting room from another supplier under the same name.
+    if frappe.db.get_value("Purchase Invoice", BILL, "supplier") not in (None, SUPPLIER):
+        old = frappe.get_doc("Purchase Invoice", BILL)
+        if old.docstatus == 1:
+            old.cancel()
+        frappe.delete_doc("Purchase Invoice", BILL, force=True)
     if frappe.db.exists("Purchase Invoice", BILL):
         frappe.db.set_value(
             "Purchase Invoice",

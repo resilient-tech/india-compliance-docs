@@ -1,4 +1,4 @@
-// Resilient Tech submitted a bill from Vistaar Coworking against the supplier's Mumbai office. It came from Bengaluru.
+// Resilient Tech submitted a consulting bill from Vistaar Consulting against the supplier's Mumbai office. It came from Bengaluru.
 // Both offices are outside Gujarat, so the IGST stays, and the address changes on the submitted bill.
 const hide = ".ic-sandbox-mode, [data-fieldname] .help-box, .tooltip { display: none !important }";
 

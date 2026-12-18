@@ -25,7 +25,7 @@ If an invoice shows a GST error, copy the message below its title. Open the sear
 | [GST rows on the invoice](#gst-rows-on-the-invoice) | The taxes table has no GST, or wrong amounts |
 | [GST accounts](#proper-gst-account) | A GST row has the wrong tax or account |
 | [HSN/SAC codes](#hsn-code) | The HSN/SAC code is too short or missing |
-| [GSTIN and place of supply](#gstin-and-place-of-supply) | The message names a GSTIN, a GST category, an address or Bill No |
+| [GSTIN and place of supply](#gstin-and-place-of-supply) | The message names a GSTIN, a GST category, an address or Bill No, or a submitted invoice has the wrong address |
 | [Invoice numbers](#invoice-numbers) | The invoice number is longer than 16 characters |
 
 Orders, receipts and delivery notes show the same messages. For a message about an address, an e-Invoice or an e-Waybill, see [Fix e-Invoice and e-Waybill errors](../ewaybill-and-einvoice/troubleshooting). For a message about a filed period, see [Fix GST returns errors](../gst-reports/troubleshooting#gstr-3b-and-filed-periods).
@@ -158,7 +158,7 @@ For example, the T-shirts have ₹1,000 of freight. GST is now 5% of ₹41,000, 
 
 If the invoice is a hotel bill from another state, set **Place of Supply** to the state of the hotel. India Compliance then adds the CGST and SGST, and [marks the ITC as restricted](../configuration/purchase_transaction#itc-ineligibility).
 
-If you changed the address on a submitted invoice, the new address changes the tax. Cancel the invoice and amend it.
+If you [changed the address on a submitted invoice](#wrong-address-on-submitted-invoice), the new address changes the tax. Cancel the invoice and amend it.
 
 ### Row #1: Cannot charge IGST for intra-state supplies
 
@@ -166,7 +166,7 @@ If you changed the address on a submitted invoice, the new address changes the t
 
 **Fix:** if your state and the state of the customer or supplier are right, select the in-state tax template. If one is wrong, [correct the address](#row-1-cannot-charge-cgst-sgst-for-inter-state-supplies).
 
-If you changed the address on a submitted invoice, the new address changes the tax. Cancel the invoice and amend it.
+If you [changed the address on a submitted invoice](#wrong-address-on-submitted-invoice), the new address changes the tax. Cancel the invoice and amend it.
 
 ### Row #1: Output Tax IGST - RT is not a valid GST account for this transaction
 
@@ -217,6 +217,25 @@ If you changed the address on a submitted invoice, the new address changes the t
 **Fix:** select a longer code in **HSN/SAC** on the item row. Select it on the item too, so that the next invoice gets it. Your turnover decides [how many digits you need](../configuration/gst_setup#hsn-codes).
 
 ## GSTIN and place of supply
+
+### The address on a submitted invoice is wrong {#wrong-address-on-submitted-invoice .symptom}
+
+India Compliance shows no message for this. For example, Resilient Tech books a consulting bill of ₹20,000 from Vistaar Consulting Pvt Ltd, with IGST of ₹3,600. It books the bill against the Mumbai office, GSTIN 27AAECV0000K1ZO. But the bill came from the Bengaluru office, GSTIN 29AAECV0000K1ZK.
+
+![A submitted Purchase Invoice with IGST, its supplier address changed from Mumbai to Bengaluru, and the new supplier GSTIN after Update](./assets/change_submitted_invoice.webm)
+
+**Why:** the invoice takes the GSTIN and the GST category from the address that you select.
+
+**Fix:** you can change the address on the submitted invoice if the taxes stay the same. For example, IGST stays IGST. You cannot change it if the invoice has an e-Invoice or an e-Waybill: see [Cannot change the Place of Supply or address](../ewaybill-and-einvoice/troubleshooting#cannot-change-the-place-of-supply-or-address-after-the-e-waybill-or-e-invoice-has-been-generated-cancel-it-first). If the GSTR-1 of the month of a Sales Invoice is filed, see [You are not allowed to update Sales Invoice](../gst-reports/troubleshooting#you-are-not-allowed-to-submit-sales-invoice-as-gstr-1-has-been-filed-upto-30-11-2026).
+
+1. On the **Address & Contact** tab, select the address in **Customer Address** on a Sales Invoice, or in **Select Supplier Address** on a Purchase Invoice.
+2. Click **Update**.
+
+![Address & Contact tab of the bill with the Bengaluru office in Select Supplier Address and Supplier GSTIN 29AAECV0000K1ZK](./assets/change_submitted_invoice_address.png)
+
+The Bengaluru office is also outside Gujarat, so the bill keeps its IGST. If the new address changes the taxes, India Compliance shows [Cannot charge IGST for intra-state supplies](#row-1-cannot-charge-igst-for-intra-state-supplies) or [Cannot charge CGST/SGST for inter-state supplies](#row-1-cannot-charge-cgst-sgst-for-inter-state-supplies). Then cancel the invoice and amend it.
+
+After the change, if you generated the GSTR-1 of the month of a Sales Invoice, click **Recompute** on the **Books** tab of GSTR-1. If you already reconciled the Purchase Invoice, reconcile it again with the new GSTIN.
 
 ### Please set Company Address Name to ensure Company GSTIN is fetched in the transaction.
 
