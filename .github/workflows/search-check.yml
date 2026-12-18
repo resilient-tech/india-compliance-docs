@@ -1,0 +1,28 @@
+name: Search check
+
+# The search index changes when the Algolia crawler runs, not when a pull request merges,
+# so this runs every night against the live site, and by hand after a recrawl.
+on:
+  schedule:
+    # 02:00 IST.
+    - cron: "30 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    name: Every error heading is the first search hit for its code and message
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - run: node scripts/check_search.mjs
