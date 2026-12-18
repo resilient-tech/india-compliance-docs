@@ -34,7 +34,7 @@ Do this every month, after GSTR-2B comes on the 14th and before you file <Term k
 
 ### Download GSTR-2B
 
-1. In **Purchase Reconciliation Tool**, click **Download 2A/2B**. Keep **GSTR 2B** in **GST Return Type**.
+1. In **Purchase Reconciliation Tool**, click **Download 2A/2B**.
 2. In **Period**, select **Custom**. In **Date Range**, select the first and the last day of the month.
 3. Click **Download Missing**. It downloads only the months that you do not have.
 4. Wait for the message **Successfully Imported**.
