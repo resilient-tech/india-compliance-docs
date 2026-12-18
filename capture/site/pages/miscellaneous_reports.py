@@ -58,10 +58,18 @@ def documents():
     # With a worker running, a queued e-Invoice would change the statuses below after this returns.
     automatic = frappe.db.get_single_value("GST Settings", "auto_generate_e_invoice")
     frappe.db.set_single_value("GST Settings", "auto_generate_e_invoice", 0)
-    # These 2 also reset the return of their own page, so run each one only if its last document is missing.
-    if not frappe.db.exists("Sales Invoice", {"posting_date": "2026-10-27", "is_return": 1, "docstatus": 1}):
+    # These 2 also reset the return of their own page, so run each one only if its last document is missing, or its
+    # party abroad is still billed in rupees by an earlier version.
+    def booked(doctype, **filters):
+        return frappe.db.exists(doctype, {**filters, "docstatus": 1})
+
+    if not booked("Sales Invoice", posting_date="2026-10-27", is_return=1) or not booked(
+        "Sales Invoice", customer="Harbourline Logistics Ltd", posting_date="2026-10-15", currency="GBP"
+    ):
         gstr1_october()
-    if not frappe.db.exists("Purchase Invoice", {"bill_no": "AFS/112", "docstatus": 1}):
+    if not booked("Purchase Invoice", bill_no="AFS/112") or not booked(
+        "Purchase Invoice", bill_no="CF-88231", currency="USD"
+    ):
         gstr3b_november()
     may()
     frappe.db.set_single_value("GST Settings", "auto_generate_e_invoice", automatic)
