@@ -1,6 +1,8 @@
 ---
 layout: home
 markdownStyles: false
+# The home page has its own footer below the content.
+footer: false
 
 title: India Compliance documentation
 titleTemplate: GST, e-Invoice and e-Waybill for ERPNext
@@ -13,7 +15,7 @@ description: "India Compliance is a free, open-source app for ERPNext. It handle
 
 # Your GST, from invoice to return
 
-India Compliance is a free, open-source app for ERPNext.
+Free, open-source app for ERPNext.
 
 <p class="home-actions"><a class="home-start" href="/docs/getting-started/introduction">Get started</a></p>
 
@@ -58,3 +60,5 @@ Not covered yet: TCS, Form 26Q and filing GSTR-6.
 </section>
 
 </div>
+
+<HomeFooter />

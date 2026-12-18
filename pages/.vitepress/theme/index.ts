@@ -11,6 +11,7 @@ import BlogTopic from './components/blog/BlogTopic.vue'
 import NotFound from './components/NotFound.vue'
 import SearchDocs from './components/SearchDocs.vue'
 import HomeTimeline from './components/HomeTimeline.vue'
+import HomeFooter from './components/HomeFooter.vue'
 import WhatsNewList from './components/WhatsNewList.vue'
 import CopyMarkdown from './components/CopyMarkdown.vue'
 import Term from './components/Term.vue'
@@ -305,6 +306,7 @@ export default {
     app.component('Term', Term)
     app.component('SearchDocs', SearchDocs)
     app.component('HomeTimeline', HomeTimeline)
+    app.component('HomeFooter', HomeFooter)
     app.component('WhatsNewList', WhatsNewList)
     enhanceAppWithTabs(app)
   },
