@@ -21,10 +21,18 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+class Follow308(urllib.request.HTTPRedirectHandler):
+    # Python follows 308 only from 3.11, and Cloudflare Pages answers .html addresses with 308.
+    http_error_308 = urllib.request.HTTPRedirectHandler.http_error_302
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return super().redirect_request(req, fp, 307 if code == 308 else code, msg, headers, newurl)
+
+
 def fetch(url, follow=True):
     if not url.startswith(("https://", "http://")):
         raise ValueError(f"not an http(s) URL: {url}")
-    opener = urllib.request.build_opener(*(() if follow else (NoRedirect,)))
+    opener = urllib.request.build_opener(Follow308 if follow else NoRedirect)
     request = urllib.request.Request(url, headers={"User-Agent": "check-website"})
     try:
         with opener.open(request, timeout=30) as r:  # nosec B310: the scheme is checked above
