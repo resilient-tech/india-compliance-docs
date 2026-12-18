@@ -94,7 +94,9 @@ You can claim the ITC if **ITC Availability** is **Yes** for the bill in **Docum
 
 If only the bill number or the bill date is wrong in your purchase invoice, copy the supplier's value from GSTR-2B.
 
+::: example
 Resilient Tech entered the bill number of Rangrez Design Studio as 318. GSTR-2B has RDS/26-27/0318. The date and the amounts are the same.
+:::
 
 1. In **Document View**, click the eye icon on the row.
 2. Tick the value that is different, for example **Bill No**.
@@ -109,9 +111,11 @@ To correct many rows, tick them and click **Actions > Copy Data**. Then click **
 
 In **Document View**, click the eye icon on the row. India Compliance marks the values that are different.
 
+::: example
 Atulya Spaces increased the office rent to ₹60,000 from September. Resilient Tech entered ₹60,000, with CGST ₹5,400 and SGST ₹5,400. The landlord reported the old rent of ₹50,000. GSTR-2B gives ₹9,000 of ITC, not ₹10,800.
 
 ![Detail View of Atulya Spaces' rent bill, with CGST and SGST of ₹4,500 in GSTR-2B and ₹5,400 in the purchase invoice](./assets/reconciling_purchase_stills_mismatch.png)
+:::
 
 - If the supplier's value is wrong, ask the supplier to amend the invoice in the next GSTR-1. Then click **Pending**. The amended bill comes in a later GSTR-2B and replaces this row. The match stays, so you can accept it then.
 - If your purchase invoice is wrong, cancel and amend it. Then click **Generate** again.
@@ -120,7 +124,11 @@ Until the supplier corrects the bill, claim only the ITC that GSTR-2B shows.
 
 ## Ask the supplier to report a bill {#only-in-books}
 
-**Only in Books** means that your supplier did not report the bill in GSTR-1. It is not in your GSTR-2B, so you cannot claim the ITC yet. In September, this is the housekeeping bill of ₹18,000 from Rudra Facility Services.
+**Only in Books** means that your supplier did not report the bill in GSTR-1. It is not in your GSTR-2B, so you cannot claim the ITC yet.
+
+::: example
+In September, this is the housekeeping bill of ₹18,000 from Rudra Facility Services.
+:::
 
 1. Open **Supplier View** and click the email icon on the supplier's row. India Compliance opens an email to the primary contact of the supplier, with an Excel file of the supplier's bills.
 2. Check the email and click **Send**.
@@ -137,7 +145,11 @@ To download the Excel file without an email, click the download icon on the supp
 
 ## Create or link a missing purchase invoice {#only-in-2a-2b}
 
-**Only in 2A/2B** means that a supplier reported a bill, but you have no purchase invoice for it. In September, an employee of Resilient Tech bought conference passes from Ishaara Events with the company GSTIN. The bill of ₹20,000 did not come to the accounts team.
+**Only in 2A/2B** means that a supplier reported a bill, but you have no purchase invoice for it.
+
+::: example
+In September, an employee of Resilient Tech bought conference passes from Ishaara Events with the company GSTIN. The bill of ₹20,000 did not come to the accounts team.
+:::
 
 In **Document View**, click the eye icon on the row. Then do 1 of these:
 
