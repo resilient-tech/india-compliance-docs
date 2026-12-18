@@ -82,24 +82,4 @@ The audit trail is always on for [these documents](https://github.com/resilient-
 | Assets | Asset, Asset Capitalization, Asset Depreciation Schedule, Asset Repair, Asset Value Adjustment, Asset Movement (version 16 onwards) |
 | GST | Bill of Entry, ISD Distribution Invoice, ISD Recipient Invoice |
 
-## Add your own doctype to the audit trail {#adding-custom-doctypes}
-
-If you have a custom app, you can add its doctypes to the audit trail. Each doctype needs a `company` field. Without it, the **Audit Trail** report shows an error.
-
-1. Open `hooks.py` in your custom app.
-2. Add this code. Replace "Custom Doctype Name" with the name of your doctype.
-
-   ```py
-   audit_trail_doctypes = [
-   	"Custom Doctype Name",
-   ]
-   ```
-
-3. Save the file.
-4. Migrate your site. Replace `[site-name]` with the name of your site.
-
-   ```sh
-   bench --site [site-name] migrate
-   ```
-
-If the audit trail is on, you cannot turn off **Track Changes** for this doctype after the migration.
+If you have a custom app, your developer can [add its doctypes to the audit trail](../developer-guide/audit_trail_doctypes).
