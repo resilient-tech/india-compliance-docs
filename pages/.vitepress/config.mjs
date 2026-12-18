@@ -280,6 +280,7 @@ function sidebarDocs() {
                 { text: "GSTR-1", link: "/docs/gst-reports/gstr1" },
                 { text: "GSTR-3B", link: "/docs/gst-reports/gstr3b" },
                 { text: "GSTR-9", link: "/docs/gst-reports/gstr9" },
+                { text: "Export GSTR-2A or GSTR-2B", link: "/docs/gst-reports/gst_return_export" },
             ]
         },
         {

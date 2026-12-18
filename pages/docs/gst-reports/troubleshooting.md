@@ -26,7 +26,7 @@ If you see a message while you prepare, download or reconcile a GST return, copy
 | [Preparing GSTR-1](#preparing-gstr-1) | You generate GSTR-1, or a count or a unit in it looks wrong |
 | [Uploading and filing GSTR-1](#uploading-and-filing-gstr-1) | You upload or file GSTR-1 |
 | [GSTR-3B and filed periods](#gstr-3b-and-filed-periods) | You generate GSTR-3B, or change a document in a filed period |
-| [Downloading GSTR-2A and GSTR-2B](#downloading-gstr-2a-and-gstr-2b) | You download or upload GSTR-2A or GSTR-2B |
+| [Downloading GSTR-2A and GSTR-2B](#downloading-gstr-2a-and-gstr-2b) | You download, upload or export GSTR-2A or GSTR-2B |
 | [Reconciling purchases](#reconciling-purchases) | You match your bills, or click **Accept**, **Ignore** or **Pending** |
 | [Acting on invoices in IMS](#acting-on-invoices-in-ims) | You set actions in IMS, or upload them |
 | [GST Balance report](#gst-balance-report) | You open the GST Balance report |
@@ -191,6 +191,18 @@ If the message is about API credits or the connection to the GSP, see [Fix e-Inv
 **Why:** the JSON file is not for the return that you selected in **Upload 2A/2B**.
 
 **Fix:** attach the JSON file of that return from the GST Portal. Or select the return that your file is for.
+
+### Enable the GST API in GST Settings to sync from the GST Portal.
+
+**Why:** **Enable API Features** is off in **GST Settings**, so **GST Return Export** cannot download the return.
+
+**Fix:** complete the [GST Returns API setup](../purchase-reconciliation/purchase_reconciliation_setup).
+
+### Not synced yet: … Use Sync to fetch it from the GST Portal.
+
+**Why:** you did not sync these months in **GST Return Export**. India Compliance exports only the months that are synced.
+
+**Fix:** click **Sync**. Then click **Export to Excel** again.
 
 ## Reconciling purchases
 

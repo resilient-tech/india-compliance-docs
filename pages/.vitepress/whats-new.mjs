@@ -53,6 +53,7 @@ export default [
         kind: 'app',
         title: 'Export GSTR-2A and GSTR-2B as the GST Portal Excel',
         summary: 'A new tool gets GSTR-2A or GSTR-2B from the GST Portal, shows a summary, and exports the same Excel file as the portal. You can export many months together.',
+        link: '/docs/gst-reports/gst_return_export',
         release: '15.33.0 and 16.11.0',
     },
     {

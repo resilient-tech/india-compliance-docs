@@ -141,7 +141,7 @@ Until then, a Payment Entry for this purchase invoice shows a warning. You can h
 
 If the bill will never come in GSTR-2B, click the eye icon on the row and click **Ignore**. To see the ignored rows again, tick **Include Ignored** and click **Generate**.
 
-To download the Excel file without an email, click the download icon on the supplier's row. To download all the rows on the screen, click **Export**.
+To download the Excel file without an email, click the download icon on the supplier's row. To download all the rows on the screen, click **Export**. To export the whole GSTR-2B in the layout of the GST Portal's Excel file, see [Export GSTR-2A or GSTR-2B to Excel](../gst-reports/gst_return_export).
 
 ## Create or link a missing purchase invoice {#only-in-2a-2b}
 
