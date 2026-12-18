@@ -63,7 +63,7 @@ After you generate the e-Waybill, do the same while the e-Waybill is valid. When
 ## If something goes wrong
 
 ::: details You are not allowed to update Sales Invoice as GSTR-1 has been filed upto 30-11-2026
-**Fix:** record the change in a period that is not filed, for example as a credit note. See [Fix GST returns errors](../gst-reports/troubleshooting#you-are-not-allowed-to-submit-sales-invoice-as-gstr-1-has-been-filed-upto-30-11-2026).
+**Fix:** ask a user with the role in **Role Allowed to Modify Transactions** to make the change. See [Fix GST returns errors](../gst-reports/troubleshooting#you-are-not-allowed-to-submit-sales-invoice-as-gstr-1-has-been-filed-upto-30-11-2026).
 :::
 
 ::: details Row #1: Cannot charge IGST for intra-state supplies

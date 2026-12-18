@@ -158,11 +158,15 @@ For example, the T-shirts have ₹1,000 of freight. GST is now 5% of ₹41,000, 
 
 If the invoice is a hotel bill from another state, set **Place of Supply** to the state of the hotel. India Compliance then adds the CGST and SGST, and [marks the ITC as restricted](../configuration/purchase_transaction#itc-ineligibility).
 
+If you changed the address on a submitted invoice, the new address changes the tax. Cancel the invoice and amend it.
+
 ### Row #1: Cannot charge IGST for intra-state supplies
 
 **Why:** the state of the seller is the **Place of Supply**, so CGST and SGST apply.
 
 **Fix:** if your state and the state of the customer or supplier are right, select the in-state tax template. If one is wrong, [correct the address](#row-1-cannot-charge-cgst-sgst-for-inter-state-supplies).
+
+If you changed the address on a submitted invoice, the new address changes the tax. Cancel the invoice and amend it.
 
 ### Row #1: Output Tax IGST - RT is not a valid GST account for this transaction
 
