@@ -834,54 +834,97 @@
   }
 }
 
-/* ---------- Error pages (pageClass: error-list): each ### is a message quoted from the screen ---------- */
+/* ---------- Errors: a message quoted from the screen, then Why and Fix ----------
+   blocks.mjs marks each error .error-entry: a ### on an error page (pageClass: error-list),
+   or a ::: details under "If something goes wrong" on a task page. */
 
-.error-list .vp-doc .error-entry {
+.vp-doc section.error-entry {
   margin-top: 32px;
 }
 
-.error-list .vp-doc .error-entry > h3 {
+/* The message is the strongest line of the entry, because the reader matches it against the screen.
+   It is set in the body face, as the app shows it, and the rule at its left marks it as quoted. */
+.vp-doc section.error-entry > h3 {
   margin: 0 0 12px;
-  padding: 10px 14px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-  background-color: var(--vp-c-bg-soft);
+  padding: 1px 0 1px 14px;
+  border-left: 3px solid var(--vp-c-brand-1);
   color: var(--vp-c-text-1);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 24px;
+  font-family: var(--vp-font-family-base);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 26px;
   letter-spacing: 0;
   overflow-wrap: anywhere;
 }
 
-/* Level with the first line of the message, inside the box's padding. */
-.error-list .vp-doc .error-entry > h3 > .header-anchor {
-  top: 10px;
+/* On a task page the message is an accordion title, with the same rule after the arrow. */
+.vp-doc details.error-entry > summary > .error-message {
+  padding: 1px 0 1px 12px;
+  border-left: 3px solid var(--vp-c-brand-1);
+}
+
+/* Level with the first line, left of the rule. */
+.vp-doc section.error-entry > h3 > .header-anchor {
+  top: 1px;
+  margin-left: calc(-0.87em - 3px);
+}
+
+/* The portal's code, so a reader who searched by code finds it at a glance. */
+.vp-doc .error-code {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 6px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  background-color: var(--vp-c-default-soft);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.8125em;
+  font-variant-numeric: tabular-nums;
+  line-height: 22px;
+  vertical-align: 1px;
+}
+
+/* The colon stays in the text for search and copy; the chip already sets the code apart. */
+.vp-doc .error-code-colon {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Why and Fix hang in a column of their own, so the eye runs down the labels. */
 @media (width >= 640px) {
-  .error-list .vp-doc .error-entry > :is(.error-label, .error-label ~ *) {
+  .vp-doc .error-entry > :is(.error-label, .error-label ~ *) {
     margin-left: 56px;
   }
 
-  .error-list .vp-doc .error-entry > .error-label > strong:first-child {
+  .vp-doc .error-entry > .error-label > strong:first-child {
     float: left;
     width: 48px;
     margin-left: -56px;
   }
+
+  /* In an accordion the labels start under the message, past the arrow. */
+  .vp-doc details.error-entry > :is(.error-label, .error-label ~ *) {
+    margin-left: 80px;
+  }
+
+  /* VitePress sets a code block's margin in an accordion with !important. */
+  .vp-doc details.error-entry > .error-label ~ div[class*="language-"] {
+    margin-left: 80px !important;
+  }
 }
 
-
-/* A symptom is the reader's own words, so it is a plain heading with no message box. */
-.error-list .vp-doc .error-entry.symptom > h3 {
+/* A symptom is the reader's own words, so it is a plain heading with no quote rule. */
+.vp-doc section.error-entry.symptom > h3 {
   padding: 0;
   border: 0;
-  background-color: transparent;
-  font-size: 17px;
-  font-weight: 600;
+  font-family: var(--vp-font-family-heading);
 }
 
-.error-list .vp-doc .error-entry.symptom > h3 > .header-anchor {
+.vp-doc section.error-entry.symptom > h3 > .header-anchor {
   top: 0;
+  margin-left: -0.87em;
 }

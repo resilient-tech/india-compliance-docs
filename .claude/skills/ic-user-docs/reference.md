@@ -193,7 +193,7 @@ An error has 1 full entry, on the error page of its area. A task page keeps a sh
 If the area has no error page, the accordion is the full entry.
 
 If the reader sees a problem but no message, the heading names the problem.
-Add `.symptom` and keep its id, so it shows without the message box:
+Add `.symptom` and keep its id, so it shows as a plain heading, not as a quoted message:
 `### The invoice has no GST {#the-invoice-has-no-gst .symptom}`.
 
 ### FAQ
