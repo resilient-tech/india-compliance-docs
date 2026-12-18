@@ -280,6 +280,7 @@ function sidebarDocs() {
                 { text: "GSTR-1", link: "/docs/gst-reports/gstr1" },
                 { text: "GSTR-3B", link: "/docs/gst-reports/gstr3b" },
                 { text: "GSTR-9", link: "/docs/gst-reports/gstr9" },
+                { text: "Export GSTR-2A or GSTR-2B", link: "/docs/gst-reports/gst_return_export" },
             ]
         },
         {
@@ -288,7 +289,6 @@ function sidebarDocs() {
             items: [
                 { text: "Reconcile purchases", link: "/docs/purchase-reconciliation/reconciling_purchase" },
                 { text: "Auto reconcile", link: "/docs/purchase-reconciliation/auto_reconcile" },
-                { text: "Export GSTR-2A or GSTR-2B", link: "/docs/purchase-reconciliation/gst_return_export" },
                 { text: "Invoice Management System", link: "/docs/gst-reports/gst_ims" },
             ]
         },

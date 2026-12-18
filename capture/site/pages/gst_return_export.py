@@ -1,4 +1,4 @@
-"""purchase-reconciliation/gst_return_export: Resilient Tech exports its GSTR-2B of September 2026 to Excel.
+"""gst-reports/gst_return_export: Resilient Tech exports its GSTR-2B of September 2026 to Excel.
 
 The sandbox refuses the Returns API, so the 2B is the one the reconciliation page saves, as the GST Portal would return it.
 That 2B has no ITC summary block, which the portal sends; this page adds one from the 2B's own invoices.
