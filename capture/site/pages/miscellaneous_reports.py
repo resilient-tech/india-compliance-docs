@@ -12,6 +12,7 @@ from worlds.resilient import (
     ABBR,
     COMPANY,
     OOS_SUPPLIER,
+    RATES,
     RECO_PARTIES,
     gstr1_october,
     gstr3b_november,
@@ -57,10 +58,18 @@ def documents():
     # With a worker running, a queued e-Invoice would change the statuses below after this returns.
     automatic = frappe.db.get_single_value("GST Settings", "auto_generate_e_invoice")
     frappe.db.set_single_value("GST Settings", "auto_generate_e_invoice", 0)
-    # These 2 also reset the return of their own page, so run each one only if its last document is missing.
-    if not frappe.db.exists("Sales Invoice", {"posting_date": "2026-10-27", "is_return": 1, "docstatus": 1}):
+    # These 2 also reset the return of their own page, so run each one only if its last document is missing, or its
+    # party abroad is still billed in rupees by an earlier version.
+    def booked(doctype, **filters):
+        return frappe.db.exists(doctype, {**filters, "docstatus": 1})
+
+    if not booked("Sales Invoice", posting_date="2026-10-27", is_return=1) or not booked(
+        "Sales Invoice", customer="Harbourline Logistics Ltd", posting_date="2026-10-15", currency="GBP"
+    ):
         gstr1_october()
-    if not frappe.db.exists("Purchase Invoice", {"bill_no": "AFS/112", "docstatus": 1}):
+    if not booked("Purchase Invoice", bill_no="AFS/112") or not booked(
+        "Purchase Invoice", bill_no="CF-88231", currency="USD"
+    ):
         gstr3b_november()
     may()
     frappe.db.set_single_value("GST Settings", "auto_generate_e_invoice", automatic)
@@ -221,21 +230,46 @@ def purchases():
         (RENT, "AS/26-27/002", "2026-05-01", "Office Rent", 50000, "Office Rent", "Input GST In-state", None),
         (CANCELLED, "US/0217", "2026-05-11", "Office Stationery", 10000, "Print and Stationery", "Input GST Out-state", None),
         (PANTRY, "RFS/2627/0064", "2026-05-15", "Team Lunch", 8000, "Entertainment Expenses", "Input GST In-state", None),
-        (OOS_SUPPLIER, "LD-2207", "2026-05-08", "Headset", 50000, "Office Maintenance Expenses", None,
-         ("4417205", "2026-05-13", 10000, True)),
-        (OOS_SUPPLIER, "LD-2231", "2026-05-22", "Webcam", 25000, "Office Maintenance Expenses", None,
-         ("4483912", "2026-05-28", 5000, False)),
+        # The supplier in Singapore bills $600 and $300, which the duty makes ₹60,000 and ₹30,000 at ₹90 to the dollar.
+        (OOS_SUPPLIER, "LD-2207", "2026-05-08", "Headset", 600, "Office Maintenance Expenses", None,
+         ("4417205", "2026-05-13", 6000, True)),
+        (OOS_SUPPLIER, "LD-2231", "2026-05-22", "Webcam", 300, "Office Maintenance Expenses", None,
+         ("4483912", "2026-05-28", 3000, False)),
     ):
-        if frappe.db.exists("Purchase Invoice", {"supplier": supplier, "bill_no": bill_no, "docstatus": 1}):
+        currency = "USD" if boe else "INR"
+        filters = {"supplier": supplier, "bill_no": bill_no, "docstatus": 1}
+        if frappe.db.get_value("Purchase Invoice", filters, "currency") == currency:
             continue
+        # An import bill in rupees is from an earlier version of this page.
+        if old := frappe.db.get_value("Purchase Invoice", filters):
+            take_back_import(old)
 
         item = {"item_code": item_code, "rate": rate, "expense_account": f"{account} - {ABBR}"}
         if item_code == "Team Lunch":
             item["item_tax_template"] = f"GST 5% - {ABBR}"
-        bill = invoice("Purchase Invoice", {"supplier": supplier, "bill_no": bill_no, "bill_date": date}, date, item, template)
+        fields = {"supplier": supplier, "bill_no": bill_no, "bill_date": date, "currency": currency,
+                  "conversion_rate": RATES[currency]}
+        bill = invoice("Purchase Invoice", fields, date, item, template)
         bill.submit()
         if boe:
             bill_of_entry(bill.name, *boe)
+
+
+def take_back_import(bill):
+    """Cancel and delete an import bill, with its Bill of Entry and the payment of the duty."""
+    boes = frappe.get_all(
+        "Bill of Entry Item", {"purchase_invoice": bill, "docstatus": 1}, pluck="parent", distinct=True
+    )
+    payments = frappe.get_all(
+        "Journal Entry Account",
+        {"reference_type": "Bill of Entry", "reference_name": ("in", boes or [""]), "docstatus": 1},
+        pluck="parent",
+        distinct=True,
+    )
+    for doctype, names in (("Journal Entry", payments), ("Bill of Entry", boes), ("Purchase Invoice", [bill])):
+        for name in names:
+            frappe.get_doc(doctype, name).cancel()
+            frappe.delete_doc(doctype, name, force=True)
 
 
 def bill_of_entry(bill, boe_no, date, customs_duty, paid):

@@ -253,7 +253,7 @@ For "e-Waybill auto-generation failed with error", do the same and click **e-Way
 
 ### E-way bill(s) are already generated for the same document number, you cannot generate again on same document number
 
-**Why:** the e-Waybill portal already has an e-Waybill for this document number. For example, the first request timed out after the portal generated it. India Compliance searched for it on the document date and on today's date, but did not find it.
+**Why:** the e-Waybill portal already has an e-Waybill for this document number. For example, the first request timed out after the portal generated it.
 
 **Fix:** click **e-Waybill > Fetch if Generated**. Enter the date when the e-Waybill was generated, and click **Fetch**.
 
@@ -284,11 +284,11 @@ To correct the address on a submitted invoice with no e-Invoice or e-Waybill, se
 
 ### e-Invoice can only be cancelled upto 24 hours after it is generated
 
-**Why:** you can cancel an e-Invoice only within 24 hours of its acknowledgement, and this e-Invoice is older. India Compliance checks this before it asks the portal.
+**Why:** you can cancel an e-Invoice only within 24 hours of its acknowledgement, and this e-Invoice is older.
 
 **Fix:** click **Create > Return / Credit Note** on the invoice, and [create a credit note](../configuration/credit_and_debit_notes#sales-credit-note).
 
-If you cancel the invoice instead, the IRN stays active. You then need to exclude it yourself when you file your GST returns.
+If you cancel the invoice instead, the IRN stays active. When you [upload GSTR-1](../gst-reports/gstr1#upload-gstr-1), India Compliance deletes the invoice from GSTR-1 on the GST Portal, because a cancelled invoice is not in your books. If you [file GSTR-1 with a JSON file](../gst-reports/gstr1#file-with-json), delete the invoice from GSTR-1 on the GST Portal yourself.
 
 ### This document cannot be cancelled because the associated e-Invoice is not cancellable.
 

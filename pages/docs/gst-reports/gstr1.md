@@ -52,8 +52,6 @@ Open **GSTR-1** from the **GST India** workspace. In **Month/Quarter**, select t
 - To file the first or second month of a quarter, select that month. This is the Invoice Furnishing Facility (IFF). It takes only invoices and credit notes to registered customers.
 - If you have more than one GSTIN, select the **Company GSTIN** too. Each GSTIN has its own GSTR-1.
 
-India Compliance gets the **Filing Preference** from the GST Portal.
-
 ### Generate GSTR-1 {#generate-gstr-1}
 
 Click **Generate**. The **Books** tab shows the submitted invoices, credit notes and advance receipts of the period, in the sections of GSTR-1.
@@ -77,7 +75,7 @@ Resilient Tech has 4 documents in October:
 | --- | --- | --- | --- |
 | Invoice to Malnad Silkweave Pvt Ltd | B2B Regular | ₹1,00,000 | IGST ₹18,000 |
 | Invoice to Tanvi Agro Foods LLP | B2B Regular | ₹1,00,000 | CGST ₹9,000 + SGST ₹9,000 |
-| Invoice to Harbourline Logistics Ltd, an [export](../configuration/exports_and_sez) under <Term>LUT</Term> | Export Without Payment of Tax | ₹60,000 | None |
+| Invoice to Harbourline Logistics Ltd, an [export](../configuration/exports_and_sez) under <Term>LUT</Term> | Export Without Payment of Tax | ₹60,000 (£500 at ₹120) | None |
 | Credit note to Malnad Silkweave Pvt Ltd for a discount | Credit/Debit Notes (Registered) | -₹20,000 | IGST -₹3,600 |
 | **Total Liability** | | ₹2,40,000 | IGST ₹14,400, CGST ₹9,000, SGST ₹9,000 |
 :::
@@ -125,7 +123,7 @@ You cannot undo the filing.
 ::::
 
 ::: check
-The status changes to **Filed**. India Compliance downloads the filed GSTR-1. The **Reconcile** tab compares it with your books.
+The status changes to **Filed**.
 :::
 
 ![GSTR-1 for October 2026 with the status Filed](./assets/gstr1_stills_filed.png)

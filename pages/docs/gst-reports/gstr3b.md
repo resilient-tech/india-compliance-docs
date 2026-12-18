@@ -46,7 +46,7 @@ Open **GSTR-3B** from the **GST India** workspace and click **Add GSTR 3B Report
 
 Click **Generate**. India Compliance fills the tables of GSTR-3B from the submitted documents of the period.
 
-![Table 3.1 for November 2026 with ₹1,60,000 in row (a) and ₹40,000 in row (d)](./assets/gstr3b_stills_generated.png)
+![Table 3.1 for November 2026 with ₹1,60,000 in row (a) and ₹45,000 in row (d)](./assets/gstr3b_stills_generated.png)
 
 If the period has thousands of invoices, tick **Enqueue Report** before you click **Generate**. The page loads again when GSTR-3B is ready.
 
@@ -54,7 +54,7 @@ If the period has thousands of invoices, tick **Enqueue Report** before you clic
 
 Compare Table 3.1 with your sales, and Table 4 with the <Term>ITC</Term> on your bills.
 
-![Table 4 with IGST ₹7,200 for import of services, ₹4,500 for all other ITC and net ITC of ₹11,700](./assets/gstr3b_stills_import.png)
+![Table 4 with IGST ₹8,100 for import of services, ₹4,500 for all other ITC and net ITC of ₹12,600](./assets/gstr3b_stills_import.png)
 
 ::: example
 Resilient Tech has 2 invoices and 3 bills in November:
@@ -63,11 +63,11 @@ Resilient Tech has 2 invoices and 3 bills in November:
 | --- | --- | --- | --- |
 | Invoice to Tanvi Agro Foods LLP | 3.1(a) | ₹1,00,000 | CGST ₹9,000 + SGST ₹9,000 |
 | Invoice to Malnad Silkweave Pvt Ltd | 3.1(a) | ₹60,000 | IGST ₹10,800 |
-| Bill from Cirrusfield Cloud Inc in the USA, under <Term k="rcm">reverse charge</Term> | 3.1(d) and 4(A)(2) | ₹40,000 | IGST ₹7,200 |
+| Bill from Cirrusfield Cloud Inc in the USA, under <Term k="rcm">reverse charge</Term> | 3.1(d) and 4(A)(2) | ₹45,000 ($500 at ₹90) | IGST ₹8,100 |
 | Bill from Frappe Technologies Pvt Ltd | 4(A)(5) | ₹25,000 | IGST ₹4,500 |
 | Bill from Anand Facility Services, a supplier that files every quarter | None. Its ITC is [deferred to December](./itc_claim_period#quarterly-purchase-invoice-with-itc-deferred-to-next-month). | ₹10,000 | CGST ₹900 + SGST ₹900 |
 
-The total in 3.1(a) is ₹1,60,000, with GST of ₹28,800. The net ITC in 4(C) is IGST ₹11,700. The reverse charge of ₹7,200 shows in 2 rows: as tax you owe in 3.1(d), and as ITC in 4(A)(2).
+The total in 3.1(a) is ₹1,60,000, with GST of ₹28,800. The net ITC in 4(C) is IGST ₹12,600. The reverse charge of ₹8,100 shows in 2 rows: as tax you owe in 3.1(d), and as ITC in 4(A)(2).
 :::
 
 If you cannot explain an amount, [find its bills](#gstr-3b-details-report).
@@ -93,7 +93,7 @@ Click **Download**, then click **JSON**, **Excel** or **PDF**. The Excel file is
 1. In the GSTR-3B on the GST Portal, enter the amounts that are missing or different.
 
    ::: example
-   Resilient Tech enters the bill from Cirrusfield Cloud Inc: ₹40,000 with IGST ₹7,200 in 3.1(d), and IGST ₹7,200 in 4(A)(2).
+   Resilient Tech enters the bill from Cirrusfield Cloud Inc: ₹45,000 with IGST ₹8,100 in 3.1(d), and IGST ₹8,100 in 4(A)(2).
    :::
 
 2. Pay the tax. You [pay the tax in 3.1(d) in cash](../configuration/reverse_charge#pay).
@@ -143,6 +143,6 @@ This table shows where you find other documents in GSTR-3B:
 
 Open the **GSTR-3B Details** report. Select the same period and **Filter By** as in your GSTR-3B. In **Sub Section**, select the table: 4 or 5. The report shows each bill in that table. For Table 4, **Eligibility for ITC** shows the row of the bill.
 
-![GSTR-3B Details with the bills for ₹4,500 and ₹7,200, and the total IGST of ₹11,700](./assets/gstr3b_details.png)
+![GSTR-3B Details with the bills for ₹4,500 and ₹8,100, and the total IGST of ₹12,600](./assets/gstr3b_details.png)
 
 For the sales in Table 3.1, check [GSTR-1](./gstr1).
