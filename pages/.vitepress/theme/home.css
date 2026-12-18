@@ -121,8 +121,6 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  display: flex;
-  gap: 4px;
   margin: 0 -24px;
   padding: 8px 24px;
   border-bottom: 1px solid var(--vp-c-divider);
@@ -142,8 +140,17 @@
   }
 }
 
+.month-strip ol {
+  display: flex;
+  gap: 4px;
+}
+
 .month-strip li {
   flex: 1;
+}
+
+.month-strip a {
+  display: block;
   padding: 4px 0;
   border-radius: 6px;
   color: var(--vp-c-text-2);
@@ -155,7 +162,11 @@
   transition: background-color 0.3s, color 0.3s;
 }
 
-.month-strip li.is-active {
+.month-strip a:hover {
+  color: var(--vp-c-text-1);
+}
+
+.month-strip a.is-active {
   background-color: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
 }
@@ -188,7 +199,8 @@
   line-height: 18px;
 }
 
-.month-tick {
+.month-tick,
+.month-rail li {
   position: absolute;
   right: 0;
   display: flex;
@@ -199,6 +211,18 @@
   line-height: 16px;
   font-variant-numeric: tabular-nums;
   transform: translateY(-50%);
+}
+
+/* A date is a link to its stop; the item places it on the rail. */
+.month-rail li .month-tick {
+  position: relative;
+  padding-left: 8px;
+  transform: none;
+  transition: color 0.2s;
+}
+
+.month-rail li .month-tick:hover {
+  color: var(--vp-c-brand-1);
 }
 
 .month-tick::after {
@@ -221,22 +245,70 @@
   background-color: var(--vp-c-text-3);
 }
 
-.month-tick.is-year {
+.month-tick.is-word {
   font-size: 15px;
 }
 
+/* In December the 31st is also the GSTR-9 date. */
+.month-tick-note {
+  position: absolute;
+  top: 100%;
+  right: 26px;
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+/* Today has its own tick: a ring on the rail and a dashed line out to its label, clear of the due dates. */
 .month-today {
   position: absolute;
-  right: 48px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   color: var(--vp-c-brand-1);
   font-size: 12px;
   font-weight: 600;
   line-height: 16px;
+  white-space: nowrap;
   transform: translateY(-50%);
+}
+
+.month-today::after {
+  content: "";
+  width: 40px;
+  border-top: 1px dashed var(--vp-c-brand-1);
+}
+
+.month-today-dot {
+  position: absolute;
+  right: -5px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--vp-c-brand-1);
+  border-radius: 50%;
+  background-color: var(--vp-c-bg);
+  transform: translateY(-50%);
+}
+
+/* Today on a due date sits just above that date. */
+.month-today.is-on-tick {
+  right: 26px;
+  transform: translateY(calc(-50% - 20px));
+}
+
+.month-today.is-on-tick.is-plain {
+  right: 20px;
+}
+
+.month-today.is-on-tick::after {
+  display: none;
 }
 
 .month-marker {
   position: absolute;
+  z-index: 1;
   right: -6px;
   width: 11px;
   height: 11px;
@@ -254,13 +326,17 @@
   border-top: 1px solid var(--vp-c-divider);
 }
 
+/* On a phone the date strip above has its own line. */
+.month-stop:first-child {
+  border-top: 0;
+}
+
 @media (min-width: 960px) {
   .month-stop {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: 56px;
     align-items: center;
-    min-height: 420px;
-    padding: 72px 0;
+    padding: 44px 0;
     border-top: 0;
   }
 
@@ -537,7 +613,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .month-marker,
-  .month-strip li,
+  .month-strip a,
+  .month-rail li .month-tick,
   .month-stop .screen {
     transition: none;
   }
@@ -591,11 +668,10 @@
 
 .home-also li a {
   display: block;
-  margin-bottom: 2px;
   color: var(--vp-c-text-1);
   font-size: 15px;
   font-weight: 600;
-  line-height: 22px;
+  line-height: 24px;
 }
 
 .home-also > p {
@@ -762,11 +838,15 @@
 
 .home-footer ul {
   display: grid;
-  gap: 8px;
-  margin-top: 12px;
+  gap: 6px;
+  margin-top: 11px;
 }
 
+/* Each link is at least 24px tall, so it is easy to tap. */
 .home-footer a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
   color: var(--vp-c-text-2);
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
@@ -877,6 +957,16 @@
   line-height: 22px;
 }
 
+/* On the full page a chip filters the list to its type. */
+button.whats-new-kind {
+  line-height: 24px;
+}
+
+button.whats-new-kind:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .whats-new-kind.is-law {
   background-color: var(--vp-c-warning-soft);
   color: var(--vp-c-warning-1);
@@ -933,8 +1023,17 @@
 
 .vp-doc .whats-new-release,
 .whats-new-release {
-  margin-top: 6px;
+  margin-top: 10px;
   color: var(--vp-c-text-2);
   font-size: 13px;
   line-height: 20px;
+}
+
+.whats-new-dot {
+  margin: 0 8px;
+  color: var(--vp-c-text-3);
+}
+
+.vp-doc .whats-new-filter ul {
+  margin-top: 24px;
 }
