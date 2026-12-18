@@ -175,19 +175,19 @@ After you create or link the purchase invoice, the status of the row is **Manual
 ::: details There are no pending downloads for the selected period.
 **Why:** you already have the GSTR-2B of this period, or it is before the 14th and GSTR-2B is not ready.
 
-**Fix:** if you have GSTR-2B, continue with [step 2](#generate-the-summary). If it is not ready, download it on the 14th or later. To download a month again, click **Download All**.
+**Fix:** if you have GSTR-2B, continue with [step 2](#generate-the-summary). If it is not ready, download it on the 14th or later. To download a month again, click **Download All**. See [Fix GST returns errors](../gst-reports/troubleshooting#there-are-no-pending-downloads-for-the-selected-period).
 :::
 
 ::: details Accept applies only to matched rows. Rows with one side missing were skipped.
 **Why:** you ticked a row that is **Only in Books** or **Only in 2A/2B**. India Compliance accepts a row only if it has a bill and a purchase invoice.
 
-**Fix:** [link or create the purchase invoice](#only-in-2a-2b), then accept the row.
+**Fix:** [link or create the purchase invoice](#only-in-2a-2b), then accept the row. See [Fix GST returns errors](../gst-reports/troubleshooting#accept-applies-only-to-matched-rows-rows-with-one-side-missing-were-skipped).
 :::
 
 ::: details Pending does not apply to Only in Books rows. They were skipped.
 **Why:** **Pending** is for a bill that is in GSTR-2B. This bill is not there.
 
-**Fix:** do not select an action. [Write to the supplier](#only-in-books).
+**Fix:** do not select an action. [Write to the supplier](#only-in-books). See [Fix GST returns errors](../gst-reports/troubleshooting#pending-does-not-apply-to-only-in-books-rows-they-were-skipped).
 :::
 
 For other messages, see [Fix GST returns errors](../gst-reports/troubleshooting).

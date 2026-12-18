@@ -22,6 +22,8 @@ structured_data:
 
 Find what you want to see in this table. To open the report, enter its name in the search bar (Ctrl+G).
 
+From version 16, the reports **GST Sales Register Beta** and **GST Purchase Register Beta** are called **GST Sales Register** and **GST Purchase Register**. Version 15 also has older registers with these names, and the itemised registers.
+
 | You want to see | Open |
 | --- | --- |
 | Your sales in the tables of GSTR-1 | [GST Sales Register](#gst-sales-register-report) |
@@ -208,22 +210,11 @@ To see the opening balance, the entries and the closing balance of each GST acco
 #### If something goes wrong
 
 ::: details Some transactions use GST accounts but have no Company GSTIN, so this report may be incorrect. Use Update GSTIN to fix them.
-**Why:** an entry in a GST account has no GSTIN, so the summary does not include it.
-
-**Fix:**
-
-1. Click **Update GSTIN**. India Compliance lists the voucher types that have these entries.
-2. Open each voucher type and set **Company GSTIN** on the entries.
-3. Click **Update GSTIN** again, then click **Execute Patch**.
-4. Check the **Company**, then click **Execute Patch** again.
-
-If you have 1 GSTIN, the patch sets it on your Journal Entries for you. If you have more than 1 GSTIN, set it on each Journal Entry before you run the patch. The patch puts the same GSTIN on all the Journal Entries that you left empty.
+**Fix:** click **Update GSTIN**, and set the **Company GSTIN** on the entries. See [Fix GST returns errors](./troubleshooting#some-transactions-use-gst-accounts-but-have-no-company-gstin-so-this-report-may-be-incorrect-use-update-gstin-to-fix-them).
 :::
 
 ::: details From Date cannot be greater than To Date
-**Why:** **Show Summary** hides **From Date**, but the report still compares it with **To Date**.
-
-**Fix:** untick **Show Summary** and set both dates. Then tick **Show Summary** again.
+**Fix:** untick **Show Summary** and set both dates. See [Fix GST returns errors](./troubleshooting#from-date-cannot-be-greater-than-to-date).
 :::
 
 ### GST Tax Rate-wise Summary
