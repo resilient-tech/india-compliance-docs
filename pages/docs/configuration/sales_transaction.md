@@ -77,8 +77,6 @@ Save the invoice, then open the row of the item. The **GST Details** section sho
 
 ![GST Details section of ERPNext Implementation with IGST of ₹18,000 at 18%](./assets/gst_on_service_invoice_item.png)
 
-India Compliance saves these amounts in the invoice, and your GST returns use them. If you change your GST accounts later, the GST on old invoices does not change.
-
 ## Other kinds of sale {#e-commerce-sales-transaction-through-e-commerce-operators}
 
 - If the customer is abroad or is an SEZ unit, see [Export or sell to an SEZ unit](./exports_and_sez).

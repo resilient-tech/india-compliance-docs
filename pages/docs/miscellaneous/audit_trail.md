@@ -73,7 +73,7 @@ ERPNext calls this [document versioning](https://docs.frappe.io/erpnext/document
 
 ## Documents in the audit trail {#documents}
 
-The audit trail is always on for [these documents](https://github.com/resilient-tech/india-compliance/blob/version-16/india_compliance/hooks.py):
+The audit trail is always on for these documents:
 
 | Area | Documents |
 | --- | --- |
