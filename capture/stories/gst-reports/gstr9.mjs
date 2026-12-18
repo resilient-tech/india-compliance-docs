@@ -26,7 +26,7 @@ export default {
     // `rows` ends the still after that many rows. `open` folds a tree to its main rows and opens the ones listed.
     // `ring` returns what the reader would miss.
     // `phone` is the phone still: `cols`, the columns it keeps by number and their widths; `filters`, the filters it keeps;
-    // and `ring`, when the ring of the full still is on a column it leaves out.
+    // and `ring`, when the ring of the full still is on a column it leaves out. Without it, the report gets no phone still.
     const report = async (shot, name, filters, columns, { rows, open, ring, phone } = {}) => {
       await page.goto(page.url().replace(/\/desk\/.*/, `/desk/query-report/${name}`));
       await d.ready();
@@ -74,6 +74,7 @@ export default {
       const count = await page.evaluate(() => frappe.query_report.data.length);
       const bottom = !rows && (await footer(1).count()) ? footer(last) : cell(last, Math.min(rows ?? count, count) - 1);
       const title = page.locator(".page-head .title-area").first();
+      if (!phone) return d.shot(shot, [title, header(0), header(last), bottom], { pad: rows ? 4 : 12, ring: await ring?.(), phone: false });
       const keep = Object.keys(phone.cols).map(Number);
       const end = Math.max(...keep);
       const phoneBottom = !rows && (await footer(1).count()) ? footer(end) : cell(end, Math.min(rows ?? count, count) - 1);

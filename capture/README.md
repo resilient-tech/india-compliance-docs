@@ -21,7 +21,7 @@ Output lands in `capture/out/<section>/<name>/`:
 | `<name>_framed.webm` | With `--framed`: the video on a soft gradient, for the website hero or YouTube |
 | `frames/`, `timeline.json` | Raw recording; `capture/out/serve.log` holds the server log |
 
-**`--publish` copies `<name>.webm`, `<name>.mp4` and every `<name>_<shot>.png` and `<name>_<shot>.phone.png` into `pages/docs/<section>/assets/`.** A phone still replaces a crop made by hand. `--stills` renders no video, so the published video stays as it is: use it to retake only the stills. Embed the WebM in the page like an image. The words in square brackets say what it proves. The words in quotes show as its caption: write one only for a fact that the page's text and the picture do not give.
+**`--publish` copies `<name>.webm`, `<name>.mp4` and every `<name>_<shot>.png` and `<name>_<shot>.phone.png` into `pages/docs/<section>/assets/`.** A phone still replaces a crop made by hand. `--stills` renders no video: use it to retake only the stills. The published video stays as it is, and `capture/out` keeps no video from the run. Embed the WebM in the page like an image. The words in square brackets say what it proves. The words in quotes show as its caption: write one only for a fact that the page's text and the picture do not give.
 
 ```md
 ![IGST at 18% filling in on a Sales Invoice](./assets/<name>.webm "The buyer is in another state, so IGST fills in.")

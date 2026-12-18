@@ -330,42 +330,52 @@ function director(page, events, now, capture, still) {
       await frame(still(name), [].concat(targets), { pad, ring, top, width: STILL_WIDTH, edge: VIEWPORT.width });
       // The resize would show in the video, so a still taken before d.end() gets no phone copy.
       if (!phone || !ended) return;
+      const file = still(name).replace(/\.png$/, ".phone.png");
       const size = page.viewportSize();
-      if (!phone.crop) {
-        await page.setViewportSize({ width: phone.width ?? PHONE_WIDTH, height: phone.height ?? PHONE_HEIGHT });
-        // ERPNext lays the form out again on resize, and a grid redraws its rows a moment later.
-        await sleep(900);
-      }
-      // A toast, and the bottom bar of the phone layout, would sit over the still.
-      const css = `.es-toast-container, #alert-container, .desk-mobile-nav { display: none !important }\n${phone.css ?? ""}`;
-      await page.addStyleTag({ content: css }).then((h) => h.evaluate((el) => (el.id = "docs-phone-css")));
-      // The desk gives a report table on a phone the screen's height, which on a page this tall leaves the totals far below,
-      // so each table ends at its last row for the still. A table drawn shorter than its rows would draw none.
-      const tables = await page.evaluate(() =>
-        [...document.querySelectorAll(".dt-scrollable")].map((el) => {
-          const was = el.style.getPropertyValue("height");
-          const rows = [...el.querySelectorAll(".dt-row")].map((r) => r.getBoundingClientRect().bottom);
-          if (rows.length) el.style.setProperty("height", `${Math.ceil(Math.max(...rows) - el.getBoundingClientRect().top) + 1}px`, "important");
-          return was;
-        }),
-      );
-      await phone.before?.();
-      await frame(still(name).replace(/\.png$/, ".phone.png"), [].concat(phone.targets ?? targets), {
-        pad: phone.pad ?? pad,
-        ring: "ring" in phone ? phone.ring : ring,
-        top: phone.top ?? top,
-        width: phone.width ?? PHONE_WIDTH,
-        edge: page.viewportSize().width,
-        whole: !phone.crop,
-      });
-      await phone.after?.();
-      await page.evaluate((tables) => {
-        document.getElementById("docs-phone-css")?.remove();
-        document.querySelectorAll(".dt-scrollable").forEach((el, i) => el.style.setProperty("height", tables[i] ?? ""));
-      }, tables);
-      if (!phone.crop) {
-        await page.setViewportSize(size);
-        await sleep(900);
+      let tables = [];
+      // The desktop still is saved, so a phone still that fails only warns; the page goes back as it was either way.
+      try {
+        if (!phone.crop) {
+          await page.setViewportSize({ width: phone.width ?? PHONE_WIDTH, height: phone.height ?? PHONE_HEIGHT });
+          // ERPNext lays the form out again on resize, and a grid redraws its rows a moment later.
+          await sleep(900);
+        }
+        // A toast, and the bottom bar of the phone layout, would sit over the still.
+        const css = `.es-toast-container, #alert-container, .desk-mobile-nav { display: none !important }\n${phone.css ?? ""}`;
+        await page.addStyleTag({ content: css }).then((h) => h.evaluate((el) => (el.id = "docs-phone-css")));
+        // The desk gives a report table on a phone the screen's height, which on a page this tall leaves the totals far below,
+        // so each table ends at its last row for the still. A table drawn shorter than its rows would draw none.
+        tables = await page.evaluate(() =>
+          [...document.querySelectorAll(".dt-scrollable")].map((el) => {
+            const was = el.style.getPropertyValue("height");
+            const rows = [...el.querySelectorAll(".dt-row")].map((r) => r.getBoundingClientRect().bottom);
+            if (rows.length) el.style.setProperty("height", `${Math.ceil(Math.max(...rows) - el.getBoundingClientRect().top) + 1}px`, "important");
+            return was;
+          }),
+        );
+        await phone.before?.();
+        await frame(file, [].concat(phone.targets ?? targets), {
+          pad: phone.pad ?? pad,
+          ring: "ring" in phone ? phone.ring : ring,
+          top: phone.top ?? top,
+          width: phone.width ?? PHONE_WIDTH,
+          edge: page.viewportSize().width,
+          whole: !phone.crop,
+        });
+      } catch (e) {
+        fs.rmSync(file, { force: true });
+        console.warn(`no phone still for ${name}: ${e.message.split("\n")[0]}. Give the shot a phone option, or phone: false.`);
+      } finally {
+        await phone.after?.();
+        await page.evaluate((tables) => {
+          document.getElementById("docs-phone-css")?.remove();
+          document.getElementById("docs-ring")?.remove();
+          document.querySelectorAll(".dt-scrollable").forEach((el, i) => el.style.setProperty("height", tables[i] ?? ""));
+        }, tables);
+        if (!phone.crop) {
+          await page.setViewportSize(size);
+          await sleep(900);
+        }
       }
     },
   };
