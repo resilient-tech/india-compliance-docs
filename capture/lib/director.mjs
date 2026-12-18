@@ -174,13 +174,16 @@ function director(page, events, now, capture, still) {
         .locator(`.grid-row[data-idx="${row}"] [data-fieldname="${fieldname}"]`)
         .first(),
     // CSS for a phone still: only these columns of the child table, at these CSS px widths, without the tick boxes,
-    // row numbers and edit buttons. About 340 px fit.
+    // row numbers and edit buttons. About 340 px fit; a longer name wraps.
     columns(table, widths) {
       const grid = `.frappe-control[data-fieldname="${table}"]`;
       const keep = Object.keys(widths).map((f) => `:not([data-fieldname="${f}"])`).join("");
       return [
         `${grid} .grid-static-col${keep}, ${grid} .row-check, ${grid} .row-index, ${grid} .col:has(> .btn-open-row) { display: none !important }`,
         `${grid} .sticky-grid-col { position: static !important }`,
+        // A phone still is all a phone reader sees, so a long name or heading wraps instead of ending in "...".
+        `${grid} .grid-heading-row, ${grid} .grid-static-col { height: auto !important; min-height: 32px }`,
+        `${grid} .grid-static-col .ellipsis { white-space: normal !important; overflow: visible !important; text-overflow: clip !important }`,
         ...Object.entries(widths).map(
           ([f, w]) => `${grid} .grid-static-col[data-fieldname="${f}"] { flex: 1 0 ${w}px !important; width: ${w}px !important }`,
         ),

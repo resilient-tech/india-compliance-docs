@@ -97,7 +97,7 @@ Give `d.shot` a `phone` option to change the phone still. Its CSS applies to the
 | Option | Does |
 |---|---|
 | `phone: { css: d.only("customer", "taxes") }` | Hides the other fields of the form, and the sections left empty, so a long form gets short. |
-| `phone: { css: d.columns("taxes", { account_head: 170, tax_amount: 120 }) }` | Shows only these columns of a child table, at these widths. About 340 px fit. |
+| `phone: { css: d.columns("taxes", { account_head: 170, tax_amount: 120 }) }` | Shows only these columns of a child table, at these widths. About 340 px fit, and a long name or heading wraps. |
 | `phone: { css: d.reportColumns({ 1: 150, 4: 100 }) }` | Shows only these columns of a report, by number (0 is the row number), at these widths. Add `d.noFilters` to hide the filters. |
 | `phone: { targets, ring, pad, top }` | Other targets or ring, when the full still's are on a part that the phone still hides. `ring: null` rings nothing. |
 | `phone: { width: 440 }` | A wider page, for one more column. Use it only when a column the text names does not fit. |
@@ -107,7 +107,7 @@ Give `d.shot` a `phone` option to change the phone still. Its CSS applies to the
 
 Combine CSS with `[...].join("\n")`. A report table ends at its last row in a phone still, so its totals sit under the rows.
 
-Check every phone still at 375 px: the labels and values the text names must read, and the alt text must be true for it too.
+Check every phone still at 375 px. A tap on a phone enlarges the phone still, not the full one, so it must show everything the step names: the labels and values must read in full, and the alt text must be true for it too. A report cell does not wrap, so widen its column, or the page with `width`, until the value shows.
 ## Worlds and prepared documents
 
 A world is one company setup with its parties and items, on its own site: `capture/site/worlds/<world>.py`. Two exist:
