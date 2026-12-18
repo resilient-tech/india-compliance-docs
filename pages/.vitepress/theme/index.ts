@@ -87,8 +87,13 @@ function openClip(event: MouseEvent) {
   const clip = figure.querySelector('video')!
   figure.classList.add('is-open')
   clip.controls = true
+  if (!motionOk) {
+    motionOk = matchMedia('(prefers-reduced-motion: no-preference)')
+    // A reader who asks for less motion while a clip plays sees it to its end, not again.
+    motionOk.onchange = () => motionOk!.matches || document.querySelectorAll<HTMLVideoElement>('.vp-doc .clip.is-open > video').forEach((open) => (open.loop = false))
+  }
   // A reader who asked for less motion sees the clip once, not on a loop.
-  clip.loop = (motionOk ??= matchMedia('(prefers-reduced-motion: no-preference)')).matches
+  clip.loop = motionOk.matches
   clip.focus({ preventScroll: true })
   // The thumbnail is a frame from later on; the recording plays from its start.
   const fromStart = () => { clip.currentTime = 0 }
