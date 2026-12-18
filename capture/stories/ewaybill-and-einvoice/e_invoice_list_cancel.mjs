@@ -64,6 +64,8 @@ export default {
       field("e_invoice_reporting_time_limit_days"),
       field("e_invoice_from_pi_applicable_from"),
     ];
-    await d.shot("settings", section, { ring: [field("auto_cancel_e_invoice"), field("reason_for_e_invoice_cancellation")] });
+    const ring = [field("auto_cancel_e_invoice"), field("reason_for_e_invoice_cancellation")];
+    // On a phone the section is a long column, so the phone still ends at the reason.
+    await d.shot("settings", section, { ring, phone: { targets: [field("enable_e_invoice"), ring[1]] } });
   },
 };
