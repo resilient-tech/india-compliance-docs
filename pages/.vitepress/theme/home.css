@@ -188,22 +188,6 @@
   line-height: 18px;
 }
 
-/* Sales and bills happen all month, so they light the whole run of days. */
-.month-band {
-  position: absolute;
-  top: 8%;
-  right: -2px;
-  width: 3px;
-  height: 72%;
-  border-radius: 2px;
-  background-color: var(--vp-c-brand-soft);
-  transition: background-color 0.4s ease-out;
-}
-
-.is-daily .month-band {
-  background-color: var(--vp-c-brand-1);
-}
-
 .month-tick {
   position: absolute;
   right: 0;
@@ -551,7 +535,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .month-marker,
-  .month-band,
   .month-strip li,
   .month-stop .screen {
     transition: none;

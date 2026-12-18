@@ -11,9 +11,9 @@ description: "India Compliance is a free, open-source app for ERPNext. It handle
 
 <div class="home-hero">
 
-# Your GST, from invoice to return, in ERPNext
+# Your GST, from invoice to return
 
-India Compliance is a free, open-source app. It puts the right GST on every invoice and bill, generates the e-Invoice and the e-Waybill, and prepares your returns from the same books.
+India Compliance is a free, open-source app for ERPNext.
 
 <p class="home-actions"><a class="home-start" href="/docs/getting-started/introduction">Get started</a></p>
 

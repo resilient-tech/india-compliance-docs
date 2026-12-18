@@ -4,38 +4,38 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 // day: where the stop sits on the rail; 0 is all month, and the annual return sits below the month.
 const stops = [
   {
-    id: 'sale', day: 0, short: 'Daily', when: 'Every sale', title: 'GST and the e-Invoice on every sale',
-    text: 'The GST comes from the place of supply and the item. When you submit, India Compliance generates the e-Invoice and the e-Waybill, if the law asks for them.',
+    id: 'sale', day: 0, short: 'Daily', when: 'Every sale', title: 'GST on every sale',
+    text: 'GST fills in on the invoice. When you submit, India Compliance generates the e-Invoice and the e-Waybill, if applicable.',
     link: { text: 'Sales invoices', href: '/docs/configuration/sales_transaction' },
     label: 'Example Sales Invoice with IGST, its e-Invoice generated and its e-Waybill number',
   },
   {
-    id: 'bill', day: 0, short: 'Daily', when: 'Every bill', title: 'ITC on every bill, TDS when it is due',
-    text: 'Each bill shows the input tax credit that you can claim. India Compliance deducts TDS when the supplier crosses the threshold.',
+    id: 'bill', day: 0, short: 'Daily', when: 'Every bill', title: 'ITC on every bill',
+    text: 'Each bill shows the input tax credit that you can claim. TDS is deducted when it applies.',
     link: { text: 'Purchase invoices', href: '/docs/configuration/purchase_transaction' },
     label: 'Example Purchase Invoice with IGST, the ITC to claim and TDS deducted',
   },
   {
-    id: 'gstr1', day: 11, short: '11', when: '11th', title: 'File GSTR-1 from ERPNext',
-    text: 'GSTR-1 comes from your sales invoices. Upload it to the GST Portal and file it with an OTP, without leaving ERPNext.',
+    id: 'gstr1', day: 11, short: '11', when: '11th', title: 'File GSTR-1',
+    text: 'Prepared from your sales, then uploaded and filed with an OTP, without leaving ERPNext.',
     link: { text: 'GSTR-1', href: '/docs/gst-reports/gstr1' },
-    label: 'Example GSTR-1 for November, generated, uploaded and filed',
+    label: 'Example GSTR-1 for last month, generated, uploaded and filed',
   },
   {
-    id: 'gstr2b', day: 14, short: '14', when: '14th', title: 'Match your bills with GSTR-2B',
-    text: 'Download GSTR-2B, match it with your purchases, and accept or reject your suppliers’ invoices in IMS.',
+    id: 'gstr2b', day: 14, short: '14', when: '14th', title: 'Match with GSTR-2B',
+    text: 'Match your purchases with GSTR-2B, and accept or reject supplier invoices in IMS.',
     link: { text: 'Reconcile purchases', href: '/docs/purchase-reconciliation/reconciling_purchase' },
     label: 'Example match summary of purchases against GSTR-2B',
   },
   {
-    id: 'gstr3b', day: 20, short: '20', when: '20th', title: 'GSTR-3B, ready to check',
-    text: 'India Compliance fills GSTR-3B from your books. Check it against the GST Portal, then file it there.',
+    id: 'gstr3b', day: 20, short: '20', when: '20th', title: 'Check GSTR-3B',
+    text: 'Filled from your books. Check it against the GST Portal, then file it there.',
     link: { text: 'GSTR-3B', href: '/docs/gst-reports/gstr3b' },
-    label: 'Example GSTR-3B for November with the tax to pay',
+    label: 'Example GSTR-3B for last month with the tax to pay',
   },
   {
-    id: 'gstr9', day: 99, short: 'Yearly', when: 'Once a year, by 31 December', title: 'GSTR-9, table by table',
-    text: 'Your GST reports give the amount for each table. You enter them on the GST Portal.',
+    id: 'gstr9', day: 99, short: 'Yearly', when: 'Once a year, by 31 December', title: 'Fill GSTR-9',
+    text: 'Your GST reports give the amount for each table of the annual return.',
     link: { text: 'GSTR-9', href: '/docs/gst-reports/gstr9' },
     label: 'Example GSTR-9 tables and the reports that give their amounts',
   },
@@ -44,8 +44,15 @@ const stops = [
 // The month runs from 8% to 80% of the rail; the annual return sits apart at the bottom.
 const top = (day: number) => (day === 99 ? '96%' : `${8 + ((day - 1) / 30) * 72}%`)
 
+// A word like e-Invoice never breaks at its hyphen.
+const whole = (text: string) => text.replace(/e-(Invoice|Waybill)/g, 'e\u2011$1')
+
 const activeId = ref(stops[0].id)
 const monthName = ref('')
+// The example screens show the last month and the last financial year, so they never look out of date.
+const period = ref('November')
+const periodYear = ref(2026)
+const financialYear = ref('2025-26')
 const today = ref(0)
 const nextId = ref('')
 const nextText = ref('')
@@ -65,6 +72,10 @@ onMounted(() => {
   const last = month === 1 ? [year - 1, 12] : [year, month - 1]
   monthName.value = name(year, month)
   today.value = day
+  period.value = name(last[0], last[1])
+  periodYear.value = last[0]
+  const fyStart = month >= 4 ? year - 1 : year - 2
+  financialYear.value = `${fyStart}-${String((fyStart + 1) % 100).padStart(2, '0')}`
   if (day <= 11) {
     nextId.value = 'gstr1'
     nextText.value = `11 ${name(year, month)}, for ${name(last[0], last[1])}`
@@ -101,9 +112,8 @@ const active = () => stops.find((stop) => stop.id === activeId.value)!
     </ol>
 
     <div class="month-rail" aria-hidden="true">
-      <div class="month-rail-track" :class="{ 'is-daily': active().day === 0 }">
+      <div class="month-rail-track">
         <span class="month-name">{{ monthName }}</span>
-        <span class="month-band" />
         <span v-for="day in [1, 11, 14, 20, 31]" :key="day" class="month-tick" :class="{ 'is-key': [11, 14, 20].includes(day) }" :style="{ top: top(day) }">{{ day }}</span>
         <span class="month-tick is-key is-year" :style="{ top: top(99) }">Yearly</span>
         <span v-if="today" class="month-today" :style="{ top: top(today) }">Today</span>
@@ -125,8 +135,8 @@ const active = () => stops.find((stop) => stop.id === activeId.value)!
             {{ stop.when }}
             <span v-if="stop.id === nextId" class="month-next">Next due {{ nextText }}</span>
           </p>
-          <h2 :id="`stop-${stop.id}`">{{ stop.title }}</h2>
-          <p class="month-text">{{ stop.text }}</p>
+          <h2 :id="`stop-${stop.id}`">{{ whole(stop.title) }}</h2>
+          <p class="month-text">{{ whole(stop.text) }}</p>
           <a class="month-link" :href="stop.link.href">{{ stop.link.text }}</a>
         </div>
 
@@ -158,7 +168,7 @@ const active = () => stops.find((stop) => stop.id === activeId.value)!
           </template>
 
           <template v-else-if="stop.id === 'gstr1'">
-            <div class="screen-head"><b>GSTR-1</b><span>November 2026</span></div>
+            <div class="screen-head"><b>GSTR-1</b><span>{{ period }} {{ periodYear }}</span></div>
             <ol class="screen-steps">
               <li>Generated</li>
               <li>Uploaded</li>
@@ -172,7 +182,7 @@ const active = () => stops.find((stop) => stop.id === activeId.value)!
           </template>
 
           <template v-else-if="stop.id === 'gstr2b'">
-            <div class="screen-head"><b>Purchase Reconciliation</b><span>GSTR-2B, November</span></div>
+            <div class="screen-head"><b>Purchase Reconciliation</b><span>GSTR-2B, {{ period }}</span></div>
             <div class="screen-bars">
               <div class="ring"><span>Exact match</span><i style="--w: 84%" /><b>38</b></div>
               <div><span>Suggested match</span><i style="--w: 7%" /><b>3</b></div>
@@ -183,7 +193,7 @@ const active = () => stops.find((stop) => stop.id === activeId.value)!
           </template>
 
           <template v-else-if="stop.id === 'gstr3b'">
-            <div class="screen-head"><b>GSTR-3B</b><span>November 2026</span><em class="chip">From your books</em></div>
+            <div class="screen-head"><b>GSTR-3B</b><span>{{ period }} {{ periodYear }}</span><em class="chip">From your books</em></div>
             <div class="screen-rows">
               <div><span>3.1(a) Tax on outward supplies</span><b>₹ 4,12,500.00</b></div>
               <div><span>4(A)(5) All other ITC</span><b>₹ 2,96,300.00</b></div>
@@ -192,7 +202,7 @@ const active = () => stops.find((stop) => stop.id === activeId.value)!
           </template>
 
           <template v-else>
-            <div class="screen-head"><b>GSTR-9</b><span>2025-26</span></div>
+            <div class="screen-head"><b>GSTR-9</b><span>{{ financialYear }}</span></div>
             <div class="screen-rows is-checks">
               <div><span>Tables 4 and 5</span><b>GST Sales Register</b></div>
               <div><span>Table 6</span><b>Summary of ITC Availed</b></div>
