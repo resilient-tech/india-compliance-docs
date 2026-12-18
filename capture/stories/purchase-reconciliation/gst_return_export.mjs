@@ -41,7 +41,14 @@ export default {
     // --- Still: the month's summary ---
     await page.setViewportSize({ width: 1008, height: 1100 });
     await d.wait(800);
-    await d.shot("summary", [page.locator(".page-head:visible").first(), field("summary_html")], { pad: 12 });
+    // On a phone the section table keeps the section, its documents and their value, and the filters keep the return and month.
+    await d.shot("summary", [page.locator(".page-head:visible").first(), field("summary_html")], {
+      pad: 12,
+      phone: {
+        targets: [field("gst_return"), field("summary_html")],
+        css: [d.only("gst_return", "from_date", "to_date", "summary_html"), d.reportColumns({ 0: 90, 1: 100, 2: 140 })].join("\n"),
+      },
+    });
 
     // A still is wider than a dialog: a white backdrop keeps the cut words of the page out of it.
     await page.addStyleTag({ content: ".modal-backdrop.show { opacity: 1 !important; background: #fff !important; }" });

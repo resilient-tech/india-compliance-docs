@@ -65,13 +65,11 @@ The Excel file has a sheet for each section of the return, such as **B2B**, **B2
 ## If something goes wrong
 
 ::: details Enable the GST API in GST Settings to sync from the GST Portal.
-**Why:** **Enable API Features** is off in **GST Settings**, so India Compliance cannot download the return.
-
-**Fix:** complete the [GST Returns API setup](./purchase_reconciliation_setup).
+**Fix:** complete the [GST Returns API setup](./purchase_reconciliation_setup). See [Fix GST returns errors](../gst-reports/troubleshooting#enable-the-gst-api-in-gst-settings-to-sync-from-the-gst-portal).
 :::
 
 ::: details Not synced yet: … Use Sync to fetch it from the GST Portal.
-**Why:** you did not sync these months. India Compliance exports only the months that are synced.
-
-**Fix:** click **Sync**. Then click **Export to Excel** again.
+**Fix:** click **Sync**, then **Export to Excel** again. See [Fix GST returns errors](../gst-reports/troubleshooting#not-synced-yet-use-sync-to-fetch-it-from-the-gst-portal).
 :::
+
+For other messages, see [Fix GST returns errors](../gst-reports/troubleshooting).
