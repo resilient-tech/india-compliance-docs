@@ -35,7 +35,8 @@ export default {
           return { ...b, height: Math.min(b.height, end - b.y + 40) };
         },
       };
-      await d.shot("print", printed, { pad: 0 });
+      // A printed invoice keeps its A4 layout on a phone, so it gets no phone still; a tap opens the full one.
+      await d.shot("print", printed, { pad: 0, phone: false });
     } finally {
       // Other pages read this site's year, so take the invoice back.
       await page.goto(new URL("/desk", page.url()).href);

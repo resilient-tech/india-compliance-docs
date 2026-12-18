@@ -116,7 +116,12 @@ export default {
     await open(`sales-invoice/${data.pending[0]}`);
     await page.waitForFunction("cur_frm?.doc?.docstatus === 1");
     await choose("Generate");
-    await d.shot("menu", [head, menuItem("Fetch if Generated"), field("customer")], { ring: row(menuItem("Generate")) });
+    // A narrow page moves the e-Waybill button into a menu, so the phone still cuts the open menu out of this page.
+    const menu = page.locator(".es-menu:visible", { has: page.getByRole("menuitem", { name: "Fetch if Generated", exact: true }) }).first();
+    await d.shot("menu", [head, menuItem("Fetch if Generated"), field("customer")], {
+      ring: row(menuItem("Generate")),
+      phone: { crop: true, targets: [button("e-Waybill"), menu], css: d.alone('.page-head .inner-group-button[data-label="e-Waybill"]', ".es-menu") },
+    });
     await menuItem("Generate").click();
     await fill({ transporter: data.transporter, vehicle_no: data.vehicle });
     await d.wait(1200);
@@ -132,11 +137,20 @@ export default {
 
     await open(`sales-invoice?name=${encodeURIComponent(JSON.stringify(["in", data.pending]))}`);
     for (const name of data.pending) await page.locator(`.list-row-checkbox[data-name="${name}"]`).first().check();
-    await page.locator(".page-head:visible .actions-btn-group button").first().click();
+    const actions = page.locator(".page-head:visible .actions-btn-group button").first();
+    await actions.click();
     await menuItem("Generate e-Waybill JSON").waitFor();
     await d.wait(400);
+    // Held from now: the phone still hides the rest of the page, and a hidden button cannot be found again.
+    const held = await actions.elementHandle();
+    const actionsButton = { elementHandle: async () => held, boundingBox: () => held.boundingBox() };
     await d.shot("bulk", [head, menuItem("Copy to Clipboard")], {
       pad: 4,
+      phone: {
+        crop: true,
+        css: d.alone(".page-head .actions-btn-group", ".es-menu"),
+        targets: [actionsButton, page.locator(".es-menu:visible", { has: page.getByRole("menuitem", { name: "Copy to Clipboard", exact: true }) }).first()],
+      },
       ring: ["Generate e-Waybill JSON", "Bulk Update Transporter Detail", "Enqueue Bulk e-Waybill Generation"].map((name) => row(menuItem(name))),
     });
   },

@@ -95,7 +95,9 @@ export default {
         await d.shot("reversal_type", [head, field("voucher_type"), field("ineligibility_reason"), field("company_gstin")], {
           ring: [field("voucher_type"), field("ineligibility_reason")],
         });
-        await d.shot("reversal_accounts", [field("accounts"), field("total_debit"), field("total_credit")]);
+        await d.shot("reversal_accounts", [field("accounts"), field("total_debit"), field("total_credit")], {
+          phone: { width: 440, css: d.columns("accounts", { account: 190, debit_in_account_currency: 95, credit_in_account_currency: 95 }) },
+        });
       });
 
       await still("advance", async () => {
@@ -108,7 +110,15 @@ export default {
         await d.wait(1000);
         // Net Amount is empty on a Payment Entry.
         await columns("taxes", { charge_type: 150, account_head: 210, net_amount: 0 });
-        await d.shot("advance", [field("paid_amount"), field("taxes"), field("total_taxes_and_charges")], { ring: field("paid_amount") });
+        await d.shot("advance", [field("paid_amount"), field("taxes"), field("total_taxes_and_charges")], {
+          ring: field("paid_amount"),
+          phone: {
+            css: [
+              d.only("paid_amount", "taxes", "total_taxes_and_charges"),
+              d.columns("taxes", { account_head: 170, rate: 50, tax_amount: 120 }),
+            ].join("\n"),
+          },
+        });
       });
 
       await still("use_advance", async () => {
@@ -119,6 +129,7 @@ export default {
         await d.shot("use_advance", [page.locator(".form-tabs-list:visible").first(), field("advances")], {
           pad: 8,
           ring: text(gridRow("advances", 1)),
+          phone: { css: d.columns("advances", { reference_name: 120, advance_amount: 120, allocated_amount: 100 }) },
         });
       });
 
@@ -137,6 +148,13 @@ export default {
         await d.shot("ledger", [page.locator(".dt-header").first(), cell(rows - 2, 4)], {
           pad: 12,
           ring: [text(cell(first, 0), 9), text(cell(last, 4), 9)],
+          // The tax is a debit, so the phone still leaves out the credit.
+          phone: {
+            width: 440,
+            css: d.reportColumns({ 1: 110, 2: 170, 3: 110 }),
+            targets: [page.locator(".dt-header").first(), cell(rows - 2, 3)],
+            ring: [text(cell(first, 1), 9), text(cell(last, 3), 9)],
+          },
         });
       });
 
@@ -146,7 +164,15 @@ export default {
           { company: "Resilient Tech", show_for_period: 1, from_date: "2026-12-01", to_date: "2026-12-15", show_summary: 1 },
           { payment_entry: 190, customer: 190, paid_amount: 120, allocated_amount: 150, gst_paid: 110, gst_allocated: 128 },
         );
-        await d.shot("advance_detail", [head, cell(0, 6)], { pad: 12, ring: [text(cell(0, 0), 8), text(cell(0, 6), 8)] });
+        await d.shot("advance_detail", [head, cell(0, 6)], {
+          pad: 12,
+          ring: [text(cell(0, 0), 8), text(cell(0, 6), 8)],
+          // On a phone the filters fill the screen, so the still leaves them out.
+          phone: {
+            css: `${d.noFilters}\n${d.reportColumns({ 1: 160, 5: 105, 6: 105 })}`,
+            ring: [text(cell(0, 1), 8), text(cell(0, 6), 8)],
+          },
+        });
       });
 
       await still("gstr1", async () => {

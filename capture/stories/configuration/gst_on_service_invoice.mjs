@@ -60,7 +60,11 @@ export default {
         field("taxes"),
         field("total_taxes_and_charges"),
       ],
-      { pad: 8, ring: inRow },
+      {
+        pad: 8,
+        ring: inRow,
+        phone: { css: [d.only("taxes_and_charges", "taxes", "total_taxes_and_charges"), d.columns("taxes", { account_head: 150, rate: 50, tax_amount: 100 })].join("\n") },
+      },
     );
     await tab("Address & Contact").click();
     await d.shot(
@@ -85,7 +89,8 @@ export default {
       });
       await d.wait(1000);
       const gst = page.locator(".form-in-grid:visible .form-section", { has: page.locator('[data-fieldname="igst_rate"]') });
-      await d.shot("item", gst.first(), { pad: 0 });
+      // The row form is taller when its columns stack.
+      await d.shot("item", gst.first(), { pad: 0, phone: { height: 5000 } });
     } finally {
       await page.evaluate(() => frappe.xcall("frappe.client.delete", { doctype: cur_frm.doctype, name: cur_frm.docname }));
     }
