@@ -38,6 +38,24 @@ Open the customer, the supplier or the address. The status shows under **GSTIN /
 
 ![GSTIN of Malnad Silkweave Pvt Ltd with the status Active and the time of the last check](./assets/gstin_verification_status.png)
 
+## Check the status on an invoice {#check-the-status-on-an-invoice}
+
+If you tick **Refresh and Validate GSTIN Status in Transactions** in **GST Settings**, India Compliance checks the GSTIN of the party on every invoice, order and quotation. It shows an error if:
+
+- The GSTIN is cancelled on or before the date of the document.
+- The GSTIN is registered after the date of the document.
+- The status is **Inactive**, **Provisional** or **Suspended**.
+
+![Error on a new Purchase Invoice from Sarthak Printers, because the GSTIN of the supplier is cancelled from 30 Sep 2026](./assets/gstin_status.webm "The GSTIN of Sarthak Printers in Vadodara is cancelled from 30 Sep 2026. Resilient Tech enters its bill on 17 Dec 2026.")
+
+If the GSTIN is cancelled, see [Party GSTIN … is cancelled on …](./transaction_validations#party-gstin-is-cancelled-on) for the fix.
+
+![Address & Contact tab of the bill with the status Cancelled under Supplier GSTIN](./assets/gstin_status_status.png)
+
+Each check of the GST Portal uses 1 API credit. To check less often, see [Check GSTINs less often](../getting-started/india_compliance_account#check-gstins-less-often).
+
+To find the customers and suppliers whose GSTIN is cancelled, use the [GSTIN Status report](../gst-reports/miscellaneous_reports#gstin-status).
+
 ## If something goes wrong
 
 ::: details Autofill is not supported in sandbox mode
