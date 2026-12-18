@@ -10,6 +10,8 @@ import BlogPostHeader from './components/blog/BlogPostHeader.vue'
 import BlogTopic from './components/blog/BlogTopic.vue'
 import NotFound from './components/NotFound.vue'
 import SearchDocs from './components/SearchDocs.vue'
+import LocalNavSearch from './components/LocalNavSearch.vue'
+import SidebarTop from './components/SidebarTop.vue'
 import HomeTimeline from './components/HomeTimeline.vue'
 import HomeFooter from './components/HomeFooter.vue'
 import SiteFooter from './components/SiteFooter.vue'
@@ -142,10 +144,10 @@ function keepSearchHit() {
     const target = moved && location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
     if (!target) return
     requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }))
-    // VitePress then gives focus back to the search button; on a phone the button is at the top of the page, so the page goes there.
+    // VitePress then gives focus back to the button that opened the search; on a phone the nav bar's is at the top of the page, so the page goes there.
     // The hit keeps the focus, as a link to a heading does, and the page stays on it.
     const refocus = (event: FocusEvent) => {
-      if (!(event.target as Element).closest?.('.VPNavBarSearch')) return
+      if (!(event.target as Element).closest?.('.VPNavBarSearch, .VPLocalNav, .search-button')) return
       stop()
       if (!target.hasAttribute('tabindex')) {
         target.setAttribute('tabindex', '-1')
@@ -171,12 +173,20 @@ function showSidebarLink(animate: boolean, frames = 30) {
   const link = bar?.querySelector<HTMLElement>('.VPSidebarItem.is-link.is-active > .item')
   if (!bar || !link || bar.scrollHeight <= bar.clientHeight) return
   const box = bar.getBoundingClientRect()
-  const top = Math.max(box.top, document.querySelector('.VPNav')?.getBoundingClientRect().bottom ?? 0)
+  // The curtain under the nav bar, or the phone's Search and Close row, covers the top of the list.
+  const covers = [...bar.querySelectorAll('.curtain, .sidebar-top')].map((cover) => cover.getBoundingClientRect().bottom)
+  const top = Math.max(box.top, ...covers)
   const at = link.getBoundingClientRect()
   if (at.top >= top + 8 && at.bottom <= box.bottom - 8) return
   // A third of the way down, so the group heading above the link shows too.
+  const aim = Math.min(bar.scrollTop + at.top - top - (box.bottom - top) / 3, bar.scrollHeight - bar.clientHeight)
+  // Then up to the nearest whole item or group heading, so the list does not start with the cut-off end of one.
+  const starts = [...bar.querySelectorAll<HTMLElement>('.VPSidebarItem > .item')]
+    .filter((item) => item.offsetParent)
+    .map((item) => bar.scrollTop + item.getBoundingClientRect().top - top)
+    .filter((start) => start <= aim)
   bar.scrollTo({
-    top: bar.scrollTop + at.top - top - (box.bottom - top) / 3,
+    top: Math.max(0, ...starts),
     behavior: animate && matchMedia('(prefers-reduced-motion: no-preference)').matches ? 'smooth' : 'auto',
   })
 }
@@ -254,6 +264,8 @@ export default {
     'doc-footer-before': () => h(CopyMarkdown),
     'not-found': () => h(NotFound),
     'layout-bottom': () => h(SiteFooter),
+    'layout-top': () => h(LocalNavSearch),
+    'sidebar-nav-before': () => h(SidebarTop),
   }),
   setup() {
     const route = useRoute()
