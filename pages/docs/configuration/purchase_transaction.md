@@ -144,8 +144,6 @@ A lawyer bills Resilient Tech ₹10,000.
 
 4. Submit the invoice. You pay this supplier ₹10,000, with no GST.
 
-India Compliance sets the **ITC Classification** to **ITC on Reverse Charge**. For a service from abroad, it sets **Import Of Service**.
-
 For the entry that India Compliance books, how you pay this GST and where it shows in your returns, see [Reverse charge](./reverse_charge).
 
 If you pay the GST on bills from unregistered suppliers, India Compliance can tick **Is Reverse Charge** for you. Turn on **Enable Reverse Charge for Purchase from Unregistered Supplier** in [GST Settings](./gst_setup#general-settings). It applies to a bill above the **Invoice Value Threshold for Reverse Charge**, ₹5,000 by default.

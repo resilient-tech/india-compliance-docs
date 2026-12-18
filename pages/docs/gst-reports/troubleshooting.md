@@ -198,7 +198,7 @@ To see what each action does, read [Reconcile purchases](../purchase-reconciliat
 
 ### Request Timed Out
 
-**Why:** India Compliance matches your bills while the page waits. A full year can take longer than your server allows.
+**Why:** the reconciliation of a full year takes longer than your server allows.
 
 **Fix:** in **Period**, select **Custom**. Enter the dates of 1 month and click **Generate**. Do this for each month, then select the longer period.
 
@@ -226,7 +226,7 @@ To see when to use each action, read [Invoice Management System](./gst_ims).
 
 ### Some invoices are not allowed to be marked as Pending.
 
-**Why:** the GST Portal does not allow **Pending** for these invoices. India Compliance gets this from the GST Portal with each download. For example, a credit note can stay pending for 1 return only.
+**Why:** the GST Portal does not allow **Pending** for these invoices. For example, a credit note can stay pending for 1 return only.
 
 **Fix:** click **Accept** or **Reject** for these invoices, or keep them at **No Action**.
 

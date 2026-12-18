@@ -109,8 +109,7 @@ Resilient Tech bills Tarangini Analytics Pvt Ltd, an SEZ unit in GIFT City, Gand
 
 If [e-Invoicing applies to you](../ewaybill-and-einvoice/generating_e_invoice), an export and a sale to an SEZ unit need an e-Invoice too. India Compliance generates it when you submit the invoice, as for any sale.
 
-- The **Category** of the e-Invoice shows the kind of sale, for example **EXPWOP** for an export under LUT. [In your returns](#returns) lists all 4.
-- For a customer abroad, the e-Invoice shows `URP` as the GSTIN of the buyer, with the state **Other Countries** and the PIN 999999. It also has the country of the customer, and the currency if it is not INR.
+The **Category** of the e-Invoice shows the kind of sale, for example **EXPWOP** for an export under LUT. [In your returns](#returns) lists all 4.
 
 ![e-Invoice of the export to Harbourline Logistics Ltd with the Category EXPWOP](./assets/exports_and_sez_stills_e_invoice.png)
 

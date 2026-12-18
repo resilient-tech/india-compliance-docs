@@ -50,8 +50,6 @@ India Compliance ticks it on these Sales Invoices and Purchase Invoices:
 
 ![Opening invoice to Tanvi Agro Foods LLP with Out of Scope of GST ticked, for the reason Opening Entry](./assets/out_of_scope_of_gst_opening.png)
 
-When you update India Compliance, it also ticks your old invoices of these 2 kinds.
-
 ## In your GST returns {#gst-returns}
 
 GSTR-1, GSTR-3B and the other GST reports do not include these transactions.
