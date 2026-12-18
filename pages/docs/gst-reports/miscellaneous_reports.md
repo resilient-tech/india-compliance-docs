@@ -57,7 +57,7 @@ This report shows your sales in the tables of <Term k="gstr-1">GSTR-1</Term>. Us
 Select **Overview** in **Summary By**.
 
 ::: example
-In October, Resilient Tech has 2 invoices of ₹2,00,000 in total to registered customers, 1 export of ₹60,000 and 1 credit note of ₹20,000.
+In October, Resilient Tech has 2 invoices of ₹2,00,000 in total to registered customers, 1 export of ₹60,000 (£500 at ₹120) and 1 credit note of ₹20,000.
 
 ![GST Sales Register for October 2026 with 2 B2B invoices of ₹2,00,000, 1 export of ₹60,000 and 1 credit note of ₹20,000](./assets/miscellaneous_reports_sales_register.png)
 :::
@@ -121,9 +121,9 @@ This report shows your ITC in the rows of Table 4 of <Term k="gstr-3b">GSTR-3B</
 Select **Overview** in **Summary By**.
 
 ::: example
-The net ITC of Resilient Tech for November is ₹11,700, the same as in [its GSTR-3B](./gstr3b).
+The net ITC of Resilient Tech for November is ₹12,600, the same as in [its GSTR-3B](./gstr3b).
 
-![GST Purchase Register for November 2026 with IGST of ₹7,200 on import of service, ₹4,500 on all other ITC and ₹11,700 net](./assets/miscellaneous_reports_purchase_register.png)
+![GST Purchase Register for November 2026 with IGST of ₹8,100 on import of service, ₹4,500 on all other ITC and ₹12,600 net](./assets/miscellaneous_reports_purchase_register.png)
 :::
 
 - To see the bills in an amount, select **Summary by Invoice** in **Summary By**.
@@ -150,7 +150,7 @@ This report shows your purchases by HSN code and GST rate. Use it for the full y
 The value of an import comes from its Bill of Entry, so it includes the customs duty.
 
 ::: example
-The headsets of Resilient Tech, HSN 85183000, cost ₹50,000 on the supplier's bill and ₹60,000 here.
+The headsets of Resilient Tech, HSN 85183000, cost $600 on the supplier's bill, or ₹54,000 at ₹90 to the dollar. Here they cost ₹60,000.
 :::
 
 ### GST Account-wise Summary
@@ -168,7 +168,7 @@ If you reversed ITC with a Journal Entry, the report does not subtract it. Subtr
 This report shows what customs charged on each import, and whether you recorded the payment.
 
 ::: example
-In May, Resilient Tech paid Bill of Entry 4417205, for headsets. Bill of Entry 4483912, for webcams, has no Journal Entry yet, so ₹10,400 is still due.
+In May, Resilient Tech paid Bill of Entry 4417205, for headsets. Bill of Entry 4483912, for webcams, has no Journal Entry yet, so ₹8,400 is still due.
 
 ![Bill of Entry Summary for May 2026 with a payment Journal Entry for BOE 4417205 and none for BOE 4483912](./assets/miscellaneous_reports_bill_of_entry.png)
 :::
@@ -223,9 +223,9 @@ This report shows your sales or purchases at each GST rate. Use it to check the 
 
 Select **Sales Invoice** or **Purchase Invoice** in **Voucher Type**.
 
-![GST Tax Rate-wise Summary of May 2026 purchases with ₹75,000 at 0%, ₹8,000 at 5% and ₹1,50,000 at 18%](./assets/miscellaneous_reports_tax_rate.png)
+![GST Tax Rate-wise Summary of May 2026 purchases with ₹81,000 at 0%, ₹8,000 at 5% and ₹1,50,000 at 18%](./assets/miscellaneous_reports_tax_rate.png)
 
-- The report counts each import 2 times. When you add the rows, subtract your import bills from the row for 0%. Here, the ₹75,000 at 0% is on the bills of the supplier in Singapore. The row for 18% has the same goods again, from their Bills of Entry.
+- The report counts each import 2 times. When you add the rows, subtract your import bills from the row for 0%. Here, the ₹81,000 at 0% is on the bills of the supplier in Singapore, for $900 at ₹90 to the dollar. The row for 18% has the same goods again, from their Bills of Entry.
 - The total does not include reverse charge. To see it, select **Sales Reverse Charge** or **Purchase Reverse Charge** in **Voucher Type**.
 
 ## Job work

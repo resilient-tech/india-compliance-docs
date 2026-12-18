@@ -15,8 +15,8 @@ from worlds.resilient import ABBR, ADDRESSES, COMPANY, party
 from india_compliance.gst_india.utils import e_invoice
 
 LONDON = "Harbourline Logistics Ltd"
-# Harbourline pays in pounds: £500 at ₹120 is the ₹60,000 the returns show. Other pages bill it in rupees, so the
-# invoice, not the customer, carries the currency.
+# Harbourline pays in pounds: £500 at ₹120 is the ₹60,000 the returns show. The invoice, not the customer, carries the
+# currency, as on the other pages that bill it.
 POUNDS, POUND_RATE, SUPPORT_IN_POUNDS = "GBP", 120, 500
 # Made up: an SEZ unit in GIFT City, so the reader sees IGST on a sale inside Gujarat.
 SEZ_UNIT, SEZ_GSTIN = "Tarangini Analytics Pvt Ltd", "24AAKCT0000N1ZK"
