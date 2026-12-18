@@ -180,19 +180,6 @@ export default defineConfig({
                 appId: "RFULW5EJJD",
                 apiKey: "1037e3c97bcd3fc44e18ce6ddcac5965",
                 indexName: "indiacompliance",
-                // Records crawled before the site's language became en-IN carry en-UK; find both until the next crawl.
-                transformSearchClient(client) {
-                    const widen = (request) => {
-                        const filters = request?.params?.facetFilters ?? request?.facetFilters
-                        if (!Array.isArray(filters)) return request
-                        const both = filters.map((filter) => (filter === 'lang:en-IN' ? ['lang:en-IN', 'lang:en-UK'] : filter))
-                        return request.params?.facetFilters ? { ...request, params: { ...request.params, facetFilters: both } } : { ...request, facetFilters: both }
-                    }
-                    const search = client.search.bind(client)
-                    client.search = (query, ...rest) =>
-                        search(Array.isArray(query) ? query.map(widen) : { ...query, requests: query.requests.map(widen) }, ...rest)
-                    return client
-                },
                 // The first screen lists the error pages and the monthly tasks (theme/search.ts); a recent search would push them down.
                 disableUserPersonalization: true,
                 // DocSearch puts the query in quotes after noResultsText, then this link; theme/search.ts adds the error pages between them.
