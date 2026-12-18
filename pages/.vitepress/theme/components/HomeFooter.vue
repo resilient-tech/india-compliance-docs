@@ -14,7 +14,7 @@ const groups = [
     title: 'Community',
     links: [
       { text: 'GitHub', href: 'https://github.com/resilient-tech/india-compliance' },
-      { text: 'Report an issue', href: 'https://github.com/resilient-tech/india-compliance/issues' },
+      { text: 'Report an app bug', href: 'https://github.com/resilient-tech/india-compliance/issues' },
       { text: 'Frappe forum', href: 'https://discuss.frappe.io/' },
     ],
   },

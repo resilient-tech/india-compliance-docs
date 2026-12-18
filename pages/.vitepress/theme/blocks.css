@@ -213,10 +213,21 @@
   margin-bottom: 0;
 }
 
+/* The check after the steps is what the reader sees once the last step is done, so it and its screenshot keep the steps' indent. */
+.vp-doc .steps + .custom-block.check,
+.vp-doc .steps + .custom-block.check + :is(p, figure):has(img, video) {
+  margin-left: 44px;
+}
+
 /* On phones and on paper the rail and indent go, so captures and tables get the full width. */
 @media print, (width < 640px) {
   .vp-doc .steps {
     padding-left: 0;
+  }
+
+  .vp-doc .steps + .custom-block.check,
+  .vp-doc .steps + .custom-block.check + :is(p, figure):has(img, video) {
+    margin-left: 0;
   }
 
   .vp-doc .steps::before {
@@ -420,6 +431,12 @@
 .vp-doc p > img,
 .vp-doc p > picture > img {
   border: 1px solid var(--vp-c-divider);
+}
+
+/* A white screenshot glares on the dark page, so it is dimmed, with a visible edge. Enlarged, it shows as captured. */
+.dark .VPDoc .vp-doc :is(img, video):not(.blog-avatar) {
+  border-color: var(--vp-c-border);
+  filter: brightness(0.85);
 }
 
 /* blocks.mjs wraps a screenshot that has a phone crop; the wrapper adds no box of its own. */
@@ -695,6 +712,16 @@
 
 /* ---------- Tables: a fade marks the edge a wide table still scrolls past ---------- */
 
+/* A table of up to 4 columns fills the text column, so tables one after another share both edges.
+   A wider table keeps the width of its content and scrolls; on a phone every table does.
+   An error entry indents its table, which at full width would run past the column. */
+@media (width >= 640px) {
+  .vp-doc table:not(:has(tr > :nth-child(5)), .error-entry > table) {
+    display: table;
+    width: 100%;
+  }
+}
+
 /* Only an amount cell, marked by blocks.mjs: in text, tabular figures widen the hyphen. */
 .vp-doc td.num {
   font-variant-numeric: tabular-nums;
@@ -727,11 +754,12 @@
       black calc(100% - var(--fade-end)),
       transparent
     );
-    animation: table-edges linear both;
+    animation: scroll-edges linear both;
     animation-timeline: scroll(self inline);
   }
 
-  @keyframes table-edges {
+  /* blog.css fades the phone's row of topics with these too. */
+  @keyframes scroll-edges {
     0% {
       --fade-start: 0px;
       --fade-end: 28px;

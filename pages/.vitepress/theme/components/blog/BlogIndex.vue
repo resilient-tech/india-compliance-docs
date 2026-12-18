@@ -51,7 +51,6 @@ const years = [...new Set(blog.posts.map((post) => post.date.year))].map((year) 
             <p class="blog-lead-desc">{{ lead.description }}</p>
             <Byline :post="lead" />
           </div>
-          <img class="blog-lead-image" :src="withBase(lead.image.src)" alt="" width="1200" height="630" decoding="async">
         </article>
         <ol v-if="group.posts.length" class="blog-rows">
           <PostRow v-for="post in group.posts" :key="post.slug" :post="post" />

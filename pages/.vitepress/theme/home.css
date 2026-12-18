@@ -973,8 +973,8 @@ button.whats-new-kind:hover {
 }
 
 .whats-new-kind.is-portal {
-  background-color: var(--vp-c-indigo-soft);
-  color: var(--vp-c-indigo-1);
+  background-color: var(--vp-c-default-soft);
+  color: var(--vp-c-text-2);
 }
 
 .whats-new-kind.is-app {

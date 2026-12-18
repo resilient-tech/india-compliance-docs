@@ -470,18 +470,50 @@
   background-color: var(--vp-c-brand-soft);
 }
 
-/* Two lines at most on a phone: tighter links, and the counts the topic pages show anyway. */
+/* One row on a phone, scrolled sideways to the screen's edges, so the first post comes sooner.
+   The counts go, as the topic pages show them anyway; the padding keeps the focus ring inside the row. */
 @media (max-width: 639px) {
   .vp-doc .blog-filter ul {
+    flex-wrap: nowrap;
     gap: 6px;
+    margin: 12px -24px 0;
+    padding: 4px 24px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    /* A fade at the right edge says the row goes on; blocks.css fades both edges as the row scrolls. */
+    mask-image: linear-gradient(to left, transparent, black 28px);
+  }
+
+  .vp-doc .blog-filter ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vp-doc .blog-filter li {
+    flex: none;
   }
 
   .vp-doc .blog-filter :is(a, button) {
     padding: 0 10px;
+    white-space: nowrap;
   }
 
   .vp-doc .blog-filter-count {
     display: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .vp-doc .blog-filter ul {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        black var(--fade-start),
+        black calc(100% - var(--fade-end)),
+        transparent
+      );
+      animation: scroll-edges linear both;
+      animation-timeline: scroll(self inline);
+    }
   }
 }
 
@@ -492,10 +524,6 @@
 
 .vp-doc .blog-lead {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 176px;
-  align-items: start;
-  gap: 8px 24px;
   padding: 4px 0 16px;
 }
 
@@ -549,25 +577,6 @@
   -webkit-line-clamp: 2;
   line-clamp: 2;
   text-wrap: pretty;
-}
-
-.vp-doc .blog-lead-image {
-  width: 100%;
-  height: auto;
-  margin-top: 4px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-}
-
-/* On a phone the card would only repeat the title above it, a screen tall; the posts come first. */
-@media (max-width: 639px) {
-  .vp-doc .blog-lead {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .vp-doc .blog-lead-image {
-    display: none;
-  }
 }
 
 .vp-doc .blog-skip {

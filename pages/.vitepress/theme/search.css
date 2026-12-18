@@ -19,6 +19,12 @@
   --docsearch-modal-shadow: none;
 }
 
+/* DocSearch fixes the body while it is open, which jumps the page behind it to the top and leaves the reader there when it closes.
+   Its overflow rule alone holds the page still, at the place where the search opened. */
+html body:has(.DocSearch-Container) {
+  position: static;
+}
+
 /* The hit names its page first, so a reader sees where a heading lives before reading it. */
 .DocSearch-Hit-path {
   order: -1;
