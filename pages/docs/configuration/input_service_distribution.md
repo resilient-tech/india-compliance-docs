@@ -181,7 +181,7 @@ If the ISD office is outside this ERPNext, [record its credit note](#external-co
 :::
 
 ::: details ISD Distribution Invoices is not in the Create menu
-**Why:** India Compliance did not tick **Is ISD Applicable** on the Purchase Invoice, or you distributed all its ITC. On a bill under reverse charge, India Compliance never ticks **Is ISD Applicable**. The ITC of that bill moves to the ISD only on an invoice from your GSTIN with the same PAN and state as the ISD.
+**Why:** India Compliance did not tick **Is ISD Applicable** on the Purchase Invoice, or you distributed all its ITC. On a bill under reverse charge, India Compliance never ticks **Is ISD Applicable**. For such a bill, your GSTIN with the same PAN and state as the ISD sends the ISD an invoice for the ITC. Then the ISD distributes the ITC from that invoice.
 <small>Source: [Rule 39, CGST Rules](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter5/rule39_v1.00.html) and [Rule 54, CGST Rules](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule54_v1.00.html), CBIC</small>
 
 **Fix:** check that the billing address is the ISD address, and that the **Place of Supply** is the state of the ISD.
