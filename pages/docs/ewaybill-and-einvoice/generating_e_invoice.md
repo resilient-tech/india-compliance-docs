@@ -60,6 +60,22 @@ You can cancel an e-Invoice within 24 hours of generating it.
 
 If the invoice has an e-Waybill too, the button is **Cancel IRN, e-Waybill**. India Compliance then cancels both.
 
+### Cancel many invoices from the list {#cancel-from-the-list}
+
+To cancel many invoices together, let India Compliance cancel the e-Invoice of each invoice that you cancel.
+
+In **GST Settings**, tick **Automatically Cancel e-Invoice on Invoice Cancellation**. In **Default Reason for e-Invoice Cancellation**, select the reason that India Compliance sends to the e-Invoice portal.
+
+![e-Invoice section of GST Settings with Automatically Cancel e-Invoice on Invoice Cancellation ticked and the reason Duplicate](./assets/e_invoice_list_cancel_settings.png)
+
+Then select the invoices in the **Sales Invoice** list, and click **Actions > Cancel**. India Compliance cancels the e-Invoice of each invoice, and the e-Waybill if there is one.
+
+![2 Sales Invoices to Malnad Silkweave Pvt Ltd with their IRNs, cancelled from the list, and then the IRNs gone](./assets/e_invoice_list_cancel.webm "Resilient Tech raised 2 invoices to Malnad Silkweave Pvt Ltd a second time by mistake.")
+
+The e-Invoice portal cancels an e-Invoice only within 24 hours. For an older e-Invoice, the invoice is cancelled, but its IRN stays active, with the e-Invoice status **Pending Cancellation**. To see what this means for GSTR-1, read [e-Invoice can only be cancelled upto 24 hours after it is generated](./troubleshooting#e-invoice-can-only-be-cancelled-upto-24-hours-after-it-is-generated).
+
+If **Automatically Cancel e-Invoice on Invoice Cancellation** is off, the list cancels only the invoices. Within 24 hours, open each cancelled invoice and click **e-Invoice > Cancel**.
+
 ### After 24 hours {#cancel-after-24-hours}
 
 An e-Invoice is a legal record, and you cannot cancel it after 24 hours. Keep the Sales Invoice, and make a [credit note or a debit note](../configuration/credit_and_debit_notes) for the difference.
