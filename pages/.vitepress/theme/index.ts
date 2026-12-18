@@ -17,6 +17,7 @@ import CopyMarkdown from './components/CopyMarkdown.vue'
 import Term from './components/Term.vue'
 import VersionBanner from './components/VersionBanner.vue'
 import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
+import { markLanded, searchScreens } from './search'
 
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/jetbrains-mono';
@@ -26,6 +27,7 @@ import './blog.css';
 import './vitepress2.css';
 import './home.css';
 import './print.css';
+import './search.css';
 
 // An old link keeps its #fragment; send it to the heading that holds the content now.
 const reports = '/docs/gst-reports/miscellaneous_reports'
@@ -265,6 +267,12 @@ export default {
       addEventListener('afterprint', () => afterPrint?.())
     })
     onMounted(keepSearchHit)
+    onMounted(searchScreens)
+    onMounted(() => markLanded())
+    watch(
+      () => route.path + route.hash,
+      () => nextTick(() => requestAnimationFrame(() => markLanded())),
+    )
     onMounted(() => {
       addEventListener('click', openShot, { capture: true })
       addEventListener('popstate', closeShot)

@@ -1,8 +1,24 @@
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { useData } from 'vitepress'
 import SearchDocs from './SearchDocs.vue'
 
 const { theme } = useData()
+
+// The words of the broken link go in the search, so "/docs/gst-reports/gstr_1_filing" searches for "gstr 1 filing".
+// The page is built once for every missing path, so the words come from the address in the browser.
+const query = ref('')
+onMounted(() => {
+  const segment = location.pathname.split('/').filter(Boolean).pop() ?? ''
+  let words = segment
+  try {
+    words = decodeURIComponent(segment)
+  } catch {
+    // A broken escape such as "%E0" stays as it was typed.
+  }
+  words = words.replace(/\.html?$/i, '').replace(/[-_+.\s]+/g, ' ').trim().slice(0, 60)
+  query.value = /[a-z]{2}/i.test(words) ? words : ''
+})
 
 // An old link often pointed at a page that has moved; these are the places most readers want.
 const pages = [
@@ -17,7 +33,7 @@ const pages = [
   <div class="not-found">
     <h1 class="not-found-title">{{ theme.notFound?.title }}</h1>
     <p class="not-found-text">{{ theme.notFound?.quote }}</p>
-    <SearchDocs />
+    <SearchDocs :query="query" />
     <ul class="not-found-pages">
       <li v-for="page in pages" :key="page.link">
         <a :href="page.link">{{ page.text }}</a>
