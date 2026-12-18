@@ -46,7 +46,7 @@
   max-width: 16ch;
   color: var(--vp-c-text-1);
   font-size: 34px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 42px;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -506,8 +506,10 @@
   font-size: 13px;
 }
 
+/* An <i> is italic by default, and that alone makes the browser fetch Inter's italic font. */
 .screen-bars i {
   position: relative;
+  font-style: normal;
   height: 8px;
   border-radius: 4px;
   background-color: var(--vp-c-bg-soft);
