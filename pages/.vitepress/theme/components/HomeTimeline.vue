@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
-// day: where the stop sits on the rail; 0 is all month, and the annual return sits below the month.
+// day: where the stop sits on the rail; 0 is every day, and the annual return sits below the month.
 const stops = [
   {
-    id: 'sale', day: 0, short: 'Daily', when: 'Every sale', title: 'GST on every sale',
+    id: 'sale', day: 0, short: 'Daily', when: 'Daily', title: 'GST on every sale',
     text: 'GST fills in on the invoice. When you submit, India Compliance generates the e-Invoice and the e-Waybill, if applicable.',
     link: { text: 'Sales invoices', href: '/docs/configuration/sales_transaction' },
     label: 'Example Sales Invoice with IGST, its e-Invoice generated and its e-Waybill number',
   },
   {
-    id: 'bill', day: 0, short: 'Daily', when: 'Every bill', title: 'ITC on every bill',
+    id: 'bill', day: 0, short: 'Daily', when: 'Daily', title: 'ITC on every bill',
     text: 'Each bill shows the input tax credit that you can claim. TDS is deducted when it applies.',
     link: { text: 'Purchase invoices', href: '/docs/configuration/purchase_transaction' },
     label: 'Example Purchase Invoice with IGST, the ITC to claim and TDS deducted',
@@ -41,8 +41,8 @@ const stops = [
   },
 ]
 
-// The month runs from 8% to 80% of the rail; the annual return sits apart at the bottom.
-const top = (day: number) => (day === 99 ? '96%' : `${8 + ((day - 1) / 30) * 72}%`)
+// Every day sits above the month, the month runs from 18% to 84% of the rail, and the annual return sits apart at the bottom.
+const top = (day: number) => (day === 0 ? '8%' : day === 99 ? '96%' : `${18 + ((day - 1) / 30) * 66}%`)
 
 // A word like e-Invoice never breaks at its hyphen.
 const whole = (text: string) => text.replace(/e-(Invoice|Waybill)/g, 'e\u2011$1')
@@ -54,6 +54,7 @@ const period = ref('November')
 const periodYear = ref(2026)
 const financialYear = ref('2025-26')
 const today = ref(0)
+const thisMonth = ref(0)
 const nextId = ref('')
 const nextText = ref('')
 
@@ -72,6 +73,7 @@ onMounted(() => {
   const last = month === 1 ? [year - 1, 12] : [year, month - 1]
   monthName.value = name(year, month)
   today.value = day
+  thisMonth.value = month
   period.value = name(last[0], last[1])
   periodYear.value = last[0]
   const fyStart = month >= 4 ? year - 1 : year - 2
@@ -103,23 +105,79 @@ onMounted(() => {
 onBeforeUnmount(() => observer?.disconnect())
 
 const active = () => stops.find((stop) => stop.id === activeId.value)!
+
+// GSTR-9 is due on 31 December, so in December its date on the rail is the 31st.
+const yearDay = computed(() => (thisMonth.value === 12 ? 31 : 99))
+const dates = computed(() => [
+  { stop: 'sale', day: 0, text: 'Daily' },
+  { stop: 'gstr1', day: 11, text: '11' },
+  { stop: 'gstr2b', day: 14, text: '14' },
+  { stop: 'gstr3b', day: 20, text: '20' },
+  { stop: 'gstr9', day: yearDay.value, text: yearDay.value === 31 ? '31' : 'Yearly' },
+])
+const plainDays = computed(() => (yearDay.value === 31 ? [1] : [1, 31]))
+const markerDay = () => (active().id === 'gstr9' ? yearDay.value : active().day)
+// Today on a marked day labels that day; on any other day it gets its own tick, so it never reads as a due date.
+const todayOnTick = computed(() => [1, 11, 14, 20, 31].includes(today.value))
+const isActive = (id: string) => active().short === stops.find((stop) => stop.id === id)!.short
+const title = (id: string) => stops.find((stop) => stop.id === id)!.title
+
+// The date scrolls its stop to the middle of the screen, where the stop lights up, and moves the focus to its heading.
+function go(event: MouseEvent, id: string) {
+  // A modified click opens the stop in a new tab or window, as on any link.
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches
+  document.getElementById(`stop-${id}`)?.focus({ preventScroll: true })
+  document.querySelector(`[data-stop="${id}"]`)?.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' })
+}
 </script>
 
 <template>
   <div class="month">
-    <ol class="month-strip" aria-hidden="true">
-      <li v-for="short in ['Daily', '11', '14', '20', 'Yearly']" :key="short" :class="{ 'is-active': active().short === short }">{{ short }}</li>
-    </ol>
+    <!-- vp-raw keeps the router from taking the click, so the stop scrolls to the middle and not under the nav bar. -->
+    <nav class="month-strip vp-raw" aria-label="Dates">
+      <ol>
+        <li v-for="date in dates" :key="date.stop">
+          <a
+            :href="`#stop-${date.stop}`"
+            :class="{ 'is-active': isActive(date.stop) }"
+            :aria-current="isActive(date.stop) ? 'location' : undefined"
+            :aria-label="`${date.stop === 'gstr9' ? 'Yearly' : date.text}: ${title(date.stop)}`"
+            @click="go($event, date.stop)"
+          >{{ date.stop === 'gstr9' ? 'Yearly' : date.text }}</a>
+        </li>
+      </ol>
+    </nav>
 
-    <div class="month-rail" aria-hidden="true">
+    <nav class="month-rail vp-raw" aria-label="Dates">
       <div class="month-rail-track">
-        <span class="month-name">{{ monthName }}</span>
-        <span v-for="day in [1, 11, 14, 20, 31]" :key="day" class="month-tick" :class="{ 'is-key': [11, 14, 20].includes(day) }" :style="{ top: top(day) }">{{ day }}</span>
-        <span class="month-tick is-key is-year" :style="{ top: top(99) }">Yearly</span>
-        <span v-if="today" class="month-today" :style="{ top: top(today) }">Today</span>
-        <span v-if="active().day" class="month-marker" :style="{ top: top(active().day) }" />
+        <div aria-hidden="true">
+          <span class="month-name">{{ monthName }}</span>
+          <span v-for="day in plainDays" :key="day" class="month-tick" :style="{ top: top(day) }">{{ day }}</span>
+          <template v-if="today">
+            <span v-if="todayOnTick" class="month-today is-on-tick" :class="{ 'is-plain': plainDays.includes(today) }" :style="{ top: top(today) }">Today</span>
+            <template v-else>
+              <span class="month-today" :style="{ top: top(today) }">Today, {{ today }}</span>
+              <span class="month-today-dot" :style="{ top: top(today) }" />
+            </template>
+          </template>
+          <span v-if="markerDay()" class="month-marker" :style="{ top: top(markerDay()) }" />
+        </div>
+        <ol>
+          <li v-for="date in dates" :key="date.stop" :style="{ top: top(date.day) }">
+            <a
+              class="month-tick is-key"
+              :class="{ 'is-word': !date.day || date.day === 99 }"
+              :href="`#stop-${date.stop}`"
+              :aria-current="isActive(date.stop) ? 'location' : undefined"
+              :aria-label="`${date.day === 31 ? '31, Yearly' : date.text}: ${title(date.stop)}`"
+              @click="go($event, date.stop)"
+            >{{ date.text }}<span v-if="date.day === 31" class="month-tick-note">Yearly</span></a>
+          </li>
+        </ol>
       </div>
-    </div>
+    </nav>
 
     <div class="month-stops">
       <section
@@ -135,7 +193,7 @@ const active = () => stops.find((stop) => stop.id === activeId.value)!
             {{ stop.when }}
             <span v-if="stop.id === nextId" class="month-next">Next due {{ nextText }}</span>
           </p>
-          <h2 :id="`stop-${stop.id}`">{{ whole(stop.title) }}</h2>
+          <h2 :id="`stop-${stop.id}`" tabindex="-1">{{ whole(stop.title) }}</h2>
           <p class="month-text">{{ whole(stop.text) }}</p>
           <a class="month-link" :href="stop.link.href">{{ stop.link.text }}</a>
         </div>
