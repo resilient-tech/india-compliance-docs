@@ -7,7 +7,7 @@ titleTemplate: GST, e-Invoice and e-Waybill for ERPNext
 description: "India Compliance adds Indian GST, e-Invoice, e-Waybill, GST returns and TDS to ERPNext. Set it up, record GST, reconcile purchases and file your returns."
 ---
 
-<div class="home">
+<div class="ic-home">
 
 <div class="home-intro">
 
@@ -15,7 +15,7 @@ description: "India Compliance adds Indian GST, e-Invoice, e-Waybill, GST return
 
 # India Compliance
 
-Indian GST, e-Invoice, e-Waybill, GST returns and TDS in ERPNext. Your returns come from the same books as your invoices.
+This app adds Indian GST, e-Invoice, e-Waybill, GST returns and TDS to ERPNext. Your returns come from the same books as your invoices.
 
 - Free and open source
 - For ERPNext version 15 and 16
@@ -68,8 +68,8 @@ Do these steps before your first invoice with GST.
 
 ## More ways in
 
-- **Set it up for a client:** [GST setup](/docs/configuration/gst_setup), [GST Settings](/docs/ewaybill-and-einvoice/gst_settings), [Versions](/docs/versions)
-- **Change the code:** [Developer guide](/docs/developer-guide/multi-site-setup), [India Compliance on GitHub](https://github.com/resilient-tech/india-compliance)
+- **Set it up for a client:** [GST Settings](/docs/ewaybill-and-einvoice/gst_settings), [Multi-site setup](/docs/developer-guide/multi-site-setup), [Versions](/docs/versions)
+- **Change the code:** [Sandbox](/docs/developer-guide/sandbox), [India Compliance on GitHub](https://github.com/resilient-tech/india-compliance)
 - **Read about GST in ERPNext:** [Blog](/blog/)
 
 </section>

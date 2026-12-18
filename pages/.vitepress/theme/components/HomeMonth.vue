@@ -71,7 +71,7 @@ onMounted(() => {
   <section class="gst-month" aria-labelledby="gst-month-title">
     <h2 id="gst-month-title" class="gst-month-title">Your GST month</h2>
     <p class="gst-month-next" aria-live="polite">
-      <template v-if="nextText">Next due: <strong>{{ nextText }}</strong>.</template>
+      <template v-if="nextText">Next due for a monthly filer: <strong>{{ nextText }}</strong>.</template>
     </p>
     <ol class="gst-month-stops">
       <li v-for="stop in stops" :key="stop.id" class="gst-month-stop" :class="{ 'is-next': stop.id === nextId }">
@@ -85,8 +85,7 @@ onMounted(() => {
       </li>
     </ol>
     <p class="gst-month-fine">
-      <span v-if="annualText">{{ annualText }}</span>
-      <span>These are the dates for a monthly filer. A QRMP filer has other dates. The government can extend a date, so check the GST Portal.</span>
+      <template v-if="annualText">{{ annualText }}{{ ' ' }}</template>These are the dates for a monthly filer. A QRMP filer has other dates. The government can extend a date, so check the GST Portal.
     </p>
   </section>
 </template>

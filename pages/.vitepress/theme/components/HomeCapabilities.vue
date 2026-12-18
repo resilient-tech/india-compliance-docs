@@ -124,8 +124,8 @@ function show(id: string) {
     <figure class="capability-shot" aria-hidden="true">
       <Transition name="capability-shot" mode="out-in">
         <div :key="active.id">
-          <img :srcset="`${active.shot.src} 2x`" :style="{ objectPosition: active.shot.at, height: `${active.shot.height}px` }" alt="" />
           <figcaption>{{ active.shot.alt }}</figcaption>
+          <img :srcset="`${active.shot.src} 2x`" :style="{ objectPosition: active.shot.at, height: `${active.shot.height}px` }" alt="" />
         </div>
       </Transition>
     </figure>
