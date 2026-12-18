@@ -55,7 +55,7 @@ You need a row with the type **Sales Reverse Charge** only if you make sales und
 
 ![Accounts tab of GST Settings with a separate row for each account type](./assets/migrating_from_v13_accounts.png)
 
-If you want to see the net GST balance in 1 account, create a Journal Entry. Move the balance to the input GST account. The final balance is the GST that you need to pay.
+To see the net GST that you owe for each GSTIN, open the [GST Balance](../gst-reports/miscellaneous_reports#gst-balance-report) report and tick **Show Summary**.
 
 ### If you use different accounts for each rate or state {#accounts-by-rate}
 
