@@ -8,6 +8,9 @@ const VIEWPORT = { width: 1280, height: 720 };
 const DPR = 2;
 // Every still has this width, so all render at the same scale in the docs column; a form fits in it.
 const STILL_WIDTH = 960;
+// A phone still is the whole page at this width, 800 px at 2x, and tall enough that a stacked form never scrolls.
+const PHONE_WIDTH = 400;
+const PHONE_HEIGHT = 2400;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -100,6 +103,7 @@ export async function record({ base, sid, dir, name, story, data }) {
 function director(page, events, now, capture, still) {
   let mouse = { x: VIEWPORT.width * 0.62, y: VIEWPORT.height * 0.55 };
   let zoomed = false;
+  let ended = false;
   const log = (e) => events.push({ t: now(), ...e });
   const locate = (target) =>
     typeof target === "string" ? page.locator(target).first() : target;
@@ -110,6 +114,58 @@ function director(page, events, now, capture, still) {
   const field = (name) =>
     page.locator(`.frappe-control[data-fieldname="${name}"]`).first();
 
+  // One 2x still `width` CSS px wide, centred on the targets and ending at `edge` at most; a phone still is the whole page.
+  const frame = async (file, targets, { pad, ring, top, width, edge, whole = false }) => {
+    await d.scrollTo(targets[0], top, 1);
+    const boxes = await Promise.all(targets.map(box));
+    const left = Math.min(...boxes.map((b) => b[0]));
+    const right = Math.max(...boxes.map((b) => b[0] + b[2]));
+    const view = page.viewportSize();
+    if (!whole && right - left > width) {
+      throw new Error(
+        `${path.basename(file)}: targets are ${Math.round(right - left)}px wide; a still is ${width}px. ` +
+          `Left and right edges: ${JSON.stringify(boxes.map((b) => [Math.round(b[0]), Math.round(b[0] + b[2])]))}`,
+      );
+    }
+    const x0 = whole ? 0 : Math.min(Math.max(0, (left + right - width) / 2), edge - width);
+    const y0 = Math.max(0, Math.min(...boxes.map((b) => b[1])) - pad);
+    // A story can make the page taller for a still of a long form.
+    const y1 = Math.min(view.height, Math.max(...boxes.map((b) => b[1] + b[3])) + pad);
+    await page.evaluate(() => document.activeElement?.blur());
+    if (ring) {
+      const rings = await Promise.all([].concat(ring).map(box));
+      const [rx, ry] = [Math.min(...rings.map((b) => b[0])), Math.min(...rings.map((b) => b[1]))];
+      const rw = Math.max(...rings.map((b) => b[0] + b[2])) - rx;
+      const rh = Math.max(...rings.map((b) => b[1] + b[3])) - ry;
+      await page.evaluate(
+        ([x, y, w, h]) => {
+          const r = Object.assign(document.createElement("div"), { id: "docs-ring" });
+          Object.assign(r.style, {
+            position: "fixed",
+            left: `${x - 9}px`,
+            top: `${y - 9}px`,
+            width: `${w + 18}px`,
+            height: `${h + 18}px`,
+            border: "3px solid #18794e",
+            borderRadius: "12px",
+            zIndex: 9999,
+            pointerEvents: "none",
+          });
+          document.body.append(r);
+        },
+        [rx, ry, rw, rh],
+      );
+    }
+    const { data } = await capture({
+      format: "png",
+      clip: { x: x0, y: y0, width, height: y1 - y0, scale: DPR },
+      // Paint below the first 720 px when a story made the page taller.
+      captureBeyondViewport: true,
+    });
+    fs.writeFileSync(file, Buffer.from(data, "base64"));
+    await page.evaluate(() => document.getElementById("docs-ring")?.remove());
+  };
+
   const d = {
     page,
     field,
@@ -117,10 +173,56 @@ function director(page, events, now, capture, still) {
       field(table)
         .locator(`.grid-row[data-idx="${row}"] [data-fieldname="${fieldname}"]`)
         .first(),
+    // CSS for a phone still: only these columns of the child table, at these CSS px widths, without the tick boxes,
+    // row numbers and edit buttons. About 340 px fit; a longer name wraps.
+    columns(table, widths) {
+      const grid = `.frappe-control[data-fieldname="${table}"]`;
+      const keep = Object.keys(widths).map((f) => `:not([data-fieldname="${f}"])`).join("");
+      return [
+        `${grid} .grid-static-col${keep}, ${grid} .row-check, ${grid} .row-index, ${grid} .col:has(> .btn-open-row) { display: none !important }`,
+        `${grid} .sticky-grid-col { position: static !important }`,
+        // A phone still is all a phone reader sees, so a long name or heading wraps instead of ending in "...".
+        `${grid} .grid-heading-row, ${grid} .grid-static-col { height: auto !important; min-height: 32px }`,
+        `${grid} .grid-static-col .ellipsis { white-space: normal !important; overflow: visible !important; text-overflow: clip !important }`,
+        ...Object.entries(widths).map(
+          ([f, w]) => `${grid} .grid-static-col[data-fieldname="${f}"] { flex: 1 0 ${w}px !important; width: ${w}px !important }`,
+        ),
+      ].join("\n");
+    },
+    // CSS for a phone still: only these fields of the form, and only the sections and columns that hold them.
+    only(...fieldnames) {
+      const kept = fieldnames.map((f) => `[data-fieldname="${f}"]`);
+      const keep = kept.map((k) => `:not(${k})`).join("");
+      const has = kept.map((k) => `.frappe-control${k}`).join(", ");
+      return [
+        `.form-column > form > .frappe-control[data-fieldname]${keep} { display: none !important }`,
+        `.form-layout .form-section:not(:has(${has})), .form-layout .form-column:not(:has(${has})) { display: none !important }`,
+      ].join("\n");
+    },
+    // CSS for a phone still of a report: only these columns, by index, at these CSS px widths.
+    reportColumns(widths) {
+      const keep = Object.keys(widths).map((i) => `:not(.dt-cell--col-${i})`).join("");
+      return [
+        `.dt-cell${keep} { display: none !important }`,
+        // A sticky column keeps its place from the full table, which leaves a gap where the hidden columns were.
+        `.dt-cell--sticky { position: static !important }`,
+        ...Object.entries(widths).map(
+          ([i, w]) => `.dt-cell__content--col-${i}, .dt-cell__content--header-${i} { width: ${w}px !important }`,
+        ),
+      ].join("\n");
+    },
+    // CSS for a phone still: only these elements, what is inside them and the ring show, on white, so a crop cuts no word.
+    alone: (...selectors) =>
+      `body * { visibility: hidden !important }\n${[...selectors, "#docs-ring"].map((s) => `${s}, ${s} *`).join(", ")} { visibility: visible !important }`,
+    // CSS for a phone still of a report: on a phone its filters fill the screen.
+    noFilters: ".page-form { display: none !important }",
     wait: (ms) => sleep(ms),
     ready: () => page.waitForLoadState("networkidle").then(() => sleep(1500)),
     caption: (text) => log({ kind: "caption", text }),
-    end: () => log({ kind: "end" }),
+    end: () => {
+      ended = true;
+      log({ kind: "end" });
+    },
     // Zoom so the target fills the frame, capped so text stays crisp from 2x frames.
     async zoom(target, max = 1.8) {
       zoomed = true;
@@ -219,61 +321,62 @@ function director(page, events, now, capture, still) {
     },
     hold: (ms = 2500) => sleep(ms),
     // 2x still, STILL_WIDTH wide and centred on the targets, with an optional green ring around the ring target or targets.
-    async shot(name, targets, { pad = 20, ring, top = 150 } = {}) {
-      targets = [].concat(targets);
-      await d.scrollTo(targets[0], top, 1);
-      const boxes = await Promise.all(targets.map(box));
-      const left = Math.min(...boxes.map((b) => b[0]));
-      const right = Math.max(...boxes.map((b) => b[0] + b[2]));
-      if (right - left > STILL_WIDTH) {
-        throw new Error(
-          `${name}: targets are ${Math.round(right - left)}px wide; a still is ${STILL_WIDTH}px. ` +
-            `Left and right edges: ${JSON.stringify(boxes.map((b) => [Math.round(b[0]), Math.round(b[0] + b[2])]))}`,
+    // Then the same targets again with the page PHONE_WIDTH wide, where ERPNext stacks a form's columns, as name.phone.png.
+    // `phone: false` skips that; `phone: { targets, ring, pad, top, width, height, before, after }` changes it, and `before`/`after` run around it.
+    // A wider phone still holds one more table column, at a smaller size on the phone.
+    // `phone: { css }` styles the page for the phone still only, for example with d.columns().
+    // `phone: { crop: true }` keeps the page as it is and cuts PHONE_WIDTH around the targets, for a menu or dialog that a narrow page would move.
+    async shot(name, targets, { pad = 20, ring, top = 150, phone = {} } = {}) {
+      await frame(still(name), [].concat(targets), { pad, ring, top, width: STILL_WIDTH, edge: VIEWPORT.width });
+      // The resize would show in the video, so a still taken before d.end() gets no phone copy.
+      if (!phone || !ended) return;
+      const file = still(name).replace(/\.png$/, ".phone.png");
+      const size = page.viewportSize();
+      let tables = [];
+      // The desktop still is saved, so a phone still that fails only warns; the page goes back as it was either way.
+      try {
+        if (!phone.crop) {
+          await page.setViewportSize({ width: phone.width ?? PHONE_WIDTH, height: phone.height ?? PHONE_HEIGHT });
+          // ERPNext lays the form out again on resize, and a grid redraws its rows a moment later.
+          await sleep(900);
+        }
+        // A toast, and the bottom bar of the phone layout, would sit over the still.
+        const css = `.es-toast-container, #alert-container, .desk-mobile-nav { display: none !important }\n${phone.css ?? ""}`;
+        await page.addStyleTag({ content: css }).then((h) => h.evaluate((el) => (el.id = "docs-phone-css")));
+        // The desk gives a report table on a phone the screen's height, which on a page this tall leaves the totals far below,
+        // so each table ends at its last row for the still. A table drawn shorter than its rows would draw none.
+        tables = await page.evaluate(() =>
+          [...document.querySelectorAll(".dt-scrollable")].map((el) => {
+            const was = el.style.getPropertyValue("height");
+            const rows = [...el.querySelectorAll(".dt-row")].map((r) => r.getBoundingClientRect().bottom);
+            if (rows.length) el.style.setProperty("height", `${Math.ceil(Math.max(...rows) - el.getBoundingClientRect().top) + 1}px`, "important");
+            return was;
+          }),
         );
+        await phone.before?.();
+        await frame(file, [].concat(phone.targets ?? targets), {
+          pad: phone.pad ?? pad,
+          ring: "ring" in phone ? phone.ring : ring,
+          top: phone.top ?? top,
+          width: phone.width ?? PHONE_WIDTH,
+          edge: page.viewportSize().width,
+          whole: !phone.crop,
+        });
+      } catch (e) {
+        fs.rmSync(file, { force: true });
+        console.warn(`no phone still for ${name}: ${e.message.split("\n")[0]}. Give the shot a phone option, or phone: false.`);
+      } finally {
+        await phone.after?.();
+        await page.evaluate((tables) => {
+          document.getElementById("docs-phone-css")?.remove();
+          document.getElementById("docs-ring")?.remove();
+          document.querySelectorAll(".dt-scrollable").forEach((el, i) => el.style.setProperty("height", tables[i] ?? ""));
+        }, tables);
+        if (!phone.crop) {
+          await page.setViewportSize(size);
+          await sleep(900);
+        }
       }
-      const x0 = Math.min(
-        Math.max(0, (left + right - STILL_WIDTH) / 2),
-        VIEWPORT.width - STILL_WIDTH,
-      );
-      const y0 = Math.max(0, Math.min(...boxes.map((b) => b[1])) - pad);
-      // A story can make the page taller for a still of a long form.
-      const y1 = Math.min(
-        page.viewportSize().height,
-        Math.max(...boxes.map((b) => b[1] + b[3])) + pad,
-      );
-      await page.evaluate(() => document.activeElement?.blur());
-      if (ring) {
-        const rings = await Promise.all([].concat(ring).map(box));
-        const [rx, ry] = [Math.min(...rings.map((b) => b[0])), Math.min(...rings.map((b) => b[1]))];
-        const rw = Math.max(...rings.map((b) => b[0] + b[2])) - rx;
-        const rh = Math.max(...rings.map((b) => b[1] + b[3])) - ry;
-        await page.evaluate(
-          ([x, y, w, h]) => {
-            const r = Object.assign(document.createElement("div"), { id: "docs-ring" });
-            Object.assign(r.style, {
-              position: "fixed",
-              left: `${x - 9}px`,
-              top: `${y - 9}px`,
-              width: `${w + 18}px`,
-              height: `${h + 18}px`,
-              border: "3px solid #18794e",
-              borderRadius: "12px",
-              zIndex: 9999,
-              pointerEvents: "none",
-            });
-            document.body.append(r);
-          },
-          [rx, ry, rw, rh],
-        );
-      }
-      const { data } = await capture({
-        format: "png",
-        clip: { x: x0, y: y0, width: STILL_WIDTH, height: y1 - y0, scale: DPR },
-        // Paint below the first 720 px when a story made the page taller.
-        captureBeyondViewport: true,
-      });
-      fs.writeFileSync(still(name), Buffer.from(data, "base64"));
-      await page.evaluate(() => document.getElementById("docs-ring")?.remove());
     },
   };
   return d;

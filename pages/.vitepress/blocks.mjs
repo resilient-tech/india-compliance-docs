@@ -27,6 +27,7 @@ export function blocks(md) {
     })
     md.core.ruler.push('image_size', imageSize)
     md.core.ruler.push('figure', figure)
+    md.core.ruler.push('phone_crop', phoneCrop)
     md.core.ruler.push('table_cards', tableCards)
     md.core.ruler.push('error_entries', errorEntries)
 }
@@ -45,6 +46,31 @@ function imageSize(state) {
         if (!size) continue
         image.attrSet('width', String(size.width))
         image.attrSet('height', String(size.height))
+        // Screenshots are taken at 2x, so a cropped one never shows larger than the screen it came from.
+        if (state.env.relativePath?.startsWith('docs/')) image.attrSet('style', `max-width: min(100%, ${Math.round(size.width / 2)}px)`)
+    }
+}
+
+// A full screenshot is too small to read on a phone, so a name.phone.png beside it, cropped to what the step names, shows there instead.
+// The img keeps the full screenshot, which desktop, print and the phone's tap-to-enlarge show.
+function phoneCrop(state) {
+    for (const token of state.tokens) {
+        const kids = token.children ?? []
+        for (let i = kids.length - 1; i >= 0; i--) {
+            const src = kids[i].type === 'image' && kids[i].attrGet('src')
+            if (!src || !/^\.\.?\/.*\.png$/i.test(src)) continue
+
+            const crop = src.replace(/\.png$/i, '.phone.png')
+            const file = path.resolve(path.dirname(state.env.path), crop)
+            if (!fs.existsSync(file)) continue
+
+            const size = pngSize(fs.readFileSync(file))
+            const html = (content) => Object.assign(new state.Token('html_inline', '', 0), { content })
+            kids.splice(i, 1,
+                html(`<picture><source media="(max-width: 639px)" srcset="${crop}" width="${size.width}" height="${size.height}">`),
+                kids[i],
+                html('</picture>'))
+        }
     }
 }
 

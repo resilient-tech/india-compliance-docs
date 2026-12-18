@@ -143,12 +143,10 @@ export default defineConfig({
 
         outline: { level: [2, 3] },
 
+        // theme/components/NotFound.vue shows these with a search box and links to the main pages.
         notFound: {
             title: "This page has moved or never existed",
-            quote: "Search the docs with the box at the top, or start from the introduction.",
-            link: "/docs/getting-started/introduction",
-            linkText: "Open the docs",
-            linkLabel: "Open the docs introduction",
+            quote: "Search the docs, or open one of the pages below.",
         },
 
         editLink: {
@@ -230,6 +228,7 @@ function nav() {
             link: "/docs/getting-started/introduction",
             activeMatch: "/docs/",
         },
+        { text: "What's new", link: "/whats-new", activeMatch: "/whats-new" },
         { text: "Blog", link: "/blog/", activeMatch: "/blog/" }
     ];
 }
@@ -241,7 +240,7 @@ function sidebarDocs() {
             items: [
                 { text: "Introduction", link: "/docs/getting-started/introduction" },
                 { text: "Install India Compliance", link: "/docs/getting-started/installation" },
-                { text: "India Compliance account", link: "/docs/getting-started/india_compliance_account" },
+                { text: "India Compliance Account", link: "/docs/getting-started/india_compliance_account" },
                 { text: "Versions", link: "/docs/versions" },
             ]
         },
