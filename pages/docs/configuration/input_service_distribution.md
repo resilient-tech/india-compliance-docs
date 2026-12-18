@@ -24,7 +24,6 @@ If one office gets the bills for services that your other GSTINs use, that offic
 ## Before you begin {#setting-up}
 
 - Add an address with the GSTIN of the ISD to your company. In **GST Category**, select **Input Service Distributor**.
-- In **GST Settings**, check that **Auto Create ISD Recipient Invoice for Intra-Company Distributions** is ticked.
 
 ## Distribute a bill to your branches {#distribution-from-purchase-invoice}
 
@@ -134,7 +133,7 @@ If the item is ineligible for ITC, tick **Is Ineligible for Input Tax Credit**. 
 For this, the branch needs an internal Customer or an internal Supplier that represents its company.
 
 1. In the dialog that [lists the branches](#open-the-list-of-branches), tick **Against Party**. In each row, select the **Party Type**, the **Party** and the address. On an ISD Distribution Invoice that you create yourself, tick **Is against Customer/Supplier** and select the same.
-2. Submit the ISD Distribution Invoice. India Compliance does not create the invoice of the branch for you.
+2. Submit the ISD Distribution Invoice.
 3. On the submitted invoice, click **Create > ISD Recipient Invoice**.
 4. Check the values and submit.
 
@@ -181,9 +180,10 @@ If the ISD office is outside this ERPNext, [record its credit note](#external-co
 :::
 
 ::: details ISD Distribution Invoices is not in the Create menu
-**Why:** India Compliance did not tick **Is ISD Applicable** on the Purchase Invoice, or you distributed all its ITC.
+**Why:** India Compliance did not tick **Is ISD Applicable** on the Purchase Invoice, or you distributed all its ITC. On a bill under reverse charge, India Compliance never ticks **Is ISD Applicable**. For such a bill, your GSTIN with the same PAN and state as the ISD sends the ISD an invoice for the ITC. Then the ISD distributes the ITC from that invoice.
+<small>Source: [Rule 39, CGST Rules](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter5/rule39_v1.00.html) and [Rule 54, CGST Rules](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule54_v1.00.html), CBIC</small>
 
-**Fix:** check that the billing address is the ISD address, and that the **Place of Supply** is the state of the ISD. India Compliance does not distribute a bill under reverse charge.
+**Fix:** check that the billing address is the ISD address, and that the **Place of Supply** is the state of the ISD.
 :::
 
 ::: details PAN of Distribution GSTIN … and Recipient GSTIN … must be the same.

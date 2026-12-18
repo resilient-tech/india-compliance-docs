@@ -5,6 +5,7 @@ authors: [ninad-parikh]
 description: Follow the subcontracting documents in ERPNext from Purchase Order to Subcontracting Receipt, and report job work in ITC-04.
 topics: [subcontracting]
 related_docs:
+  - /docs/configuration/job_work
   - /docs/gst-reports/miscellaneous_reports#gst-job-work-stock-movement-report
 ---
 

@@ -104,7 +104,7 @@ India Compliance generates the e-Invoice from a Purchase Invoice if all of these
 
 Submit the Purchase Invoice. India Compliance gets the IRN, as it does for a Sales Invoice. The **e-Invoice** menu, the settings and the 24 hours to cancel are the same too.
 
-![Purchase Invoice from Cirrusfield Cloud Inc under reverse charge, submitted, then its IRN](./assets/e_invoice_reverse_charge.webm "Resilient Tech buys cloud storage from Cirrusfield Cloud Inc in San Francisco for ₹40,000. It pays IGST ₹7,200 under reverse charge.")
+![Purchase Invoice from Cirrusfield Cloud Inc under reverse charge, submitted, then its IRN](./assets/e_invoice_reverse_charge.webm "Resilient Tech buys cloud storage from Cirrusfield Cloud Inc in San Francisco for $500, or ₹45,000 at ₹90 to the dollar. It pays IGST ₹8,100 under reverse charge.")
 
 - The e-Invoice shows the supplier as the seller with the GSTIN `URP`, and your company as the buyer. `URP` means an unregistered person.
 - The supply type is `RCMDOM` for an unregistered supplier, and `RCMIMP` for an import of services.

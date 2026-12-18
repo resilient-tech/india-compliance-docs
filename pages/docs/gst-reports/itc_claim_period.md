@@ -44,7 +44,7 @@ On a Purchase Invoice, open the **More Info** tab. Under **GST Details**, select
 
 ![Bill from Frappe Technologies Pvt Ltd with ITC Claim Period 112026 under GST Details](./assets/gstr3b_stills_claim_period.png)
 
-To claim the ITC later, select **Deferred**. The bill then stays out of GSTR-3B. It gets a month again when you select one, when it matches with GSTR-2B, or when you accept it in IMS.
+To claim the ITC later, select **Deferred**. The bill then stays out of GSTR-3B.
 
 ## Defer the ITC of a supplier that files every quarter {#quarterly-purchase-invoice-with-itc-deferred-to-next-month}
 
@@ -62,7 +62,7 @@ Anand Facility Services files GSTR-1 every quarter. Resilient Tech gets a bill f
 ## Claim the ITC on reverse charge in the next month {#rcm-purchase-invoice-with-itc-claimed-in-a-different-month}
 
 ::: example
-In November, Resilient Tech gets a bill from Cirrusfield Cloud Inc in the USA. The bill is under <Term k="rcm">reverse charge</Term>, for ₹40,000 with IGST ₹7,200. The GSTR-3B of November shows the ₹7,200 in 2 rows: 3.1(d) for the tax you owe, and 4(A)(2) for the ITC.
+In November, Resilient Tech gets a bill from Cirrusfield Cloud Inc in the USA. The bill is for $500, or ₹45,000 at ₹90 to the dollar. It is under <Term k="rcm">reverse charge</Term>, with IGST ₹8,100. The GSTR-3B of November shows the ₹8,100 in 2 rows: 3.1(d) for the tax you owe, and 4(A)(2) for the ITC.
 :::
 
 If you want to claim the ITC only after you pay the tax, [change the ITC claim period](#change-the-itc-claim-period) to `122026`.
@@ -71,8 +71,8 @@ The tax stays in the month of the posting date:
 
 | GSTR-3B of | 3.1(d), tax you owe | 4(A)(2), ITC |
 | --- | --- | --- |
-| November 2026 | ₹7,200 | Not included |
-| December 2026 | Not included | ₹7,200 |
+| November 2026 | ₹8,100 | Not included |
+| December 2026 | Not included | ₹8,100 |
 
 If **Filter By** in your [GSTR-3B](./gstr3b#where-each-figure-comes-from) is **Posting Date**, the tax and the ITC are both in November.
 

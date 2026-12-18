@@ -24,7 +24,6 @@ Do this before the first transaction with a new party. If the GSTIN is wrong, yo
 
 - Sign up for an [India Compliance Account](../getting-started/india_compliance_account).
 - In **GST Settings**, tick **Enable API Features**.
-- Under **Other APIs**, keep **Autofill Party Information based on GSTIN** ticked.
 
 ## Check the GSTIN
 
