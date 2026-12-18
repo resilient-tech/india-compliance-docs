@@ -21,11 +21,20 @@ export default {
     // A submitted form hides the empty Taxes section, so the totals sit right under the assets.
     await d.scrollTo(section("assets"), 120);
     await d.wait(400);
-    await d.shot("value", [section("assets"), section("total_taxes")], { pad: 0, ring: field("base_grand_total") });
+    await d.shot("value", [section("assets"), section("total_taxes")], {
+      pad: 0,
+      ring: field("base_grand_total"),
+      phone: { css: d.columns("assets", { source_location: 165, target_location: 165 }) },
+    });
 
     await tab("E-Waybill Info").click();
     await d.wait(500);
-    await d.shot("addresses", [tabs, section("bill_from_address")], { pad: 0, top: 96, ring: [field("bill_to_address"), field("bill_to_gstin")] });
+    await d.shot("addresses", [tabs, section("bill_from_address")], {
+      pad: 0,
+      top: 96,
+      ring: [field("bill_to_address"), field("bill_to_gstin")],
+      phone: { css: d.only("bill_from_address", "bill_from_address_display", "bill_from_gstin", "bill_to_address", "bill_to_address_display", "bill_to_gstin") },
+    });
 
     await page.setViewportSize({ width: 1008, height: 1100 });
     // A still is wider than the dialog: a white backdrop keeps the cut words of the form out of it.
@@ -36,7 +45,9 @@ export default {
     await page.evaluate((vehicle) => cur_dialog.set_values({ distance: 6, vehicle_no: vehicle }), data.vehicle);
     await d.wait(800);
     const dialog = page.locator(".modal-dialog:visible .modal-content").first();
-    await d.shot("dialog", [dialog], { pad: 0, ring: dialog.locator('.frappe-control[data-fieldname="sub_supply_type"]').first() });
+    const subSupply = dialog.locator('.frappe-control[data-fieldname="sub_supply_type"]').first();
+    // On a phone the whole dialog is a long column, so the phone still ends at the sub supply type.
+    await d.shot("dialog", [dialog], { pad: 0, ring: subSupply, phone: { targets: [dialog.locator(".modal-header"), subSupply], pad: 16 } });
     await page.evaluate(() => cur_dialog.hide());
   },
 };

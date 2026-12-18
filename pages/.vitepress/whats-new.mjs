@@ -68,7 +68,7 @@ export default [
         kind: 'app',
         title: 'e-Waybill from an Asset Movement',
         summary: 'You can generate an e-Waybill when you move an asset. Version 16 only.',
-        link: '/docs/ewaybill-and-einvoice/generating_e_waybill',
+        link: '/docs/ewaybill-and-einvoice/generating_e_waybill#e-waybill-for-asset-movement',
         release: '16.9.0',
     },
     {
