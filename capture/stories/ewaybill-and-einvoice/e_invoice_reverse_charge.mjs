@@ -1,4 +1,5 @@
-// Resilient Tech buys cloud storage from Cirrusfield Cloud Inc in San Francisco: ₹40,000 with IGST ₹7,200 under reverse charge.
+// Resilient Tech buys cloud storage from Cirrusfield Cloud Inc in San Francisco: $500, or ₹45,000 at ₹90, with IGST ₹8,100
+// under reverse charge.
 // The bill is a draft from e_invoice.self_invoice; the video submits it and the IRN comes back from the sandbox.
 const hideSandbox = "[data-fieldname=irn] .help-box, .ic-sandbox-mode { display: none !important }";
 
@@ -29,7 +30,7 @@ export default {
     await d.focus(field("is_reverse_charge"), { zoom: 1.7 });
     await d.hold(1500);
 
-    await d.step("IGST ₹7,200 under reverse charge");
+    await d.step("IGST $90, or ₹8,100, under reverse charge");
     await d.focus(field("taxes"), { zoom: 1.5 });
     await d.hold(1800);
 

@@ -32,6 +32,9 @@ ADDRESSES = [
 # Unregistered contractors carry a PAN for TDS.
 PANS = {"Chirag Chauhan": "AQTPC0000E"}
 
+# A party abroad bills, or is billed, in its own currency, at these rates on every page.
+RATES = {"INR": 1, "USD": 90, "GBP": 120}
+
 ITEMS = [
     # (item_code, sac, rate)
     ("ERPNext Implementation", "998314", 100000),
@@ -85,6 +88,15 @@ def party(title, doctype, gstin, gst_category, country):
         "pan": PANS.get(title),
         "gst_category": gst_category,
     }
+
+
+def take_back(doctype, filters):
+    """Cancel and delete what an earlier version of a page booked, such as a bill in rupees from a party abroad."""
+    for name in frappe.get_all(doctype, filters={**filters, "docstatus": ("<", 2)}, pluck="name"):
+        doc = frappe.get_doc(doctype, name)
+        if doc.docstatus == 1:
+            doc.cancel()
+        frappe.delete_doc(doctype, name, force=True)
 
 
 def records():
@@ -408,17 +420,22 @@ def gstr3b_november():
     for key, supplier, bill_no, date, item_code, rate, template, extra in (
         ("frappe", "Frappe Technologies Pvt Ltd", "FC-2611-0412", "2026-11-03", "Frappe Cloud Hosting", 25000,
          "Input GST Out-state", {}),
-        ("import", "Cirrusfield Cloud Inc", "CF-88231", "2026-11-10", "Cloud Backup Storage", 40000,
-         "Input GST RCM Out-state", {"is_reverse_charge": 1}),
+        # $500 at ₹90 is ₹45,000, with IGST ₹8,100.
+        ("import", "Cirrusfield Cloud Inc", "CF-88231", "2026-11-10", "Cloud Backup Storage", 500,
+         "Input GST RCM Out-state", {"is_reverse_charge": 1, "currency": "USD"}),
         # Anand files GSTR-1 quarterly, so this bill misses November's GSTR-2B.
         ("deferred", title, "AFS/112", "2026-11-24", "Office Housekeeping", 10000,
          "Input GST In-state", {"itc_claim_period": "Deferred"}),
     ):
-        bills[key] = frappe.db.get_value(
-            "Purchase Invoice", {"supplier": supplier, "bill_no": bill_no, "docstatus": 1}
-        ) or _gstr3b_invoice(
+        currency = extra.get("currency", "INR")
+        filters = {"supplier": supplier, "bill_no": bill_no}
+        if name := frappe.db.get_value("Purchase Invoice", {**filters, "currency": currency, "docstatus": 1}):
+            bills[key] = name
+            continue
+        take_back("Purchase Invoice", filters)
+        bills[key] = _gstr3b_invoice(
             "Purchase Invoice",
-            {"supplier": supplier, "bill_no": bill_no, "bill_date": date, **extra},
+            {**filters, "bill_date": date, **extra, "conversion_rate": RATES[currency]},
             date,
             item_code,
             rate,
@@ -466,11 +483,15 @@ GSTR1_TAXES = {
 }
 
 
-def gstr1_sale(customer, item_code, rate, posting_date, template=None, return_against=None):
+def gstr1_sale(customer, item_code, rate, posting_date, template=None, return_against=None, currency="INR"):
     """Submit a sale once; a credit note when return_against is given."""
     filters = {"customer": customer, "posting_date": posting_date, "docstatus": 1}
-    if name := frappe.db.get_value("Sales Invoice", filters):
+    name = frappe.db.get_value("Sales Invoice", filters)
+    if name and frappe.db.get_value("Sales Invoice", name, "currency") == currency:
         return name
+    # A sale in rupees to a client abroad is from an earlier version of this page. Its name stays, as stills show it.
+    if name:
+        take_back("Sales Invoice", {"name": name})
 
     doc = frappe.get_doc(
         {
@@ -480,6 +501,8 @@ def gstr1_sale(customer, item_code, rate, posting_date, template=None, return_ag
             "posting_date": posting_date,
             "set_posting_time": 1,
             "due_date": posting_date,
+            "currency": currency,
+            "conversion_rate": RATES[currency],
             "is_return": int(bool(return_against)),
             "return_against": return_against,
             "taxes_and_charges": template,
@@ -495,7 +518,7 @@ def gstr1_sale(customer, item_code, rate, posting_date, template=None, return_ag
             "items": [{"item_code": item_code, "qty": -1 if return_against else 1, "rate": rate}],
         }
     )
-    doc.insert()
+    doc.insert(set_name=name)
     doc.submit()
     return doc.name
 
@@ -507,7 +530,8 @@ def gstr1_october():
     out_state, in_state = list(GSTR1_TAXES)
     karnataka = gstr1_sale("Malnad Silkweave Pvt Ltd", "ERPNext Implementation", 100000, "2026-10-06", out_state)
     gstr1_sale("Tanvi Agro Foods LLP", "ERPNext Implementation", 100000, "2026-10-09", in_state)
-    gstr1_sale("Harbourline Logistics Ltd", "Annual Support", 60000, "2026-10-15")
+    # £500 at ₹120 is ₹60,000.
+    gstr1_sale("Harbourline Logistics Ltd", "Annual Support", 500, "2026-10-15", currency="GBP")
     gstr1_sale("Malnad Silkweave Pvt Ltd", "ERPNext Implementation", 20000, "2026-10-27", out_state, karnataka)
 
     log = get_gst_return_log(GSTR1_LOG, company=COMPANY, filing_preference="Monthly")
@@ -650,7 +674,10 @@ def out_of_scope_drafts():
             "customer_address": "Harbourline Logistics Ltd-Billing",
             "company_address": f"{COMPANY}-Billing",
             "is_export_with_gst": 1,
-            "items": [{"item_code": OOS_ITEM, "qty": 10, "rate": 2500}],
+            # £200 at ₹120 is ₹24,000.
+            "currency": "GBP",
+            "conversion_rate": RATES["GBP"],
+            "items": [{"item_code": OOS_ITEM, "qty": 10, "rate": 20}],
             "taxes_and_charges": template,
             "taxes": get_taxes_and_charges("Sales Taxes and Charges Template", template),
         }
@@ -665,6 +692,8 @@ def out_of_scope_drafts():
             "bill_no": "LD-2291",
             "bill_date": today(),
             "is_out_of_scope_of_gst": 1,
-            "items": [{"item_code": OOS_ITEM, "qty": 10, "rate": 2000}],
+            "currency": "USD",
+            "conversion_rate": RATES["USD"],
+            "items": [{"item_code": OOS_ITEM, "qty": 10, "rate": 20}],
         }
     ).insert(set_name=OOS_PURCHASE)
