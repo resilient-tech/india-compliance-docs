@@ -215,10 +215,12 @@ function openShot(event: MouseEvent) {
     document.body.append(shotViewer)
   }
   const big = shotViewer.querySelector('img')!
-  big.src = shot.currentSrc || shot.src
+  // A phone may show a crop from a <picture>; src and the width attribute are the whole screenshot.
+  big.src = shot.src
   big.alt = shot.alt
+  const width = Number(shot.getAttribute('width')) || shot.naturalWidth
   // The capture kit records at 2 pixels to the point, so half the file width is the screen at its real size.
-  big.style.width = `${Math.min(shot.naturalWidth, Math.max(shot.clientWidth * 2, shot.naturalWidth / 2))}px`
+  big.style.width = `${Math.min(width, Math.max(shot.clientWidth * 2, width / 2))}px`
   shotViewer.setAttribute('aria-label', shot.alt || 'Screenshot')
   shotViewer.showModal()
   shotViewer.querySelector('.shot-viewer-pan')!.scrollTo(0, 0)

@@ -120,7 +120,8 @@
   background-color: var(--vp-c-bg);
 }
 
-.vp-doc .example :is(figure, p) > :is(img, video) {
+.vp-doc .example :is(figure, p) > :is(img, video),
+.vp-doc .example :is(figure, p) > picture > img {
   border-radius: 6px;
   background-color: var(--vp-c-bg);
 }
@@ -239,6 +240,7 @@
 }
 
 .vp-doc figure > img,
+.vp-doc figure > picture > img,
 .vp-doc figure > video {
   display: block;
   width: 100%;
@@ -376,8 +378,14 @@
 }
 
 /* An image without a caption stays in its paragraph, and gets the same edge. */
-.vp-doc p > img {
+.vp-doc p > img,
+.vp-doc p > picture > img {
   border: 1px solid var(--vp-c-divider);
+}
+
+/* blocks.mjs wraps a screenshot that has a phone crop; the wrapper adds no box of its own. */
+.vp-doc picture {
+  display: contents;
 }
 
 .vp-doc figcaption {
