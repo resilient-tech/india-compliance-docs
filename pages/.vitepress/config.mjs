@@ -184,7 +184,7 @@ export default defineConfig({
                 disableUserPersonalization: true,
                 // DocSearch puts the query in quotes after noResultsText, then this link; theme/search.ts adds the error pages between them.
                 // VitePress sends this function to the browser as text, so it uses nothing from this file.
-                getMissingResultsUrl: () => "https://github.com/resilient-tech/india-compliance-docs/issues/new",
+                getMissingResultsUrl: () => "https://github.com/resilient-tech/india-compliance-web/issues/new",
                 translations: {
                     modal: {
                         searchBox: { placeholderText: "Type a word or paste the error message" },
