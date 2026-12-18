@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!-- Resolves the shared header and footer's relative links from the site root, at any depth. -->
+    <base href="/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <link href="/assets/css/base.css" rel="stylesheet">
+    <link rel="icon" href="/favicon.ico">
+    <title>Page not found | India Compliance</title>
+</head>
+<body>
+    <header id="nav-header"></header>
+    <main>
+        <section class="section section-padding-top section-padding-bottom">
+            <div class="container">
+                <h1 class="hero-title">Page not found</h1>
+                <p class="hero-subtitle">This page has moved or never existed.</p>
+                <p>
+                    <a class="btn btn-primary" href="/">Go to the home page</a>
+                    <a class="btn btn-light" href="https://docs.indiacompliance.app/">Read the docs</a>
+                </p>
+            </div>
+        </section>
+    </main>
+    <footer class="web-footer"></footer>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+    <script>
+        $("#nav-header").load("/assets/templates/header.html");
+        $(".web-footer").load("/assets/templates/footer.html");
+    </script>
+</body>
+</html>
