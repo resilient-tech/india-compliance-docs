@@ -52,7 +52,7 @@ If the GSTIN is cancelled, see [Party GSTIN … is cancelled on …](./transacti
 
 ![Address & Contact tab of the bill with the status Cancelled under Supplier GSTIN](./assets/gstin_status_status.png)
 
-If the last check is 30 days old or more, India Compliance checks the GST Portal again when you select the party. Each check uses 1 API credit. To check less often, see [Check GSTINs less often](../getting-started/india_compliance_account#check-gstins-less-often).
+Each check of the GST Portal uses 1 API credit. To check less often, see [Check GSTINs less often](../getting-started/india_compliance_account#check-gstins-less-often).
 
 To find the customers and suppliers whose GSTIN is cancelled, use the [GSTIN Status report](../gst-reports/miscellaneous_reports#gstin-status).
 
