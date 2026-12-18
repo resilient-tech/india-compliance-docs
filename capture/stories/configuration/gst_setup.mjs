@@ -58,13 +58,21 @@ export default {
     await d.shot("invoice", part(section("customer"), field("taxes")), {
       ring: [row("taxes", 1), row("taxes", 2)],
       pad: 8,
+      phone: {
+        css: [
+          d.only("customer", "items", "taxes"),
+          d.columns("items", { item_code: 200, amount: 140 }),
+          d.columns("taxes", { account_head: 175, rate: 60, tax_amount: 105 }),
+        ].join("\n"),
+      },
     });
 
     // The forms below have that sidebar, so the same width of form needs a wider page.
     await page.setViewportSize({ width: 1285, height: 1400 });
     await open("company", "Resilient Tech");
     const company = await page.evaluate("cur_frm.doc.name");
-    await d.shot("company", part(section("gstin"), field("pan")), { pad: 12 });
+    // On a phone the GST Category sits under the PAN.
+    await d.shot("company", part(section("gstin"), field("pan")), { pad: 12, phone: { targets: part(section("gstin"), field("gst_category")) } });
 
     await tab("Print Options").click();
     await d.wait(600);

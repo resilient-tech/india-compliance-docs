@@ -81,11 +81,11 @@ If **Filter By** in your [GSTR-3B](./gstr3b#where-each-figure-comes-from) is **P
 ::: details GSTR-3B is filed for Nov 2026.
 **Why:** the ITC claim period of the bill is a month whose GSTR-3B is filed. India Compliance saves the bill, but that GSTR-3B does not include its ITC.
 
-**Fix:** select the next month that you will file, or **Deferred**.
+**Fix:** select the next month that you will file, or **Deferred**. See [Fix GST returns errors](./troubleshooting#gstr-3b-is-filed-for-nov-2026).
 :::
 
 ::: details ITC Claim Period '13/2026' must be in MMYYYY format
 **Why:** the value is not a month in the format `MMYYYY`, and it is not **Deferred**.
 
-**Fix:** select the period from the list.
+**Fix:** select the period from the list. See [Fix GST returns errors](./troubleshooting#itc-claim-period-13-2026-must-be-in-mmyyyy-format).
 :::

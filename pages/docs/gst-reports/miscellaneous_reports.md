@@ -22,6 +22,8 @@ structured_data:
 
 Find what you want to see in this table. To open the report, enter its name in the search bar (Ctrl+G).
 
+From version 16, the reports **GST Sales Register Beta** and **GST Purchase Register Beta** are called **GST Sales Register** and **GST Purchase Register**. Version 15 also has older registers with these names, and the itemised registers.
+
 | You want to see | Open |
 | --- | --- |
 | Your sales in the tables of GSTR-1 | [GST Sales Register](#gst-sales-register-report) |
@@ -52,9 +54,13 @@ The pictures on this page show the reports of 1 company, Resilient Tech.
 
 This report shows your sales in the tables of <Term k="gstr-1">GSTR-1</Term>. Use it before you file GSTR-1.
 
-Select **Overview** in **Summary By**. In October, Resilient Tech has 2 invoices of ₹2,00,000 in total to registered customers, 1 export of ₹60,000 and 1 credit note of ₹20,000.
+Select **Overview** in **Summary By**.
+
+::: example
+In October, Resilient Tech has 2 invoices of ₹2,00,000 in total to registered customers, 1 export of ₹60,000 and 1 credit note of ₹20,000.
 
 ![GST Sales Register for October 2026 with 2 B2B invoices of ₹2,00,000, 1 export of ₹60,000 and 1 credit note of ₹20,000](./assets/miscellaneous_reports_sales_register.png)
+:::
 
 - To see the invoices in 1 table of GSTR-1, select **Summary by Item** in **Summary By**. Then select the table in **Invoice Category**.
 - If the total is less than in the **Sales Register** of ERPNext, look for opening invoices and for invoices between branches with the same GSTIN. This report does not include them.
@@ -112,9 +118,13 @@ To see all the bills that you posted in a month, select **Posting Date** in **Fi
 
 This report shows your ITC in the rows of Table 4 of <Term k="gstr-3b">GSTR-3B</Term>. Compare the 2 before you file GSTR-3B.
 
-Select **Overview** in **Summary By**. The net ITC of Resilient Tech for November is ₹11,700, the same as in [its GSTR-3B](./gstr3b).
+Select **Overview** in **Summary By**.
+
+::: example
+The net ITC of Resilient Tech for November is ₹11,700, the same as in [its GSTR-3B](./gstr3b).
 
 ![GST Purchase Register for November 2026 with IGST of ₹7,200 on import of service, ₹4,500 on all other ITC and ₹11,700 net](./assets/miscellaneous_reports_purchase_register.png)
+:::
 
 - To see the bills in an amount, select **Summary by Invoice** in **Summary By**.
 - If you cannot find a bill, select **Values of exempt, nil rated and non-GST inward supplies** in **Sub Section**. Purchases from composition suppliers are there too.
@@ -125,7 +135,11 @@ This report shows where your ITC comes from: suppliers in India, reverse charge,
 
 ![Summary of ITC Availed for May 2026 with CGST and SGST of ₹4,700 each on input services and IGST of ₹16,200 on import of goods](./assets/miscellaneous_reports_itc_availed.png)
 
-The amounts are the GST on your bills, before any reversal. In May, the input services have ₹9,000 of GST on office rent and ₹400 on a team lunch. Resilient Tech cannot claim the ₹400.
+The amounts are the GST on your bills, before any reversal.
+
+::: example
+In May, the input services have ₹9,000 of GST on office rent and ₹400 on a team lunch. Resilient Tech cannot claim the ₹400.
+:::
 
 ### HSN-wise-summary of inward supplies
 
@@ -133,7 +147,11 @@ This report shows your purchases by HSN code and GST rate. Use it for the full y
 
 ![HSN summary of May 2026 purchases with HSN 85183000 at ₹60,000 and IGST of ₹10,800](./assets/miscellaneous_reports_hsn_inward.png)
 
-The value of an import comes from its Bill of Entry, so it includes the customs duty. The headsets of Resilient Tech, HSN 85183000, cost ₹50,000 on the supplier's bill and ₹60,000 here.
+The value of an import comes from its Bill of Entry, so it includes the customs duty.
+
+::: example
+The headsets of Resilient Tech, HSN 85183000, cost ₹50,000 on the supplier's bill and ₹60,000 here.
+:::
 
 ### GST Account-wise Summary
 
@@ -149,9 +167,11 @@ If you reversed ITC with a Journal Entry, the report does not subtract it. Subtr
 
 This report shows what customs charged on each import, and whether you recorded the payment.
 
+::: example
 In May, Resilient Tech paid Bill of Entry 4417205, for headsets. Bill of Entry 4483912, for webcams, has no Journal Entry yet, so ₹10,400 is still due.
 
 ![Bill of Entry Summary for May 2026 with a payment Journal Entry for BOE 4417205 and none for BOE 4483912](./assets/miscellaneous_reports_bill_of_entry.png)
+:::
 
 The report uses the date of the Bill of Entry, not the date of the supplier's bill. If an import has no Bill of Entry yet, the report does not show it. To record an import and pay customs, see [Import goods with a Bill of Entry](../configuration/import_and_bill_of_entry).
 
@@ -179,31 +199,22 @@ This report shows the GST that you owe for each GSTIN, from your GST accounts. C
 
 Tick **Show Summary**. The report then shows the balance on the **To Date**, with 1 column for each GSTIN. A negative amount is GST that you owe. A positive amount is credit that you have.
 
+::: example
 On 31 May, Resilient Tech owes ₹9,000: CGST ₹4,500 and SGST ₹4,500. Each is the output tax of ₹9,000, less the input tax of ₹4,500.
 
 ![GST Balance summary on 31 May 2026 with a total of minus ₹9,000 for the GSTIN of Resilient Tech](./assets/miscellaneous_reports_balance.png)
+:::
 
 To see the opening balance, the entries and the closing balance of each GST account for a month, untick **Show Summary**.
 
 #### If something goes wrong
 
 ::: details Some transactions use GST accounts but have no Company GSTIN, so this report may be incorrect. Use Update GSTIN to fix them.
-**Why:** an entry in a GST account has no GSTIN, so the summary does not include it.
-
-**Fix:**
-
-1. Click **Update GSTIN**. India Compliance lists the voucher types that have these entries.
-2. Open each voucher type and set **Company GSTIN** on the entries.
-3. Click **Update GSTIN** again, then click **Execute Patch**.
-4. Check the **Company**, then click **Execute Patch** again.
-
-If you have 1 GSTIN, the patch sets it on your Journal Entries for you. If you have more than 1 GSTIN, set it on each Journal Entry before you run the patch. The patch puts the same GSTIN on all the Journal Entries that you left empty.
+**Fix:** click **Update GSTIN**, and set the **Company GSTIN** on the entries. See [Fix GST returns errors](./troubleshooting#some-transactions-use-gst-accounts-but-have-no-company-gstin-so-this-report-may-be-incorrect-use-update-gstin-to-fix-them).
 :::
 
 ::: details From Date cannot be greater than To Date
-**Why:** **Show Summary** hides **From Date**, but the report still compares it with **To Date**.
-
-**Fix:** untick **Show Summary** and set both dates. Then tick **Show Summary** again.
+**Fix:** untick **Show Summary** and set both dates. See [Fix GST returns errors](./troubleshooting#from-date-cannot-be-greater-than-to-date).
 :::
 
 ### GST Tax Rate-wise Summary
@@ -223,9 +234,13 @@ Select **Sales Invoice** or **Purchase Invoice** in **Voucher Type**.
 
 This report shows the goods that you sent to a job worker and the goods that came back. Use it to file ITC-04.
 
-Select one of the 2 lists in **Invoice Category**. In May, Resilient Tech sent 200 T-shirts to Palash Prints LLP for printing, and 180 came back.
+Select one of the 2 lists in **Invoice Category**.
+
+::: example
+In May, Resilient Tech sent 200 T-shirts to Palash Prints LLP for printing, and 180 came back.
 
 ![Goods received back from Palash Prints LLP in May 2026: 150 T-shirts against challan MAT-STE-00002, and 30 with no original challan](./assets/miscellaneous_reports_job_work.png)
+:::
 
 To file ITC-04:
 
@@ -244,9 +259,13 @@ If job work is new to you, read [how subcontracting works](/blog/posts/subcontra
 
 This report shows whether the GSTIN of each customer and supplier is active.
 
-Every quarter, select **Cancelled** in **Status**. The GSTIN of Utkarsh Stationers LLP was cancelled on 31 Aug 2026.
+Every quarter, select **Cancelled** in **Status**.
+
+::: example
+The GSTIN of Utkarsh Stationers LLP was cancelled on 31 Aug 2026.
 
 ![GSTIN Status filtered to Cancelled, with Utkarsh Stationers LLP, cancelled on 31 Aug 2026](./assets/miscellaneous_reports_gstin_status.png)
+:::
 
 **Last Updated** shows how old the status is. To get the current status from the GST Portal, click **Update** on the row.
 

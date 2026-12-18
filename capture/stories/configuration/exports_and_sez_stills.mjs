@@ -99,6 +99,7 @@ export default {
         await d.wait(800);
         await d.shot("lut", [head, field("show_physical_signature"), field("registration_details_for_printing")], {
           ring: text(gridRow("registration_details_for_printing", 1)),
+          phone: { css: d.columns("registration_details_for_printing", { print_label: 110, print_value: 170 }) },
         });
       });
 
@@ -109,13 +110,17 @@ export default {
         await d.shot("igst", [visible(".form-section", "Is Export With Payment of GST"), currencySection], {
           pad: 8,
           ring: field("is_export_with_gst"),
+          phone: { css: d.only("customer", "is_export_with_gst", "currency", "conversion_rate") },
         });
       });
 
       await still("sez_address", async () => {
         await goto(`/desk/address/${encodeURIComponent(`${data.sez_unit}-Billing`)}`);
         const taxDetails = visible(".form-section", "GST Category");
-        await d.shot("sez_address", [head, taxDetails], { ring: field("gst_category") });
+        await d.shot("sez_address", [head, taxDetails], {
+          ring: field("gst_category"),
+          phone: { css: d.only("address_line1", "city", "gstin", "gst_category") },
+        });
       });
 
       await still("sez_igst", async () => {
@@ -123,6 +128,9 @@ export default {
         await d.shot("sez_igst", [field("taxes_and_charges"), field("taxes"), field("grand_total")], {
           pad: 8,
           ring: text(gridRow("taxes", 1)),
+          phone: {
+            css: [d.only("taxes_and_charges", "taxes", "grand_total"), d.columns("taxes", { account_head: 170, tax_amount: 110 })].join("\n"),
+          },
         });
       });
 
@@ -189,6 +197,8 @@ export default {
         const row = (label) => form.locator("tr", { hasText: label }).first();
         await d.shot("gstr3b", [form.locator(".gstr3b-report > div").first(), form.locator("table").first()], {
           ring: text(row("(zero rated)")),
+          // Row (b) has no CGST, SGST or cess, so the phone still leaves those columns out.
+          phone: { css: '[data-fieldname="gstr3b_form"] :is(td, th):nth-child(n + 4) { display: none }' },
         });
       });
     } finally {

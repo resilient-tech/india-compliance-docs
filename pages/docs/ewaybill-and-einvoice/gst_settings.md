@@ -161,7 +161,7 @@ To stop this, untick **Enable Retry e-Invoice/e-Waybill Generation** in the **AP
 ::: details Please set credentials for e-Waybill / e-Invoice to use API features.
 **Why:** e-Invoicing or e-Waybill is on, but the **Credentials** tab has no row with the service **e-Waybill / e-Invoice**.
 
-**Fix:** [add the API user](#adding-gsp).
+**Fix:** [add the API user](#adding-gsp). See [Fix e-Invoice and e-Waybill errors](./troubleshooting#please-set-the-relevant-credentials-for-gstin-in-gst-settings-to-use-the-e-invoice-api).
 :::
 
 For any other message, see [Fix e-Invoice and e-Waybill errors](./troubleshooting).

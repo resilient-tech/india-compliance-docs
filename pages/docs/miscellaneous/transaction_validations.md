@@ -17,7 +17,7 @@ structured_data:
 
 # Fix GST errors on invoices
 
-If an invoice shows a GST error, search this page for the first words of the message, below its title. If there is no message but the GST is wrong, start with [the GST rate](#wrong-gst-amount).
+If an invoice shows a GST error, copy the message below its title. Open the search at the top of the page and paste the message. If there is no message but the GST is wrong, start with [the GST rate](#wrong-gst-amount).
 
 | Section | Read it when |
 | --- | --- |

@@ -189,6 +189,9 @@ One row per setting, each with a "when" in the reader's words.
 Readers paste the message into search, so the heading is the message. Find the
 code that shows it first: list an error only where the reader can meet it.
 
+An error has 1 full entry, on the error page of its area. A task page keeps a short accordion for it: the message, a 1-line fix and a link to the full entry.
+If the area has no error page, the accordion is the full entry.
+
 If the reader sees a problem but no message, the heading names the problem.
 Add `.symptom` and keep its id, so it shows without the message box:
 `### The invoice has no GST {#the-invoice-has-no-gst .symptom}`.

@@ -42,7 +42,9 @@ export default {
 
     await open("sales-taxes-and-charges-template", "Output GST In-state - RT");
     await columns("taxes", { account_head: 180 });
-    await d.shot("tax_templates", [field("title"), field("taxes")]);
+    await d.shot("tax_templates", [field("title"), field("taxes")], {
+      phone: { css: d.columns("taxes", { account_head: 190, rate: 70 }) },
+    });
 
     await open("item", "ERPNext Implementation");
     await tab("Tax").click();
@@ -63,6 +65,7 @@ export default {
     await d.shot("fetch_gst_accounts", [field("title"), field("gst_treatment"), field("gst_rate"), line(3)], {
       ring: [row(1), row(3)],
       pad: 10,
+      phone: { css: d.columns("taxes", { tax_type: 200, tax_rate: 70 }) },
     });
 
     await open("gst-hsn-code", "998314");
@@ -83,6 +86,10 @@ export default {
         return { x: b.x + 3, y: b.y + 3, width: b.width - 6, height: b.height - 6 };
       },
     };
-    await d.shot("hsn_code", [page.locator(".page-head:visible").first(), field("taxes")], { ring: update });
+    // A narrow page moves the button into the menu, so the phone still rings nothing.
+    await d.shot("hsn_code", [page.locator(".page-head:visible").first(), field("taxes")], {
+      ring: update,
+      phone: { ring: null, css: d.columns("taxes", { item_tax_template: 170, valid_from: 100 }) },
+    });
   },
 };
