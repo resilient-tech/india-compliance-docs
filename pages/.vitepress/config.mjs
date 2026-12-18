@@ -154,7 +154,7 @@ export default defineConfig({
 
         editLink: {
             pattern:
-                "https://github.com/resilient-tech/india-compliance-docs/edit/main/pages/:path",
+                "https://github.com/resilient-tech/india-compliance-web/edit/main/pages/:path",
             text: "Edit this page on GitHub",
         },
 
