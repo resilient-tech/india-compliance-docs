@@ -1,0 +1,133 @@
+/*--------------------------------------------------------------
+# Sections General
+--------------------------------------------------------------*/
+section {
+  padding: 60px 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.section-bg {
+  background-color: #F0F5F9;
+}
+
+.section-title {
+  text-align: center;
+  padding-bottom: 30px;
+}
+.section-title h2 {
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 20px;
+  padding-bottom: 0;
+  font-family: "Inter", sans-serif;
+  color: #627680;
+}
+.section-title p {
+  margin-bottom: 0;
+}
+
+/*------------------------------------------------------------
+# Plan Card
+--------------------------------------------------------------*/
+.card {
+  background: #F0F5F9;
+  box-shadow: 1px 1px 0px rgba(163, 163, 163, 0.25);
+  border-radius: 17px;
+  width: 33vw;
+  height: 50%;
+  padding: 3em;
+  display: flex;
+  margin-right: auto;
+  margin-left: auto;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+#free-card {
+  margin-top: 4em;
+  margin-bottom: 2em;
+}
+/* Card Plan */
+.plan-header {
+  text-align: end;
+  font-size: 0.75em;
+  margin-bottom: 1.6em;
+  font-weight: 600;
+}
+.plan-header-title {
+  text-align: start;
+  font-size: 1em;
+  font-weight: 600;
+}
+.plan-detail {
+  font-size: 1.2em;
+  font-weight: 500;
+  min-width: 90%;
+}
+
+.plan-price {
+  text-align: end;
+  font-weight: 600;
+}
+.plan-list {
+  padding-bottom: 0.9em;
+}
+.validity-header {
+  font-size: 1.4em;
+  font-weight: 500;
+}
+.validity-footer {
+  font-weight: 100 !important;
+  font-size: 0.75em;
+  margin-bottom: 0 !important;
+}
+
+@media (max-width: 1000px) {
+  .card {
+    width: 100vw;
+  }
+}
+@media (max-width: 400px) {
+  .card {
+    min-height: 38em !important;
+  }
+}
+
+#superman {
+  position: absolute;
+  z-index: 1;
+  margin-left: 10em;
+  width: 20vw;
+  top: 38em
+}
+
+#calculator {
+  justify-content: space-between;
+  align-items: center;
+}
+#calculator > .row {
+  display: flex;
+  justify-content: center;
+  margin: auto;
+}
+#tag-lines {
+  padding: 3em;
+  text-align: center;
+}
+#tag-lines > .col-4 > h1{
+  font-weight: 700;
+  font-size: 2em;
+  /* margin: 1em 0 0.9em 0; */
+}
+#tag-lines > .col-4 > h2{
+  font-weight: 500;
+  font-size: 1.2em;
+}
+#tag-lines > .col-4{
+  padding: 2em;
+}
+.accordion {
+  margin-bottom: 3em;
+}
