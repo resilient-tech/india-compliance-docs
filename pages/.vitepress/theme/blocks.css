@@ -700,6 +700,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* A column of amounts, marked by blocks.mjs, is set right so the figures line up. */
+.vp-doc :is(th, td).end {
+  text-align: right;
+}
+
 @property --fade-start {
   syntax: "<length>";
   inherits: false;
@@ -801,6 +806,7 @@
     padding: 0;
     border: 0;
     line-height: 22px;
+    text-align: left;
   }
 
   .vp-doc table.stack td:empty {
