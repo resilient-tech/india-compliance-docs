@@ -5,7 +5,7 @@ import matter from 'gray-matter'
 import { SITE } from './blog/data.mjs'
 
 // Pictures and clips keep their source name on GitHub; the site's copies get a new name each time they change.
-const FILES = 'https://raw.githubusercontent.com/resilient-tech/india-compliance-docs/main/pages'
+const FILES = 'https://raw.githubusercontent.com/resilient-tech/india-compliance-web/main/pages'
 const SUMMARY = 'India Compliance is a free app that adds Indian GST and TDS to ERPNext. '
     + 'It adds GST to invoices, generates e-Invoices and e-Waybills, prepares GST returns and matches purchases with GSTR-2B.'
 const LABELS = { tip: 'Tip', info: 'Info', warning: 'Warning', danger: 'Danger', check: 'Check', example: 'Example' }

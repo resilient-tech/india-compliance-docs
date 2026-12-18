@@ -47,4 +47,4 @@ For more help see the [VitePress documentation](https://vitepress.dev/).
 
 ## License
 
-The India Compliance Documentation is licensed under the [GNU General Public License v3.0](https://github.com/resilient-tech/india-compliance-docs/blob/main/LICENSE).
+The India Compliance Documentation is licensed under the [GNU General Public License v3.0](https://github.com/resilient-tech/india-compliance-web/blob/main/LICENSE).
