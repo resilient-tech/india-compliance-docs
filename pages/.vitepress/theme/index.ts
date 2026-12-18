@@ -71,6 +71,8 @@ const movedAnchors: Record<string, string> = {
   [`${faqs}#what-should-we-do-if-the-validity-of-e-invoice-has-expired-and-still-we-would-like-to-cancel-it`]: `${eInvoice}#cancel-after-24-hours`,
   [`${faqs}#we-cancelled-the-e-invoice-on-the-portal-how-do-we-update-erpnext`]: `${eInvoice}#cancelled-on-the-portal`,
   [`${faqs}#can-we-generate-e-invoice-for-an-invoice-that-contains-only-nil-rated-or-exempted-items`]: `${eSettings}#nil-exempt-and-non-gst-items`,
+  // Steps for a custom app's doctypes moved to the developer guide.
+  '/docs/miscellaneous/audit_trail#adding-custom-doctypes': '/docs/developer-guide/audit_trail_doctypes#adding-custom-doctypes',
 }
 
 // Clips play only while on screen, and stay still for readers who ask for less motion.

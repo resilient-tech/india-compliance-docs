@@ -75,7 +75,7 @@ From that date, India Compliance gets the IRN of each Sales Invoice that you sub
 - At least 1 item is taxable or zero-rated. If you need an e-Invoice for other items too, [change this setting](#nil-exempt-and-non-gst-items).
 - The posting date is not more than 30 days ago. You can change the 30 days in **e-Invoice Reporting Time Limit (in Days)**.
 
-![Submitting a Sales Invoice to Malnad Silkweave Pvt Ltd and getting its IRN](./assets/e_invoice_setup.webm "Resilient Tech bills Malnad Silkweave Pvt Ltd ₹1,00,000 and IGST ₹18,000. The IRN shows on the invoice after the submit.")
+To generate the e-Invoice of a sale, see [Generate an e-Invoice](./generating_e_invoice#generating-e-invoice).
 
 If only some of your companies need e-Invoices, tick **Apply e-Invoice for Selected Companies**. Then add a row for each company with its own date.
 
@@ -100,7 +100,7 @@ To choose how the e-Invoice shows these items, select a value in **Nil / Exempte
 | Delivery Note | You deliver goods without a Sales Invoice, such as a transfer to your own branch |
 | Purchase Invoice or Purchase Receipt | You arrange the transport of goods that you buy |
 | Subcontracting and Material Transfer | You send goods to a job worker or get them back, or you make a Material Transfer or a Material Issue. See [e-Waybill for job work](./generating_e_waybill#e-waybill-for-subcontracting-inward) |
-| Asset Movement | You move an asset to another location, version 16 onwards |
+| Asset Movement | You move an asset to another location, version 16 onwards. See [e-Waybill for an asset movement](./generating_e_waybill#e-waybill-for-asset-movement) |
 
 ![e-Waybill settings with a tick box for each document](./assets/e_waybill_setup_documents.png)
 

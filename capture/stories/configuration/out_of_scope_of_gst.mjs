@@ -1,4 +1,4 @@
-// Resilient Tech sells scanners that ship from Singapore to London; ticking Out of Scope of GST takes the IGST off.
+// Resilient Tech sells scanners that ship from Singapore to London for £200; ticking Out of Scope of GST takes the IGST off.
 export default {
   world: "resilient",
   url: "/desk/sales-invoice/SINV-26-00512", // OOS_SALE in the world file
@@ -38,7 +38,7 @@ export default {
     await d.scrollTo(tick, 300);
     await d.click(page.locator(".page-head:visible .primary-action"));
     await page.waitForFunction("!cur_frm.is_dirty() && cur_frm.doc.out_of_scope_reason");
-    await page.waitForFunction("!cur_frm.doc.total_taxes_and_charges && cur_frm.doc.grand_total === 25000");
+    await page.waitForFunction("!cur_frm.doc.total_taxes_and_charges && cur_frm.doc.grand_total === 200");
     await d.focus(tick, { zoom: 1.8 });
     await d.move(tick.locator(".help-box"));
     await d.hold(3000);

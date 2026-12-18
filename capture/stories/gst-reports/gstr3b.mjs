@@ -29,11 +29,11 @@ export default {
     await d.focus(row("Inward Supplies(liable to reverse charge)"), { zoom: 1.6 });
     await d.hold(2200);
 
-    await d.step("4(A): ₹7,200 import, ₹4,500 from Frappe");
+    await d.step("4(A): ₹8,100 import, ₹4,500 from Frappe");
     await d.focus(form.locator("table", { hasText: "ITC Available" }), { zoom: 1.3 });
     await d.hold(2000);
 
-    await d.step("4(C): net ITC of ₹11,700");
+    await d.step("4(C): net ITC of ₹12,600");
     await d.focus(row("Net ITC Available"), { zoom: 1.6 });
     await d.hold(1800);
 

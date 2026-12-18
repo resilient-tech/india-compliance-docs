@@ -318,6 +318,7 @@ function sidebarDocs() {
                 { text: "Migrating from v13", link: "/docs/developer-guide/migrating-from-v13" },
                 { text: "Sandbox", link: "/docs/developer-guide/sandbox" },
                 { text: "e-Invoice QR", link: "/docs/developer-guide/e_invoice_qr" },
+                { text: "Audit trail doctypes", link: "/docs/developer-guide/audit_trail_doctypes" },
             ]
         },
     ];

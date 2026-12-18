@@ -62,7 +62,7 @@ These actions are in the **e-Waybill** menu of the document. You need API access
 
 ![e-Waybill menu of a Sales Invoice that has an e-Waybill](./assets/e_waybill_menu_menu.png)
 
-When you update or extend an e-Waybill, keep **Update e-Waybill Print/Data** ticked to get the new details from the portal. If **Attach e-Waybill Print After Generation** is on in **GST Settings**, a new PDF then replaces the old one.
+If **Attach e-Waybill Print After Generation** is on in **GST Settings**, a new PDF replaces the old one when you update or extend an e-Waybill.
 
 ### Update the transporter {#update-transporter-details}
 
@@ -100,7 +100,7 @@ If the e-Waybill has the **GST Transporter ID** of another company, you cannot e
 
 ### Print or attach the e-Waybill {#print-e-waybill}
 
-- To print it, click **e-Waybill > Print**. If the latest details are not in ERPNext, India Compliance gets them from the portal first.
+- To print it, click **e-Waybill > Print**.
 - To attach its PDF to the document, click **e-Waybill > Attach**. The new PDF replaces the old one.
 
 There are 2 print formats. **e-Waybill Detailed** also shows each item and the taxes. The PDF has the default print format of the **e-Waybill Log**. To change it, set another print format as the default.
@@ -163,7 +163,11 @@ If you do not have API access, generate the e-Waybills on the e-Waybill portal y
 
    ![Update e-Waybill Details dialog with the number, the date and the validity](./assets/generating_e_waybill_mark_generated.png)
 
-To download 1 JSON file for many Sales Invoices, select the submitted invoices in the **Sales Invoice** list. Then click **Actions > Generate e-Waybill JSON**. You cannot enter transport details here, so add them first with **Actions > Bulk Update Transporter Detail**.
+To download 1 JSON file for many Sales Invoices:
+
+1. In the **Sales Invoice** list, select the submitted invoices.
+2. If the transport details are missing, click **Actions > Bulk Update Transporter Detail**. Enter the details and click **Update Invoices**.
+3. Click **Actions > Generate e-Waybill JSON**. India Compliance puts the transport details of each invoice in the file.
 
 If the document has no **e-Waybill** menu, **Enable API Features** is off in **GST Settings**. You can turn it on only if your site has API access. Until then, download the JSON file from the **Sales Invoice** list.
 
@@ -192,6 +196,35 @@ The raw materials from your customer are not in your stock value. But the delive
 <small>Source: [Rule 55 of the CGST Rules, CBIC](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule55_v1.00.html)</small>
 
 India Compliance calculates this value from the materials that you received against the **Subcontracting Inward Order**. It shows the value in **Additional Taxable Value** on the item of the Stock Entry, and adds it to the taxable value. You do not enter it yourself.
+
+## e-Waybill for an asset movement {#e-waybill-for-asset-movement}
+
+Version 16 onwards, you can generate an e-Waybill from an Asset Movement. Use it when you move a machine or other asset to another place, with no sale.
+
+First, tick **Enable e-Waybill Generation from Asset Movement** in [GST Settings](./gst_settings#e-waybill-settings). You need API access for it, even to download a JSON file.
+
+![Asset Movement of a rapier loom to the weaving unit, then its e-Waybill number](./assets/e_waybill_asset_movement.webm "Aarav Textiles moves a rapier loom from its mill in Pandesara to its weaving unit in Sachin. Both are in Surat, with the same GSTIN.")
+
+1. Create the Asset Movement, with the assets and their locations. India Compliance takes the value of each asset after depreciation. The e-Waybill shows this value.
+
+   ![Asset Movement from Pandesara Mill to Sachin Weaving Unit, with no taxes and a Grand Total of ₹6,50,000](./assets/e_waybill_asset_movement_stills_value.png)
+
+   ::: example
+   Aarav Textiles bought the rapier loom for ₹6,50,000 in November 2026. No depreciation is booked on it yet, so its value on the e-Waybill is ₹6,50,000.
+   :::
+
+2. On the **E-Waybill Info** tab, India Compliance fills in your company address in **Bill From (Company)**. In **Bill To**, select the address that gets the asset.
+
+   ![E-Waybill Info tab with Bill From at the Pandesara mill and Bill To at the weaving unit, both with GSTIN 24AANCA0000J1Z8](./assets/e_waybill_asset_movement_stills_addresses.png)
+
+   If the purpose is **Receipt**, the asset comes to you. India Compliance then fills in **Bill To (Company)**. Select the sender in **Bill From**.
+
+   If the asset goes to another GSTIN, select the GST template in **Taxes and Charges Template** on the **Details** tab, as on a sale.
+
+3. Submit the Asset Movement. India Compliance does not generate the e-Waybill on submit.
+4. [Generate the e-Waybill from the menu](#supported-doctypes-to-generate-e-waybill). In **Sub Supply Type**, select why the asset moves. If both addresses have the same GSTIN, you can select **For Own Use**.
+
+   ![Generate e-Waybill dialog for the Asset Movement with Delivery Challan and For Own Use](./assets/e_waybill_asset_movement_stills_dialog.png)
 
 ## If something goes wrong
 
