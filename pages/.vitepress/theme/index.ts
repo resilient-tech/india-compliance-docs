@@ -8,6 +8,11 @@ import BlogIndex from './components/blog/BlogIndex.vue'
 import BlogPostFooter from './components/blog/BlogPostFooter.vue'
 import BlogPostHeader from './components/blog/BlogPostHeader.vue'
 import BlogTopic from './components/blog/BlogTopic.vue'
+import NotFound from './components/NotFound.vue'
+import SearchDocs from './components/SearchDocs.vue'
+import HomeTimeline from './components/HomeTimeline.vue'
+import HomeFooter from './components/HomeFooter.vue'
+import WhatsNewList from './components/WhatsNewList.vue'
 import CopyMarkdown from './components/CopyMarkdown.vue'
 import Term from './components/Term.vue'
 import VersionBanner from './components/VersionBanner.vue'
@@ -17,6 +22,7 @@ import './index.css';
 import './blocks.css';
 import './blog.css';
 import './vitepress2.css';
+import './home.css';
 import './print.css';
 
 // An old link keeps its #fragment; send it to the heading that holds the content now.
@@ -248,6 +254,7 @@ export default {
   Layout: () => h(DefaultTheme.Layout, null, {
     'doc-before': () => h(VersionBanner),
     'doc-footer-before': () => h(CopyMarkdown),
+    'not-found': () => h(NotFound),
   }),
   setup() {
     const route = useRoute()
@@ -297,6 +304,10 @@ export default {
     app.component('BlogAuthor', BlogAuthor)
     app.component('BlogTopic', BlogTopic)
     app.component('Term', Term)
+    app.component('SearchDocs', SearchDocs)
+    app.component('HomeTimeline', HomeTimeline)
+    app.component('HomeFooter', HomeFooter)
+    app.component('WhatsNewList', WhatsNewList)
     enhanceAppWithTabs(app)
   },
 } satisfies Theme

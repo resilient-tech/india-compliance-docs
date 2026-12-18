@@ -480,14 +480,14 @@
     transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .vp-doc .cards > ul > li {
+  .vp-doc .cards > :is(ul, ol) > li {
     transition: border-color 0.2s;
   }
 }
 
 /* ---------- Cards: a list of links inside ::: cards ---------- */
 
-.vp-doc .cards > ul {
+.vp-doc .cards > :is(ul, ol) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: 12px;
@@ -496,7 +496,13 @@
   list-style: none;
 }
 
-.vp-doc .cards > ul > li {
+/* A numbered list is done in order, so it stays in 1 column and reads top to bottom. */
+.vp-doc .cards > ol {
+  grid-template-columns: 1fr;
+  counter-reset: card;
+}
+
+.vp-doc .cards > :is(ul, ol) > li {
   position: relative;
   margin: 0;
   padding: 14px 16px;
@@ -507,12 +513,33 @@
   line-height: 1.55;
 }
 
-.vp-doc .cards > ul > li:hover,
-.vp-doc .cards > ul > li:focus-within {
+.vp-doc .cards > ol > li {
+  padding-left: 56px;
+  counter-increment: card;
+}
+
+.vp-doc .cards > ol > li::before {
+  content: counter(card);
+  position: absolute;
+  top: 13px;
+  left: 16px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 26px;
+  text-align: center;
+}
+
+.vp-doc .cards > :is(ul, ol) > li:hover,
+.vp-doc .cards > :is(ul, ol) > li:focus-within {
   border-color: var(--vp-c-brand-1);
 }
 
-.vp-doc .cards > ul > li > a:first-child {
+.vp-doc .cards > :is(ul, ol) > li > a:first-child {
   display: block;
   margin-bottom: 2px;
   color: var(--vp-c-text-1);
@@ -522,11 +549,17 @@
 }
 
 /* The whole card is the link. */
-.vp-doc .cards > ul > li > a:first-child::after {
+.vp-doc .cards > :is(ul, ol) > li > a:first-child::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
+}
+
+/* A second link in the line below stays clickable above the card link. */
+.vp-doc .cards > :is(ul, ol) > li > a:not(:first-child) {
+  position: relative;
+  z-index: 1;
 }
 
 /* ---------- Glossary term ---------- */
