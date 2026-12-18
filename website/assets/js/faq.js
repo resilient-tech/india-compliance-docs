@@ -12,7 +12,7 @@ var faq_list = [
     `By purchasing from us, you'll enjoy several benefits: <br>
         <ul>
             <li>One bundled package to access all APIs</li>
-            <li>Virtually lifetime validity for your credits</li>
+            <li>Credits valid for 12 months, extended when you buy again</li>
             <li>Easy purchase and management</li>
             <li>Micro pricing ensures you pay only for what you use</li>
             <li>Support for Open Source initiatives</li>
@@ -60,9 +60,8 @@ var faq_list = [
   </tr>
 </table>
 <div>
-  <p><strong>Lifetime Validity<sup>*</sup></strong></p>
-  <p> Initial validity is of 12 months. Gets extended whenever you make the next purchase.
-  </p>
+  <p><strong>Validity</strong></p>
+  <p>Credits are valid for 12 months. If you buy again before they expire, India Compliance also extends the credits that you have left.</p>
 </div>
 </div>
     `
@@ -72,8 +71,8 @@ var faq_list = [
     "Unfortunately, all purchases made are non-refundable. However, we provide a free trial for you to evaluate the service before making a purchase. Additionally, you have the flexibility to buy credits in smaller increments.",
   ],
   [
-    "How does unlimited validity work?",
-    "We give one year's validity with any purchase that you make. However, it gets extended for the unused credits if you make a new purchase before the expiry.",
+    "How long are credits valid?",
+    "Credits are valid for 12 months. If you buy again before they expire, India Compliance also extends the credits that you have left.",
   ],
   [
     "What is the service guarantee that you offer?",

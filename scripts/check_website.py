@@ -84,6 +84,11 @@ def check_site(base, www=False):
             off[p] = link.group(1).decode() if link else "no canonical"
     add("canonical", not off, str(off))
 
+    status, _, faq = fetch(base + "/assets/js/faq.js")
+    stale = [w for w in ("ifetime", "unlimited validity") if w.encode() in faq]
+    has_docs_line = b"Credits are valid for 12 months." in faq
+    add("credit_validity", status == 200 and not stale and has_docs_line, f"status {status}, stale {stale}, docs line {has_docs_line}")
+
     if www:
         status, headers, _ = fetch("https://www.indiacompliance.app/faq?utm_source=check", follow=False)
         where = headers.get("location")
