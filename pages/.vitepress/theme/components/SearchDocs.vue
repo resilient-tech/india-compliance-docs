@@ -1,24 +1,29 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData } from 'vitepress'
+import { openSearch } from '../search'
 
-// A large search field for pages without a sidebar. It opens the same search as the nav bar.
+// A large search field for pages without a sidebar. It opens the same search as the nav bar, with `query` in it.
+const props = defineProps<{ query?: string }>()
+
 const { theme } = useData()
 const placeholder = computed(
   () => theme.value.search?.options?.translations?.modal?.searchBox?.placeholderText ?? 'Type a word or paste the error message',
 )
-
-// The nav bar button loads the search on its first click, so click it in place of opening the search directly.
-function openSearch() {
-  document.querySelector<HTMLButtonElement>('.VPNavBarSearch .VPNavBarSearchButton')?.click()
-}
 </script>
 
 <template>
-  <button type="button" class="search-docs" aria-haspopup="dialog" @click="openSearch">
+  <button type="button" class="search-docs" aria-haspopup="dialog" @click="openSearch(props.query)">
     <span class="vpi-search search-docs-icon" aria-hidden="true"></span>
-    <span class="search-docs-text">{{ placeholder }}</span>
-    <span class="search-docs-action">Search</span>
+    <span v-if="props.query" class="search-docs-text is-query">{{ props.query }}</span>
+    <template v-else>
+      <span class="search-docs-text is-long">{{ placeholder }}</span>
+      <span class="search-docs-text is-short">Search or paste an error</span>
+    </template>
+    <span class="search-docs-action">
+      <span class="vpi-search search-docs-action-icon" aria-hidden="true"></span>
+      <span class="search-docs-action-text">Search</span>
+    </span>
   </button>
 </template>
 
@@ -61,6 +66,7 @@ function openSearch() {
 
 .search-docs-text {
   flex: 1;
+  min-width: 0;
 }
 
 .search-docs-action {
@@ -77,14 +83,42 @@ function openSearch() {
   background: var(--vp-button-brand-hover-bg);
 }
 
-/* On a narrow phone the placeholder needs the whole width; the field still reads as a search box. */
+.search-docs-text.is-query {
+  overflow: hidden;
+  color: var(--vp-c-text-1);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-docs-text.is-short,
+.search-docs-action-icon {
+  display: none;
+}
+
+/* On a narrow phone the action keeps its place as an icon, and the field says less, so neither is cut. */
 @media (width < 420px) {
-  .search-docs-action {
+  .search-docs-icon,
+  .search-docs-text.is-long,
+  .search-docs-action-text {
     display: none;
   }
 
-  .search-docs {
-    padding-right: 16px;
+  .search-docs-text.is-short,
+  .search-docs-action-icon {
+    display: block;
+  }
+
+  .search-docs-action {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .search-docs-action-icon {
+    width: 20px;
+    height: 20px;
   }
 }
 

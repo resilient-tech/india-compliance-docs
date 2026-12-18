@@ -16,7 +16,8 @@
         "capture:setup": "node capture/capture.mjs setup",
         "capture:mp4": "node capture/capture.mjs mp4",
         "docs:lint": "python3 scripts/lint_docs.py",
-        "blog:cards": "node scripts/blog_cards.mjs"
+        "blog:cards": "node scripts/blog_cards.mjs",
+        "search:check": "node scripts/check_search.mjs"
     },
     "keywords": [],
     "devDependencies": {

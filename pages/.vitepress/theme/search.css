@@ -1,0 +1,239 @@
+/* ---------- Search: DocSearch in the Warm minimal palette ---------- */
+
+/* VitePress maps most --docsearch-* tokens to the theme; these are the ones it leaves at Algolia's violet and blue. */
+:root:root {
+  --docsearch-key-color: var(--vp-c-text-2);
+  --docsearch-key-pressed-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12);
+  --docsearch-muted-color-darker: var(--vp-c-divider);
+  --docsearch-logo-color: var(--vp-c-text-2);
+  --docsearch-error-color: var(--vp-c-danger-1);
+  --docsearch-hit-shadow: none;
+  --docsearch-footer-shadow: 0 -1px 0 0 var(--vp-c-divider);
+  --docsearch-modal-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 16px 40px -12px rgb(0 0 0 / 0.28);
+  --docsearch-search-button-background: var(--vp-c-bg-alt);
+  --docsearch-search-button-text-color: var(--vp-c-text-2);
+}
+
+:root.dark {
+  --docsearch-key-pressed-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4);
+  --docsearch-modal-shadow: none;
+}
+
+/* The hit names its page first, so a reader sees where a heading lives before reading it. */
+.DocSearch-Hit-path {
+  order: -1;
+  color: var(--vp-c-text-2);
+  font-size: 0.75em;
+  font-weight: 500;
+}
+
+.DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-path {
+  color: var(--vp-c-text-1);
+}
+
+/* A paragraph hit gets a paragraph mark, not the three lines that read as a menu. */
+.DocSearch-Hit-icon:has(> svg > path[d^="M17 5H3"]) > svg {
+  display: none;
+}
+
+.DocSearch-Hit-icon:has(> svg > path[d^="M17 5H3"])::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 4v16'/%3E%3Cpath d='M17 4v16'/%3E%3Cpath d='M19 4H9.5a4.5 4.5 0 0 0 0 9H13'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* The no-results icon has Algolia's violet in its markup; the list of pages below it does the work. */
+.DocSearch-NoResults > .DocSearch-Screen-Icon {
+  display: none;
+}
+
+.DocSearch-NoResults {
+  gap: 16px;
+  margin-block-start: 1.5em;
+}
+
+.DocSearch-NoResults .DocSearch-Help {
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  user-select: auto;
+}
+
+.DocSearch-NoResults .DocSearch-Help a {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Search: the first screen and the no-results screen (search.ts) ---------- */
+
+.ic-search-start {
+  /* On a phone the search fills the screen, and the footer stays at its bottom. */
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 4px var(--docsearch-spacing) var(--docsearch-spacing);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ic-search-start[hidden] {
+  display: none;
+}
+
+.ic-search-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 4px 4px;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.ic-search-hint::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background-color: currentcolor;
+  /* Lucide clipboard-paste. */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 14h10'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v1.344'/%3E%3Cpath d='m17 18 4-4-4-4'/%3E%3Cpath d='M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 1.793-1.113'/%3E%3Crect x='8' y='2' width='8' height='4' rx='1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.ic-search-title {
+  margin: 16px 4px 6px;
+  color: var(--vp-c-text-1);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.ic-search-links {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ic-search-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background-color: var(--docsearch-hit-background);
+  color: var(--vp-c-text-1);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  text-decoration: none;
+}
+
+.ic-search-link::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background-color: var(--vp-c-text-2);
+  /* Lucide file-text. */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.ic-search-link.is-error::before {
+  /* Lucide circle-alert. */
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4'/%3E%3Cpath d='M12 16h.01'/%3E%3C/svg%3E");
+}
+
+.ic-search-link:hover,
+.ic-search-link:focus-visible {
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.ic-search-link:hover::before,
+.ic-search-link:focus-visible::before {
+  background-color: var(--vp-c-brand-1);
+}
+
+.ic-search-link:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: -2px;
+}
+
+.ic-search-empty {
+  width: 100%;
+  max-width: 28rem;
+  font-size: 1rem;
+  text-align: start;
+}
+
+.ic-search-empty-text {
+  margin: 0 4px 8px;
+  color: var(--vp-c-text-1);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* ---------- Landing on a heading (search.ts adds .is-landed for 2.4 seconds) ---------- */
+
+.vp-doc .is-landed {
+  border-radius: 2px;
+  animation: landed 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes landed {
+  0%,
+  50% {
+    outline: 2px solid var(--vp-c-brand-1);
+    outline-offset: 6px;
+    box-shadow: 0 0 0 6px var(--vp-c-brand-soft);
+    background-color: var(--vp-c-brand-soft);
+  }
+
+  100% {
+    outline: 2px solid transparent;
+    outline-offset: 6px;
+    box-shadow: 0 0 0 6px transparent;
+    background-color: transparent;
+  }
+}
+
+/* A section heading carries a rule and space above its text; the mark stays on the text. */
+.vp-doc h2.is-landed {
+  background-clip: content-box;
+  animation-name: landed-text;
+}
+
+@keyframes landed-text {
+  0%,
+  50% {
+    background-color: var(--vp-c-brand-soft);
+  }
+
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* Less motion: the mark shows and goes, with no fade. */
+@media (prefers-reduced-motion: reduce) {
+  .vp-doc .is-landed {
+    animation: none;
+    outline: 2px solid var(--vp-c-brand-1);
+    outline-offset: 6px;
+    background-color: var(--vp-c-brand-soft);
+    box-shadow: 0 0 0 6px var(--vp-c-brand-soft);
+  }
+
+  .vp-doc h2.is-landed {
+    outline: none;
+    box-shadow: none;
+  }
+}

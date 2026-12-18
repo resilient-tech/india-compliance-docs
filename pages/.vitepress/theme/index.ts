@@ -18,6 +18,7 @@ import CopyMarkdown from './components/CopyMarkdown.vue'
 import Term from './components/Term.vue'
 import VersionBanner from './components/VersionBanner.vue'
 import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
+import { markLanded, searchScreens } from './search'
 
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/jetbrains-mono';
@@ -27,6 +28,7 @@ import './blog.css';
 import './vitepress2.css';
 import './home.css';
 import './print.css';
+import './search.css';
 
 // An old link keeps its #fragment; send it to the heading that holds the content now.
 const reports = '/docs/gst-reports/miscellaneous_reports'
@@ -267,6 +269,12 @@ export default {
       addEventListener('afterprint', () => afterPrint?.())
     })
     onMounted(keepSearchHit)
+    onMounted(searchScreens)
+    onMounted(() => {
+      markLanded()
+      // A hash typed in the address bar changes the page without the router.
+      addEventListener('hashchange', () => markLanded())
+    })
     onMounted(() => {
       addEventListener('click', openShot, { capture: true })
       addEventListener('popstate', closeShot)
@@ -287,6 +295,11 @@ export default {
   },
   
   enhanceApp({ app, router }) {
+    // After every navigation, also one to the same address, which changes no route value: the reader can pick the same hit again.
+    router.onAfterRouteChange = () => {
+      if (inBrowser) nextTick(() => requestAnimationFrame(() => markLanded()))
+    }
+
     // A link inside the site changes the page without a reload, so onMounted never sees it.
     router.onBeforeRouteChange = (href) => {
       const to = movedAnchors[href]

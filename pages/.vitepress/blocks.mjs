@@ -236,27 +236,60 @@ function tableCards(state) {
     }
 }
 
-// On a page with `pageClass: error-list`, each ### message and its Why and Fix become one <section>, so they can be set as a unit.
-// A ### with `.symptom` names a problem the reader sees, not a message, so its section drops the message box.
+// An error reads the same on every page: the message, then its Why and Fix, set as one .error-entry.
+// On a page with `pageClass: error-list`, each ### message and what follows it become one <section>.
+// On any other page, each ::: details under "If something goes wrong" is one, with the message as its title.
+// A ### with `.symptom` names a problem the reader sees, not a message, so its section drops the message style.
 function errorEntries(state) {
-    if (!String(state.env.frontmatter?.pageClass ?? '').split(' ').includes('error-list')) return
+    const errorList = String(state.env.frontmatter?.pageClass ?? '').split(' ').includes('error-list')
     const html = (content) => Object.assign(new state.Token('html_block', '', 0), { content })
     const out = []
     let open = false
+    // The heading level of an "If something goes wrong" section, and the level of the accordion open in it.
+    let wrongSection = 0
+    let entryLevel = -1
     state.tokens.forEach((token, i) => {
         if (token.type === 'heading_open' && token.level === 0) {
+            const depth = Number(token.tag.slice(1))
+            if (wrongSection && depth <= wrongSection) wrongSection = 0
+            if (/^If something goes wrong$/i.test(state.tokens[i + 1].content.trim())) wrongSection = depth
+        }
+        if (errorList && token.type === 'heading_open' && token.level === 0) {
             if (open) out.push(html('</section>\n'))
             open = token.tag === 'h3'
             const symptom = token.attrGet('class')?.split(' ').includes('symptom')
             if (open) out.push(html(`<section class="error-entry${symptom ? ' symptom' : ''}">\n`))
+            if (open && !symptom) codeChip(state, state.tokens[i + 1])
         }
+        if (!errorList && wrongSection && token.type === 'container_details_open') {
+            token.attrJoin('class', 'error-entry')
+            // VitePress renders the rest of the info as the summary, so the message gets its own element there.
+            const message = token.info.trim().slice('details'.length).trim()
+            if (message) token.info = `details <span class="error-message">${message}</span>`
+            entryLevel = token.level + 1
+        }
+        if (token.type === 'container_details_close') entryLevel = -1
         // Only a paragraph that opens with Why: or Fix: has a label; other bold words stay in their sentence.
         const kids = (state.tokens[i + 1]?.children ?? []).filter((kid) => kid.type !== 'text' || kid.content)
-        if (open && token.type === 'paragraph_open' && token.level === 0 && kids[0]?.type === 'strong_open' && /^(Why|Fix):$/.test(kids[1]?.content ?? '')) {
+        const inEntry = (open && token.level === 0) || token.level === entryLevel
+        if (inEntry && token.type === 'paragraph_open' && kids[0]?.type === 'strong_open' && /^(Why|Fix):$/.test(kids[1]?.content ?? '')) {
             token.attrJoin('class', 'error-label')
         }
         out.push(token)
     })
     if (open) out.push(html('</section>\n'))
     state.tokens = out
+}
+
+// A portal code such as "2150: Duplicate IRN" shows the code as a chip. The colon stays in the text, hidden,
+// so a copied heading and the search record still read "2150: Duplicate IRN". The anchor id is already set.
+function codeChip(state, inline) {
+    const first = inline.children?.[0]
+    const match = first?.type === 'text' && /^(\d{3,5}):\s/.exec(first.content)
+    if (!match) return
+    const chip = Object.assign(new state.Token('html_inline', '', 0), {
+        content: `<span class="error-code">${match[1]}<span class="error-code-colon">:</span></span> `,
+    })
+    first.content = first.content.slice(match[0].length)
+    inline.children.unshift(chip)
 }
