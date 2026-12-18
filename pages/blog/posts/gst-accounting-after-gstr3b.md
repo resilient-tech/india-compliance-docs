@@ -167,8 +167,8 @@ On the GST Portal, the **Payment of tax** table of GSTR-3B (Table 6.1) shows the
 </thead>
 <tbody>
 <tr><td>IGST</td><td class="num end">0</td><td class="num end">0</td><td class="num end">0</td><td class="num end">0</td><td class="num end">0</td><td class="num end">0</td><td class="num end">0</td></tr>
-<tr><td>CGST</td><td class="num end">0</td><td class="num end">100</td><td class="num end">25</td><td class="num end">0</td><td class="blocked"></td><td class="num end">75</td><td class="num end">0</td></tr>
-<tr><td>SGST</td><td class="num end">0</td><td class="num end">100</td><td class="num end">25</td><td class="blocked"></td><td class="num end">0</td><td class="num end">75</td><td class="num end">0</td></tr>
+<tr><td>CGST</td><td class="num end">0</td><td class="num end">100</td><td class="num end">25</td><td class="num end">0</td><td class="blocked"><span class="visually-hidden">Not allowed</span></td><td class="num end">75</td><td class="num end">0</td></tr>
+<tr><td>SGST</td><td class="num end">0</td><td class="num end">100</td><td class="num end">25</td><td class="blocked"><span class="visually-hidden">Not allowed</span></td><td class="num end">0</td><td class="num end">75</td><td class="num end">0</td></tr>
 </tbody>
 </table>
 </div>
