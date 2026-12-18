@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Check what a visitor and a crawler get from a website deploy. Usage: check_website.py check <base> [--www] | compare <old> <new>."""
+import re
 import subprocess
 import sys
 import urllib.error
 import urllib.request
+from pathlib import Path
 from urllib.parse import quote
 
 APEX = "https://indiacompliance.app"
@@ -43,12 +45,22 @@ def check_site(base, www=False):
 
     status, _, home = fetch(base + "/")
     add("home", status == 200 and b"India Compliance" in home, f"status {status}")
-    codes = status_of(PAGES)
-    add("pages", all(c == 200 for c in codes.values()), str(codes))
-    codes = status_of(p + ".html" for p in PAGES)
-    add("old_html_urls", all(c == 200 for c in codes.values()), str(codes))
-    codes = status_of(TEMPLATES)
-    add("templates", all(c == 200 for c in codes.values()), str(codes))
+
+    def own_pages(paths):
+        # A host that answers every path with the home page must not pass.
+        wrong = {}
+        for p in paths:
+            code, _, body = fetch(base + p)
+            if code != 200 or body == home:
+                wrong[p] = "home page" if code == 200 else code
+        return wrong
+
+    wrong = own_pages(PAGES)
+    add("pages", not wrong, str(wrong))
+    wrong = own_pages(p + ".html" for p in PAGES)
+    add("old_html_urls", not wrong, str(wrong))
+    wrong = own_pages(TEMPLATES)
+    add("templates", not wrong, str(wrong))
     codes = status_of(MISSING)
     add("not_found", all(c == 404 for c in codes.values()), str(codes))
 
@@ -64,8 +76,13 @@ def check_site(base, www=False):
     add("build_files_hidden", all(c == 404 for c in codes.values()), str(codes))
     good, cut = home.count(REFERRAL), home.count(b'referrer=99df7a8"')
     add("referral", good == 2 and cut == 0, f"{good} full, {cut} truncated")
-    on_www = [p for p in ("/", *PAGES) if b"https://www.indiacompliance.app" in fetch(base + p)[2]]
-    add("canonical", not on_www, f"www links on {on_www}")
+    off = {}
+    for p in ("/", *PAGES):
+        body = fetch(base + p)[2]
+        link = re.search(rb'<link[^>]*rel="canonical"[^>]*href="([^"]*)"', body)
+        if not link or link.group(1).decode() != APEX + p or b"https://www.indiacompliance.app" in body:
+            off[p] = link.group(1).decode() if link else "no canonical"
+    add("canonical", not off, str(off))
 
     if www:
         status, headers, _ = fetch("https://www.indiacompliance.app/faq?utm_source=check", follow=False)
@@ -75,8 +92,9 @@ def check_site(base, www=False):
 
 
 def site_paths():
+    root = Path(__file__).resolve().parent.parent
     # Fixed git subcommand with no user input.
-    files = subprocess.run(["git", "ls-files", "website"], capture_output=True, text=True, check=True).stdout  # nosec B603 B607
+    files = subprocess.run(["git", "-C", str(root), "ls-files", "website"], capture_output=True, text=True, check=True).stdout  # nosec B603 B607
     return ["/" + quote(f.removeprefix("website/")) for f in files.splitlines()]
 
 
@@ -94,8 +112,9 @@ def main(argv):
     if len(argv) in (2, 3) and argv[0] == "check":
         results = check_site(argv[1], www="--www" in argv[2:])
     elif len(argv) == 3 and argv[0] == "compare":
-        differ = compare_sites(argv[1], argv[2], site_paths())
-        results = [(f"compare {p}", False, "differs, or not 200 on both") for p in differ] or [("compare", True, "")]
+        paths = site_paths()
+        differ = compare_sites(argv[1], argv[2], paths)
+        results = [(f"compare {p}", False, "differs, or not 200 on both") for p in differ] or [("compare", bool(paths), "no website files to compare")]
     else:
         sys.exit(__doc__)
     for name, ok, detail in results:
