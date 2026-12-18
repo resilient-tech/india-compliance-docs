@@ -110,7 +110,7 @@ async function stills(d) {
   await d.wait(500);
   await d.shot("turnover", [table, visible('.modal-dialog [data-fieldname="total_turnover"]')], {
     pad: 10,
-    phone: { css: d.columns("distribution_table", { address: 140, turnover_amount: 130, distribution_ratio: 70 }) },
+    phone: { css: d.columns("distribution_table", { address: 125, turnover_amount: 125, distribution_ratio: 90 }) },
   });
 
   await button("Create ISD Distribution Invoices").click();

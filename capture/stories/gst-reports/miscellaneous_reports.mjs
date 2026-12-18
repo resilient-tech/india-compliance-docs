@@ -116,7 +116,7 @@ export default {
 
     await report("e_invoice", "e-Invoice Summary", { ...COMPANY, voucher_type: "Sales Invoice", ...between(MAY) }, {
       posting_date: 110, sales_invoice: 150, einvoice_status: 150, customer: 220, base_grand_total: 140,
-    }, { ring: () => row(1, 5), phone: { cols: { 3: 110, 4: 230 }, ring: () => cells(1, 3, 4) } });
+    }, { ring: () => row(1, 5), phone: { cols: { 3: 130, 4: 210 }, ring: () => cells(1, 3, 4) } });
 
     await report("hsn_outward", "HSN-wise-summary of outward supplies", { ...COMPANY, ...GSTIN, ...between(NOVEMBER), bifurcate_hsn: 1 }, {
       hsn_code: 100, total_taxable_value: 130, total_igst_amount: 190, total_cgst_amount: 168, total_sgst_amount: 180, invoice_type: 120,
@@ -124,7 +124,7 @@ export default {
 
     await report("advances", "GST Advance Detail", { ...COMPANY, to_date: MAY[1] }, {
       payment_entry: 188, customer_name: 190, paid_amount: 126, gst_paid: 116, gst_allocated: 126, against_voucher: 142,
-    }, { ring: () => totals(6), phone: { width: 460, cols: { 2: 125, 3: 112, 4: 98, 5: 92 }, ring: () => [text(footer(2)), text(footer(5))] } });
+    }, { ring: () => totals(6), phone: { width: 520, cols: { 2: 170, 3: 112, 4: 98, 5: 92 }, ring: () => [text(footer(2)), text(footer(5))] } });
 
     await report("purchase_register", "GST Purchase Register", {
       ...COMPANY, date_range: NOVEMBER, filter_by: "ITC Claim Period", sub_section: "4", summary_by: "Overview",
@@ -134,7 +134,7 @@ export default {
 
     await report("itc_availed", "Summary of ITC Availed", { ...COMPANY, date_range: MAY, filter_by: "ITC Claim Period" }, {
       details: 480, igst_amount: 146, cgst_amount: 126, sgst_amount: 136,
-    }, { ring: () => row(3, 4), open: [0], phone: { width: 470, cols: { 1: 135, 2: 95, 3: 95, 4: 95 }, ring: () => cells(3, 1, 4) } });
+    }, { ring: () => row(3, 4), open: [0], phone: { width: 490, cols: { 1: 150, 2: 95, 3: 95, 4: 95 }, ring: () => cells(3, 1, 4) } });
 
     // No rate column: the report adds up the rates, so its total means nothing.
     await report("hsn_inward", "HSN-wise-summary of inward supplies", { ...COMPANY, ...GSTIN, ...between(MAY), filter_by: "ITC Claim Period" }, {
@@ -143,7 +143,7 @@ export default {
 
     await report("account_wise", "GST Account-wise Summary", { ...COMPANY, date_range: MAY, voucher_type: "Purchase" }, {
       account_name: 300, total_amount: 170, total_itc: 180, total_itc_availed: 230,
-    }, { ring: () => select("voucher_type"), phone: { cols: { 1: 150, 3: 110, 4: 110 }, filters: ["voucher_type"] } });
+    }, { ring: () => select("voucher_type"), phone: { width: 440, cols: { 1: 180, 3: 110, 4: 110 }, filters: ["voucher_type"] } });
 
     await report("bill_of_entry", "Bill of Entry Summary", { ...COMPANY, ...between(MAY) }, {
       bill_of_entry_no: 80, bill_of_entry_date: 110, payment_journal_entry: 200, total_customs_duty: 150, "Input Tax IGST - RT": 155, total_amount_payable: 140,

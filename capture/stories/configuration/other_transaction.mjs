@@ -129,7 +129,7 @@ export default {
         await d.shot("use_advance", [page.locator(".form-tabs-list:visible").first(), field("advances")], {
           pad: 8,
           ring: text(gridRow("advances", 1)),
-          phone: { css: d.columns("advances", { reference_name: 150, advance_amount: 95, allocated_amount: 95 }) },
+          phone: { css: d.columns("advances", { reference_name: 120, advance_amount: 120, allocated_amount: 100 }) },
         });
       });
 

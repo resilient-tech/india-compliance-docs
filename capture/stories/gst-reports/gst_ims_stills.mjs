@@ -98,7 +98,10 @@ export default {
     // Only IGST differs here, so the phone still leaves out the CGST, SGST and cess columns, and is a little wider so the remark shows in full.
     await d.shot("credit_note", [head, dialog], {
       ring: inside(input("igst").locator("xpath=..")),
-      phone: { width: 440, css: ".modal.show table :is(td, th):is(:nth-child(3), :nth-child(4), :nth-child(5)) { display: none }" },
+      phone: {
+        width: 440,
+        css: ".modal.show table :is(td, th):is(:nth-child(3), :nth-child(4), :nth-child(5)) { display: none }\n.modal.show input[data-fieldname=remarks] { min-width: 160px }",
+      },
     });
     await button(dialog, "Confirm & Apply").click();
     await settle().catch(() => {});

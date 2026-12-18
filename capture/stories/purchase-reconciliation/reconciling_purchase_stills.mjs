@@ -188,7 +188,7 @@ export default {
     await d.shot("credentials", [tabs, field("credentials")], {
       pad: 12,
       ring: text(field("credentials").locator('.grid-row[data-idx="2"]')),
-      phone: { pad: 4, width: 460, css: d.columns("credentials", { company: 130, service: 90, username: 140, password: 70 }) },
+      phone: { pad: 4, width: 460, css: d.columns("credentials", { company: 110, service: 85, username: 120, password: 80 }) },
     });
   },
 };

@@ -84,6 +84,7 @@ export default {
         phone: {
           css: `.page-form .frappe-control${kept} { display: none !important }\n${d.reportColumns(phone.cols)}`,
           targets: [title, header(keep[0]), phoneBottom],
+          width: phone.width,
           ring: await (phone.ring ?? ring)?.(),
         },
       });
@@ -110,7 +111,7 @@ export default {
       "GST Advance Detail",
       { from_date: year[0], to_date: year[1], show_for_period: 1, show_summary: 1 },
       { payment_entry: 185, customer_name: 220, paid_amount: 130, gst_paid: 120, gst_allocated: 130 },
-      { ring: () => [inner(cell(4, 0)), inner(cell(5, 0))], phone: { cols: { 2: 140, 4: 100, 5: 100 } } },
+      { ring: () => [inner(cell(4, 0)), inner(cell(5, 0))], phone: { width: 440, cols: { 2: 170, 4: 100, 5: 100 } } },
     );
 
     await report(

@@ -137,7 +137,7 @@ export default {
     await d.shot("reconcile", [tabs, await collapse()], {
       pad: 8,
       ring: [text(cell(0, 0)), text(cell(6, 4))],
-      phone: { width: 420, css: d.reportColumns({ 1: 250, 3: 115 }), ring: [text(cell(1, 0)), text(cell(3, 4))] },
+      phone: { width: 440, css: d.reportColumns({ 1: 245, 3: 125 }), ring: [text(cell(1, 0)), text(cell(3, 4))] },
     });
 
     await tab("filed").click();
@@ -163,7 +163,7 @@ export default {
     await d.shot("errors", [tabs, cell(5, 0)], {
       ring: [text(cell(0, 0)), text(cell(5, 0))],
       // Wider, so the code, the message and the invoice each show in full.
-      phone: { width: 520, css: d.reportColumns({ 2: 65, 3: 245, 4: 130 }), targets: [tabs, cell(4, 0)], ring: [text(cell(2, 0)), text(cell(4, 0))] },
+      phone: { width: 560, css: d.reportColumns({ 2: 65, 3: 245, 4: 150 }), targets: [tabs, cell(4, 0)], ring: [text(cell(2, 0)), text(cell(4, 0))] },
     });
 
     await show("ready");

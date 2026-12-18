@@ -233,7 +233,7 @@ export default {
           pad: 12,
           ring: [text(cell(food, 0), 9), text(cell(food, 4), 9)],
           // The phone still leaves out the date, so the account shows in full with its debit and credit.
-          phone: { css: d.reportColumns({ 2: 170, 3: 100, 4: 100 }), ring: [text(cell(food, 2), 9), text(cell(food, 4), 9)] },
+          phone: { width: 440, css: d.reportColumns({ 2: 200, 3: 100, 4: 100 }), ring: [text(cell(food, 2), 9), text(cell(food, 4), 9)] },
         });
       });
 
