@@ -9,6 +9,12 @@ const FIT = `
   .tooltip { display: none !important; }
 `;
 
+// A phone still's report headers wrap, so a narrow column still shows its whole name.
+const WRAP_HEADS = `
+  .dt-cell--header .dt-cell__content { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; height: auto !important; }
+  .dt-row-header, .dt-row-header .dt-cell--header { height: auto !important; }
+`;
+
 export default {
   world: "aarav",
   url: "/desk",
@@ -38,19 +44,32 @@ export default {
     await page.waitForFunction(() => cur_frm?.doc?.docstatus === 1);
     await d.scrollTo(section("taxes_and_charges"), 120);
     await d.wait(400);
-    await d.shot("challan", [section("taxes_and_charges"), section("total_taxes")], { pad: 0, ring: field("taxes_and_charges") });
+    await d.shot("challan", [section("taxes_and_charges"), section("total_taxes")], {
+      pad: 0,
+      ring: field("taxes_and_charges"),
+      phone: { css: d.columns("taxes", { account_head: 190, tax_amount: 130 }) },
+    });
 
     await open(`subcontracting-receipt/${data.receipt}`);
     await page.waitForFunction(() => cur_frm?.doc?.docstatus === 1);
     await page.getByRole("tab", { name: "Other Info", exact: true }).click();
     await d.wait(400);
     const reference = field("doc_references").locator(".grid-body .grid-row").first();
-    await d.shot("references", [page.locator(".form-tabs-list:visible").first(), section("doc_references")], { pad: 0, top: 96, ring: slim(reference, 2) });
+    await d.shot("references", [page.locator(".form-tabs-list:visible").first(), section("doc_references")], {
+      pad: 0,
+      top: 96,
+      ring: slim(reference, 2),
+      // A narrow page cuts the tab after Other Info at the edge.
+      phone: {
+        css: [d.columns("doc_references", { link_doctype: 140, link_name: 180 }), ".form-tabs-list .nav-item:not(:has(.active)) { display: none !important }"].join("\n"),
+      },
+    });
 
     // A report has no sidebar, so the page is then exactly one still wide.
     await page.setViewportSize({ width: 1008, height: 1100 });
 
-    const report = async (shot, category, columns) => {
+    // `phone` is the columns of the phone still, by index, and their widths, and the page width that holds them.
+    const report = async (shot, category, columns, phone) => {
       await open("query-report/GST Job Work Stock Movement");
       await page.addStyleTag({ content: FIT });
       await page.evaluate((category) => frappe.query_report.set_filter_value({ company_gstin: "24AANCA0000J1Z8", from_date: "2026-04-01", to_date: "2026-09-30", category }), category);
@@ -73,14 +92,24 @@ export default {
       await d.wait(800);
       const last = Object.keys(columns).length;
       const cell = (col) => page.locator(`.dt-row-0 .dt-cell--col-${col}`).first();
-      await d.shot(shot, [head, cell(last)], { pad: 12, ring: [slim(cell(0)), slim(cell(last))] });
+      const kept = Object.keys(phone.columns);
+      await d.shot(shot, [head, cell(last)], {
+        pad: 12,
+        ring: [slim(cell(0)), slim(cell(last))],
+        phone: {
+          width: phone.width,
+          css: [d.reportColumns(phone.columns), WRAP_HEADS].join("\n"),
+          targets: [head, cell(kept.at(-1))],
+          ring: [slim(cell(kept[0])), slim(cell(kept.at(-1)))],
+        },
+      });
     };
 
     await report("table_4", "Sent for Job Work (Table 4)", {
       posting_date: 116, invoice_no: 140, item_code: 142, qty: 92, taxable_value: 124, cgst_amount: 128, sgst_amount: 128,
-    });
+    }, { width: 440, columns: { 3: 168, 5: 116, 6: 104 } });
     await report("table_5a", "Received back from Job Worker (Table 5A)", {
       posting_date: 110, original_challan_no: 160, invoice_no: 230, item_code: 160, qty: 100,
-    });
+    }, { width: 460, columns: { 2: 150, 3: 112, 4: 168 } });
   },
 };

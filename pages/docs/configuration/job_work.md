@@ -71,9 +71,9 @@ Open **GST Job Work Stock Movement**. It opens on the last half-year. If you fil
 
 Select each list in **Invoice Category**, and compare it with your challans.
 
-![Sent for Job Work (Table 4) with the Stock Entry of 6 Aug 2026 for 1,000 m of Grey Cotton Fabric, a taxable value of ₹90,000 and CGST and SGST of ₹2,250 each](./assets/job_work_stills_table_4.png)
+![Sent for Job Work (Table 4) with Grey Cotton Fabric, a taxable value of ₹90,000 and CGST of ₹2,250](./assets/job_work_stills_table_4.png)
 
-![Received back from Job Worker (Table 5A) with challan SDW/0214 for 1,000 m of Dyed Cotton Fabric against the original challan of 6 Aug 2026](./assets/job_work_stills_table_5a.png)
+![Received back from Job Worker (Table 5A) with challan SDW/0214 for Dyed Cotton Fabric, against the Stock Entry that sent the fabric](./assets/job_work_stills_table_5a.png)
 
 ### Upload the file on the GST Portal
 
@@ -96,19 +96,15 @@ On the Subcontracting Receipt, click **Create > Subcontract Return**. ITC-04 sho
 ## If something goes wrong
 
 ::: details Some entries are skipped in Table 5A because Original Challan No is missing.
-**Why:** a Subcontracting Receipt has no **Original Document References**.
-
-**Fix:** cancel the receipt and amend it. Click **Fetch Original Document Reference**, then submit it. Then export the file again.
+**Fix:** cancel the Subcontracting Receipt, amend it and fetch its original challan. See [Fix GST returns errors](../gst-reports/troubleshooting#some-entries-are-skipped-in-table-5a-because-original-challan-no-is-missing).
 :::
 
 ::: details Please Select Original Document Reference for ITC-04 Reporting
-**Why:** the Stock Entry or the Subcontracting Receipt has no link to the challan that sent the goods.
-
-**Fix:** click **Fetch Original Document Reference**. If no row comes, add the Stock Entry that sent the goods in **Original Document References**.
+**Fix:** click **Fetch Original Document Reference**. See [Fix GST returns errors](../gst-reports/troubleshooting#please-select-original-document-reference-for-itc-04-reporting).
 :::
 
 ::: details Date range does not belong to any Quarterly, Half Yearly or Annual Returns.
-**Why:** **From Date** and **To Date** are in 2 different financial years.
-
-**Fix:** set the dates to 1 Apr and 30 Sep, to 1 Oct and 31 Mar, or to the full financial year.
+**Fix:** set the dates to a half-year or a full financial year. See [Fix GST returns errors](../gst-reports/troubleshooting#date-range-does-not-belong-to-any-quarterly-half-yearly-or-annual-returns).
 :::
+
+For other messages, see [Fix GST returns errors](../gst-reports/troubleshooting).
