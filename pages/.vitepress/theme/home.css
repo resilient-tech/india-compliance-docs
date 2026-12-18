@@ -115,6 +115,50 @@
   display: none;
 }
 
+/* On a phone the rail becomes a strip of the dates under the nav bar. */
+.month-strip {
+  position: sticky;
+  top: var(--vp-nav-height);
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  margin: 0 -24px;
+  padding: 8px 24px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg);
+}
+
+@media (min-width: 640px) {
+  .month-strip {
+    margin: 0 -48px;
+    padding: 8px 48px;
+  }
+}
+
+@media (min-width: 960px) {
+  .month-strip {
+    display: none;
+  }
+}
+
+.month-strip li {
+  flex: 1;
+  padding: 4px 0;
+  border-radius: 6px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.month-strip li.is-active {
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
 /* The rail stays in view while the month scrolls past it. */
 @media (min-width: 960px) {
   .month-rail {
@@ -133,13 +177,39 @@
   border-right: 1px solid var(--vp-c-divider);
 }
 
+.month-name {
+  position: absolute;
+  top: 0;
+  right: 16px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+/* Sales and bills happen all month, so they light the whole run of days. */
+.month-band {
+  position: absolute;
+  top: 8%;
+  right: -2px;
+  width: 3px;
+  height: 72%;
+  border-radius: 2px;
+  background-color: var(--vp-c-brand-soft);
+  transition: background-color 0.4s ease-out;
+}
+
+.is-daily .month-band {
+  background-color: var(--vp-c-brand-1);
+}
+
 .month-tick {
   position: absolute;
   right: 0;
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--vp-c-text-3);
+  color: var(--vp-c-text-2);
   font-size: 12px;
   line-height: 16px;
   font-variant-numeric: tabular-nums;
@@ -164,6 +234,10 @@
   width: 16px;
   height: 2px;
   background-color: var(--vp-c-text-3);
+}
+
+.month-tick.is-year {
+  font-size: 15px;
 }
 
 .month-today {
@@ -206,12 +280,12 @@
   }
 
   .month-stop .screen {
-    opacity: 0.55;
-    transition: opacity 0.4s ease-out;
+    box-shadow: none;
+    transition: box-shadow 0.4s ease-out;
   }
 
   .month-stop.is-active .screen {
-    opacity: 1;
+    box-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.35);
   }
 }
 
@@ -363,6 +437,7 @@
 }
 
 .screen-rows b {
+  white-space: nowrap;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -461,6 +536,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .month-marker,
+  .month-band,
+  .month-strip li,
   .month-stop .screen {
     transition: none;
   }
@@ -504,13 +581,27 @@
   }
 }
 
+.home-also li {
+  padding: 12px 0 14px;
+  border-top: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  line-height: 21px;
+}
+
 .home-also li a {
   display: block;
-  padding: 12px 0;
-  border-top: 1px solid var(--vp-c-divider);
+  margin-bottom: 2px;
   color: var(--vp-c-text-1);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.home-also > p {
+  margin-top: 16px;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
   line-height: 22px;
 }
 
@@ -571,19 +662,6 @@
 
 .home-steps li a:hover {
   color: var(--vp-c-brand-1);
-  text-decoration: underline;
-}
-
-.home-steps > p {
-  margin-top: 32px;
-  color: var(--vp-c-text-2);
-  font-size: 14px;
-  line-height: 22px;
-}
-
-.home-steps > p a {
-  color: var(--vp-c-brand-1);
-  font-weight: 500;
   text-decoration: underline;
 }
 

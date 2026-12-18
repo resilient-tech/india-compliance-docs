@@ -13,9 +13,9 @@ description: "India Compliance is a free, open-source app for ERPNext. It handle
 
 # Your GST, from invoice to return, in ERPNext
 
-India Compliance is a free, open-source app for ERPNext. It handles the GST on every invoice and bill, and prepares your returns from the same books.
+India Compliance is a free, open-source app. It puts the right GST on every invoice and bill, generates the e-Invoice and the e-Waybill, and prepares your returns from the same books.
 
-<p class="home-actions"><a class="home-start" href="/docs/getting-started/introduction">Start here</a></p>
+<p class="home-actions"><a class="home-start" href="/docs/getting-started/introduction">Get started</a></p>
 
 </div>
 
@@ -26,13 +26,23 @@ India Compliance is a free, open-source app for ERPNext. It handles the GST on e
 ## Also covered
 
 - [Exports and SEZ](/docs/configuration/exports_and_sez)
-- [Imports and Bill of Entry](/docs/configuration/import_and_bill_of_entry)
+  With IGST or under a LUT
+- [Imports](/docs/configuration/import_and_bill_of_entry)
+  Bill of Entry and IGST on imports
 - [Reverse charge](/docs/configuration/reverse_charge)
+  GST that you pay instead of the supplier
 - [Credit and debit notes](/docs/configuration/credit_and_debit_notes)
+  Linked to the original invoice
 - [Input service distribution](/docs/configuration/input_service_distribution)
+  ITC passed on to your branches
 - [GSTIN verification](/docs/miscellaneous/gstin_verification)
+  Party details from the GSTIN
 - [GST reports](/docs/gst-reports/miscellaneous_reports)
+  Registers, HSN summaries and balances
 - [Audit trail](/docs/miscellaneous/audit_trail)
+  A record of every change
+
+Not covered yet: TCS, Form 26Q and filing GSTR-6.
 
 </section>
 
@@ -43,9 +53,7 @@ India Compliance is a free, open-source app for ERPNext. It handles the GST on e
 1. [Install India Compliance](/docs/getting-started/installation)
 2. [Set up GST](/docs/configuration/gst_setup)
 3. [Make your first sale](/docs/configuration/sales_transaction)
-4. [Connect to the GST Portal](/docs/getting-started/india_compliance_account)
-
-India Compliance is open source, and built on the [Frappe Framework](https://github.com/frappe/frappe) like ERPNext.
+4. [Connect to the GST Portal](/docs/purchase-reconciliation/purchase_reconciliation_setup)
 
 </section>
 

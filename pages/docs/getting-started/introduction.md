@@ -37,7 +37,7 @@ Do these in order:
    Add your GSTINs and HSN codes, and turn on the GST settings that you need.
 3. [Make your first sale](/docs/configuration/sales_transaction)
    Bill a customer. India Compliance adds the GST.
-4. [Set up the GST Returns API](/docs/purchase-reconciliation/purchase_reconciliation_setup)
+4. [Connect to the GST Portal](/docs/purchase-reconciliation/purchase_reconciliation_setup)
    You need it for GSTR-1, GSTR-3B, IMS and purchase reconciliation. Open an [India Compliance Account](/docs/getting-started/india_compliance_account) first, unless your site is on Frappe Cloud.
 
 :::
@@ -48,8 +48,7 @@ Do these in order:
 
 | To do this | Read |
 | --- | --- |
-| Get the <Term>IRN</Term> and the QR code of an invoice | [Generate an e-Invoice](../ewaybill-and-einvoice/generating_e_invoice) |
-| Cancel an e-Invoice | [Cancel an e-Invoice](../ewaybill-and-einvoice/generating_e_invoice#cancelling-e-invoice) |
+| Get the <Term>IRN</Term> and the QR code of an invoice, or cancel it | [Generate an e-Invoice](../ewaybill-and-einvoice/generating_e_invoice) |
 | Get an e-Waybill when you move goods | [Generate an e-Waybill](../ewaybill-and-einvoice/generating_e_waybill) |
 | Update the vehicle number of an e-Waybill, extend it or cancel it | [Update, extend or print an e-Waybill](../ewaybill-and-einvoice/generating_e_waybill#change-an-e-waybill) |
 | Make a credit note or a debit note | [Credit notes and debit notes](../configuration/credit_and_debit_notes) |
@@ -64,9 +63,11 @@ Do these in order:
 
 | To do this | Read |
 | --- | --- |
-| Prepare and file your return of sales | [GSTR-1](../gst-reports/gstr1) |
-| Prepare and file the return on which you pay GST | [GSTR-3B](../gst-reports/gstr3b) |
+| Prepare, upload and file GSTR-1 | [GSTR-1](../gst-reports/gstr1) |
 | Match your purchases with GSTR-2B before you claim <Term>ITC</Term> | [Reconcile purchases](../purchase-reconciliation/reconciling_purchase) |
+| Accept or reject your suppliers' invoices | [Invoice Management System](../gst-reports/gst_ims) |
+| Prepare GSTR-3B, then file it on the GST Portal | [GSTR-3B](../gst-reports/gstr3b) |
+| Fill GSTR-9 from your reports | [GSTR-9](../gst-reports/gstr9) |
 | Find a report, for example missing e-Invoices or GST balances | [Find the right GST report](../gst-reports/miscellaneous_reports) |
 
 ### Fix an error
@@ -77,4 +78,4 @@ Do these in order:
 | An error from the e-Invoice or e-Waybill portal | [e-Invoice and e-Waybill errors](../ewaybill-and-einvoice/troubleshooting) |
 | An error when you prepare, file or reconcile a return | [GST returns errors](../gst-reports/troubleshooting) |
 
-India Compliance is open source, and built on the [Frappe Framework](https://github.com/frappe/frappe) like ERPNext.
+Resilient Tech builds India Compliance on the [Frappe Framework](https://github.com/frappe/frappe), which also runs ERPNext.
