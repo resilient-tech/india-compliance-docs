@@ -22,6 +22,8 @@ structured_data:
 
 India Compliance prepares your <Term k="gstr-1">GSTR-1</Term> from your sales in ERPNext, uploads it to the GST Portal and files it.
 
+From version 16, this page is **GSTR-1**. In version 15, it is **GSTR-1 Beta**, next to the legacy GSTR-1 report.
+
 If you file every month, the due date is the 11th of the next month. If you file every quarter, the due date is the 13th of the month after the quarter.
 <small>Source: [Form GSTR-1 FAQs, GST Portal](https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm)</small>
 
@@ -31,6 +33,7 @@ If you file every month, the due date is the 11th of the next month. If you file
 
 - Submit the Sales Invoices of the period.
 - Sign up for an [India Compliance Account](../getting-started/india_compliance_account).
+- Have [API credits](../getting-started/india_compliance_account#credits). Generating, uploading and filing GSTR-1 use them.
 - Complete the [GST Returns API setup](../purchase-reconciliation/purchase_reconciliation_setup). Then tick **Enable GSTR-1 API Features** in **GST Settings**.
 
 If you do not have API access, [file with a JSON file](#file-with-json).
@@ -130,41 +133,27 @@ The status changes to **Filed**. India Compliance downloads the filed GSTR-1. Th
 ## If something goes wrong
 
 ::: details GST HSN Code is missing in one or more invoices. Please ensure all invoices include the HSN Code, as it is Mandatory for filing GSTR-1.
-**Why:** an item on an invoice of the period has no HSN/SAC code.
-
-**Fix:** open the invoice. Set **HSN/SAC** on the item row and click **Update**. You can do this on a submitted invoice. Then click **Recompute** on the **Books** tab, and click **Upload** again.
+**Fix:** set **HSN/SAC** on the item row of the invoice. See [Fix GST returns errors](./troubleshooting#gst-hsn-code-is-missing-in-one-or-more-invoices-please-ensure-all-invoices-include-the-hsn-code-as-it-is-mandatory-for-filing-gstr-1).
 :::
 
-::: details The Upload Errors tab opens
-**Why:** the GST Portal rejected one or more invoices. The tab shows the error code and the error message for each invoice.
-
-**Fix:** correct the invoice. Click **Recompute** on the **Books** tab, then click **Upload** again.
-
-![Upload Errors tab with error RT028, GSTIN is invalid, on invoice SINV-26-00002](./assets/gstr1_stills_errors.png)
+::: details Data uploading is completed with errors
+**Fix:** correct the invoices on the **Upload Errors** tab. See [Fix GST returns errors](./troubleshooting#data-uploading-is-completed-with-errors).
 :::
 
 ::: details Summary for the following categories has not matched. Please sync with GSTIN.
-**Why:** after the upload, some sections on the GST Portal are different from your books. The message lists these sections.
-
-**Fix:** click **Sync with GSTIN**. Check the **Reconcile** tab, then click **Upload** again.
+**Fix:** click **Sync with GSTIN**. See [Fix GST returns errors](./troubleshooting#summary-for-the-following-categories-has-not-matched-please-sync-with-gstin).
 :::
 
 ::: details The status stays at Uploaded
-**Why:** the upload is complete, but India Compliance did not finish the comparison with the GST Portal.
-
-**Fix:** click **Proceed to File**.
-
-![GSTR-1 with the status Uploaded and the Proceed to File button](./assets/gstr1_stills_uploaded.png)
+**Fix:** click **Proceed to File**. See [Fix GST returns errors](./troubleshooting#the-status-stays-at-uploaded).
 :::
 
 ::: details OTP is either expired or incorrect.
-**Fix:** click **Resend OTP** and enter the new OTP.
+**Fix:** click **Resend OTP** and enter the new OTP. See [Fix GST returns errors](./troubleshooting#otp-is-either-expired-or-incorrect).
 :::
 
 ::: details Latest Summary is not available. Please generate summary and try again.
-**Why:** the GST Portal has no current summary of your GSTR-1. The status is **Not Filed** again.
-
-**Fix:** click **Upload** again.
+**Fix:** click **Upload** again. See [Fix GST returns errors](./troubleshooting#latest-summary-is-not-available-please-generate-summary-and-try-again).
 :::
 
 ## Change GSTR-1 before you file {#reset-gstr-1}

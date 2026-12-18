@@ -103,6 +103,9 @@ export default {
     await d.shot("items", [field("customer"), field("items")], {
       pad: 8,
       ring: [field("currency"), field("conversion_rate")],
+      phone: {
+        css: [d.only("customer", "currency", "conversion_rate", "items"), d.columns("items", { item_code: 140, qty: 80, rate: 100 })].join("\n"),
+      },
     });
   },
 };

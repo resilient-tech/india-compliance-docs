@@ -116,7 +116,7 @@ export default {
       const top = page.locator(".form-section:visible", { has: page.locator('[data-fieldname="return_against"]') }).first();
 
       await settle();
-      await d.shot("irn", [head, top], { ring: field("irn") });
+      await d.shot("irn", [head, top], { ring: field("irn"), phone: { css: d.only("customer", "irn", "is_return", "return_against") } });
 
       // Wide enough for the whole account name, as a user drags the column.
       await page.evaluate(() =>
@@ -125,7 +125,17 @@ export default {
           .css({ width: 210, flex: "0 0 210px" }),
       );
       const itemRow = field("items").locator('.grid-body .grid-row[data-idx="1"]').first();
-      await d.shot("discount", [field("items"), field("taxes")], { pad: 8, ring: text(itemRow) });
+      await d.shot("discount", [field("items"), field("taxes")], {
+        pad: 8,
+        ring: text(itemRow),
+        phone: {
+          css: [
+            d.only("items", "taxes"),
+            d.columns("items", { item_code: 170, qty: 70, rate: 100 }),
+            d.columns("taxes", { account_head: 170, tax_amount: 120 }),
+          ].join("\n"),
+        },
+      });
 
       await page.goto(new URL(`/desk/sales-invoice/${encodeURIComponent(invoice)}`, page.url()).href);
       await page.waitForFunction((name) => window.cur_frm?.doc?.name === name, invoice);
@@ -138,7 +148,12 @@ export default {
       const item = await menuItem("Return / Credit Note").boundingBox();
       const ring = { boundingBox: async () => ({ ...item, y: item.y + 5, height: item.height - 10 }) };
       // The whole first section, so the menu sits on the form and no word under it is cut.
-      await d.shot("create", [head, top], { ring });
+      // A narrow page moves Create into a menu, so the phone still cuts the menu out of this page.
+      const menu = page.locator(".es-menu:visible", { has: page.getByRole("menuitem", { name: "Return / Credit Note", exact: true }) }).first();
+      await d.shot("create", [head, top], {
+        ring,
+        phone: { crop: true, targets: [create, menu], css: d.alone('.page-head .inner-group-button[data-label="Create"]', ".es-menu") },
+      });
     } finally {
       // The GSTR-9 page reads this site's year, so take the credit note and the invoice back.
       await page.keyboard.press("Escape");

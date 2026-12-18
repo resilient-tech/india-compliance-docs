@@ -48,7 +48,13 @@ export default {
     await open(`sales-invoice/${data.moving}`);
     await choose("Update Vehicle Info");
     // A small pad ends the still above "Withholding", the second line of the tick box beside the e-Waybill number.
-    await d.shot("menu", [head, menuItem("Mark as Cancelled"), field("ewaybill")], { pad: 5 });
+    // A narrow page moves the e-Waybill button into a menu, so the phone still cuts the open menu out of this page.
+    const menu = page.locator(".es-menu:visible", { has: page.getByRole("menuitem", { name: "Mark as Cancelled", exact: true }) }).first();
+    const group = page.locator('.inner-group-button[data-label="e-Waybill"]:visible button').first();
+    await d.shot("menu", [head, menuItem("Mark as Cancelled"), field("ewaybill")], {
+      pad: 5,
+      phone: { crop: true, targets: [group, menu], css: d.alone('.page-head .inner-group-button[data-label="e-Waybill"]', ".es-menu") },
+    });
     await take("vehicle", "Update Vehicle Info", {
       place_of_change: "Pune", state: "Maharashtra", vehicle_no: data.new_vehicle, reason: "Due to Break Down",
     });

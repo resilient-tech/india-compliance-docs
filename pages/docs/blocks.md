@@ -186,6 +186,10 @@ A `.webm` file from the capture kit plays as a clip with controls. It starts whe
 
 The text in square brackets is for a reader who cannot see the image. Write what the image proves, for example "Taxes table showing IGST at 18%".
 
+A full screenshot is too small to read on a phone. To fix this, put a phone copy beside it, with `.phone.png` in place of `.png`. Phones show the phone copy, and a tap on it enlarges the phone copy. Other screens show the full screenshot. The text in square brackets must be true for both.
+
+The capture kit writes the phone copy for you: it takes the same part of the screen again with ERPNext 400 px wide, where the form's columns are under each other. For a screenshot that the kit does not take, crop the part that the step names.
+
 ## Accordion
 
 Use an accordion for questions and errors that only some readers need. Accordions that follow each other become 1 group.
@@ -242,6 +246,8 @@ If only a label is different between versions, write 1 sentence instead of tabs.
 
 Use cards for links to the next task, at the end of a page or on the first page of a section. Write a list of links, with 1 line below each link.
 
+If the reader must do the tasks in order, write a numbered list. The cards then show in 1 column, with their numbers.
+
 ```md
 ::: cards
 
@@ -288,7 +294,7 @@ The meanings are in `pages/.vitepress/theme/glossary.json`. Add a term there bef
 
 ## Version notes
 
-These docs are for the latest version. All supported versions get new features together, so most pages need no note. If a version adds or removes something, write it in the frontmatter of the page. The note shows above the title of the page and on the [Versions](/docs/versions) page.
+These docs are for the latest version. All supported versions get new features together, so most pages need no note. If a version adds or removes something, write it in the frontmatter of the page. The note shows on the [Versions](/docs/versions) page. The `unreleased` note also shows above the title of the page.
 
 ```yaml
 ---
@@ -305,4 +311,4 @@ changes:
 
 For an example of `unreleased`, see [Out of Scope of GST](/docs/configuration/out_of_scope_of_gst). For an example of `changes`, see [GSTR-1](/docs/gst-reports/gstr1).
 
-In the text, write the version next to the step that it changes: "Asset Movement (version 16 onwards)". Do not write where a screen is or how it looks on each version. Readers can find any screen from the search bar.
+Also write the change in the text of the page. If it changes 1 step, write it next to that step: "Asset Movement (version 16 onwards)". If it changes the whole page, write it below the opening paragraph: "From version 16, this page is **GSTR-1**." Do not write where a screen is or how it looks on each version. Readers can find any screen from the search bar.
