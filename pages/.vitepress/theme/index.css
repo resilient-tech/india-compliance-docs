@@ -76,7 +76,8 @@ html:has(.shot-viewer[open]) {
   outline-offset: 2px;
 }
 
-p > img {
+p > img,
+p > picture > img {
   border-radius: 8px;
 }
 
