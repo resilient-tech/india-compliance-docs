@@ -124,6 +124,8 @@ const title = (id: string) => stops.find((stop) => stop.id === id)!.title
 
 // The date scrolls its stop to the middle of the screen, where the stop lights up, and moves the focus to its heading.
 function go(event: MouseEvent, id: string) {
+  // A modified click opens the stop in a new tab or window, as on any link.
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   event.preventDefault()
   const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches
   document.getElementById(`stop-${id}`)?.focus({ preventScroll: true })
