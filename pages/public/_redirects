@@ -3,7 +3,7 @@
 # Keep a line for good: links to it may still exist.
 
 # Old layouts: flat guide/ folder (2022-09, 2022-12-23)
-/guide/faqs /docs/ewaybill-and-einvoice/faqs 301
+/guide/faqs /docs/ewaybill-and-einvoice/generating_e_invoice 301
 /guide/generating_e_invoice /docs/ewaybill-and-einvoice/generating_e_invoice 301
 /guide/generating_e_waybill /docs/ewaybill-and-einvoice/generating_e_waybill 301
 /guide/getting-started /docs/getting-started/introduction 301
@@ -25,7 +25,7 @@
 # Layout of 2022-12-26 (site root was the repo root; docs/guide/<section>/)
 /docs/guide/developer-option/migration-guide /docs/configuration/how_gst_is_applied 301
 /docs/guide/developer-option/sandbox /docs/developer-guide/sandbox 301
-/docs/guide/e-invoice-and-eway/faqs /docs/ewaybill-and-einvoice/faqs 301
+/docs/guide/e-invoice-and-eway/faqs /docs/ewaybill-and-einvoice/generating_e_invoice 301
 /docs/guide/e-invoice-and-eway/generating_e_invoice /docs/ewaybill-and-einvoice/generating_e_invoice 301
 /docs/guide/e-invoice-and-eway/generating_e_waybill /docs/ewaybill-and-einvoice/generating_e_waybill 301
 /docs/guide/e-invoice-and-eway/gst_settings /docs/ewaybill-and-einvoice/gst_settings 301
@@ -44,7 +44,7 @@
 /docs/developer-option/migration-guide /docs/configuration/how_gst_is_applied 301
 /docs/developer-guide/migration-guide /docs/configuration/how_gst_is_applied 301
 /docs/developer-option/sandbox /docs/developer-guide/sandbox 301
-/docs/e-invoice-and-eway/faqs /docs/ewaybill-and-einvoice/faqs 301
+/docs/e-invoice-and-eway/faqs /docs/ewaybill-and-einvoice/generating_e_invoice 301
 /docs/e-invoice-and-eway/generating_e_invoice /docs/ewaybill-and-einvoice/generating_e_invoice 301
 /docs/e-invoice-and-eway/generating_e_waybill /docs/ewaybill-and-einvoice/generating_e_waybill 301
 /docs/e-invoice-and-eway/gst_settings /docs/ewaybill-and-einvoice/gst_settings 301
@@ -120,3 +120,4 @@
 /tds /docs/configuration/tds_configuration 301
 /reconciliation /docs/purchase-reconciliation/reconciling_purchase 301
 /errors /docs/miscellaneous/transaction_validations 301
+/docs/ewaybill-and-einvoice/faqs /docs/ewaybill-and-einvoice/generating_e_invoice 301
