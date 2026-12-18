@@ -265,11 +265,14 @@ For "e-Waybill auto-generation failed with error", do the same and click **e-Way
 
 ## Changing a submitted invoice
 
+To correct the address on a submitted invoice with no e-Invoice or e-Waybill, see [The address on a submitted invoice is wrong](../miscellaneous/transaction_validations#wrong-address-on-submitted-invoice).
+
 ### Cannot change the Place of Supply or address after the e-Waybill or e-Invoice has been generated. Cancel it first.
 
 **Why:** the portal has the place of supply and the addresses from the time when you generated the e-Invoice or e-Waybill.
 
-**Fix:** cancel the e-Invoice or e-Waybill from its menu. If you cancel the e-Invoice, India Compliance cancels its e-Waybill too. Then change the address and generate it again.
+**Fix:** if the invoice has only an e-Waybill, [cancel the e-Waybill](./generating_e_waybill#cancel-e-waybill). Then change the address and generate a new e-Waybill. If it has an e-Invoice, cancel the invoice and amend it within 24 hours of the e-Invoice. The e-Invoice portal does not accept the same invoice number again after you cancel its e-Invoice. After 24 hours, keep the invoice and see [After 24 hours](./generating_e_invoice#cancel-after-24-hours).
+<small>Source: [Error code 2278, e-Invoice Portal](https://einvoice1.gst.gov.in/others/geterrorcodes/INV)</small>
 
 ### Cannot change transporter details after the e-Waybill has been generated without updating the portal.
 
