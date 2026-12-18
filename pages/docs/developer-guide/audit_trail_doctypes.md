@@ -24,7 +24,7 @@ If you have a custom app, you can add its doctypes to the [audit trail](../misce
 
    ```py
    audit_trail_doctypes = [
-   	"Custom Doctype Name",
+       "Custom Doctype Name",
    ]
    ```
 
