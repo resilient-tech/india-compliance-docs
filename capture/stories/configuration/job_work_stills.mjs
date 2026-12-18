@@ -10,9 +10,14 @@ const FIT = `
 `;
 
 // A phone still's report headers wrap, so a narrow column still shows its whole name.
+// The step names the report, so its title shows in full: the menu buttons beside it go.
 const WRAP_HEADS = `
   .dt-cell--header .dt-cell__content { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; height: auto !important; }
   .dt-row-header, .dt-row-header .dt-cell--header { height: auto !important; }
+  .page-head .page-actions, .page-head .es-breadcrumbs li:last-child svg { display: none !important; }
+  .page-head .title-area, .page-head .es-breadcrumbs, .page-head .es-breadcrumbs > ol, .page-head .es-breadcrumbs__label {
+    max-width: none !important; overflow: visible !important; text-overflow: clip !important;
+  }
 `;
 
 export default {

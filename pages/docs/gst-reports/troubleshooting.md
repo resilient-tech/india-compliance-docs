@@ -1,7 +1,7 @@
 ---
 pageClass: error-list
 outline: 2
-description: Find the message that India Compliance shows for GSTR-1, GSTR-3B, GSTR-2A, GSTR-2B, purchase reconciliation, IMS or the GST Balance report. See its cause and how to fix it.
+description: Find the message that India Compliance shows for GSTR-1, GSTR-3B, GSTR-2A, GSTR-2B, purchase reconciliation, IMS, the GST Balance report or ITC-04 and job work. See its cause and how to fix it.
 
 og_title : Fix GST returns errors - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/gst-reports/troubleshooting
@@ -10,7 +10,7 @@ structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
     name: "Fix GST returns errors - India Compliance Documentation"
-    description: "Find the message that India Compliance shows for GSTR-1, GSTR-3B, GSTR-2A, GSTR-2B, purchase reconciliation, IMS or the GST Balance report. See its cause and how to fix it."
+    description: "Find the message that India Compliance shows for GSTR-1, GSTR-3B, GSTR-2A, GSTR-2B, purchase reconciliation, IMS, the GST Balance report or ITC-04 and job work. See its cause and how to fix it."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/gst-reports/troubleshooting"
@@ -30,7 +30,7 @@ If you see a message while you prepare, download or reconcile a GST return, copy
 | [Reconciling purchases](#reconciling-purchases) | You match your bills, or click **Accept**, **Ignore** or **Pending** |
 | [Acting on invoices in IMS](#acting-on-invoices-in-ims) | You set actions in IMS, or upload them |
 | [GST Balance report](#gst-balance-report) | You open the GST Balance report |
-| [ITC-04 and job work](#itc-04-and-job-work) | You send goods for job work, or prepare ITC-04 |
+| [ITC-04 and job work](#itc-04-and-job-work) | You receive goods from a job worker, or prepare ITC-04 |
 
 ## Logging in to the GST Returns API
 

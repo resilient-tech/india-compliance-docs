@@ -62,7 +62,7 @@ On the **Other Info** tab, click **Fetch Original Document Reference**. India Co
 ::: example
 On 20 Aug 2026, the 1,000 m come back dyed, with challan SDW/0214 from Shreeji Dyeing Works.
 
-![Original Document References of the Subcontracting Receipt with the Stock Entry of 6 Aug 2026](./assets/job_work_stills_references.png)
+![Original Document References of the Subcontracting Receipt with the Stock Entry that sent the fabric](./assets/job_work_stills_references.png)
 :::
 
 ### Check the ITC-04 report
@@ -96,7 +96,7 @@ On the Subcontracting Receipt, click **Create > Subcontract Return**. ITC-04 sho
 ## If something goes wrong
 
 ::: details Some entries are skipped in Table 5A because Original Challan No is missing.
-**Fix:** cancel the Subcontracting Receipt, amend it and fetch its original challan. See [Fix GST returns errors](../gst-reports/troubleshooting#some-entries-are-skipped-in-table-5a-because-original-challan-no-is-missing).
+**Fix:** cancel and amend the Subcontracting Receipt, then click **Fetch Original Document Reference**. See [Fix GST returns errors](../gst-reports/troubleshooting#some-entries-are-skipped-in-table-5a-because-original-challan-no-is-missing).
 :::
 
 ::: details Please Select Original Document Reference for ITC-04 Reporting
@@ -106,5 +106,3 @@ On the Subcontracting Receipt, click **Create > Subcontract Return**. ITC-04 sho
 ::: details Date range does not belong to any Quarterly, Half Yearly or Annual Returns.
 **Fix:** set the dates to a half-year or a full financial year. See [Fix GST returns errors](../gst-reports/troubleshooting#date-range-does-not-belong-to-any-quarterly-half-yearly-or-annual-returns).
 :::
-
-For other messages, see [Fix GST returns errors](../gst-reports/troubleshooting).
