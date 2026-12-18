@@ -101,6 +101,7 @@ Keep these rules:
 - Do not start the text with "For example" or "In this example". The block says it.
 - Put a still or a clip in the block only if it shows the example. A still that shows a step stays in the step.
 - To put the block in a step, give the steps block 4 colons: `:::: steps` and `::::`. With 3, the end of the example block also ends the steps.
+- Do not put an example block on an error page (`pageClass: error-list`). There, each error message is in a grey box of the same colour, so the example looks like 1 more error message.
 
 ## Callouts
 
@@ -184,6 +185,8 @@ A `.webm` file from the capture kit plays as a clip with controls. It starts whe
 ![IGST at 18% on a Sales Invoice to a customer in Karnataka](./configuration/assets/gst_on_service_invoice.webm)
 
 The text in square brackets is for a reader who cannot see the image. Write what the image proves, for example "Taxes table showing IGST at 18%".
+
+A full screenshot is too small to read on a phone. To fix this, put a crop of the part that the step names beside it, with `.phone.png` in place of `.png`. Phones show the crop, and a tap on it enlarges the crop. Other screens show the full screenshot. The text in square brackets must be true for both.
 
 ## Accordion
 

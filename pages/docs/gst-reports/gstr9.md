@@ -62,7 +62,11 @@ For 4K, 4L, 5J and 5K, use the amendments in your [GSTR-1s](./gstr1).
 
 ![GST Advance Detail for a full year: an advance from Malnad Silkweave with GST Paid ₹18,000 and GST Allocated ₹9,000](./assets/gstr9_advance_detail.png)
 
-In the picture, the tax is ₹18,000 - ₹9,000 = ₹9,000. At 18%, the taxable value is ₹50,000. Do not use **Paid Amount** for the taxable value, because it can include the GST.
+::: example
+In the picture, the tax is ₹18,000 - ₹9,000 = ₹9,000. At 18%, the taxable value is ₹50,000.
+:::
+
+Do not use **Paid Amount** for the taxable value, because it can include the GST.
 
 This report has no GSTIN filter. If your company has more than one GSTIN, open each Payment Entry to find the GSTIN of the advance.
 

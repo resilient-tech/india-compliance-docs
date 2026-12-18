@@ -90,7 +90,12 @@ Click **Download**, then click **JSON**, **Excel** or **PDF**. The Excel file is
 
 ### File on the GST Portal
 
-1. In the GSTR-3B on the GST Portal, enter the amounts that are missing or different. Resilient Tech enters the bill from Cirrusfield Cloud Inc: ₹40,000 with IGST ₹7,200 in 3.1(d), and IGST ₹7,200 in 4(A)(2).
+1. In the GSTR-3B on the GST Portal, enter the amounts that are missing or different.
+
+   ::: example
+   Resilient Tech enters the bill from Cirrusfield Cloud Inc: ₹40,000 with IGST ₹7,200 in 3.1(d), and IGST ₹7,200 in 4(A)(2).
+   :::
+
 2. Pay the tax. You [pay the tax in 3.1(d) in cash](../configuration/reverse_charge#pay).
 3. File GSTR-3B.
 
