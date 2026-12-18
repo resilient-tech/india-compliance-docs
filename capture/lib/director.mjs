@@ -352,7 +352,10 @@ function director(page, events, now, capture, still, crops) {
       // The resize would show in the video, so a still taken before d.end() gets no phone copy.
       if (!phone || !ended) return;
       // The first target places a phone crop in the full still, as the page may scroll between the two.
-      const mark = phone.crop && (await box([].concat(targets)[0]));
+      // It is held, not found again, so phone CSS that hides it from a :visible selector still leaves its place readable.
+      const anchor = phone.crop && (await locate([].concat(targets)[0]).elementHandle());
+      const place = () => anchor.evaluate((el) => [el.getBoundingClientRect().x, el.getBoundingClientRect().y]);
+      const mark = phone.crop && (await place());
       const file = still(name).replace(/\.png$/, ".phone.png");
       const size = page.viewportSize();
       let tables = [];
@@ -386,7 +389,12 @@ function director(page, events, now, capture, still, crops) {
           whole: !phone.crop,
         });
         if (phone.crop) {
-          const moved = await box([].concat(targets)[0]);
+          // A mark that left the page leaves no place, and the still stays: the docs then treat it as a mobile view.
+          const moved = await place().catch(() => null);
+          if (!moved) {
+            console.warn(`no place for the phone crop of ${name}: its first target left the page. Add its line to phone-crops.json by hand.`);
+            return;
+          }
           const atX = mark[0] - full.x - (moved[0] - cut.x);
           const atY = mark[1] - full.y - (moved[1] - cut.y);
           // Only the part inside the full still, so the docs never scroll the viewer past its edge.
