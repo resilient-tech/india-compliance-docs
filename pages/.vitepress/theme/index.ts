@@ -183,6 +183,7 @@ function showSidebarLink(animate: boolean, frames = 30) {
 
 // On a phone medium-zoom enlarges a screenshot only to the screen width, which it already has.
 // A tap there shows it at the size it was captured, to pan with a finger; a tap, Escape or Back closes it.
+// A phone still cut from a full one opens the full one, at the part the reader tapped; a phone still of the page drawn narrow is near its real size already, so a tap leaves it.
 const zoomable = '.main img:not(.blog-avatar, .blog-lead-image)'
 let shotViewer: HTMLDialogElement | undefined
 // While the screenshot's own history entry is the current one.
@@ -190,6 +191,27 @@ let shotEntry = false
 let leavingShot = false
 let pageState: unknown
 let pageHref = ''
+// A reader who has dragged one screenshot knows the rest pan too.
+let hasPanned = false
+// Where the viewer put the screenshot, so a scroll from anywhere else is the reader's drag.
+let placedAt = ''
+
+// A side with more of the screenshot past it fades out at the edge.
+function showEdges(pan: HTMLElement) {
+  const fade = (more: boolean) => (more ? '32px' : '0px')
+  pan.style.setProperty('--fade-left', fade(pan.scrollLeft > 1))
+  pan.style.setProperty('--fade-right', fade(pan.scrollLeft + pan.clientWidth < pan.scrollWidth - 1))
+  pan.style.setProperty('--fade-top', fade(pan.scrollTop > 1))
+  pan.style.setProperty('--fade-bottom', fade(pan.scrollTop + pan.clientHeight < pan.scrollHeight - 1))
+}
+
+function onPan(event: Event) {
+  const pan = event.currentTarget as HTMLElement
+  showEdges(pan)
+  if (hasPanned || `${pan.scrollLeft},${pan.scrollTop}` === placedAt) return
+  hasPanned = true
+  shotViewer!.querySelector('.shot-viewer-hint')!.classList.add('is-done')
+}
 
 // A second tap before Back lands would leave the page too.
 function leaveShot() {
@@ -200,14 +222,17 @@ function leaveShot() {
 
 function openShot(event: MouseEvent) {
   const shot = event.target as HTMLImageElement
-  if (innerWidth >= 640 || !shot.matches?.(zoomable) || !shot.naturalWidth) return
+  if (innerWidth >= 640 || !shot.matches?.(zoomable)) return
   // Before medium-zoom, which listens on the image itself.
-  event.preventDefault()
   event.stopPropagation()
+  if (shot.hasAttribute('data-phone-view')) return
+  const crop = shot.dataset.crop?.split(',').map((n) => Number(n) / 2)
+  if (!crop && !shot.naturalWidth) return
+  event.preventDefault()
   if (!shotViewer) {
     shotViewer = document.createElement('dialog')
     shotViewer.className = 'shot-viewer'
-    shotViewer.innerHTML = '<button type="button" class="shot-viewer-close">Close</button><div class="shot-viewer-pan" tabindex="-1" autofocus><img alt=""></div>'
+    shotViewer.innerHTML = '<button type="button" class="shot-viewer-close">Close</button><div class="shot-viewer-pan" tabindex="-1" autofocus></div><p class="shot-viewer-hint">Drag to see the whole screen</p>'
     // A drag pans and sends no click, so any click is a request to close.
     shotViewer.addEventListener('click', leaveShot)
     shotViewer.addEventListener('cancel', (e) => {
@@ -216,17 +241,36 @@ function openShot(event: MouseEvent) {
     })
     // Android Back, or a repeated Escape, can close the dialog with no cancel to stop; its history entry goes too.
     shotViewer.addEventListener('close', leaveShot)
+    shotViewer.querySelector('.shot-viewer-pan')!.addEventListener('scroll', onPan, { passive: true })
     document.body.append(shotViewer)
   }
-  const big = shotViewer.querySelector('img')!
-  // The picture the reader tapped, so a phone crop enlarges as the crop.
-  big.src = shot.currentSrc || shot.src
+  const pan = shotViewer.querySelector<HTMLElement>('.shot-viewer-pan')!
+  // A new img each time, so the last screenshot never shows while this one loads.
+  const big = new Image()
+  pan.replaceChildren(big)
   big.alt = shot.alt
   // The capture kit records at 2 pixels to the point, so half the file width is the screen at its real size.
-  big.style.width = `${Math.min(shot.naturalWidth, Math.max(shot.clientWidth * 2, shot.naturalWidth / 2))}px`
+  if (crop) {
+    const [x, y, w, h] = crop
+    big.src = shot.src
+    big.style.width = `${Number(shot.getAttribute('width')) / 2}px`
+    big.style.height = `${Number(shot.getAttribute('height')) / 2}px`
+    // The crop on screen is loaded already, so the part the reader tapped shows while the rest loads.
+    big.style.background = `url("${shot.currentSrc}") ${x}px ${y}px / ${w}px ${h}px no-repeat`
+  } else {
+    big.src = shot.currentSrc || shot.src
+    big.style.width = `${Math.min(shot.naturalWidth, Math.max(shot.clientWidth * 2, shot.naturalWidth / 2))}px`
+  }
   shotViewer.setAttribute('aria-label', shot.alt || 'Screenshot')
   shotViewer.showModal()
-  shotViewer.querySelector('.shot-viewer-pan')!.scrollTo(0, 0)
+  // The crop sits in the middle of the screen under the Close button, or from its top left when it is bigger than that.
+  const start = (at: number, size: number, screen: number) => (size < screen ? at + size / 2 - screen / 2 : at)
+  const below = parseFloat(getComputedStyle(pan).paddingTop)
+  pan.scrollTo(crop ? start(crop[0], crop[2], pan.clientWidth) : 0, crop ? start(crop[1], crop[3], pan.clientHeight - below) : 0)
+  placedAt = `${pan.scrollLeft},${pan.scrollTop}`
+  showEdges(pan)
+  const pans = pan.scrollWidth > pan.clientWidth || pan.scrollHeight > pan.clientHeight
+  shotViewer.querySelector('.shot-viewer-hint')!.classList.toggle('is-done', hasPanned || !pans)
   // An entry of its own, so the Back gesture closes the screenshot and not the page.
   // The router skips an entry with no state, on Back and on a later Forward; with one it would reload the page at the top.
   pageState = history.state

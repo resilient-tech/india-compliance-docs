@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Fail when a published URL vanishes without a redirect or a redirect is broken. Usage: check_urls.py <base-ref>."""
+"""Fail when a published URL vanishes without a redirect, a redirect is broken, or a phone crop names a missing still. Usage: check_urls.py <base-ref>."""
+import json
 import re
+import struct
 import subprocess
 import sys
 import unicodedata
@@ -8,6 +10,7 @@ from pathlib import Path
 
 ROOT = "pages"
 REDIRECTS = f"{ROOT}/public/_redirects"
+CROPS = f"{ROOT}/.vitepress/phone-crops.json"
 # Generated blog pages come from [slug].md; the blog notes for writers are never pages.
 SKIP = re.compile(r"^pages/(blog/authors/|blog/topics/|blog/_template\.md|blog/README\.md|\.vitepress/)")
 
@@ -116,6 +119,29 @@ def og_url_error(u):
         return f"{f}: og_url is {m.group(1)}, page is served at {u}"
 
 
+def png_size(path):
+    with open(path, "rb") as f:
+        return struct.unpack(">II", f.read(24)[16:24])
+
+
+def crop_errors():
+    """Each phone crop has its still and phone still, a badge corner, and a rectangle inside the still."""
+    errors = []
+    for still, cut in json.loads(Path(CROPS).read_text(encoding="utf8")).items():
+        full, phone = Path(ROOT, still), Path(ROOT, still[:-4] + ".phone.png")
+        missing = [str(f) for f in (full, phone) if not f.is_file()]
+        if missing:
+            errors.append(f"{CROPS}: {still} has no {' or '.join(missing)}")
+            continue
+        width, height = png_size(full)
+        x, y, w, h = (cut.get(k) for k in "xywh")
+        if not all(isinstance(n, int) for n in (x, y, w, h)) or x < 0 or y < 0 or w < 1 or h < 1 or x + w > width or y + h > height:
+            errors.append(f"{CROPS}: {still} crop {[x, y, w, h]} is not inside its {width}x{height} still")
+        if cut.get("badge") not in ("tl", "tr", "bl", "br"):
+            errors.append(f"{CROPS}: {still} badge must be tl, tr, bl or br")
+    return errors
+
+
 def main(base):
     if base.startswith("-"):
         sys.exit("base must be a branch or a commit")
@@ -132,6 +158,7 @@ def main(base):
     ]
     errors += [e for src, dst in rules.items() for e in rule_errors(src, dst, rules, live)]
     errors += filter(None, map(og_url_error, sorted(live)))
+    errors += crop_errors()
     print(f"{len(rules)} redirect rules, {len(live)} live pages, base {base}")
     for e in errors:
         print("ERROR", e)
