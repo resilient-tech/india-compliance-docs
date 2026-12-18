@@ -101,13 +101,16 @@ Give `d.shot` a `phone` option to change the phone still. Its CSS applies to the
 | `phone: { css: d.reportColumns({ 1: 150, 4: 100 }) }` | Shows only these columns of a report, by number (0 is the row number), at these widths. Add `d.noFilters` to hide the filters. |
 | `phone: { targets, ring, pad, top }` | Other targets or ring, when the full still's are on a part that the phone still hides. `ring: null` rings nothing. |
 | `phone: { width: 440 }` | A wider page, for one more column. Use it only when a column the text names does not fit. |
-| `phone: { crop: true, targets }` | Keeps the page as it is and cuts 400 px around the targets. For a menu: a narrow page moves its button into another menu. |
+| `phone: { crop: true, targets }` | Keeps the page as it is and cuts 400 px around the targets. For a menu: a narrow page moves its button into another menu. `--publish` writes where the crop sits in the full still to `pages/.vitepress/phone-crops.json`. |
 | `phone: { before, after }` | Runs before and after the phone still, for example to open a table row. |
 | `phone: false` | No phone still. Say why in a comment. |
 
 Combine CSS with `[...].join("\n")`. A report table ends at its last row in a phone still, so its totals sit under the rows.
 
-Check every phone still at 375 px. A tap on a phone enlarges the phone still, not the full one, so it must show everything the step names: the labels and values must read in full, and the alt text must be true for it too. A report cell does not wrap, so widen its column, or the page with `width`, until the value shows.
+Check every phone still at 375 px. It must show everything the step names: the labels and values must read in full, and the alt text must be true for it too. A report cell does not wrap, so widen its column, or the page with `width`, until the value shows.
+
+On a phone, a tap on a crop opens the full still at its real size, scrolled to the crop, and a tap on any other phone still does nothing. `phone-crops.json` tells the two apart: `--publish` adds a crop's place and corner for the enlarge badge, and removes the line when a phone still of that name is no longer a crop. For a crop made by hand, add its line yourself; `yarn docs:check` fails when a line names a missing still or a place outside it.
+
 ## Worlds and prepared documents
 
 A world is one company setup with its parties and items, on its own site: `capture/site/worlds/<world>.py`. Two exist:

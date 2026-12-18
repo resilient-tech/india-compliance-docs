@@ -13,6 +13,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const LOCAL = path.join(ROOT, "local.json");
 const OUT = path.join(ROOT, "out");
 const DOCS = path.join(ROOT, "..", "pages", "docs");
+const CROPS = path.join(ROOT, "..", "pages", ".vitepress", "phone-crops.json");
 
 const stop = (msg) => {
   throw Object.assign(new Error(msg), { plain: true });
@@ -138,6 +139,19 @@ async function mp4All(args) {
   console.log(`${clips.length} MP4 written`);
 }
 
+// A phone still cut from the full one gets its place in phone-crops.json, so a tap in the docs opens the full still there.
+// A phone still of the page drawn narrow loses any place an earlier crop of that name left.
+function publishCrops(section, files, cuts) {
+  const crops = JSON.parse(fs.readFileSync(CROPS, "utf8"));
+  for (const f of files.filter((f) => f.endsWith(".phone.png"))) {
+    const still = `docs/${section}/assets/${f.replace(/\.phone\.png$/, ".png")}`;
+    if (cuts[f]) crops[still] = cuts[f];
+    else delete crops[still];
+  }
+  const line = (k) => `  ${JSON.stringify(k)}: { ${Object.entries(crops[k]).map(([f, v]) => `${JSON.stringify(f)}: ${JSON.stringify(v)}`).join(", ")} }`;
+  fs.writeFileSync(CROPS, `{\n${Object.keys(crops).sort().map(line).join(",\n")}\n}\n`);
+}
+
 async function capture(args) {
   const story = args.find((a) => !a.startsWith("--"));
   if (!story) stop("usage: yarn capture <section/name> [--framed] [--publish] [--stills]");
@@ -220,6 +234,7 @@ async function capture(args) {
         console.log(`published ${path.relative(process.cwd(), path.join(assets, f))}`);
       }
       if (renders.length && !files.includes(`${name}.mp4`)) fs.rmSync(path.join(assets, `${name}.mp4`), { force: true });
+      publishCrops(section, files, JSON.parse(fs.readFileSync(path.join(dir, "crops.json"), "utf8")));
     }
   } finally {
     cleanup();
