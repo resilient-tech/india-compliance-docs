@@ -6,7 +6,7 @@ import frappe
 from erpnext.controllers.accounts_controller import get_taxes_and_charges
 from frappe.utils import today
 from seed import ensure
-from worlds.resilient import ABBR, COMPANY
+from worlds.resilient import ABBR, COMPANY, RATES
 
 from india_compliance.gst_india.utils import e_invoice
 
@@ -72,9 +72,12 @@ def self_invoice():
             "posting_date": today(),
             "due_date": today(),
             "is_reverse_charge": 1,
+            # $500 at ₹90 is ₹45,000, with IGST ₹8,100: the bill of the GSTR-3B page.
+            "currency": "USD",
+            "conversion_rate": RATES["USD"],
             "taxes_and_charges": template,
             "taxes": get_taxes_and_charges("Purchase Taxes and Charges Template", template),
-            "items": [{"item_code": item_code, "qty": 1, "rate": 40000}],
+            "items": [{"item_code": item_code, "qty": 1, "rate": 500}],
         }
     )
     doc.insert()

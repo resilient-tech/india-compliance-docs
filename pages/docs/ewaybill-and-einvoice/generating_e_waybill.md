@@ -62,7 +62,7 @@ These actions are in the **e-Waybill** menu of the document. You need API access
 
 ![e-Waybill menu of a Sales Invoice that has an e-Waybill](./assets/e_waybill_menu_menu.png)
 
-When you update or extend an e-Waybill, keep **Update e-Waybill Print/Data** ticked to get the new details from the portal. If **Attach e-Waybill Print After Generation** is on in **GST Settings**, a new PDF then replaces the old one.
+If **Attach e-Waybill Print After Generation** is on in **GST Settings**, a new PDF replaces the old one when you update or extend an e-Waybill.
 
 ### Update the transporter {#update-transporter-details}
 
@@ -100,7 +100,7 @@ If the e-Waybill has the **GST Transporter ID** of another company, you cannot e
 
 ### Print or attach the e-Waybill {#print-e-waybill}
 
-- To print it, click **e-Waybill > Print**. If the latest details are not in ERPNext, India Compliance gets them from the portal first.
+- To print it, click **e-Waybill > Print**.
 - To attach its PDF to the document, click **e-Waybill > Attach**. The new PDF replaces the old one.
 
 There are 2 print formats. **e-Waybill Detailed** also shows each item and the taxes. The PDF has the default print format of the **e-Waybill Log**. To change it, set another print format as the default.
@@ -163,7 +163,11 @@ If you do not have API access, generate the e-Waybills on the e-Waybill portal y
 
    ![Update e-Waybill Details dialog with the number, the date and the validity](./assets/generating_e_waybill_mark_generated.png)
 
-To download 1 JSON file for many Sales Invoices, select the submitted invoices in the **Sales Invoice** list. Then click **Actions > Generate e-Waybill JSON**. You cannot enter transport details here, so add them first with **Actions > Bulk Update Transporter Detail**.
+To download 1 JSON file for many Sales Invoices:
+
+1. In the **Sales Invoice** list, select the submitted invoices.
+2. If the transport details are missing, click **Actions > Bulk Update Transporter Detail**. Enter the details and click **Update Invoices**.
+3. Click **Actions > Generate e-Waybill JSON**. India Compliance puts the transport details of each invoice in the file.
 
 If the document has no **e-Waybill** menu, **Enable API Features** is off in **GST Settings**. You can turn it on only if your site has API access. Until then, download the JSON file from the **Sales Invoice** list.
 
