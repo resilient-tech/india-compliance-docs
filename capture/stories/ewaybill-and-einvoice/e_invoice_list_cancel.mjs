@@ -9,8 +9,8 @@ export default {
   async run(d, data) {
     const { page } = d;
     const menuItem = (name) => page.getByRole("menuitem", { name, exact: true }).first();
-    await page.addStyleTag({ content: hide });
-    await d.ready();
+    // The clip starts here, so the list stays hidden until it has its IRN column, like a page still loading.
+    const loading = await page.addStyleTag({ content: `${hide} .frappe-list { visibility: hidden }` });
     // The demo site runs in sandbox mode; its toast is not what a reader sees.
     await page.evaluate(() => {
       const show = frappe.show_alert;
@@ -18,7 +18,20 @@ export default {
         String(message?.message ?? message).includes("Sandbox") ? null : show(message, ...rest);
     });
 
-    await d.step("2 invoices were raised twice by mistake");
+    // An IRN column, as a user can add from the list settings, shows each e-Invoice before the cancel and its IRN gone after it.
+    // It is added in this browser only, so the site's list settings stay as they are.
+    await page.evaluate(async () => {
+      const irn = { type: "Field", df: frappe.meta.get_docfield("Sales Invoice", "irn") };
+      const status = cur_list.columns.findIndex((c) => c.type === "Status");
+      cur_list.columns.splice(status + 1, 0, irn);
+      cur_list._add_field("irn");
+      await cur_list.refresh(true);
+    });
+    await d.wait(300);
+    await loading.evaluate((el) => el.remove());
+    await page.addStyleTag({ content: hide });
+
+    await d.step("2 invoices with e-Invoices were raised twice by mistake");
     await d.focus(page.locator(".frappe-list:visible .result").first(), { zoom: 1.3 });
     await d.hold(1500);
 
@@ -31,7 +44,7 @@ export default {
     await d.click(menuItem("Cancel"));
     await d.click(page.getByRole("button", { name: "Yes", exact: true }));
 
-    await d.step("The invoices and their e-Invoices are cancelled");
+    await d.step("The invoices are cancelled");
     // waitForFunction takes a returned Promise as done, so poll from here until no invoice has an IRN.
     for (let i = 0; i < 45; i++) {
       const left = await page.evaluate(
@@ -41,9 +54,18 @@ export default {
       if (!left) break;
       await d.wait(2000);
     }
-    // An IRN clears only after its invoice is cancelled, so the list now shows both as cancelled.
-    await page.evaluate(() => cur_list.refresh());
+    // A realtime refresh can still hold the old IRNs, so refresh until the list has none, without the selection over its headings.
+    for (let i = 0; i < 10; i++) {
+      const left = await page.evaluate(async () => {
+        cur_list.clear_checked_items();
+        await cur_list.refresh(true);
+        return cur_list.data.filter((r) => r.irn).length;
+      });
+      if (!left) break;
+      await d.wait(1500);
+    }
     await d.ready();
+    await d.step("Then their e-Invoices are cancelled, and the IRNs are gone");
     await d.wait(800);
     await d.focus(page.locator(".frappe-list:visible .result").first(), { zoom: 1.3 });
     await d.hold(2200);

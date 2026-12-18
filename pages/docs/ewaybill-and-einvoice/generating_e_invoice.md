@@ -70,7 +70,7 @@ In **GST Settings**, tick **Automatically Cancel e-Invoice on Invoice Cancellati
 
 Then select the invoices in the **Sales Invoice** list, and click **Actions > Cancel**. India Compliance cancels the e-Invoice of each invoice, and the e-Waybill if there is one. You see "e-Invoice cancelled successfully" for each invoice.
 
-![2 Sales Invoices to Malnad Silkweave Pvt Ltd selected and cancelled from the list, with their e-Invoices](./assets/e_invoice_list_cancel.webm "Resilient Tech raised 2 invoices to Malnad Silkweave Pvt Ltd a second time by mistake.")
+![2 Sales Invoices to Malnad Silkweave Pvt Ltd with their IRNs, cancelled from the list, and then the IRNs gone](./assets/e_invoice_list_cancel.webm "Resilient Tech raised 2 invoices to Malnad Silkweave Pvt Ltd a second time by mistake.")
 
 If an e-Invoice is more than 24 hours old, India Compliance cannot cancel it. The invoice is cancelled, but its IRN stays active, with the e-Invoice status **Pending Cancellation**.
 
