@@ -112,23 +112,23 @@ function figure(state) {
         const html = (content) => Object.assign(new state.Token('html_inline', '', 0), { content })
 
         const isLead = isVideo && lead && tokens[i - 1].level === 0
+        const captionId = isVideo && caption ? `clip-caption-${(state.env.clipCount = (state.env.clipCount ?? 0) + 1)}` : ''
         if (isVideo) {
             const label = state.md.utils.escapeHtml(image.content)
-            // A clip opens on an empty form, so the lead's thumbnail is a frame a third of the way in, with the form filled.
-            const seconds = isLead ? clipSeconds(state, src) : null
+            // A clip opens on an empty form, so its thumbnail is a frame a third of the way in, with the form filled.
+            const seconds = clipSeconds(state, src)
             // The length shows on the thumbnail, as a video site shows it; the brackets are for a screen reader.
             const length = seconds ? ` <span class="clip-length"><span class="clip-length-sr">(</span>${Math.floor(Math.round(seconds) / 60)}:${String(Math.round(seconds) % 60).padStart(2, '0')}<span class="clip-length-sr">)</span></span>` : ''
             const poster = seconds ? (seconds / 3).toFixed(1) : '0.001'
-            const attrs = `aria-label="${label}" muted loop playsinline${isLead ? '' : ' controls'} preload="metadata"`
-            kids[0] = html(`<video ${attrs}>${clipSources(state, src, poster)}</video>`
-                + (isLead ? `<button type="button" class="clip-play"${caption ? ' aria-describedby="lead-clip-caption"' : ''}>Play the recording${length}</button>` : ''))
+            // Every clip waits for its play button, so it never starts while the reader is still on the text above it.
+            kids[0] = html(`<video aria-label="${label}" muted loop playsinline preload="metadata">${clipSources(state, src, poster)}</video>`
+                + `<button type="button" class="clip-play"${captionId ? ` aria-describedby="${captionId}"` : ''}><span class="clip-play-label">Play the recording</span>${length}</button>`)
+            tokens[i - 1].attrSet('class', isLead ? 'clip clip-lead' : 'clip')
+            lead = false
         } else {
             image.attrs = image.attrs.filter(([name]) => name !== 'title')
         }
-        if (isLead) tokens[i - 1].attrSet('class', 'clip-lead')
-        if (isVideo) lead = false
-        const captionId = isLead ? ' id="lead-clip-caption"' : ''
-        if (caption) kids.push(html(`<figcaption${captionId}>${state.md.utils.escapeHtml(caption)}</figcaption>`))
+        if (caption) kids.push(html(`<figcaption${captionId ? ` id="${captionId}"` : ''}>${state.md.utils.escapeHtml(caption)}</figcaption>`))
     }
 }
 

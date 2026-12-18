@@ -172,7 +172,7 @@ Keep these rules:
 
 An image is plain Markdown. If you add a caption in quotes, the image becomes a figure. Write a caption only for a fact that the text and the picture do not give.
 
-A `.webm` file from the capture kit plays as a clip with controls. It starts when the reader scrolls to it. If the device of the reader is set to less motion, the clip does not start on its own.
+A `.webm` file from the capture kit becomes a clip. The clip shows a frame from a third of the way in, with a play button and the length of the clip. When the reader clicks it, the clip plays from the start, with controls. If the device of the reader is set to less motion, the clip plays once and does not loop.
 
 ```md
 ![API section of GST Settings with Use API in Sandbox Mode? ticked](./assets/sandbox_on.png "The demo site for these pictures uses sandbox mode.")

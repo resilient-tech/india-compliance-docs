@@ -38,12 +38,12 @@
   /* A clip cannot play on paper. Its caption is a fact, so it stays as a line of text. */
   .vp-doc figure > video,
   .vp-doc .clip-play,
-  .vp-doc .clip-lead::before,
-  .vp-doc .clip-lead::after {
+  .vp-doc .clip::before,
+  .vp-doc .clip::after {
     display: none;
   }
 
-  .vp-doc .clip-lead:not(.is-open) {
+  .vp-doc .clip:not(.is-open) {
     display: block;
     padding: 0;
     border: 0;
