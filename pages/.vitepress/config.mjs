@@ -252,6 +252,7 @@ function sidebarDocs() {
     return [
         {
             text: "Get started",
+            collapsed: true,
             items: [
                 { text: "Introduction", link: "/docs/getting-started/introduction" },
                 { text: "Install India Compliance", link: "/docs/getting-started/installation" },
@@ -261,6 +262,7 @@ function sidebarDocs() {
         },
         {
             text: "Set up",
+            collapsed: true,
             items: [
                 { text: "GST setup", link: "/docs/configuration/gst_setup" },
                 { text: "How GST is picked", link: "/docs/configuration/how_gst_is_applied" },
@@ -270,37 +272,40 @@ function sidebarDocs() {
             ]
         },
         {
-            text: "Transactions",
+            text: "Sales",
             items: [
                 { text: "Sales transactions", link: "/docs/configuration/sales_transaction" },
+                { text: "Generate an e-Invoice", link: "/docs/ewaybill-and-einvoice/generating_e_invoice" },
+                { text: "Generate an e-Waybill", link: "/docs/ewaybill-and-einvoice/generating_e_waybill" },
+                { text: "Credit notes and debit notes", link: "/docs/configuration/credit_and_debit_notes" },
                 { text: "Export or sell to an SEZ unit", link: "/docs/configuration/exports_and_sez" },
+                { text: "Out of scope of GST", link: "/docs/configuration/out_of_scope_of_gst" },
+            ]
+        },
+        {
+            text: "Purchases",
+            items: [
                 { text: "Purchase transactions", link: "/docs/configuration/purchase_transaction" },
                 { text: "Reverse charge", link: "/docs/configuration/reverse_charge" },
                 { text: "Import goods with a Bill of Entry", link: "/docs/configuration/import_and_bill_of_entry" },
-                { text: "Job work and ITC-04", link: "/docs/configuration/job_work" },
                 { text: "ITC claim period", link: "/docs/gst-reports/itc_claim_period" },
-                { text: "Other GST transactions", link: "/docs/configuration/other_transaction" },
-                { text: "Credit notes and debit notes", link: "/docs/configuration/credit_and_debit_notes" },
-                { text: "Out of scope of GST", link: "/docs/configuration/out_of_scope_of_gst" },
+                { text: "Reverse ITC and GST on advances", link: "/docs/configuration/other_transaction" },
                 { text: "Input service distribution", link: "/docs/configuration/input_service_distribution" },
-                { text: "Generate an e-Invoice", link: "/docs/ewaybill-and-einvoice/generating_e_invoice" },
-                { text: "Generate an e-Waybill", link: "/docs/ewaybill-and-einvoice/generating_e_waybill" },
                 { text: "Lower deduction certificate", link: "/docs/miscellaneous/lower_deduction_certificate" },
             ]
         },
         {
             text: "Returns",
-            collapsed: true,
             items: [
                 { text: "GSTR-1", link: "/docs/gst-reports/gstr1" },
                 { text: "GSTR-3B", link: "/docs/gst-reports/gstr3b" },
                 { text: "GSTR-9", link: "/docs/gst-reports/gstr9" },
-                { text: "Export GSTR-2A or GSTR-2B", link: "/docs/gst-reports/gst_return_export" },
+                { text: "Job work and ITC-04", link: "/docs/configuration/job_work" },
+                { text: "Returns export", link: "/docs/gst-reports/gst_return_export" },
             ]
         },
         {
             text: "Reconciliation",
-            collapsed: true,
             items: [
                 { text: "Reconcile purchases", link: "/docs/purchase-reconciliation/reconciling_purchase" },
                 { text: "Auto reconcile", link: "/docs/purchase-reconciliation/auto_reconcile" },
@@ -314,7 +319,6 @@ function sidebarDocs() {
                 { text: "Find a GST report", link: "/docs/gst-reports/miscellaneous_reports" },
                 { text: "GSTIN verification", link: "/docs/miscellaneous/gstin_verification" },
                 { text: "Audit trail", link: "/docs/miscellaneous/audit_trail" },
-                { text: "e-Invoice and e-Waybill FAQs", link: "/docs/ewaybill-and-einvoice/faqs" },
             ]
         },
         {
