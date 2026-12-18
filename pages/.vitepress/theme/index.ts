@@ -268,11 +268,11 @@ export default {
     })
     onMounted(keepSearchHit)
     onMounted(searchScreens)
-    onMounted(() => markLanded())
-    watch(
-      () => route.path + route.hash,
-      () => nextTick(() => requestAnimationFrame(() => markLanded())),
-    )
+    onMounted(() => {
+      markLanded()
+      // A hash typed in the address bar changes the page without the router.
+      addEventListener('hashchange', () => markLanded())
+    })
     onMounted(() => {
       addEventListener('click', openShot, { capture: true })
       addEventListener('popstate', closeShot)
@@ -293,6 +293,11 @@ export default {
   },
   
   enhanceApp({ app, router }) {
+    // After every navigation, also one to the same address, which changes no route value: the reader can pick the same hit again.
+    router.onAfterRouteChange = () => {
+      if (inBrowser) nextTick(() => requestAnimationFrame(() => markLanded()))
+    }
+
     // A link inside the site changes the page without a reload, so onMounted never sees it.
     router.onBeforeRouteChange = (href) => {
       const to = movedAnchors[href]

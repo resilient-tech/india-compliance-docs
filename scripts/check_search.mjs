@@ -37,7 +37,9 @@ async function headings(path) {
     const html = await response.text()
     // The search filters by the page language, as VitePress does.
     const lang = /<html[^>]*\slang="([^"]+)"/.exec(html)?.[1]
-    const found = [...html.matchAll(/<h3 id="([^"]+)"[^>]*>([\s\S]*?)<\/h3>/g)].map(([, id, inner]) => ({ path, id, title: text(inner) }))
+    const found = [...html.matchAll(/<h3\b[^>]*?\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h3>/g)].map(([, id, inner]) => ({ path, id, title: text(inner) }))
+    // A page that moved, or markup the pattern no longer reads, would otherwise pass with nothing checked.
+    if (!found.length) throw new Error(`${path}: no ### headings found; check the page address and its markup`)
     return { lang, found }
 }
 

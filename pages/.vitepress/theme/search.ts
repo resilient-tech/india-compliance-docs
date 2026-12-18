@@ -129,7 +129,8 @@ export function markLanded(frames = 30) {
     return
   }
   if (!target.matches('.vp-doc :is(h2, h3, h4, h5, h6)')) return
-  target.classList.remove('is-landed')
+  // Only the heading the reader is on now.
+  document.querySelectorAll('.vp-doc .is-landed').forEach((landed) => landed.classList.remove('is-landed'))
   // Read the layout, so the mark starts again when the reader lands on the same heading twice.
   void target.offsetWidth
   target.classList.add('is-landed')
