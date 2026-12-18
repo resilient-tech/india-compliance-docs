@@ -19,7 +19,7 @@ import VersionBanner from './components/VersionBanner.vue'
 import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
 
 import '@fontsource-variable/manrope';
-import '@fontsource-variable/geist-mono';
+import '@fontsource-variable/jetbrains-mono';
 import './index.css';
 import './blocks.css';
 import './blog.css';

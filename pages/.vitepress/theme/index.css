@@ -91,8 +91,10 @@ p > picture > img {
 
 /* Warm minimal: warm neutrals carry the page, black buttons, and one teal-green for links and state. */
 :root {
-  --vp-font-family-base: 'Manrope Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --vp-font-family-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+  /* Manrope gives headings their shape; Inter, which VitePress ships, keeps long pages easy to read. */
+  --vp-font-family-base: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --vp-font-family-heading: 'Manrope Variable', 'Inter', ui-sans-serif, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
 
   --vp-c-bg: #fcfcfb;
   --vp-c-bg-alt: #f7f7f5;
@@ -153,6 +155,16 @@ p > picture > img {
   --vp-button-brand-text: #121211;
   --vp-button-brand-hover-text: #121211;
   --vp-button-brand-active-text: #121211;
+}
+
+h1,
+h2,
+h3,
+h4,
+.VPNavBarTitle .title,
+.VPSidebarItem.level-0 > .item .text,
+.home-footer-name {
+  font-family: var(--vp-font-family-heading);
 }
 
 /* Long headings wrap in the outline; the 6px padding keeps the first line where the active marker expects it. */
