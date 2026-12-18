@@ -445,7 +445,8 @@
   margin: 0;
 }
 
-.vp-doc .blog-filter a {
+/* What's new filters on the page with buttons; the blog links to a page per topic. */
+.vp-doc .blog-filter :is(a, button) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -459,11 +460,11 @@
   text-decoration: none;
 }
 
-.vp-doc .blog-filter a:hover {
+.vp-doc .blog-filter :is(a, button):hover {
   border-color: var(--vp-c-brand-1);
 }
 
-.vp-doc .blog-filter a[aria-current] {
+.vp-doc .blog-filter :is(a[aria-current], button[aria-pressed="true"]) {
   border-color: transparent;
   color: var(--vp-c-brand-1);
   background-color: var(--vp-c-brand-soft);
@@ -475,7 +476,7 @@
     gap: 6px;
   }
 
-  .vp-doc .blog-filter a {
+  .vp-doc .blog-filter :is(a, button) {
     padding: 0 10px;
   }
 
@@ -819,7 +820,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .vp-doc .blog-row,
   .vp-doc a.blog-chip,
-  .vp-doc .blog-filter a,
+  .vp-doc .blog-filter :is(a, button),
   .vp-doc .blog-author-links a {
     transition: color 0.2s, border-color 0.2s, background-color 0.2s;
   }

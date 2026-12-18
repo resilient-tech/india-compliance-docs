@@ -955,6 +955,16 @@
   line-height: 22px;
 }
 
+/* On the full page a chip filters the list to its type. */
+button.whats-new-kind {
+  line-height: 24px;
+}
+
+button.whats-new-kind:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .whats-new-kind.is-law {
   background-color: var(--vp-c-warning-soft);
   color: var(--vp-c-warning-1);
@@ -1011,8 +1021,17 @@
 
 .vp-doc .whats-new-release,
 .whats-new-release {
-  margin-top: 6px;
+  margin-top: 10px;
   color: var(--vp-c-text-2);
   font-size: 13px;
   line-height: 20px;
+}
+
+.whats-new-dot {
+  margin: 0 8px;
+  color: var(--vp-c-text-3);
+}
+
+.vp-doc .whats-new-filter ul {
+  margin-top: 24px;
 }
