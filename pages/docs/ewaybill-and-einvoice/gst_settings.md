@@ -75,7 +75,7 @@ From that date, India Compliance gets the IRN of each Sales Invoice that you sub
 - At least 1 item is taxable or zero-rated. If you need an e-Invoice for other items too, [change this setting](#nil-exempt-and-non-gst-items).
 - The posting date is not more than 30 days ago. You can change the 30 days in **e-Invoice Reporting Time Limit (in Days)**.
 
-![Submitting a Sales Invoice to Malnad Silkweave Pvt Ltd and getting its IRN](./assets/e_invoice_setup.webm "Resilient Tech bills Malnad Silkweave Pvt Ltd ₹1,00,000 and IGST ₹18,000. The IRN shows on the invoice after the submit.")
+To generate the e-Invoice of a sale, see [Generate an e-Invoice](./generating_e_invoice#generating-e-invoice).
 
 If only some of your companies need e-Invoices, tick **Apply e-Invoice for Selected Companies**. Then add a row for each company with its own date.
 

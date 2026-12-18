@@ -75,7 +75,6 @@ In May, the e-Invoice for Malnad Silkweave Pvt Ltd is generated. The e-Invoice o
 ![e-Invoice Summary for May 2026 with the invoice to Malnad Silkweave Pvt Ltd Generated and the invoice to Tanvi Agro Foods LLP Failed](./assets/miscellaneous_reports_e_invoice.png)
 :::
 
-- Keep **e-Invoice Status** empty. An invoice without an e-Invoice can be **Pending**, **Failed** or **Auto-Retry**. If you select 1 status, the report hides the others.
 - If the status is **Failed**, [find the error and its fix](../ewaybill-and-einvoice/troubleshooting).
 - If an invoice is not in the list, tick **Show Not Applicable**. The report then also shows the invoices that need no e-Invoice, such as a sale to a customer without a GSTIN.
 

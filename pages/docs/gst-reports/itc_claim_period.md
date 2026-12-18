@@ -44,7 +44,7 @@ On a Purchase Invoice, open the **More Info** tab. Under **GST Details**, select
 
 ![Bill from Frappe Technologies Pvt Ltd with ITC Claim Period 112026 under GST Details](./assets/gstr3b_stills_claim_period.png)
 
-To claim the ITC later, select **Deferred**. The bill then stays out of GSTR-3B. It gets a month again when you select one, when it matches with GSTR-2B, or when you accept it in IMS.
+To claim the ITC later, select **Deferred**. The bill then stays out of GSTR-3B.
 
 ## Defer the ITC of a supplier that files every quarter {#quarterly-purchase-invoice-with-itc-deferred-to-next-month}
 

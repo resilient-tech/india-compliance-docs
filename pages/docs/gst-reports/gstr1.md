@@ -52,8 +52,6 @@ Open **GSTR-1** from the **GST India** workspace. In **Month/Quarter**, select t
 - To file the first or second month of a quarter, select that month. This is the Invoice Furnishing Facility (IFF). It takes only invoices and credit notes to registered customers.
 - If you have more than one GSTIN, select the **Company GSTIN** too. Each GSTIN has its own GSTR-1.
 
-India Compliance gets the **Filing Preference** from the GST Portal.
-
 ### Generate GSTR-1 {#generate-gstr-1}
 
 Click **Generate**. The **Books** tab shows the submitted invoices, credit notes and advance receipts of the period, in the sections of GSTR-1.
@@ -125,7 +123,7 @@ You cannot undo the filing.
 ::::
 
 ::: check
-The status changes to **Filed**. India Compliance downloads the filed GSTR-1. The **Reconcile** tab compares it with your books.
+The status changes to **Filed**.
 :::
 
 ![GSTR-1 for October 2026 with the status Filed](./assets/gstr1_stills_filed.png)
