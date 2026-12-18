@@ -269,12 +269,30 @@
   border-radius: 8px;
 }
 
+/* Any other clip keeps its full size, so the reader sees the screen first; its play button covers the picture. */
+.vp-doc .clip:not(.clip-lead, .is-open) {
+  position: relative;
+  display: grid;
+}
+
+.vp-doc .clip:not(.clip-lead, .is-open) > :is(video, .clip-play) {
+  grid-area: 1 / 1;
+}
+
+.vp-doc .clip:not(.clip-lead, .is-open) > .clip-play {
+  position: relative;
+  justify-self: stretch;
+}
+
 .vp-doc .clip-lead:not(.is-open):hover,
-.vp-doc .clip-lead:not(.is-open):has(.clip-play:focus-visible) {
+.vp-doc .clip-lead:not(.is-open):has(.clip-play:focus-visible),
+.vp-doc .clip:not(.clip-lead, .is-open):has(> .clip-play:hover) > video,
+.vp-doc .clip:not(.clip-lead, .is-open):has(> .clip-play:focus-visible) > video {
   border-color: var(--vp-c-brand-1);
 }
 
-.vp-doc .clip-lead:not(.is-open):has(.clip-play:focus-visible) {
+.vp-doc .clip-lead:not(.is-open):has(.clip-play:focus-visible),
+.vp-doc .clip:not(.clip-lead, .is-open):has(> .clip-play:focus-visible) > video {
   outline: 2px solid var(--vp-c-brand-1);
   outline-offset: 2px;
 }
@@ -285,8 +303,8 @@
   border-radius: 4px;
 }
 
-/* A play mark over the first frame, so the row reads as a recording before the label is read. */
-.vp-doc .clip-lead:not(.is-open)::before {
+/* A play mark over the thumbnail, so the clip reads as a recording before the label is read. */
+.vp-doc .clip:not(.is-open)::before {
   content: "";
   position: absolute;
   top: calc(var(--pad) + var(--thumb) * 9 / 32 - 16px);
@@ -298,7 +316,7 @@
   pointer-events: none;
 }
 
-.vp-doc .clip-lead:not(.is-open)::after {
+.vp-doc .clip:not(.is-open)::after {
   content: "";
   position: absolute;
   top: calc(var(--pad) + var(--thumb) * 9 / 32 - 9px);
@@ -308,6 +326,20 @@
   background-color: #fff;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l10.5-6.5z'/%3E%3C/svg%3E") center / contain no-repeat;
   pointer-events: none;
+}
+
+/* A full-size clip has its own shape, so the mark centres in the picture's grid cell. */
+.vp-doc .clip:not(.clip-lead, .is-open)::before {
+  grid-area: 1 / 1;
+  inset: 0;
+  margin: auto;
+}
+
+/* The lead's triangle sits 2px right of centre, so it looks centred in the ring. */
+.vp-doc .clip:not(.clip-lead, .is-open)::after {
+  grid-area: 1 / 1;
+  inset: 0 0 0 4px;
+  margin: auto;
 }
 
 .vp-doc .clip-play {
@@ -322,7 +354,7 @@
 }
 
 /* The length sits on the thumbnail's lower corner, so the label stays one line on the narrowest phone. */
-.vp-doc .clip-lead:not(.is-open) .clip-length {
+.vp-doc .clip:not(.is-open) .clip-length {
   position: absolute;
   top: calc(var(--pad) + var(--thumb) * 9 / 16 - 3px);
   left: calc(var(--pad) + var(--thumb) - 3px);
@@ -338,7 +370,14 @@
   transform: translate(-100%, -100%);
 }
 
-.vp-doc .clip-length-sr {
+.vp-doc .clip:not(.clip-lead, .is-open) .clip-length {
+  top: calc(100% - 3px);
+  left: calc(100% - 3px);
+}
+
+/* On a full-size clip the play mark says what the label says, so only a screen reader reads the label. */
+.vp-doc .clip-length-sr,
+.vp-doc .clip:not(.clip-lead) .clip-play-label {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -351,7 +390,7 @@
   outline: none;
 }
 
-/* The whole row is the button. */
+/* The whole row, or the whole picture, is the button. */
 .vp-doc .clip-play::after {
   content: "";
   position: absolute;
@@ -365,7 +404,7 @@
   text-align: start;
 }
 
-.vp-doc .clip-lead.is-open > .clip-play {
+.vp-doc .clip.is-open > .clip-play {
   display: none;
 }
 

@@ -75,43 +75,34 @@ const movedAnchors: Record<string, string> = {
   '/docs/miscellaneous/audit_trail#adding-custom-doctypes': '/docs/developer-guide/audit_trail_doctypes#adding-custom-doctypes',
 }
 
-// Clips play only while on screen, and stay still for readers who ask for less motion.
+// An opened clip pauses off screen, so no part plays unseen; the reader plays it on from there.
 let clipsInView: IntersectionObserver | undefined
 let motionOk: MediaQueryList | undefined
 
-function playClipsInView() {
-  // The lead clip waits for its play button.
-  const clips = [...document.querySelectorAll<HTMLVideoElement>('.vp-doc video:not(.clip-lead > video)')]
-  const motion = (motionOk ??= matchMedia('(prefers-reduced-motion: no-preference)'))
-  // Stop watching the last page's clips, so they can be freed.
-  clipsInView?.disconnect()
-  clipsInView = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      const clip = target as HTMLVideoElement
-      isIntersecting && motion.matches ? clip.play().catch(() => {}) : clip.pause()
-    }
-  }, { threshold: 0.5 })
-  clips.forEach((clip) => clipsInView!.observe(clip))
-  motion.onchange = () => motion.matches || clips.forEach((clip) => clip.pause())
-}
-
-// The play button opens the lead clip in place and plays it; the tap is the request, so it plays with less motion too.
-function openLeadClip(event: MouseEvent) {
-  const button = (event.target as Element).closest?.('.clip-lead > .clip-play')
+// The play button opens a clip in place and plays it; the tap is the request, so it plays with less motion too.
+function openClip(event: MouseEvent) {
+  const button = (event.target as Element).closest?.('.clip > .clip-play')
   if (!button) return
   const figure = button.parentElement!
   const clip = figure.querySelector('video')!
   figure.classList.add('is-open')
   clip.controls = true
+  if (!motionOk) {
+    motionOk = matchMedia('(prefers-reduced-motion: no-preference)')
+    // A reader who asks for less motion while a clip plays sees it to its end, not again.
+    motionOk.onchange = () => motionOk!.matches || document.querySelectorAll<HTMLVideoElement>('.vp-doc .clip.is-open > video').forEach((open) => (open.loop = false))
+  }
   // A reader who asked for less motion sees the clip once, not on a loop.
-  clip.loop = motionOk?.matches ?? true
+  clip.loop = motionOk.matches
   clip.focus({ preventScroll: true })
   // The thumbnail is a frame from later on; the recording plays from its start.
   const fromStart = () => { clip.currentTime = 0 }
   clip.readyState ? fromStart() : clip.addEventListener('loadeddata', fromStart, { once: true })
   clip.play().catch(() => {})
-  // From now on it pauses off screen like the other clips; with less motion the observer would stop it at once.
-  if (clip.loop) clipsInView?.observe(clip)
+  clipsInView ??= new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) if (!isIntersecting) (target as HTMLVideoElement).pause()
+  })
+  clipsInView.observe(clip)
 }
 
 // Paper is white, so a page in the dark theme prints in the light one, and every answer prints open.
@@ -266,8 +257,9 @@ export default {
       const to = movedAnchors[location.pathname + location.hash]
       if (to) location.replace(to)
     })
-    onContentUpdated(playClipsInView)
-    onMounted(() => document.addEventListener('click', openLeadClip))
+    // Stop watching the last page's clips, so they can be freed.
+    onContentUpdated(() => clipsInView?.disconnect())
+    onMounted(() => document.addEventListener('click', openClip))
     onMounted(() => {
       addEventListener('beforeprint', preparePrint)
       addEventListener('afterprint', () => afterPrint?.())
