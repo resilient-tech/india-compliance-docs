@@ -780,6 +780,10 @@
   font-weight: 500;
 }
 
+.home-footer-name a {
+  font-weight: 600;
+}
+
 .home-footer-base {
   display: flex;
   flex-wrap: wrap;
