@@ -174,6 +174,7 @@ export default {
     await d.shot("auto_days", [tabs, field("reconcile_on_thursday"), field("reconcile_on_friday")], {
       pad: 12,
       ring: field("reconcile_on_tuesday"),
+      phone: { pad: 4 },
     });
 
     // purchase_reconciliation_setup.md: the Returns row next to the e-Invoice row, so the 2 usernames differ.
@@ -187,6 +188,7 @@ export default {
     await d.shot("credentials", [tabs, field("credentials")], {
       pad: 12,
       ring: text(field("credentials").locator('.grid-row[data-idx="2"]')),
+      phone: { pad: 4, width: 460, css: d.columns("credentials", { company: 110, service: 85, username: 120, password: 80 }) },
     });
   },
 };

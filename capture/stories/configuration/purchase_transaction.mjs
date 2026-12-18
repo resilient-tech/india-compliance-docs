@@ -93,7 +93,16 @@ export default {
           .find('.grid-static-col[data-fieldname="account_head"]')
           .css({ width: 210, flex: "0 0 210px" }),
       );
-      await d.shot("taxes", [field("taxes_and_charges"), field("taxes"), field("total_taxes_and_charges")], { pad: 8, ring: inRow });
+      await d.shot("taxes", [field("taxes_and_charges"), field("taxes"), field("total_taxes_and_charges")], {
+        pad: 8,
+        ring: inRow,
+        phone: {
+          css: [
+            d.only("taxes_and_charges", "taxes", "total_taxes_and_charges"),
+            d.columns("taxes", { account_head: 160, rate: 60, tax_amount: 120 }),
+          ].join("\n"),
+        },
+      });
       await tab("Address & Contact").click();
       await d.wait(600);
       // The Supplier GSTIN is at the top of this long tab, so the still shows its bottom, which the reader would miss.

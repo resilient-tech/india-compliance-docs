@@ -53,5 +53,7 @@ function alignAmounts(tokens) {
     const body = cells.filter(({ cell, text }) => cell.type === 'td_open' && text)
     if (!body.length || !body.every(({ text }) => AMOUNT.test(text))) continue
     for (const { cell } of cells) if (!cell.attrGet('style')) cell.attrSet('style', 'text-align: right')
+    // blocks.mjs marks most amounts already; this catches the blog's own forms, such as (₹1,800).
+    for (const { cell } of body) if (!/\bnum\b/.test(cell.attrGet('class') ?? '')) cell.attrJoin('class', 'num')
   }
 }

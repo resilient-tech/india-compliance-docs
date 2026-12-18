@@ -54,6 +54,6 @@ export default {
     await d.ready();
     await tab("Credentials").click();
     await d.wait(800);
-    await d.shot("credentials", field("credentials"));
+    await d.shot("credentials", field("credentials"), { phone: { css: d.columns("credentials", { gstin: 160, service: 180 }) } });
   },
 };

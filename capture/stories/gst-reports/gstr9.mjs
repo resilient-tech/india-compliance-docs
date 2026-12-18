@@ -25,7 +25,9 @@ export default {
     // `columns` is the fields to show and their share of the width, so the table ends on a whole column.
     // `rows` ends the still after that many rows. `open` folds a tree to its main rows and opens the ones listed.
     // `ring` returns what the reader would miss.
-    const report = async (shot, name, filters, columns, { rows, open, ring } = {}) => {
+    // `phone` is the phone still: `cols`, the columns it keeps by number and their widths; `filters`, the filters it keeps;
+    // and `ring`, when the ring of the full still is on a column it leaves out. Without it, the report gets no phone still.
+    const report = async (shot, name, filters, columns, { rows, open, ring, phone } = {}) => {
       await page.goto(page.url().replace(/\/desk\/.*/, `/desk/query-report/${name}`));
       await d.ready();
       // Narrow enough that the filters wrap inside a still, tall enough for the longest report.
@@ -72,7 +74,21 @@ export default {
       const count = await page.evaluate(() => frappe.query_report.data.length);
       const bottom = !rows && (await footer(1).count()) ? footer(last) : cell(last, Math.min(rows ?? count, count) - 1);
       const title = page.locator(".page-head .title-area").first();
-      await d.shot(shot, [title, header(0), header(last), bottom], { pad: rows ? 4 : 12, ring: await ring?.() });
+      if (!phone) return d.shot(shot, [title, header(0), header(last), bottom], { pad: rows ? 4 : 12, ring: await ring?.(), phone: false });
+      const keep = Object.keys(phone.cols).map(Number);
+      const end = Math.max(...keep);
+      const phoneBottom = !rows && (await footer(1).count()) ? footer(end) : cell(end, Math.min(rows ?? count, count) - 1);
+      const kept = (phone.filters ?? []).map((f) => `:not([data-fieldname="${f}"])`).join("");
+      await d.shot(shot, [title, header(0), header(last), bottom], {
+        pad: rows ? 4 : 12,
+        ring: await ring?.(),
+        phone: {
+          css: `.page-form .frappe-control${kept} { display: none !important }\n${d.reportColumns(phone.cols)}`,
+          targets: [title, header(keep[0]), phoneBottom],
+          width: phone.width,
+          ring: await (phone.ring ?? ring)?.(),
+        },
+      });
     };
 
     await report(
@@ -80,7 +96,7 @@ export default {
       "GST Sales Register",
       { company_gstin, date_range: year, summary_by: "Overview" },
       { description: 275, no_of_records: 126, taxable_value: 124, igst_amount: 120, cgst_amount: 122, sgst_amount: 121 },
-      { ring: () => d.field("summary_by").locator("select") },
+      { ring: () => d.field("summary_by").locator("select"), phone: { cols: { 1: 210, 3: 130 }, filters: ["summary_by"] } },
     );
 
     await report(
@@ -88,6 +104,7 @@ export default {
       "GST Tax Rate-wise Summary",
       { company_gstin, date_range: year, voucher_type: "Purchase Reverse Charge" },
       { description: 150, taxable_value: 180, cgst_amount: 170, sgst_amount: 170, igst_amount: 170 },
+      { phone: { cols: { 1: 120, 2: 110, 5: 110 }, filters: ["voucher_type"] } },
     );
 
     await report(
@@ -95,7 +112,7 @@ export default {
       "GST Advance Detail",
       { from_date: year[0], to_date: year[1], show_for_period: 1, show_summary: 1 },
       { payment_entry: 185, customer_name: 220, paid_amount: 130, gst_paid: 120, gst_allocated: 130 },
-      { ring: () => [inner(cell(4, 0)), inner(cell(5, 0))] },
+      { ring: () => [inner(cell(4, 0)), inner(cell(5, 0))], phone: { width: 440, cols: { 2: 170, 4: 100, 5: 100 } } },
     );
 
     await report(
@@ -106,7 +123,7 @@ export default {
         invoice_category: "Credit/Debit Notes (Registered)",
       },
       { posting_date: 120, invoice_no: 160, customer_name: 230, taxable_value: 140, invoice_type: 150 },
-      { ring: () => [inner(header(5)), inner(cell(5, 0))] },
+      { ring: () => [inner(header(5)), inner(cell(5, 0))], phone: { cols: { 2: 150, 5: 190 } } },
     );
 
     await report(
@@ -114,7 +131,7 @@ export default {
       "GST Purchase Register",
       { company_gstin, date_range: year, filter_by: "ITC Claim Period", sub_section: "4", summary_by: "Overview" },
       { description: 390, no_of_records: 136, igst_amount: 130, cgst_amount: 116, sgst_amount: 122 },
-      { ring: () => row(0, 5) },
+      { ring: () => row(0, 5), phone: { cols: { 1: 220, 3: 120 }, ring: () => [inner(cell(1, 0)), inner(cell(3, 0))] } },
     );
 
     await report(
@@ -122,7 +139,7 @@ export default {
       "Summary of ITC Availed",
       { company_gstin, date_range: year, filter_by: "ITC Claim Period" },
       { details: 460, igst_amount: 150, cgst_amount: 140, sgst_amount: 146 },
-      { open: [0] },
+      { open: [0], phone: { cols: { 1: 230, 2: 110 } } },
     );
 
     await report(
@@ -130,7 +147,7 @@ export default {
       "GST Purchase Register",
       { company_gstin, date_range: year, summary_by: "Summary by Invoice", sub_section: "4" },
       { voucher_type: 135, voucher_no: 145, posting_date: 115, taxable_value: 125, total_tax: 115, invoice_sub_category: 190 },
-      { rows: 6, ring: () => [inner(cell(0, 0)), inner(cell(6, 0))] },
+      { rows: 6, ring: () => [inner(cell(0, 0)), inner(cell(6, 0))], phone: { cols: { 2: 150, 3: 100, 4: 90 }, ring: () => [inner(cell(2, 0)), inner(cell(4, 0))] } },
     );
 
     await report(
@@ -144,6 +161,15 @@ export default {
             frappe.query_report.data.findIndex((row) => row.uom === "NA" && row.quantity),
           );
           return [inner(cell(0, service)), inner(cell(7, service))];
+        },
+        phone: {
+          cols: { 1: 90, 2: 180, 3: 70 },
+          ring: async () => {
+            const service = await page.evaluate(() =>
+              frappe.query_report.data.findIndex((row) => row.uom === "NA" && row.quantity),
+            );
+            return [inner(cell(1, service)), inner(cell(3, service))];
+          },
         },
       },
     );

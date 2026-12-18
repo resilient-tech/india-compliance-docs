@@ -11,12 +11,73 @@
   z-index: 21;
 }
 
-/* An old link sent to its new heading scrolls natively; keep the heading clear of the nav bar. */
-html {
-  scroll-padding-top: 134px;
+/* A screenshot at its captured size on a phone, panned with a finger. index.ts opens it. */
+.shot-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
 }
 
-p > img {
+.shot-viewer::backdrop {
+  background-color: var(--vp-c-bg);
+}
+
+html:has(.shot-viewer[open]) {
+  overflow: hidden;
+}
+
+.shot-viewer-pan {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* It takes the focus on open, so the arrow keys pan; the Close button does not light up on every tap. */
+.shot-viewer-pan:focus {
+  outline: none;
+}
+
+/* Auto margins centre a small picture and fall to 0 on a big one, so every edge stays in reach. */
+.shot-viewer-pan > img {
+  flex: none;
+  max-width: none;
+  height: auto;
+  margin: auto;
+}
+
+.shot-viewer-close {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 22px;
+  background-color: var(--vp-c-bg-elv);
+  box-shadow: var(--vp-shadow-2);
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.shot-viewer-close:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+p > img,
+p > picture > img {
   border-radius: 8px;
 }
 
@@ -62,6 +123,17 @@ p > img {
   overflow: visible;
   text-overflow: clip;
   overflow-wrap: anywhere;
+}
+
+/* Lines of text stop at the measure, about 66 characters of body text; a screenshot, table, code block or example panel keeps the whole column wherever it sits.
+   So the cap goes only on a block that holds text alone. In rem, so a callout's smaller text gets the same edge as the paragraph. */
+:root {
+  --measure: 33rem;
+}
+
+/* The blog's own headers, footers and post lists lay out their text themselves. */
+.vp-doc :where(p, li, blockquote, .custom-block):not(:has(img, video, iframe, table, pre, figure, .example), :where(.blog-list-page-body, .blog-post-header, .blog-post-footer) *) {
+  max-width: var(--measure);
 }
 
 /* On a phone, less space above a section heading, so step 1 comes sooner. */

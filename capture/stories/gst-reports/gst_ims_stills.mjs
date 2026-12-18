@@ -29,8 +29,10 @@ export default {
 
     await page.evaluate((period) => cur_frm.set_value("period", period), data.period);
     await d.wait(600);
+    // A narrow page moves the button into a menu, so this still has no phone copy; its crop made by hand stays.
     await d.shot("download", [head, field("period")], {
       ring: button(page, "Download Invoices"),
+      phone: false,
     });
 
     await page.locator(".page-actions .primary-action:visible").click();
@@ -51,7 +53,8 @@ export default {
       dt.style.setBodyStyle();
     });
     await d.wait(500);
-    await d.shot("list", [tabs, cell("Rangrez", 7)], { pad: 8, ring: cell("Frappe", 2).locator(".btn.eye") });
+    // The table needs its full width, so this still has no phone copy; its crop made by hand stays.
+    await d.shot("list", [tabs, cell("Rangrez", 7)], { pad: 8, ring: cell("Frappe", 2).locator(".btn.eye"), phone: false });
 
     // Tighter rows, so the still of a whole detail view stays short.
     await page.addStyleTag({
@@ -92,7 +95,14 @@ export default {
     await input("igst").fill("1080");
     await input("remarks").fill("Claimed only ₹1,080");
     await d.wait(600);
-    await d.shot("credit_note", [head, dialog], { ring: inside(input("igst").locator("xpath=..")) });
+    // Only IGST differs here, so the phone still leaves out the CGST, SGST and cess columns, and is a little wider so the remark shows in full.
+    await d.shot("credit_note", [head, dialog], {
+      ring: inside(input("igst").locator("xpath=..")),
+      phone: {
+        width: 440,
+        css: ".modal.show table :is(td, th):is(:nth-child(3), :nth-child(4), :nth-child(5)) { display: none }\n.modal.show input[data-fieldname=remarks] { min-width: 160px }",
+      },
+    });
     await button(dialog, "Confirm & Apply").click();
     await settle().catch(() => {});
     await d.wait(4000);

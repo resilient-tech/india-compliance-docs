@@ -97,13 +97,13 @@ The setup is complete. The first time you use the GST Returns API, India Complia
 ::: details API access is not available or user expiry Duration is less than or equal to auth token expiry duration
 **Why:** API access is off for the GSTIN, or its **Duration** is over. This message also shows if the **Returns** row has your e-Invoice username.
 
-**Fix:** do [steps 1 and 2](#configuration-on-gst-portal) again. Then check the **Username** in the **Returns** row.
+**Fix:** do [steps 1 and 2](#configuration-on-gst-portal) again. Then check the **Username** in the **Returns** row. See [Fix GST returns errors](../gst-reports/troubleshooting#api-access-is-not-available-or-user-expiry-duration-is-less-than-or-equal-to-auth-token-expiry-duration).
 :::
 
 ::: details Sandbox mode not supported for Returns API
 **Why:** **Use API in Sandbox Mode?** is ticked in **GST Settings**. The GST Returns API does not work in sandbox mode.
 
-**Fix:** untick **Use API in Sandbox Mode?** and click **Save**. Your e-Invoices and e-Waybills then go to the live portals too.
+**Fix:** untick **Use API in Sandbox Mode?** and click **Save**. Your e-Invoices and e-Waybills then go to the live portals too. See [Fix GST returns errors](../gst-reports/troubleshooting#sandbox-mode-not-supported-for-returns-api).
 :::
 
 For other messages, see [Fix GST returns errors](../gst-reports/troubleshooting).

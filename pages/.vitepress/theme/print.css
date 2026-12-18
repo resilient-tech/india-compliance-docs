@@ -23,6 +23,11 @@
     padding: 0 !important;
   }
 
+  /* Text runs the width of the sheet, as the pictures do. */
+  :root {
+    --measure: none;
+  }
+
   .VPDoc .container,
   .VPDoc .content,
   .VPDoc .content-container {
@@ -50,7 +55,7 @@
   }
 
   /* A picture, a table or a block is never split across 2 sheets, and a heading stays with what follows it. */
-  .vp-doc :is(figure, p > img, table, pre, .custom-block) {
+  .vp-doc :is(figure, p > img, p > picture > img, table, pre, .custom-block) {
     break-inside: avoid;
   }
 

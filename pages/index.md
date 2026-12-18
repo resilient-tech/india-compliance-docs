@@ -1,28 +1,64 @@
 ---
 layout: home
+markdownStyles: false
+# The home page has its own footer below the content.
+footer: false
 
-title: India Compliance
-titleTemplate: Simple, yet powerful compliance solutions for Indian businesses
-
-hero:
-    name: India Compliance
-    text: Documentation and User Guide
-    tagline: Simple, yet powerful compliance solutions for Indian businesses
-    actions:
-        - theme: brand
-          text: Get Started
-          link: /docs/getting-started/introduction
-        - theme: alt
-          text: View on GitHub
-          link: https://github.com/resilient-tech/india-compliance/
-
-features:
-    - title: Open Source
-      details: We <3 Open Source. An app build on core Open Source values so you can trust
-    - title: Integrated with GST
-      details: App Integrated with all GST Features, making compliance easy and fun
-    - title: Powerful Validations
-      details: Validations that ensure you cannot go wrong with your compliance
-    - title: Fully Configurable Settings
-      details: Settings that allow you to customize compliance to your requirements
+title: India Compliance documentation
+titleTemplate: GST, e-Invoice and e-Waybill for ERPNext
+description: "India Compliance is a free, open-source app for ERPNext. It handles the GST on every invoice and bill, and prepares your GST returns from the same books."
 ---
+
+<div class="ic-home">
+
+<div class="home-hero">
+
+# Your GST, from invoice to return
+
+Free, open-source app for ERPNext.
+
+<p class="home-actions"><a class="home-start" href="/docs/getting-started/introduction">Get started</a></p>
+
+</div>
+
+<HomeTimeline />
+
+<section class="home-section home-also" aria-labelledby="also-covered">
+
+## Also covered
+
+- [Exports and SEZ](/docs/configuration/exports_and_sez)
+  With IGST or under a LUT
+- [Imports](/docs/configuration/import_and_bill_of_entry)
+  Bill of Entry and IGST on imports
+- [Reverse charge](/docs/configuration/reverse_charge)
+  GST that you pay instead of the supplier
+- [Credit and debit notes](/docs/configuration/credit_and_debit_notes)
+  Linked to the original invoice
+- [Input service distribution](/docs/configuration/input_service_distribution)
+  ITC passed on to your branches
+- [GSTIN verification](/docs/miscellaneous/gstin_verification)
+  Party details from the GSTIN
+- [GST reports](/docs/gst-reports/miscellaneous_reports)
+  Registers, HSN summaries and balances
+- [Audit trail](/docs/miscellaneous/audit_trail)
+  A record of every change
+
+Not covered yet: TCS, Form 26Q and filing GSTR-6.
+
+</section>
+
+<section class="home-section home-steps" aria-labelledby="start-in-four-steps">
+
+## Start in four steps
+
+1. [Install India Compliance](/docs/getting-started/installation)
+2. [Set up GST](/docs/configuration/gst_setup)
+3. [Make your first sale](/docs/configuration/sales_transaction)
+4. [Connect to the GST Portal](/docs/purchase-reconciliation/purchase_reconciliation_setup)
+
+</section>
+
+</div>
+
+<HomeFooter />

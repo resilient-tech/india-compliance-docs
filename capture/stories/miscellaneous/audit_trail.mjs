@@ -42,6 +42,14 @@ export default {
     // Away from the filters, so no tooltip covers the report.
     await page.mouse.move(700, 900);
     await d.wait(1000);
-    await d.shot("report", [page.locator(".page-head:visible").first(), page.locator(".dt-cell--0-4:visible").first()], { pad: 0 });
+    // The phone still keeps the time, the party, the amount and the last user, so it is a little wider.
+    await d.shot("report", [page.locator(".page-head:visible").first(), page.locator(".dt-cell--0-4:visible").first()], {
+      pad: 0,
+      phone: {
+        width: 520,
+        css: `${d.noFilters}\n${d.reportColumns({ 1: 165, 3: 150, 4: 70, 6: 105 })}`,
+        targets: [page.locator(".page-head:visible").first(), page.locator(".dt-cell--1-4:visible").first()],
+      },
+    });
   },
 };

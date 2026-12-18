@@ -156,28 +156,23 @@ Reject a credit note only if it is not yours, because the supplier must then pay
 ## If something goes wrong
 
 ::: details An error occurred while uploading the data. Please try downloading the data again and re-uploading it.
-**Fix:** click **Sync and Reupload**.
+**Fix:** click **Sync and Reupload**. See [Fix GST returns errors](./troubleshooting#an-error-occurred-while-uploading-the-data-please-try-downloading-the-data-again-and-re-uploading-it).
 :::
 
 ::: details Some invoices cannot be Accepted. Please ensure they are linked to a purchase.
-**Fix:** [create or link the Purchase Invoice](#accept-an-invoice-that-matches-your-books). Then accept it.
+**Fix:** [create or link the Purchase Invoice](#accept-an-invoice-that-matches-your-books). Then accept it. See [Fix GST returns errors](./troubleshooting#some-invoices-cannot-be-accepted-please-ensure-they-are-linked-to-a-purchase).
 :::
 
 ::: details Some invoices are not allowed to be marked as Pending.
-**Why:** a credit note, for example, can stay pending for 1 return only.
-
-**Fix:** accept or reject it.
+**Fix:** accept or reject these invoices. See [Fix GST returns errors](./troubleshooting#some-invoices-are-not-allowed-to-be-marked-as-pending).
 :::
 
 ::: details A document is not in the list
-- An invoice under reverse charge, or with no ITC because of the place of supply or the time limit, goes directly into your GSTR-2B.
-- A Bill of Entry shows only in IMS on the GST Portal. Take action on it there.
+**Fix:** if it is a Bill of Entry, take action on it in IMS on the GST Portal. See [Fix GST returns errors](./troubleshooting#a-document-is-not-in-the-ims-list).
 :::
 
 ::: details A red dot shows in the GST Inward Supply column
-The supplier saved the document but did not file it yet. You can take action now. The ITC goes into your GSTR-2B after they file it.
-
-If they change the document first, the GST Portal clears your action. Download the list and take action again.
+**Fix:** you can take action now. See [Fix GST returns errors](./troubleshooting#a-red-dot-shows-in-the-gst-inward-supply-column).
 :::
 
 ## Change an action
