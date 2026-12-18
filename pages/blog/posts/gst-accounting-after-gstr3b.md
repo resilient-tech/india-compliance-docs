@@ -21,9 +21,27 @@ A typical GST setup in your books has these accounts:
 
 **RCM Accounts:** you need them only if you have purchases under reverse charge. They show the tax that you pay directly to the government, because the supplier does not collect it.
 
-![Input GST Accounts](../assets/gst-input-accounts.jpg "Input GST group under Current Assets")
+In the Chart of Accounts, each is a group with 1 account for each tax:
 
-![Output GST and RCM Accounts](../assets/gst-output-accounts.jpg "Output GST and RCM Payable groups under Current Liabilities → Duties and Taxes")
+<div class="account-tree">
+
+- **Current Assets**
+  - **Input GST**
+    - Input CGST
+    - Input SGST
+    - Input IGST
+- **Current Liabilities**
+  - **Duties and Taxes**
+    - **Output GST**
+      - Output CGST
+      - Output SGST
+      - Output IGST
+    - **RCM Payable**
+      - CGST RCM Payable
+      - SGST RCM Payable
+      - IGST RCM Payable
+
+</div>
 
 ## Mirror the GST Portal ledgers in your books
 
@@ -35,9 +53,31 @@ The GST Portal keeps ledgers for every GSTIN. Open them in Services → Ledger. 
 
 If you create matching accounts in your books (GST Credit Ledger and GST Cash Ledger), you can compare your balances with the GST Portal at any time. A difference shows at once.
 
-![GST Cash and Credit Ledger: Books](../assets/gst-cash-credit-accounts.jpg "GST Cash Ledger and GST Credit Ledger under Current Assets - value held with the government")
+Put them under Current Assets, because the government holds this value for you. Add 1 account for each tax.
 
-![GST Portal: Ledger Balance](../assets/gst-portal-ledgers.jpg "The GST Portal's Ledger Balance page: your book balances must match these")
+<div class="account-tree">
+
+- **Current Assets**
+  - **GST Cash Ledger**
+    - CGST Cash
+    - SGST Cash
+    - IGST Cash
+  - **GST Credit Ledger**
+    - CGST Credit
+    - SGST Credit
+    - IGST Credit
+
+</div>
+
+The Ledger Balance page on the GST Portal shows each ledger by tax. The table below shows the balances for the [example](#the-entries) later in this post, after steps 3 and 4. The purchase is from another state, so its credit is IGST. The sale is in the same state, so its liability is CGST and SGST.
+
+| Ledger | IGST (₹) | CGST (₹) | SGST (₹) |
+|---|---|---|---|
+| Electronic Liability Register (Return related) | 0 | 100 | 100 |
+| Electronic Cash Ledger | 0 | 75 | 75 |
+| Electronic Credit Ledger | 50 | 0 | 0 |
+
+Your GST Cash Ledger and GST Credit Ledger accounts must show the same balances.
 
 ::: info
 The government also keeps an **Electronic Liability Register**. It records what you declared as payable in GSTR-3B Table 3.1 (output liability and RCM). If your books are correct, it matches your Output GST and RCM Payable balances. You can also keep a Liability account in your books. With it, Output and RCM move into Liability first. Then you set off Liability against Credit and Cash. For most businesses, it is simpler to set off Output and RCM against Credit and Cash directly, as the entries below show.
@@ -106,9 +146,32 @@ You set off the output liability of ₹200 with credit and cash.
 
 Output GST is now zero. The balances of the Credit and Cash ledgers go down by the same amounts.
 
-![Liability Set-Off Journal Entry](../assets/liability-set-off-JV.jpg)
+In ERPNext, post this entry with 1 line for each tax. The law sets the order of the set-off. IGST credit pays IGST first, then CGST and SGST. CGST credit never pays SGST. SGST credit never pays CGST. Here, the IGST liability is zero, so the IGST credit of ₹50 pays ₹25 of CGST and ₹25 of SGST.
 
-![GSTR-3B Table 3: Liability Payment](../assets/liability-set-off-gstr-3b-gst-portal.jpg "This is the matching GSTR-3B Table 3 payment summary on the GST Portal. The ITC and cash columns must match your journal entry.")
+| Account | Debit (₹) | Credit (₹) |
+|---|---|---|
+| Output CGST | 100 | |
+| IGST Credit | | 25 |
+| CGST Cash | | 75 |
+| Output SGST | 100 | |
+| IGST Credit | | 25 |
+| SGST Cash | | 75 |
+
+On the GST Portal, the **Payment of tax** table of GSTR-3B (Table 6.1) shows the same set-off. Its ITC and cash columns must match your journal entry. A shaded cell marks a credit that cannot pay the tax in that row.
+
+<div class="blog-table">
+<table class="gstr3b-payment">
+<thead>
+<tr><th rowspan="2">Tax</th><th colspan="2">Net tax payable (₹)</th><th colspan="3">Paid through ITC (₹)</th><th colspan="2">Paid in cash (₹)</th></tr>
+<tr><th class="end">Reverse charge</th><th class="end">Other</th><th class="end">IGST</th><th class="end">CGST</th><th class="end">SGST</th><th class="end">Other</th><th class="end">Reverse charge</th></tr>
+</thead>
+<tbody>
+<tr><td>IGST</td><td class="num end">0</td><td class="num end">0</td><td class="num end">0</td><td class="num end">0</td><td class="num end">0</td><td class="num end">0</td><td class="num end">0</td></tr>
+<tr><td>CGST</td><td class="num end">0</td><td class="num end">100</td><td class="num end">25</td><td class="num end">0</td><td class="blocked"></td><td class="num end">75</td><td class="num end">0</td></tr>
+<tr><td>SGST</td><td class="num end">0</td><td class="num end">100</td><td class="num end">25</td><td class="blocked"></td><td class="num end">0</td><td class="num end">75</td><td class="num end">0</td></tr>
+</tbody>
+</table>
+</div>
 
 ::: tip
 After you post all entries, your GST Cash Ledger and GST Credit Ledger balances must match the GST Portal. If they do not, find the cause.
@@ -136,7 +199,14 @@ You pay the RCM liability from your Cash Ledger when you file GSTR-3B.
 | RCM Payable | 50 | |
 | GST Cash Ledger | | 50 |
 
-![RCM Set-Off Journal Entry](../assets/rcm-gl-entry.jpg)
+In ERPNext, post this entry with 1 line for each tax. Pay each tax from the cash account of the same tax. For an RCM purchase in the same state, the entry is:
+
+| Account | Debit (₹) | Credit (₹) |
+|---|---|---|
+| CGST RCM Payable | 25 | |
+| CGST Cash | | 25 |
+| SGST RCM Payable | 25 | |
+| SGST Cash | | 25 |
 
 ::: warning
 Your total cash deposit must cover both the regular liability and the RCM. In this example, the bank payment is ₹200 (₹150 regular + ₹50 RCM), not ₹150.
