@@ -242,16 +242,7 @@ In May, Resilient Tech sent 200 T-shirts to Palash Prints LLP for printing, and 
 ![Goods received back from Palash Prints LLP in May 2026: 150 T-shirts against challan MAT-STE-00002, and 30 with no original challan](./assets/miscellaneous_reports_job_work.png)
 :::
 
-To file ITC-04:
-
-1. Select the **Company GSTIN**.
-2. Set **From Date** and **To Date** to a full half-year or a full year.
-3. Click **Export JSON**. The file has both lists.
-4. Upload the file on the GST Portal.
-
-If a receipt has no **Original Challan No**, like the 30 T-shirts here, the file does not include it. Open the Subcontracting Receipt and click **Fetch Original Document Reference** before you submit it. If you already submitted it, cancel and amend it.
-
-If job work is new to you, read [how subcontracting works](/blog/posts/subcontracting-workflow) in ERPNext.
+If a receipt has no **Original Challan No**, like the 30 T-shirts here, the ITC-04 file leaves it out. To send goods, get them back with their challan and file ITC-04, see [Job work and ITC-04](../configuration/job_work).
 
 ## GSTINs and API requests
 

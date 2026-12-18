@@ -8,7 +8,6 @@ const groups = [
       { text: 'Docs', href: '/docs/getting-started/introduction' },
       { text: "What's new", href: '/whats-new' },
       { text: 'Blog', href: '/blog/' },
-      { text: 'indiacompliance.app', href: 'https://indiacompliance.app/' },
     ],
   },
   {
@@ -33,7 +32,7 @@ const groups = [
   <footer class="home-footer">
     <div class="home-footer-inner">
       <div class="home-footer-brand">
-        <p class="home-footer-name">India Compliance</p>
+        <p class="home-footer-name"><a href="https://indiacompliance.app/">India Compliance</a></p>
         <p>GST for ERPNext, made by <a href="https://www.resilient.tech/">Resilient Tech</a>.</p>
       </div>
       <nav class="home-footer-groups" aria-label="Footer">
