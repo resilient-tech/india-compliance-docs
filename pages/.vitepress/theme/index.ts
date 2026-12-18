@@ -12,6 +12,7 @@ import NotFound from './components/NotFound.vue'
 import SearchDocs from './components/SearchDocs.vue'
 import HomeTimeline from './components/HomeTimeline.vue'
 import HomeFooter from './components/HomeFooter.vue'
+import SiteFooter from './components/SiteFooter.vue'
 import WhatsNewList from './components/WhatsNewList.vue'
 import CopyMarkdown from './components/CopyMarkdown.vue'
 import Term from './components/Term.vue'
@@ -250,6 +251,7 @@ export default {
     'doc-before': () => h(VersionBanner),
     'doc-footer-before': () => h(CopyMarkdown),
     'not-found': () => h(NotFound),
+    'layout-bottom': () => h(SiteFooter),
   }),
   setup() {
     const route = useRoute()

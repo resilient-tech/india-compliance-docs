@@ -1,9 +1,11 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { blocks } from './blocks.mjs'
 import { loadBlog } from './blog/data.mjs'
 import { blogMarkdown } from './blog/markdown.mjs'
 import { atomFeed, blogPage, writeFeed } from './blog/meta.mjs'
 import { hasCopy, serveLlms, writeLlms } from './llms.mjs'
+import { keepTerms } from './terms.mjs'
 
 
 // Pages for writers: they show in `yarn docs:dev` and stay out of the published site.
@@ -12,8 +14,8 @@ const writerPages = ['docs/blocks.md', 'docs/glossary.md']
 const blogNotes = ['blog/_template.md', 'blog/README.md']
 
 export default defineConfig({
-    // Algolia records carry en-UK and VitePress filters search by this value; change both together.
-    lang: "en-UK",
+    // VitePress filters search by this value, and Algolia records take it from each page when crawled.
+    lang: "en-IN",
 
     // common meta(head) tags
     head: [
@@ -127,6 +129,7 @@ export default defineConfig({
         config: (md) => {
             blocks(md)
             blogMarkdown(md)
+            keepTerms(md)
         },
         container: {
             tipLabel: "Tip",
@@ -155,11 +158,6 @@ export default defineConfig({
             text: "Edit this page on GitHub",
         },
 
-        // VitePress 2 shows a longer date by default; keep the short one.
-        lastUpdated: {
-            formatOptions: { dateStyle: 'short', timeStyle: 'short' },
-        },
-
         socialLinks: [
             {
                 icon: "github",
@@ -167,10 +165,8 @@ export default defineConfig({
             },
         ],
 
-        footer: {
-            message: "<a href=https://www.resilient.tech/> Powered by Resilient Tech </a> ",
-            copyright: `Copyright © ${new Date().getFullYear()}`,
-        },
+        // On a phone the site menu button says "Menu", so the docs pages' list needs a name of its own.
+        sidebarMenuLabel: "Pages",
 
         nav: nav(),
 
@@ -184,6 +180,19 @@ export default defineConfig({
                 appId: "RFULW5EJJD",
                 apiKey: "1037e3c97bcd3fc44e18ce6ddcac5965",
                 indexName: "indiacompliance",
+                // Records crawled before the site's language became en-IN carry en-UK; find both until the next crawl.
+                transformSearchClient(client) {
+                    const widen = (request) => {
+                        const filters = request?.params?.facetFilters ?? request?.facetFilters
+                        if (!Array.isArray(filters)) return request
+                        const both = filters.map((filter) => (filter === 'lang:en-IN' ? ['lang:en-IN', 'lang:en-UK'] : filter))
+                        return request.params?.facetFilters ? { ...request, params: { ...request.params, facetFilters: both } } : { ...request, facetFilters: both }
+                    }
+                    const search = client.search.bind(client)
+                    client.search = (query, ...rest) =>
+                        search(Array.isArray(query) ? query.map(widen) : { ...query, requests: query.requests.map(widen) }, ...rest)
+                    return client
+                },
                 // DocSearch puts the query in quotes after noResultsText, so the advice comes first.
                 translations: {
                     modal: {
@@ -202,6 +211,17 @@ export default defineConfig({
     },
 
     vite: {
+        resolve: {
+            // The last-updated line in one date format, whatever the reader's browser language.
+            alias: [{
+                find: /^.*\/VPDocFooterLastUpdated\.vue$/,
+                replacement: fileURLToPath(new URL('./theme/components/LastUpdated.vue', import.meta.url)),
+            }],
+        },
+        build: {
+            // A small font inlined as data: is blocked by the site's font-src 'self'; every font stays a file.
+            assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
+        },
         plugins: [{
             // The build writes the feed as a file; the dev server makes it on request.
             name: 'blog-feed',

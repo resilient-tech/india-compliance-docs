@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import matter from 'gray-matter'
+import { formatDate } from '../dates.mjs'
 
 export const SITE = 'https://docs.indiacompliance.app'
 export const PAGES = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -13,7 +14,6 @@ export const CARDS = path.join(PAGES, 'public/blog/cards')
 export const CARD_HASHES = path.join(CARDS, 'cards.json')
 
 const REQUIRED = ['title', 'description', 'date', 'authors', 'topics']
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const USERNAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/
 const HTTPS_URL = /^https:\/\/[^\s"'<>]+$/
 const LINKS = {
@@ -220,8 +220,7 @@ function readDate(value, where, errors) {
   }
   // Noon UTC keeps the calendar day the same in every time zone.
   date.setUTCHours(12, 0, 0, 0)
-  const day = `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`
-  return { time: +date, iso: date.toISOString().slice(0, 10), year: date.getUTCFullYear(), day, text: `${day} ${date.getUTCFullYear()}` }
+  return { time: +date, iso: date.toISOString().slice(0, 10), year: date.getUTCFullYear(), day: formatDate(date, { year: false }), text: formatDate(date) }
 }
 
 // VitePress puts page data in a script block, so this text would end it and the page would not compile.

@@ -42,7 +42,7 @@ const pages = [
 .not-found-title {
   color: var(--vp-c-text-1);
   font-size: 28px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 36px;
   letter-spacing: -0.01em;
   text-wrap: balance;

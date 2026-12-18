@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue'
 import entries from '../../whats-new.mjs'
+import { formatDate } from '../../dates.mjs'
 
 const props = defineProps<{ limit?: number }>()
 
 const kinds: Record<string, string> = { law: 'GST rule', portal: 'Government portal', app: 'India Compliance' }
 const counts = Object.fromEntries(Object.keys(kinds).map((kind) => [kind, entries.filter((entry) => entry.kind === kind).length]))
 
-const format = (iso: string, options: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' }) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { ...options, timeZone: 'UTC' })
+const monthOf = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 // The filter lives in the address, as ?type=law, so a filtered list can be shared.
 const kind = ref('')
@@ -35,7 +36,7 @@ const groups = computed(() => {
   if (props.limit) return [{ month: '', entries: entries.slice(0, props.limit) }]
   const byMonth: { month: string; entries: typeof entries }[] = []
   for (const entry of entries.filter((entry) => !kind.value || entry.kind === kind.value)) {
-    const month = format(entry.date, { month: 'long', year: 'numeric' })
+    const month = monthOf(entry.date)
     if (byMonth.at(-1)?.month !== month) byMonth.push({ month, entries: [] })
     byMonth.at(-1)!.entries.push(entry)
   }
@@ -64,7 +65,7 @@ const shown = computed(() => groups.value.reduce((sum, group) => sum + group.ent
     <ol class="whats-new" :class="{ 'is-short': limit }">
       <li v-for="entry in group.entries" :key="entry.date + entry.title" class="whats-new-entry">
         <p class="whats-new-meta">
-          <time :datetime="entry.date">{{ limit ? format(entry.date) : format(entry.date, { day: 'numeric', month: 'short' }) }}</time>
+          <time :datetime="entry.date">{{ formatDate(entry.date, { year: !!limit }) }}</time>
           <span v-if="limit" class="whats-new-kind" :class="`is-${entry.kind}`">{{ kinds[entry.kind] }}</span>
           <button
             v-else
@@ -80,7 +81,7 @@ const shown = computed(() => groups.value.reduce((sum, group) => sum + group.ent
           <template v-else>{{ entry.title }}</template>
         </h3>
         <p class="whats-new-summary">
-          <strong v-if="entry.from" class="whats-new-from">From {{ format(entry.from) }}.</strong>
+          <strong v-if="entry.from" class="whats-new-from">From {{ formatDate(entry.from) }}.</strong>
           {{ entry.summary }}
         </p>
         <p v-if="!limit" class="whats-new-release">
