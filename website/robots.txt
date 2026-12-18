@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://indiacompliance.app/sitemap.xml
+# Sample change to check the website preview; this PR is closed without merging.
