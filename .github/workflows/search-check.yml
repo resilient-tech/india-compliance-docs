@@ -1,7 +1,8 @@
 name: Search check
 
 # The search index changes when the Algolia crawler runs, not when a pull request merges,
-# so this runs every night against the live site, and by hand after a recrawl.
+# so this runs every night, and by hand after a recrawl. It reads the headings from a build of main,
+# because the live site turns away GitHub's runners.
 on:
   schedule:
     # 02:00 IST.
@@ -24,5 +25,13 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+          cache: yarn
 
-      - run: node scripts/check_search.mjs
+      # Run the Yarn 1 that package.json pins; Yarn 4 rejects the lockfile.
+      - run: corepack enable
+
+      - run: yarn install --frozen-lockfile
+
+      - run: yarn docs:build
+
+      - run: node scripts/check_search.mjs pages/.vitepress/dist

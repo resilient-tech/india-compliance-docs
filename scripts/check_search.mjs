@@ -4,9 +4,13 @@
 // for the code ("2150") and for the message text, and checks that the first hit is that heading.
 // The index changes only when the crawler runs, so a heading added since then fails until the next crawl.
 //
-// Run: node scripts/check_search.mjs [site]   (default https://docs.indiacompliance.app)
+// Run: node scripts/check_search.mjs [site or built folder]   (default https://docs.indiacompliance.app)
+// CI passes the built site, pages/.vitepress/dist, because the live site turns away GitHub's runners.
+
+import { existsSync, readFileSync } from 'node:fs'
 
 const site = (process.argv[2] ?? 'https://docs.indiacompliance.app').replace(/\/$/, '')
+const built = existsSync(site)
 const pages = [
     '/docs/ewaybill-and-einvoice/troubleshooting',
     '/docs/gst-reports/troubleshooting',
@@ -32,9 +36,13 @@ function text(html) {
 }
 
 async function headings(path) {
-    const response = await fetch(site + path)
-    if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`)
-    const html = await response.text()
+    let html
+    if (built) html = readFileSync(`${site}${path}.html`, 'utf8')
+    else {
+        const response = await fetch(site + path)
+        if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`)
+        html = await response.text()
+    }
     // The search filters by the page language, as VitePress does.
     const lang = /<html[^>]*\slang="([^"]+)"/.exec(html)?.[1]
     const found = [...html.matchAll(/<h3\b[^>]*?\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h3>/g)].map(([, id, inner]) => ({ path, id, title: text(inner) }))
