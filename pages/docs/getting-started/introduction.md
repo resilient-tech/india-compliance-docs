@@ -48,7 +48,7 @@ Do these in order:
 
 | To do this | Read |
 | --- | --- |
-| Get the <Term>IRN</Term> and the QR code of an invoice, or cancel it | [Generate an e-Invoice](../ewaybill-and-einvoice/generating_e_invoice) |
+| Generate or cancel an e-Invoice, with its <Term>IRN</Term> and QR code | [Generate an e-Invoice](../ewaybill-and-einvoice/generating_e_invoice) |
 | Get an e-Waybill when you move goods | [Generate an e-Waybill](../ewaybill-and-einvoice/generating_e_waybill) |
 | Update the vehicle number of an e-Waybill, extend it or cancel it | [Update, extend or print an e-Waybill](../ewaybill-and-einvoice/generating_e_waybill#change-an-e-waybill) |
 | Make a credit note or a debit note | [Credit notes and debit notes](../configuration/credit_and_debit_notes) |
@@ -65,7 +65,7 @@ Do these in order:
 | --- | --- |
 | Prepare, upload and file GSTR-1 | [GSTR-1](../gst-reports/gstr1) |
 | Match your purchases with GSTR-2B before you claim <Term>ITC</Term> | [Reconcile purchases](../purchase-reconciliation/reconciling_purchase) |
-| Accept or reject your suppliers' invoices | [Invoice Management System](../gst-reports/gst_ims) |
+| Accept or reject your suppliers' invoices in IMS | [Invoice Management System](../gst-reports/gst_ims) |
 | Prepare GSTR-3B, then file it on the GST Portal | [GSTR-3B](../gst-reports/gstr3b) |
 | Fill GSTR-9 from your reports | [GSTR-9](../gst-reports/gstr9) |
 | Find a report, for example missing e-Invoices or GST balances | [Find the right GST report](../gst-reports/miscellaneous_reports) |

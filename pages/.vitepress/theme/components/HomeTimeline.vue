@@ -4,7 +4,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 // day: where the stop sits on the rail; 0 is all month, and the annual return sits below the month.
 const stops = [
   {
-    id: 'sale', day: 0, short: 'Daily', when: 'Every sale', title: 'The right GST on every invoice',
+    id: 'sale', day: 0, short: 'Daily', when: 'Every sale', title: 'GST and the e-Invoice on every sale',
     text: 'The GST comes from the place of supply and the item. When you submit, India Compliance generates the e-Invoice and the e-Waybill, if the law asks for them.',
     link: { text: 'Sales invoices', href: '/docs/configuration/sales_transaction' },
     label: 'Example Sales Invoice with IGST, its e-Invoice generated and its e-Waybill number',

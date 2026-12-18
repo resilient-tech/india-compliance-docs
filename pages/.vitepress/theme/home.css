@@ -116,9 +116,10 @@
 }
 
 /* On a phone the rail becomes a strip of the dates under the nav bar. */
+/* The nav bar scrolls away on a phone, so the strip sticks to the top of the screen. */
 .month-strip {
   position: sticky;
-  top: var(--vp-nav-height);
+  top: 0;
   z-index: 10;
   display: flex;
   gap: 4px;
@@ -482,6 +483,20 @@
   content: "✓";
   margin-right: 6px;
   color: var(--vp-c-brand-1);
+}
+
+/* Three steps share a phone's width, so each label stays on one line without its tick. */
+@media (max-width: 480px) {
+  .screen-steps li {
+    padding: 8px 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .screen-steps li::before {
+    display: none;
+  }
 }
 
 .screen-bars {
