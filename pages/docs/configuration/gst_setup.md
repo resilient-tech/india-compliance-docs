@@ -52,8 +52,8 @@ The code prints on the invoice, and GSTR-1 groups your sales by it. If many item
 
 India Compliance accepts codes of 6 or 8 digits. If your turnover in the previous financial year was ₹5 crore or less, 4 digits are enough. To use 4 digits, set **Minimum HSN/SAC Code Digits** to 4 in **GST Settings**.
 
-At this turnover, the law does not ask for a code on an invoice to a customer without a GSTIN. India Compliance still needs a code on every item that you sell.
-<small>Source: [Notification 78/2020-Central Tax, GST Council](https://gstcouncil.gov.in/sites/default/files/2024-05/notfctn-78-central-tax-english-2020.pdf)</small>
+At this turnover, the law does not ask for a code on an invoice to a customer without a GSTIN. But GSTR-1 groups these sales by code too, so India Compliance needs a code on every item that you sell.
+<small>Source: [Notification 78/2020-Central Tax, GST Council](https://gstcouncil.gov.in/sites/default/files/2024-05/notfctn-78-central-tax-english-2020.pdf) and [Creation of Outward Supplies Return in GSTR-1, GST Portal](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm)</small>
 
 ### Add the GSTIN of each customer and supplier {#customers-and-suppliers}
 

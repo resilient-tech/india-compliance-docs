@@ -285,7 +285,7 @@ For "e-Waybill auto-generation failed with error", do the same and click **e-Way
 
 **Fix:** click **Create > Return / Credit Note** on the invoice, and [create a credit note](../configuration/credit_and_debit_notes#sales-credit-note).
 
-If you cancel the invoice instead, the IRN stays active. You then need to exclude it yourself when you file your GST returns.
+If you cancel the invoice instead, the IRN stays active. When you [upload GSTR-1](../gst-reports/gstr1#upload-gstr-1), India Compliance deletes the invoice from GSTR-1 on the GST Portal, because it is not in your books. If you [file GSTR-1 with a JSON file](../gst-reports/gstr1#file-with-json), delete the invoice from GSTR-1 on the GST Portal yourself.
 
 ### This document cannot be cancelled because the associated e-Invoice is not cancellable.
 
