@@ -4,7 +4,7 @@ import entries from '../../whats-new.mjs'
 
 const props = defineProps<{ limit?: number }>()
 
-const kinds: Record<string, string> = { law: 'GST rule', portal: 'GST Portal', app: 'India Compliance' }
+const kinds: Record<string, string> = { law: 'GST rule', portal: 'Government portal', app: 'India Compliance' }
 
 const format = (iso: string, options: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' }) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { ...options, timeZone: 'UTC' })
@@ -28,7 +28,7 @@ const groups = computed(() => {
     <ol class="whats-new" :class="{ 'is-short': limit }">
       <li v-for="entry in group.entries" :key="entry.date + entry.title" class="whats-new-entry">
         <p class="whats-new-meta">
-          <time :datetime="entry.date">{{ format(entry.date) }}</time>
+          <time :datetime="entry.date">{{ limit ? format(entry.date) : format(entry.date, { day: 'numeric', month: 'short' }) }}</time>
           <span class="whats-new-kind" :class="`is-${entry.kind}`">{{ kinds[entry.kind] }}</span>
         </p>
         <h3 class="whats-new-title">
@@ -39,6 +39,7 @@ const groups = computed(() => {
           <strong v-if="entry.from" class="whats-new-from">From {{ format(entry.from) }}.</strong>
           {{ entry.summary }}
         </p>
+        <p v-if="!limit && entry.source" class="whats-new-release">Source: {{ entry.source }}</p>
         <p v-if="!limit" class="whats-new-release">Version {{ entry.release }}</p>
       </li>
     </ol>

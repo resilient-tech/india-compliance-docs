@@ -1,7 +1,8 @@
 // What's new: the home page shows the first 4, and /whats-new shows all of them.
 // Add an entry when a release ships a change that a user sees, or when a GST rule or the GST Portal changes. Newest first.
-// date: the day the release came out. kind: law (a GST rule), portal (the GST Portal) or app (India Compliance).
-// from: the day a rule starts, when that is later than the release. link: the docs page; leave it out when there is none.
+// date: the day the release came out. kind: law (a GST rule), portal (a government portal) or app (India Compliance).
+// from: the day a change starts, when that is later than the release. source: the notification or advisory for a law or portal change.
+// link: the docs page; leave it out when there is none.
 export default [
     {
         date: '2026-12-07',
@@ -9,6 +10,7 @@ export default [
         title: 'e-Invoice for reverse charge self-invoices',
         summary: 'A self-invoice for a reverse charge purchase needs an IRN. You can generate it from the Purchase Invoice, and e-Invoice Summary shows the ones still to do.',
         from: '2027-01-01',
+        source: 'Rule 48(4) of the CGST Rules, Notification 04/2026-Central Tax of 26 October 2026',
         link: '/docs/ewaybill-and-einvoice/generating_e_invoice',
         release: '15.34.0 and 16.12.0',
     },
@@ -30,10 +32,11 @@ export default [
     },
     {
         date: '2026-11-27',
-        kind: 'law',
+        kind: 'portal',
         title: 'e-Waybill numbers change to 14 digits',
         summary: 'The e-Waybill portal issues 14-digit numbers. Mark as Generated accepts a number with 12 or 14 digits.',
         from: '2027-01-01',
+        source: 'GSTN advisory of 4 November 2026',
         link: '/docs/ewaybill-and-einvoice/generating_e_waybill',
         release: '15.33.2 and 16.11.2',
     },
@@ -46,7 +49,7 @@ export default [
         release: '15.33.1 and 16.11.1',
     },
     {
-        date: '2026-10-21',
+        date: '2026-10-27',
         kind: 'app',
         title: 'Export GSTR-2A and GSTR-2B as the GST Portal Excel',
         summary: 'A new tool gets GSTR-2A or GSTR-2B from the GST Portal, shows a summary, and exports the same Excel file as the portal. You can export many months together.',

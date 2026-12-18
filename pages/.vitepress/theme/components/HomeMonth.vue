@@ -38,6 +38,7 @@ const stops = [
 
 const nextId = ref('')
 const nextText = ref('')
+const annualText = ref('')
 
 // The date in India, so a reader abroad or near midnight sees the right return.
 onMounted(() => {
@@ -50,6 +51,8 @@ onMounted(() => {
     new Date(Date.UTC(year, month - 1, 1)).toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' })
   const { day, month, year } = parts
   const last = month === 1 ? [year - 1, 12] : [year, month - 1]
+  // The annual return is due on 31 December for the financial year that ended in March.
+  if (month >= 10) annualText.value = `GSTR-9 for ${year - 1}-${String(year % 100).padStart(2, '0')} is due by 31 December ${year}. GSTR-9C is due on the same day, if you must file it.`
   if (day <= 11) {
     nextId.value = 'gstr1'
     nextText.value = `GSTR-1 for ${monthName(last[0], last[1])}, by 11 ${monthName(year, month)}`
@@ -67,7 +70,9 @@ onMounted(() => {
 <template>
   <section class="gst-month" aria-labelledby="gst-month-title">
     <h2 id="gst-month-title" class="gst-month-title">Your GST month</h2>
-    <p class="gst-month-note">The dates for a monthly filer. A QRMP filer has other dates.</p>
+    <p class="gst-month-next" aria-live="polite">
+      <template v-if="nextText">Next due: <strong>{{ nextText }}</strong>.</template>
+    </p>
     <ol class="gst-month-stops">
       <li v-for="stop in stops" :key="stop.id" class="gst-month-stop" :class="{ 'is-next': stop.id === nextId }">
         <span class="gst-month-day" :class="{ 'is-word': stop.day === 'Daily' }">{{ stop.day }}</span>
@@ -79,11 +84,9 @@ onMounted(() => {
         </span>
       </li>
     </ol>
-    <p class="gst-month-next" aria-live="polite">
-      <template v-if="nextText">Next due: <strong>{{ nextText }}</strong>.</template>
-    </p>
     <p class="gst-month-fine">
-      GSTR-9 for the last financial year is due by 31 December. The government can extend a date, so check the GST Portal.
+      <span v-if="annualText">{{ annualText }}</span>
+      <span>These are the dates for a monthly filer. A QRMP filer has other dates. The government can extend a date, so check the GST Portal.</span>
     </p>
   </section>
 </template>

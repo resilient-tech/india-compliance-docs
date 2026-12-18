@@ -23,7 +23,7 @@ OWN-WORLD: The existing docs world: VitePress neutrals, Inter, docs green #18794
 
 STORY: A visitor reads one line on what the app is and what it costs, sees the four dates of their GST month with today's next due date, moves through what the app can do with a real screen beside each, follows a four-step start if new, and checks what changed recently.
 
-FIRST VIEWPORT: Left, the name, one-line purpose, three plain facts and a Start here button. Right, the GST month panel: Every day, 11, 14, 20 as a row of date stops on one line, the next due stop marked, with the next due return named under it.
+FIRST VIEWPORT: Left, the name, one-line purpose, three plain facts and a Start here button. Right, the GST month panel: the next due return named under its title, then Daily, 11, 14 and 20 as a vertical strip of date stops joined by one line, the next due stop marked. Vertical, so the same strip reads on a phone.
 
 FORM: Capability index as a ruled list with a sticky real-size screenshot window on desktop; seed: none (pinned) "I like A and we can work on tires 1 and 2.. but being compliance docs, what's new is also relevant and important.."
 

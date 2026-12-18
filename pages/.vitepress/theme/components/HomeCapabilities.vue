@@ -8,7 +8,7 @@ import returns from '../../../docs/gst-reports/assets/gstr1_stills_books.png'
 import tds from '../../../docs/configuration/assets/tds_configuration_stills_entries.png'
 import reports from '../../../docs/gst-reports/assets/miscellaneous_reports_hsn_outward.png'
 
-// shot.at is the part of the screenshot that the window shows, as CSS object-position.
+// shot.at is the part of the screenshot that the window shows, as CSS object-position; shot.height is the still's height at real size, up to the window's 440px.
 const areas = [
   {
     id: 'sell',
@@ -19,7 +19,7 @@ const areas = [
       { text: 'Exports and SEZ', link: '/docs/configuration/exports_and_sez' },
       { text: 'Credit and debit notes', link: '/docs/configuration/credit_and_debit_notes' },
     ],
-    shot: { src: sell, at: '0% 50%', alt: 'Sales Taxes and Charges with IGST at 18% on ₹1,00,000' },
+    shot: { src: sell, at: '0% 50%', height: 320, alt: 'Sales Taxes and Charges with the IGST account from the Output GST Out-state template' },
   },
   {
     id: 'buy',
@@ -30,7 +30,7 @@ const areas = [
       { text: 'Reverse charge', link: '/docs/configuration/reverse_charge' },
       { text: 'Imports', link: '/docs/configuration/import_and_bill_of_entry' },
     ],
-    shot: { src: buy, at: '0% 100%', alt: 'Purchase Invoice with the supplier invoice number and its 2A/2B status' },
+    shot: { src: buy, at: '0% 100%', height: 440, alt: 'Purchase Invoice with the supplier invoice number and its 2A/2B status' },
   },
   {
     id: 'edocs',
@@ -41,7 +41,7 @@ const areas = [
       { text: 'Generate an e-Waybill', link: '/docs/ewaybill-and-einvoice/generating_e_waybill' },
       { text: 'Setup', link: '/docs/ewaybill-and-einvoice/gst_settings' },
     ],
-    shot: { src: eDocs, at: '40% 0%', alt: 'Generate e-Waybill dialog with the document details and the transporter' },
+    shot: { src: eDocs, at: '40% 0%', height: 440, alt: 'Generate e-Waybill dialog with the document details and the transporter' },
   },
   {
     id: 'reconcile',
@@ -52,7 +52,7 @@ const areas = [
       { text: 'IMS', link: '/docs/gst-reports/gst_ims' },
       { text: 'Auto reconcile', link: '/docs/purchase-reconciliation/auto_reconcile' },
     ],
-    shot: { src: reconcile, at: '0% 100%', alt: 'Match Summary with exact matches, mismatches and invoices only in 2B or only in books' },
+    shot: { src: reconcile, at: '0% 100%', height: 440, alt: 'Match Summary with exact matches, mismatches and invoices only in 2B or only in books' },
   },
   {
     id: 'returns',
@@ -63,7 +63,7 @@ const areas = [
       { text: 'GSTR-3B', link: '/docs/gst-reports/gstr3b' },
       { text: 'GSTR-9', link: '/docs/gst-reports/gstr9' },
     ],
-    shot: { src: returns, at: '0% 0%', alt: 'GSTR-1 Books tab with the summary for B2B, exports and credit notes' },
+    shot: { src: returns, at: '0% 0%', height: 440, alt: 'GSTR-1 Books tab with the summary for B2B, exports and credit notes' },
   },
   {
     id: 'tds',
@@ -73,7 +73,7 @@ const areas = [
       { text: 'TDS setup', link: '/docs/configuration/tds_configuration' },
       { text: 'Lower deduction certificate', link: '/docs/miscellaneous/lower_deduction_certificate' },
     ],
-    shot: { src: tds, at: '0% 100%', alt: 'Tax Withholding Entries on a Purchase Invoice with TDS at 1%' },
+    shot: { src: tds, at: '0% 100%', height: 318, alt: 'Tax Withholding Entries on a Purchase Invoice, one row for each bill' },
   },
   {
     id: 'reports',
@@ -84,12 +84,22 @@ const areas = [
       { text: 'GSTIN verification', link: '/docs/miscellaneous/gstin_verification' },
       { text: 'Audit trail', link: '/docs/miscellaneous/audit_trail' },
     ],
-    shot: { src: reports, at: '0% 50%', alt: 'HSN-wise summary of outward supplies' },
+    shot: { src: reports, at: '0% 50%', height: 292, alt: 'HSN-wise summary of outward supplies' },
   },
 ]
 
 const activeId = ref(areas[0].id)
 const active = computed(() => areas.find((area) => area.id === activeId.value)!)
+
+// The first hover or focus loads every still, so the window never waits on a blank box.
+let loaded = false
+function show(id: string) {
+  if (!loaded) {
+    loaded = true
+    for (const area of areas) new Image().srcset = `${area.shot.src} 2x`
+  }
+  activeId.value = id
+}
 </script>
 
 <template>
@@ -100,8 +110,8 @@ const active = computed(() => areas.find((area) => area.id === activeId.value)!)
         :key="area.id"
         class="capability"
         :class="{ 'is-active': area.id === activeId }"
-        @mouseenter="activeId = area.id"
-        @focusin="activeId = area.id"
+        @mouseenter="show(area.id)"
+        @focusin="show(area.id)"
       >
         <h3 class="capability-title">{{ area.title }}</h3>
         <p class="capability-line">{{ area.line }}</p>
@@ -113,9 +123,11 @@ const active = computed(() => areas.find((area) => area.id === activeId.value)!)
     <!-- The same screenshots are on the pages that the links open; here they only show the screen. -->
     <figure class="capability-shot" aria-hidden="true">
       <Transition name="capability-shot" mode="out-in">
-        <img :key="active.id" :srcset="`${active.shot.src} 2x`" :style="{ objectPosition: active.shot.at }" alt="" />
+        <div :key="active.id">
+          <img :srcset="`${active.shot.src} 2x`" :style="{ objectPosition: active.shot.at, height: `${active.shot.height}px` }" alt="" />
+          <figcaption>{{ active.shot.alt }}</figcaption>
+        </div>
       </Transition>
-      <figcaption>{{ active.shot.alt }}</figcaption>
     </figure>
   </div>
 </template>

@@ -39,8 +39,8 @@
 
 .home-intro {
   display: grid;
-  gap: 40px;
-  padding-top: 40px;
+  gap: 32px;
+  padding-top: 28px;
 }
 
 @media (min-width: 960px) {
@@ -54,9 +54,9 @@
 
 .home-lead h1 {
   color: var(--vp-c-text-1);
-  font-size: 36px;
+  font-size: 30px;
   font-weight: 700;
-  line-height: 44px;
+  line-height: 38px;
   letter-spacing: -0.025em;
 }
 
@@ -65,14 +65,19 @@
     font-size: 44px;
     line-height: 52px;
   }
+
+  .home-lead > p:first-of-type {
+    font-size: 19px;
+    line-height: 30px;
+  }
 }
 
 .home-lead > p:first-of-type {
   max-width: 34rem;
-  margin-top: 16px;
+  margin-top: 12px;
   color: var(--vp-c-text-1);
-  font-size: 19px;
-  line-height: 30px;
+  font-size: 17px;
+  line-height: 27px;
   text-wrap: pretty;
 }
 
@@ -160,13 +165,6 @@
   line-height: 28px;
 }
 
-.gst-month-note {
-  margin-top: 4px;
-  color: var(--vp-c-text-2);
-  font-size: 14px;
-  line-height: 22px;
-}
-
 .gst-month-stops {
   margin-top: 20px;
 }
@@ -248,7 +246,7 @@
 
 .gst-month-next {
   min-height: 24px;
-  margin-top: 16px;
+  margin-top: 6px;
   color: var(--vp-c-text-1);
   font-size: 15px;
   line-height: 24px;
@@ -258,8 +256,12 @@
   font-weight: 600;
 }
 
+.gst-month-fine span + span::before {
+  content: " ";
+}
+
 .gst-month-fine {
-  margin-top: 8px;
+  margin-top: 16px;
   color: var(--vp-c-text-2);
   font-size: 13px;
   line-height: 20px;
@@ -365,7 +367,6 @@
 .capability-shot img {
   display: block;
   width: 100%;
-  height: 440px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 12px;
   background-color: #fff;
@@ -487,6 +488,7 @@
 
 .vp-doc .whats-new-entry,
 .whats-new-entry {
+  max-width: none;
   margin: 0;
   list-style: none;
   padding-top: 16px;
@@ -550,11 +552,12 @@
   font-weight: 600;
   line-height: 26px;
   letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .vp-doc .whats-new-title a,
 .whats-new-title a {
-  color: inherit;
+  color: var(--vp-c-brand-1);
   font-weight: inherit;
   text-decoration: none;
 }
@@ -581,7 +584,7 @@
 .vp-doc .whats-new-release,
 .whats-new-release {
   margin-top: 6px;
-  color: var(--vp-c-text-3);
+  color: var(--vp-c-text-2);
   font-size: 13px;
   line-height: 20px;
 }
