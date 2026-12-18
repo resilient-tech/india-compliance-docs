@@ -277,7 +277,6 @@ function sidebarDocs() {
                 { text: "Sales transactions", link: "/docs/configuration/sales_transaction" },
                 { text: "Generate an e-Invoice", link: "/docs/ewaybill-and-einvoice/generating_e_invoice" },
                 { text: "Generate an e-Waybill", link: "/docs/ewaybill-and-einvoice/generating_e_waybill" },
-                { text: "e-Invoice and e-Waybill FAQs", link: "/docs/ewaybill-and-einvoice/faqs" },
                 { text: "Credit notes and debit notes", link: "/docs/configuration/credit_and_debit_notes" },
                 { text: "Export or sell to an SEZ unit", link: "/docs/configuration/exports_and_sez" },
                 { text: "Out of scope of GST", link: "/docs/configuration/out_of_scope_of_gst" },

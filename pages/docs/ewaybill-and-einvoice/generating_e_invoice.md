@@ -44,6 +44,12 @@ If the invoice has no IRN after you submit it, generate the e-Invoice from the m
 
 If the menu has no **Generate**, click **e-Invoice > Applicability Status**. It shows why this invoice does not get an e-Invoice.
 
+### If the e-Waybill came first {#e-waybill-first}
+
+You can still generate the e-Invoice. India Compliance then gets only the IRN, because the invoice already has an e-Waybill.
+
+For the next invoice, generate the e-Invoice first. India Compliance then gets the e-Waybill with it.
+
 ## Cancel an e-Invoice {#cancelling-e-invoice}
 
 ::: warning
