@@ -198,8 +198,6 @@ In the last case, you cannot claim the ITC on any item of the invoice. India Com
 
    ![Reason for Ineligibility with the value Ineligible As Per Section 17(5)](./assets/purchase_transaction_stills_reason.png)
 
-The company needs a **Default GST Expense Account**, on its **Accounts** tab. India Compliance sets it for a new company.
-
 ### See where the GST goes {#which-accounts-are-affected-in-case-of-itc-reversal-is-done-automatically}
 
 | Item | Account that takes the GST |

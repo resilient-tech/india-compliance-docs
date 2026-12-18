@@ -24,7 +24,6 @@ If one office gets the bills for services that your other GSTINs use, that offic
 ## Before you begin {#setting-up}
 
 - Add an address with the GSTIN of the ISD to your company. In **GST Category**, select **Input Service Distributor**.
-- In **GST Settings**, check that **Auto Create ISD Recipient Invoice for Intra-Company Distributions** is ticked.
 
 ## Distribute a bill to your branches {#distribution-from-purchase-invoice}
 

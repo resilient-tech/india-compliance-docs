@@ -79,11 +79,9 @@ Open **GST Settings**. On the **General** tab, tick the settings for your busine
 
 ![GST Settings General tab with Enable SEZ / Overseas Transactions ticked](./assets/gst_setup_settings.png "Resilient Tech has a customer in London, so it ticks Enable SEZ / Overseas Transactions.")
 
-Keep **Require Vendor Document Reference for GST Purchases or Receipts** ticked. Each bill from a registered supplier then has its **Supplier Invoice No**. India Compliance uses this number to [match the bill with GSTR-2B](../purchase-reconciliation/reconciling_purchase).
-
 ### Check the GST on a Sales Invoice {#check}
 
-Open a new Sales Invoice. Select a customer in your state and an item. Do not select a tax template or a rate.
+Open a new Sales Invoice. Select a customer in your state and an item.
 
 ![Sales Invoice to Tanvi Agro Foods LLP for ERPNext Implementation, with CGST and SGST at 9%](./assets/gst_setup_invoice.png)
 
@@ -102,7 +100,7 @@ The **Sales Taxes and Charges** table shows CGST and SGST. Resilient Tech bills 
 :::
 
 ::: details HSN/SAC must exist and should be 6 or 8 digits long for the following row numbers
-**Why:** an item on the sale has no code, or its code has fewer digits than **Minimum HSN/SAC Code Digits**. **Validate HSN/SAC Code in Sales Items and Transactions** in **GST Settings** does this check, and it is on by default. It also stops an item for sale that has no code.
+**Why:** an item on the sale has no code, or its code has fewer digits than **Minimum HSN/SAC Code Digits**. **Validate HSN/SAC Code in Sales Items and Transactions** in **GST Settings** does this check. It also stops an item for sale that has no code.
 
 **Fix:** set the code on the item row and submit again. Set it on the item too, for the next sale.
 :::
