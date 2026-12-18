@@ -262,6 +262,7 @@ function sidebarDocs() {
                 { text: "Purchase transactions", link: "/docs/configuration/purchase_transaction" },
                 { text: "Reverse charge", link: "/docs/configuration/reverse_charge" },
                 { text: "Import goods with a Bill of Entry", link: "/docs/configuration/import_and_bill_of_entry" },
+                { text: "Job work and ITC-04", link: "/docs/configuration/job_work" },
                 { text: "ITC claim period", link: "/docs/gst-reports/itc_claim_period" },
                 { text: "Other GST transactions", link: "/docs/configuration/other_transaction" },
                 { text: "Credit notes and debit notes", link: "/docs/configuration/credit_and_debit_notes" },
