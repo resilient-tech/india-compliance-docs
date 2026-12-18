@@ -48,7 +48,7 @@ If you tick **Refresh and Validate GSTIN Status in Transactions** in **GST Setti
 
 ![Error on a new Purchase Invoice from Sarthak Printers, because the GSTIN of the supplier is cancelled from 30 Sep 2026](./assets/gstin_status.webm "The GSTIN of Sarthak Printers in Vadodara is cancelled from 30 Sep 2026. Resilient Tech enters its bill on 17 Dec 2026.")
 
-The status shows under **Billing Address GSTIN** or **Supplier GSTIN**, on the **Address & Contact** tab. If the GSTIN is cancelled, see [Party GSTIN … is cancelled on …](./transaction_validations#party-gstin-is-cancelled-on) for the fix.
+If the GSTIN is cancelled, see [Party GSTIN … is cancelled on …](./transaction_validations#party-gstin-is-cancelled-on) for the fix.
 
 ![Address & Contact tab of the bill with the status Cancelled under Supplier GSTIN](./assets/gstin_status_status.png)
 
