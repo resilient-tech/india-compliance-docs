@@ -89,6 +89,42 @@ p > picture > img {
   color: var(--vp-c-brand-1);
 }
 
+/* One focus ring for every control, in the brand colour instead of the browser's blue. */
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+/* A top nav link fills the bar's height, so the ring goes round its words instead. */
+.VPNavBarMenuLink:focus-visible {
+  outline: none;
+}
+
+.VPNavBarMenuLink:focus-visible > span {
+  border-radius: 4px;
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 4px;
+}
+
+/* terms.mjs wraps app terms such as e-Invoice, so they never split at the hyphen. */
+.nobr {
+  white-space: nowrap;
+}
+
+/* The phone's site menu button says what it is, apart from the docs pages' own list below it. */
+.VPNavBar button.VPNavBarHamburger {
+  gap: 8px;
+  width: auto;
+  padding: 0 12px;
+}
+
+.VPNavBar button.VPNavBarHamburger::before {
+  content: "Menu";
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  font-weight: 500;
+}
+
 /* Warm minimal: warm neutrals carry the page, black buttons, and one teal-green for links and state. */
 :root {
   /* Manrope gives headings their shape; Inter, which VitePress ships, keeps long pages easy to read. */

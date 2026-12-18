@@ -183,6 +183,7 @@ function clipSeconds(state, src) {
 
 // A cell that is only an amount: ₹1,800, IGST ₹4,500, -₹20,000, 18%, 250 m.
 const amount = /^[-−]?(?:(?:IGST|CGST|SGST|cess)\s+[-−]?)?₹|^[-−]?[\d,.]+\s?%?$|^[\d,.]+ [a-z]{1,2}$/i
+const figures = /₹|%|\d[,.]\d/
 
 // On a phone a table becomes one card per row when it has 4 columns, or 3 with a cell over 40 characters.
 // A table where most columns are amounts keeps its columns, so the reader can compare down them.
@@ -203,9 +204,18 @@ function tableCards(state) {
             // Figures line up only in an amount; in text, Inter's tabular hyphen spreads "e-Invoice" and "GSTR-1".
             if (amount.test(rows.at(-1).at(-1))) t.attrJoin('class', 'num')
         })
-        const amountColumns = heads.filter((_, c) => rows.filter((row) => amount.test(row[c] ?? '')).length * 2 >= rows.length).length
+        const amountColumns = heads.flatMap((_, c) => (rows.filter((row) => amount.test(row[c] ?? '')).length * 2 >= rows.length ? [c] : []))
+        // A column of amounts is set right, header included, so the figures line up down it.
+        // A column of bare numbers such as 13 is left as it is: those are table numbers in a return, not amounts.
+        const figureColumns = amountColumns.filter((c) => rows.some((row) => figures.test(row[c] ?? '')))
+        let cell = 0
+        for (const t of table) {
+            if (t.type === 'tr_open') cell = 0
+            if (t.type !== 'th_open' && t.type !== 'td_open') continue
+            if (figureColumns.includes(cell++)) t.attrJoin('class', 'end')
+        }
         const long = rows.some((row) => row.some((cell) => cell.length > 40))
-        const stack = amountColumns * 2 <= heads.length && (heads.length >= 4 || (heads.length === 3 && long))
+        const stack = amountColumns.length * 2 <= heads.length && (heads.length >= 4 || (heads.length === 3 && long))
         if (!stack) continue
 
         tokens[start].attrJoin('class', 'stack')
