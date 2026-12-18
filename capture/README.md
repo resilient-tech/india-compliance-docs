@@ -5,7 +5,7 @@ Record a docs video and its stills with one command. A saved story drives the br
 ## Record a video
 
 ```bash
-yarn capture <section>/<name> [--framed] [--publish]
+yarn capture <section>/<name> [--framed] [--publish] [--stills]
 ```
 
 Example: `yarn capture configuration/gst_on_sales_invoice` runs `capture/stories/configuration/gst_on_sales_invoice.mjs`. The command serves the story's site, logs in, records, renders and cleans up. A 30 s video takes 2 to 3 minutes.
@@ -17,10 +17,11 @@ Output lands in `capture/out/<section>/<name>/`:
 | `<name>.webm` | The docs video |
 | `<name>.mp4` | The same video as H.264 at 720p, for phones that cannot play WebM |
 | `<name>_<shot>.png` | One still per `d.shot("<shot>", ...)` in the story |
+| `<name>_<shot>.phone.png` | The same still with the page 400 px wide, for phones, when the shot comes after `d.end()` |
 | `<name>_framed.webm` | With `--framed`: the video on a soft gradient, for the website hero or YouTube |
 | `frames/`, `timeline.json` | Raw recording; `capture/out/serve.log` holds the server log |
 
-**`--publish` copies `<name>.webm`, `<name>.mp4` and every `<name>_<shot>.png` into `pages/docs/<section>/assets/`.** Embed the WebM in the page like an image. The words in square brackets say what it proves. The words in quotes show as its caption: write one only for a fact that the page's text and the picture do not give.
+**`--publish` copies `<name>.webm`, `<name>.mp4` and every `<name>_<shot>.png` and `<name>_<shot>.phone.png` into `pages/docs/<section>/assets/`.** A phone still replaces a crop made by hand. `--stills` renders no video, so the published video stays as it is: use it to retake only the stills. Embed the WebM in the page like an image. The words in square brackets say what it proves. The words in quotes show as its caption: write one only for a fact that the page's text and the picture do not give.
 
 ```md
 ![IGST at 18% filling in on a Sales Invoice](./assets/<name>.webm "The buyer is in another state, so IGST fills in.")
@@ -80,13 +81,33 @@ The director `d` has these steps. A target is a CSS selector or a Playwright loc
 | `d.click(target)`, `d.move(target)` | Glides the cursor to the target, then clicks; `move` only glides. |
 | `d.type(text)`, `d.replace(text)` | Types like a person; `replace` selects the field's text first. |
 | `d.pick(text)` | Clicks the dropdown option holding the text. |
-| `d.shot(shot, targets, { ring, pad, top })` | Saves `<name>_<shot>.png` around the targets, with a green ring around `ring`: one target, or several ringed together. `top` is where the first target lands, 150 px down by default: raise it to clear a message. |
+| `d.shot(shot, targets, { ring, pad, top, phone })` | Saves `<name>_<shot>.png` around the targets, with a green ring around `ring`: one target, or several ringed together. `top` is where the first target lands, 150 px down by default: raise it to clear a message. After `d.end()` it also saves `<name>_<shot>.phone.png`: see [Phone stills](#phone-stills). |
 | `d.end()` | Ends the video. Take stills after it. A story that starts with it saves stills only. |
 | `d.field(fieldname)`, `d.cell(table, row, fieldname)` | Finds a form field, or a child-table cell (rows count from 1). |
 | `d.caption(text)`, `d.zoom(target, max)`, `d.zoomOut()` | Caption or camera alone, without the waits `step` and `focus` add. |
 | `d.scrollTo(target, top)` | Smooth-scrolls the form so the target sits `top` px down (default 110). |
 | `d.wait(ms)`, `d.ready()`, `d.page` | Plain wait; wait for the network to settle; the Playwright page. |
 
+## Phone stills
+
+A 1920 px still shows 327 px wide on a phone, too small to read. So every `d.shot` after `d.end()` takes the still a second time with the page 400 px wide, where ERPNext puts a form's columns under each other. Fields that sat far apart then sit close together. The phone still is the page's full width, so no word is cut at an edge, and the docs show it on screens under 640 px.
+
+Give `d.shot` a `phone` option to change the phone still. Its CSS applies to the phone still only.
+
+| Option | Does |
+|---|---|
+| `phone: { css: d.only("customer", "taxes") }` | Hides the other fields of the form, and the sections left empty, so a long form gets short. |
+| `phone: { css: d.columns("taxes", { account_head: 170, tax_amount: 120 }) }` | Shows only these columns of a child table, at these widths. About 340 px fit. |
+| `phone: { css: d.reportColumns({ 1: 150, 4: 100 }) }` | Shows only these columns of a report, by number (0 is the row number), at these widths. Add `d.noFilters` to hide the filters. |
+| `phone: { targets, ring, pad, top }` | Other targets or ring, when the full still's are on a part that the phone still hides. `ring: null` rings nothing. |
+| `phone: { width: 440 }` | A wider page, for one more column. Use it only when a column the text names does not fit. |
+| `phone: { crop: true, targets }` | Keeps the page as it is and cuts 400 px around the targets. For a menu: a narrow page moves its button into another menu. |
+| `phone: { before, after }` | Runs before and after the phone still, for example to open a table row. |
+| `phone: false` | No phone still. Say why in a comment. |
+
+Combine CSS with `[...].join("\n")`. A report table ends at its last row in a phone still, so its totals sit under the rows.
+
+Check every phone still at 375 px: the labels and values the text names must read, and the alt text must be true for it too.
 ## Worlds and prepared documents
 
 A world is one company setup with its parties and items, on its own site: `capture/site/worlds/<world>.py`. Two exist:
@@ -107,6 +128,7 @@ A world is one company setup with its parties and items, on its own site: `captu
 | Docs video | 1920×1080 WebM (VP8) at 30 fps, from a 1280×720 browser at 2x |
 | Phone copy of the docs video | 1280×720 MP4 (H.264), from the WebM |
 | Docs still | 1920 px wide (960 CSS px at 2x), height to fit, at most one green ring |
+| Phone still | 800 px wide (400 CSS px at 2x), height to fit, the same ring |
 | Website hero, YouTube | `--framed`: 1920×1080, gradient, 7% padding, rounded corners, shadow |
 | LinkedIn, X, Reels | Borumi, reframed to 1:1, 4:5 or 9:16 |
 
