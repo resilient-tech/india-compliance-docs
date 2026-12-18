@@ -41,12 +41,12 @@ export default {
     // --- Still: the month's summary ---
     await page.setViewportSize({ width: 1008, height: 1100 });
     await d.wait(800);
-    // On a phone the section table keeps the section, its documents and their value, and the filters keep the return and month.
+    // On a phone the section table keeps the section, its documents and their value, and the filters keep the GSTIN, the return and the months.
     await d.shot("summary", [page.locator(".page-head:visible").first(), field("summary_html")], {
       pad: 12,
       phone: {
-        targets: [field("gst_return"), field("summary_html")],
-        css: [d.only("gst_return", "from_date", "to_date", "summary_html"), d.reportColumns({ 0: 90, 1: 100, 2: 140 })].join("\n"),
+        targets: [field("company_gstin"), field("summary_html")],
+        css: [d.only("company_gstin", "gst_return", "from_date", "to_date", "summary_html"), d.reportColumns({ 0: 90, 1: 100, 2: 140 })].join("\n"),
       },
     });
 
