@@ -1,4 +1,4 @@
-/* ---------- Home page: what the app is, the GST month, what you can do, then what's new ---------- */
+/* ---------- Home page: what the app is, the GST month, what you can do, then the first steps ---------- */
 
 .ic-home {
   max-width: 72rem;
@@ -81,32 +81,14 @@
   text-wrap: pretty;
 }
 
-.home-lead ul {
-  display: grid;
-  gap: 8px;
-  margin-top: 24px;
-}
-
-.home-lead li {
-  position: relative;
-  padding-left: 20px;
+.home-lead > p:nth-of-type(2) {
+  margin-top: 12px;
   color: var(--vp-c-text-2);
   font-size: 15px;
   line-height: 24px;
 }
 
-.home-lead li::before {
-  content: "";
-  position: absolute;
-  top: 9px;
-  left: 2px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--vp-c-brand-1);
-}
-
-.home-lead li a {
+.home-lead > p:nth-of-type(2) a {
   color: var(--vp-c-brand-1);
   font-weight: 500;
   text-decoration: underline;
@@ -166,32 +148,26 @@
 }
 
 .gst-month-stops {
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
-/* One line joins the dates, as on a calendar strip. */
 .gst-month-stop {
-  position: relative;
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
-  gap: 12px;
-  padding: 12px 12px 12px 0;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 0;
   border-radius: 10px;
+  transition: background-color 0.2s;
 }
 
-.gst-month-stop:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  top: 52px;
-  bottom: -8px;
-  left: 32px;
-  width: 1px;
-  background-color: var(--vp-c-divider);
+.gst-month-stop:hover {
+  background-color: var(--vp-c-bg);
 }
 
 .gst-month-day {
   color: var(--vp-c-text-1);
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 600;
   line-height: 36px;
   font-variant-numeric: tabular-nums;
@@ -199,48 +175,23 @@
   text-align: center;
 }
 
-.gst-month-day.is-word {
-  padding-top: 7px;
-  color: var(--vp-c-text-2);
-  font-size: 15px;
-  line-height: 22px;
-  letter-spacing: 0;
-}
-
-.gst-month-body {
-  display: grid;
-  gap: 4px;
-  padding-top: 6px;
-}
-
 .gst-month-what {
   color: var(--vp-c-text-1);
-  font-size: 15px;
-  line-height: 23px;
-}
-
-.gst-month-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-}
-
-.gst-month-links a {
-  color: var(--vp-c-brand-1);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 24px;
 }
 
-.gst-month-links a:hover {
+.gst-month-stop:hover .gst-month-what {
+  color: var(--vp-c-brand-1);
   text-decoration: underline;
 }
 
-.gst-month-stop.is-next {
+.is-next > .gst-month-stop {
   background-color: var(--vp-c-bg);
 }
 
-.gst-month-stop.is-next .gst-month-day {
+.is-next .gst-month-day {
   color: var(--vp-c-brand-1);
 }
 
@@ -271,15 +222,8 @@
 
 @media (min-width: 960px) {
   .home-section {
-    margin-top: 112px;
+    margin-top: 96px;
   }
-}
-
-.home-section > h2 + p {
-  margin-top: 6px;
-  color: var(--vp-c-text-2);
-  font-size: 16px;
-  line-height: 24px;
 }
 
 /* ---------- What you can do ---------- */
@@ -298,19 +242,21 @@
 }
 
 .capability {
-  padding: 18px 0;
+  display: grid;
+  gap: 2px;
+  padding: 14px 0;
   border-top: 1px solid var(--vp-c-divider);
 }
 
 @media (min-width: 960px) {
   .capability {
-    padding: 16px 20px;
+    padding: 12px 20px;
     border-top: 0;
     border-radius: 10px;
     transition: background-color 0.2s;
   }
 
-  .capability.is-active {
+  .is-active > .capability {
     background-color: var(--vp-c-bg-soft);
   }
 }
@@ -322,29 +268,15 @@
   line-height: 26px;
 }
 
+.capability:hover .capability-title {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+}
+
 .capability-line {
-  margin-top: 2px;
   color: var(--vp-c-text-2);
   font-size: 15px;
   line-height: 24px;
-}
-
-.capability-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  margin-top: 6px;
-}
-
-.capability-links a {
-  color: var(--vp-c-brand-1);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 24px;
-}
-
-.capability-links a:hover {
-  text-decoration: underline;
 }
 
 /* The screen at the size it has in ERPNext: the stills are 2x, and srcset tells the browser so. */
@@ -369,13 +301,6 @@
   object-fit: none;
 }
 
-.capability-shot figcaption {
-  margin-bottom: 10px;
-  color: var(--vp-c-text-2);
-  font-size: 13px;
-  line-height: 20px;
-}
-
 .capability-shot-enter-active,
 .capability-shot-leave-active {
   transition: opacity 0.16s ease-out;
@@ -395,41 +320,41 @@
 
 /* ---------- New here ---------- */
 
-.home-section > ol:not(.whats-new) {
+.home-section > ol {
   display: grid;
-  gap: 24px;
-  margin-top: 24px;
+  gap: 12px;
+  margin-top: 20px;
   counter-reset: step;
 }
 
 @media (min-width: 640px) {
-  .home-section > ol:not(.whats-new) {
+  .home-section > ol {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
+    gap: 16px 32px;
   }
 }
 
 @media (min-width: 960px) {
-  .home-section > ol:not(.whats-new) {
+  .home-section > ol {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-.home-section > ol:not(.whats-new) > li {
+.home-section > ol > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   counter-increment: step;
-  color: var(--vp-c-text-2);
-  font-size: 15px;
-  line-height: 24px;
 }
 
-.home-section > ol:not(.whats-new) > li::before {
+.home-section > ol > li::before {
   content: counter(step);
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 32px;
   height: 32px;
-  margin-bottom: 12px;
   border: 1px solid var(--vp-c-brand-1);
   border-radius: 50%;
   color: var(--vp-c-brand-1);
@@ -438,21 +363,19 @@
   font-variant-numeric: tabular-nums;
 }
 
-.home-section > ol:not(.whats-new) > li > a {
-  display: block;
-  margin-bottom: 4px;
+.home-section > ol > li > a {
   color: var(--vp-c-text-1);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 26px;
+  line-height: 24px;
 }
 
-.home-section > ol:not(.whats-new) > li > a:hover {
+.home-section > ol > li > a:hover {
   color: var(--vp-c-brand-1);
   text-decoration: underline;
 }
 
-/* ---------- What's new: on the home page and on its own page ---------- */
+/* ---------- What's new page ---------- */
 
 .vp-doc .whats-new,
 .whats-new {
@@ -468,18 +391,6 @@
 
 .vp-doc .whats-new-month + .whats-new {
   margin-top: 8px;
-}
-
-.whats-new.is-short {
-  display: grid;
-  gap: 32px;
-}
-
-@media (min-width: 768px) {
-  .whats-new.is-short {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 48px;
-  }
 }
 
 .vp-doc .whats-new-entry,
@@ -583,46 +494,4 @@
   color: var(--vp-c-text-2);
   font-size: 13px;
   line-height: 20px;
-}
-
-.home-more {
-  margin-top: 28px;
-}
-
-.home-more a {
-  color: var(--vp-c-brand-1);
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.home-more a:hover {
-  text-decoration: underline;
-}
-
-/* ---------- More ways in ---------- */
-
-.home-also ul {
-  display: grid;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.home-also li {
-  color: var(--vp-c-text-2);
-  font-size: 15px;
-  line-height: 24px;
-}
-
-.home-also strong {
-  color: var(--vp-c-text-1);
-  font-weight: 600;
-}
-
-.home-also a {
-  color: var(--vp-c-brand-1);
-  font-weight: 500;
-}
-
-.home-also a:hover {
-  text-decoration: underline;
 }
