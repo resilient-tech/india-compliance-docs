@@ -186,7 +186,9 @@ A `.webm` file from the capture kit plays as a clip with controls. It starts whe
 
 The text in square brackets is for a reader who cannot see the image. Write what the image proves, for example "Taxes table showing IGST at 18%".
 
-A full screenshot is too small to read on a phone. To fix this, put a crop of the part that the step names beside it, with `.phone.png` in place of `.png`. Phones show the crop, and a tap on it enlarges the crop. Other screens show the full screenshot. The text in square brackets must be true for both.
+A full screenshot is too small to read on a phone. To fix this, put a phone copy beside it, with `.phone.png` in place of `.png`. Phones show the phone copy, and a tap on it enlarges the phone copy. Other screens show the full screenshot. The text in square brackets must be true for both.
+
+The capture kit writes the phone copy for you: it takes the same part of the screen again with ERPNext 400 px wide, where the form's columns are under each other. For a screenshot that the kit does not take, crop the part that the step names.
 
 ## Accordion
 

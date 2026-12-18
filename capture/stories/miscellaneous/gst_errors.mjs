@@ -35,7 +35,17 @@ export default {
 
     // The T-shirts are billed at 18% because their row has no item tax template.
     await open("sales-invoice", invoice);
-    await d.shot("wrong_amount", [field("items"), field("taxes")], { ring: [taxRow(1), taxRow(2)], top: 120 });
+    await d.shot("wrong_amount", [field("items"), field("taxes")], {
+      ring: [taxRow(1), taxRow(2)],
+      top: 120,
+      phone: {
+        css: [
+          d.only("items", "taxes"),
+          d.columns("items", { item_code: 150, qty: 70, rate: 100 }),
+          d.columns("taxes", { account_head: 160, rate: 60, tax_amount: 100 }),
+        ].join("\n"),
+      },
+    });
     // A little wider than a still, so nothing of the form behind it shows at the edges.
     await page.addStyleTag({
       content: ".grid-row-open .form-in-grid{width:964px!important;max-width:none!important}",
@@ -74,7 +84,11 @@ export default {
     });
     await page.waitForFunction("cur_frm.doc.grand_total === 43050");
     await d.wait(800);
-    await d.shot("freight", field("taxes"), { ring: [taxRow(2), taxRow(3)] });
+    await d.shot("freight", field("taxes"), {
+      ring: [taxRow(2), taxRow(3)],
+      // A little wider, so On Previous Row Total shows in full.
+      phone: { width: 440, css: d.columns("taxes", { charge_type: 175, account_head: 120, tax_amount: 90 }) },
+    });
 
     await open("item", "Event T-Shirt");
     await page.getByRole("tab", { name: "Tax", exact: true }).click();

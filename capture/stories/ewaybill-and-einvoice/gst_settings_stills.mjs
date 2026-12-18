@@ -29,6 +29,10 @@ export default {
       field("e_invoice_reporting_time_limit_days"),
       field("e_invoice_from_pi_applicable_from"),
     ];
-    await d.shot("e_invoice", section, { ring: field("e_invoice_applicable_from") });
+    // The section is long once its columns stack, so the phone still keeps the 2 fields the step names.
+    await d.shot("e_invoice", section, {
+      ring: field("e_invoice_applicable_from"),
+      phone: { css: d.only("enable_e_invoice", "e_invoice_applicable_from"), targets: [field("enable_e_invoice"), field("e_invoice_applicable_from")] },
+    });
   },
 };
