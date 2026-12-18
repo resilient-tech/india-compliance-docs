@@ -10,6 +10,9 @@ import BlogPostHeader from './components/blog/BlogPostHeader.vue'
 import BlogTopic from './components/blog/BlogTopic.vue'
 import NotFound from './components/NotFound.vue'
 import SearchDocs from './components/SearchDocs.vue'
+import HomeMonth from './components/HomeMonth.vue'
+import HomeCapabilities from './components/HomeCapabilities.vue'
+import WhatsNewList from './components/WhatsNewList.vue'
 import CopyMarkdown from './components/CopyMarkdown.vue'
 import Term from './components/Term.vue'
 import VersionBanner from './components/VersionBanner.vue'
@@ -302,6 +305,9 @@ export default {
     app.component('BlogTopic', BlogTopic)
     app.component('Term', Term)
     app.component('SearchDocs', SearchDocs)
+    app.component('HomeMonth', HomeMonth)
+    app.component('HomeCapabilities', HomeCapabilities)
+    app.component('WhatsNewList', WhatsNewList)
     enhanceAppWithTabs(app)
   },
 } satisfies Theme

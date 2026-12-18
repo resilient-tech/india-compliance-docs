@@ -11,13 +11,6 @@ const writerPages = ['docs/blocks.md', 'docs/glossary.md']
 // Notes for blog writers; never a page.
 const blogNotes = ['blog/_template.md', 'blog/README.md']
 
-// The top nav and the sidebar both list these, with the same names.
-const errorPages = [
-    { text: "GST errors on invoices", link: "/docs/miscellaneous/transaction_validations" },
-    { text: "e-Invoice and e-Waybill errors", link: "/docs/ewaybill-and-einvoice/troubleshooting" },
-    { text: "GST returns errors", link: "/docs/gst-reports/troubleshooting" },
-]
-
 export default defineConfig({
     // Algolia records carry en-UK and VitePress filters search by this value; change both together.
     lang: "en-UK",
@@ -150,7 +143,7 @@ export default defineConfig({
 
         outline: { level: [2, 3] },
 
-        // theme/components/NotFound.vue shows these with a search box and links to the introduction and the error pages.
+        // theme/components/NotFound.vue shows these with a search box and links to the main pages.
         notFound: {
             title: "This page has moved or never existed",
             quote: "Search the docs, or open one of the pages below.",
@@ -235,8 +228,7 @@ function nav() {
             link: "/docs/getting-started/introduction",
             activeMatch: "/docs/",
         },
-        // Readers often arrive with an error on screen; on a phone this shows in the menu.
-        { text: "Fix an error", items: errorPages },
+        { text: "What's new", link: "/whats-new", activeMatch: "/whats-new" },
         { text: "Blog", link: "/blog/", activeMatch: "/blog/" }
     ];
 }
@@ -308,7 +300,15 @@ function sidebarDocs() {
                 { text: "e-Invoice and e-Waybill FAQs", link: "/docs/ewaybill-and-einvoice/faqs" },
             ]
         },
-        { text: "Fix an error", items: errorPages },
+        {
+            text: "Troubleshooting",
+            collapsed: true,
+            items: [
+                { text: "GST errors on invoices", link: "/docs/miscellaneous/transaction_validations" },
+                { text: "e-Invoice and e-Waybill errors", link: "/docs/ewaybill-and-einvoice/troubleshooting" },
+                { text: "GST returns errors", link: "/docs/gst-reports/troubleshooting" },
+            ]
+        },
         {
             text: "Developer guide",
             collapsed: true,

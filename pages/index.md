@@ -4,67 +4,74 @@ markdownStyles: false
 
 title: India Compliance documentation
 titleTemplate: GST, e-Invoice and e-Waybill for ERPNext
-description: "Set up India Compliance in ERPNext, file your GST returns, and fix GST, e-Invoice, e-Waybill and return errors."
+description: "India Compliance adds Indian GST, e-Invoice, e-Waybill, GST returns and TDS to ERPNext. Set it up, record GST, reconcile purchases and file your returns."
 ---
 
-<div class="front-door">
+<div class="home">
 
-<div class="front-door-search">
+<div class="home-intro">
 
-# India Compliance documentation
+<div class="home-lead">
 
-India Compliance adds Indian GST and TDS to ERPNext. If you are new to it, start with the [introduction](/docs/getting-started/introduction).
+# India Compliance
 
-<SearchDocs />
+India Compliance adds Indian GST, e-Invoice, e-Waybill, GST returns and TDS to ERPNext. Your returns come from the same books as your invoices.
 
-</div>
+- Free and open source
+- For ERPNext version 15 and 16
+- GST Portal features use [API credits](/docs/getting-started/india_compliance_account). Frappe Cloud includes them.
 
-<div class="front-door-errors">
-
-## Fix an error
-
-Paste the message in the search box. You can also open the page for the place where you see it.
-
-- [GST errors on invoices](/docs/miscellaneous/transaction_validations)
-  A message on an invoice or an order, or a wrong GST amount.
-- [e-Invoice and e-Waybill errors](/docs/ewaybill-and-einvoice/troubleshooting)
-  A message when an e-Invoice or an e-Waybill fails.
-- [GST returns errors](/docs/gst-reports/troubleshooting)
-  A message when you prepare, file or reconcile a return.
+<p class="home-actions"><a class="home-start" href="/docs/getting-started/introduction">Start here</a><a href="#what-you-can-do">See what it does</a></p>
 
 </div>
 
-<div class="front-door-tasks">
-
-<div class="front-door-task">
-
-## Set up
-
-Install India Compliance and set up GST before your first invoice.
-
-- [Install India Compliance](/docs/getting-started/installation)
-- [GST setup](/docs/configuration/gst_setup)
-- [India Compliance Account](/docs/getting-started/india_compliance_account)
-- [GST Returns API setup](/docs/purchase-reconciliation/purchase_reconciliation_setup)
-- [e-Invoice and e-Waybill setup](/docs/ewaybill-and-einvoice/gst_settings)
-- [TDS setup](/docs/configuration/tds_configuration)
+<HomeMonth />
 
 </div>
 
-<div class="front-door-task">
+<section class="home-section" aria-labelledby="what-you-can-do">
 
-## File a return
+## What you can do
 
-Prepare your GST returns from your invoices in ERPNext.
+<HomeCapabilities />
 
-- [GSTR-1](/docs/gst-reports/gstr1)
-- [Invoice Management System](/docs/gst-reports/gst_ims)
-- [Reconcile purchases](/docs/purchase-reconciliation/reconciling_purchase)
-- [GSTR-3B](/docs/gst-reports/gstr3b)
-- [GSTR-9](/docs/gst-reports/gstr9)
+</section>
 
-</div>
+<section class="home-section" aria-labelledby="new-here">
 
-</div>
+## New here
+
+Do these steps before your first invoice with GST.
+
+1. [Install India Compliance](/docs/getting-started/installation)
+   Add the app to your ERPNext site.
+2. [Set up GST](/docs/configuration/gst_setup)
+   Give the company its GSTIN, address and GST accounts.
+3. [Make a sale](/docs/configuration/sales_transaction)
+   Make a Sales Invoice and see GST fill in.
+4. [Connect to the GST Portal](/docs/getting-started/india_compliance_account)
+   Get API credits for the e-Invoice, the e-Waybill and your returns. A site on Frappe Cloud has them.
+
+</section>
+
+<section class="home-section" aria-labelledby="what-s-new">
+
+## What's new
+
+<WhatsNewList :limit="4" />
+
+<p class="home-more"><a href="/whats-new">All changes</a></p>
+
+</section>
+
+<section class="home-section home-also" aria-labelledby="more-ways-in">
+
+## More ways in
+
+- **Set it up for a client:** [GST Settings](/docs/ewaybill-and-einvoice/gst_settings), [Audit trail](/docs/miscellaneous/audit_trail), [Versions](/docs/versions)
+- **Change the code:** [Developer guide](/docs/developer-guide/multi-site-setup), [India Compliance on GitHub](https://github.com/resilient-tech/india-compliance)
+- **Read about GST in ERPNext:** [Blog](/blog/)
+
+</section>
 
 </div>

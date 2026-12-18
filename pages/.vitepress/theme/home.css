@@ -1,201 +1,629 @@
-/* ---------- Home page: search first, then errors, then setup and returns ---------- */
+/* ---------- Home page: what the app is, the GST month, what you can do, then what's new ---------- */
 
-.front-door {
+.home {
   max-width: 72rem;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 24px 96px;
 }
 
 @media (min-width: 640px) {
-  .front-door {
-    padding: 0 48px;
+  .home {
+    padding: 0 48px 112px;
   }
 }
 
 @media (min-width: 960px) {
-  .front-door {
-    padding: 0 64px;
+  .home {
+    padding: 0 64px 128px;
   }
 }
 
 /* The home page has no permalink icons, so the empty anchors only add a tab stop. */
-.front-door .header-anchor {
+.home .header-anchor {
   display: none;
 }
 
-.front-door h1 {
-  color: var(--vp-c-text-1);
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 38px;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+.home a {
+  text-underline-offset: 3px;
 }
 
-.front-door h2 {
+.home h2 {
   color: var(--vp-c-text-1);
-  font-size: 21px;
+  font-size: 24px;
   font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- First screen ---------- */
+
+.home-intro {
+  display: grid;
+  gap: 40px;
+  padding-top: 40px;
+}
+
+@media (min-width: 960px) {
+  .home-intro {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 64px;
+    align-items: start;
+    padding-top: 72px;
+  }
+}
+
+.home-lead h1 {
+  color: var(--vp-c-text-1);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 44px;
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 640px) {
+  .home-lead h1 {
+    font-size: 44px;
+    line-height: 52px;
+  }
+}
+
+.home-lead > p:first-of-type {
+  max-width: 34rem;
+  margin-top: 16px;
+  color: var(--vp-c-text-1);
+  font-size: 19px;
+  line-height: 30px;
+  text-wrap: pretty;
+}
+
+.home-lead ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.home-lead li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--vp-c-text-2);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.home-lead li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--vp-c-brand-1);
+}
+
+.home-lead li a {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 32px;
+}
+
+.home-actions a {
+  color: var(--vp-c-brand-1);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.home-actions a:not(.home-start):hover {
+  text-decoration: underline;
+}
+
+.home-actions .home-start {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 8px;
+  background-color: var(--vp-button-brand-bg);
+  color: var(--vp-button-brand-text);
+  transition: background-color 0.2s;
+}
+
+.home-actions .home-start:hover {
+  background-color: var(--vp-button-brand-hover-bg);
+}
+
+/* ---------- Your GST month ---------- */
+
+.gst-month {
+  padding: 24px;
+  border-radius: 12px;
+  background-color: var(--vp-c-bg-soft);
+}
+
+@media (min-width: 640px) {
+  .gst-month {
+    padding: 28px 32px;
+  }
+}
+
+.home .gst-month-title {
+  font-size: 20px;
   line-height: 28px;
 }
 
-.front-door p {
+.gst-month-note {
+  margin-top: 4px;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.gst-month-stops {
+  margin-top: 20px;
+}
+
+/* One line joins the dates, as on a calendar strip. */
+.gst-month-stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 12px 12px 0;
+  border-radius: 10px;
+}
+
+.gst-month-stop:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 52px;
+  bottom: -8px;
+  left: 32px;
+  width: 1px;
+  background-color: var(--vp-c-divider);
+}
+
+.gst-month-day {
+  color: var(--vp-c-text-1);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 36px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.gst-month-day.is-word {
+  padding-top: 7px;
+  color: var(--vp-c-text-2);
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0;
+}
+
+.gst-month-body {
+  display: grid;
+  gap: 4px;
+  padding-top: 6px;
+}
+
+.gst-month-what {
+  color: var(--vp-c-text-1);
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.gst-month-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.gst-month-links a {
+  color: var(--vp-c-brand-1);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.gst-month-links a:hover {
+  text-decoration: underline;
+}
+
+.gst-month-stop.is-next {
+  background-color: var(--vp-c-bg);
+}
+
+.gst-month-stop.is-next .gst-month-day {
+  color: var(--vp-c-brand-1);
+}
+
+.gst-month-next {
+  min-height: 24px;
+  margin-top: 16px;
+  color: var(--vp-c-text-1);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.gst-month-next strong {
+  font-weight: 600;
+}
+
+.gst-month-fine {
+  margin-top: 8px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* ---------- Sections ---------- */
+
+.home-section {
+  margin-top: 88px;
+}
+
+@media (min-width: 960px) {
+  .home-section {
+    margin-top: 112px;
+  }
+}
+
+.home-section > h2 + p {
+  margin-top: 6px;
   color: var(--vp-c-text-2);
   font-size: 16px;
   line-height: 24px;
 }
 
-.front-door h2 + p {
-  margin: 6px 0 16px;
+/* ---------- What you can do ---------- */
+
+.capabilities {
+  margin-top: 24px;
 }
 
-.front-door p a {
+@media (min-width: 960px) {
+  .capabilities {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 48px;
+    align-items: start;
+  }
+}
+
+.capability {
+  padding: 18px 0;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+@media (min-width: 960px) {
+  .capability {
+    padding: 16px 20px;
+    border-top: 0;
+    border-radius: 10px;
+    transition: background-color 0.2s;
+  }
+
+  .capability.is-active {
+    background-color: var(--vp-c-bg-soft);
+  }
+}
+
+.capability-title {
+  color: var(--vp-c-text-1);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.capability-line {
+  margin-top: 2px;
+  color: var(--vp-c-text-2);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.capability-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 6px;
+}
+
+.capability-links a {
   color: var(--vp-c-brand-1);
+  font-size: 14px;
   font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  line-height: 24px;
 }
 
-.front-door ul {
-  margin: 0;
+.capability-links a:hover {
+  text-decoration: underline;
+}
+
+/* The screen at the size it has in ERPNext: the stills are 2x, and srcset tells the browser so. */
+.capability-shot {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .capability-shot {
+    position: sticky;
+    top: calc(var(--vp-nav-height) + 32px);
+    display: block;
+  }
+}
+
+.capability-shot img {
+  display: block;
+  width: 100%;
+  height: 440px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background-color: #fff;
+  object-fit: none;
+}
+
+.capability-shot figcaption {
+  margin-top: 10px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.capability-shot-enter-active,
+.capability-shot-leave-active {
+  transition: opacity 0.16s ease-out;
+}
+
+.capability-shot-enter-from,
+.capability-shot-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capability-shot-enter-active,
+  .capability-shot-leave-active {
+    transition: none;
+  }
+}
+
+/* ---------- New here ---------- */
+
+.home-section > ol:not(.whats-new) {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+  counter-reset: step;
+}
+
+@media (min-width: 640px) {
+  .home-section > ol:not(.whats-new) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+
+@media (min-width: 960px) {
+  .home-section > ol:not(.whats-new) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.home-section > ol:not(.whats-new) > li {
+  counter-increment: step;
+  color: var(--vp-c-text-2);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.home-section > ol:not(.whats-new) > li::before {
+  content: counter(step);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 12px;
+  border: 1px solid var(--vp-c-brand-1);
+  border-radius: 50%;
+  color: var(--vp-c-brand-1);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-section > ol:not(.whats-new) > li > a {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--vp-c-text-1);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.home-section > ol:not(.whats-new) > li > a:hover {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+}
+
+/* ---------- What's new: on the home page and on its own page ---------- */
+
+.vp-doc .whats-new,
+.whats-new {
+  max-width: none;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.front-door-search {
-  padding-top: 40px;
+.vp-doc .whats-new-month {
+  margin-top: 40px;
 }
 
-.front-door-search > p {
-  max-width: 40rem;
-  margin: 12px 0 24px;
-  font-size: 17px;
-  line-height: 28px;
+.vp-doc .whats-new-month + .whats-new {
+  margin-top: 8px;
 }
 
-.front-door-errors,
-.front-door-tasks {
-  margin-top: 48px;
-}
-
-/* Errors: the whole card is the link, as in the cards block on docs pages. */
-.front-door-errors ul {
+.whats-new.is-short {
   display: grid;
-  gap: 12px;
-}
-
-.front-door-errors li {
-  position: relative;
-  padding: 14px 16px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-2);
-  font-size: 15px;
-  line-height: 22px;
-}
-
-.dark .front-door-errors li {
-  background: var(--vp-c-bg-soft);
-}
-
-.front-door-errors li:hover {
-  border-color: var(--vp-c-brand-1);
-}
-
-.front-door-errors li:focus-within {
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 2px;
-}
-
-.front-door-errors li > a {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--vp-c-brand-1);
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 24px;
-  text-decoration: none;
-  outline: none;
-}
-
-.front-door-errors li > a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-/* Setup and returns: plain link lists, one row a link. */
-.front-door-tasks {
-  display: grid;
-  gap: 40px;
-}
-
-.front-door-task ul {
-  border-top: 1px solid var(--vp-c-divider);
-}
-
-.front-door-task li {
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.front-door-task li > a {
-  display: block;
-  padding: 12px 0;
-  color: var(--vp-c-brand-1);
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 24px;
-  text-decoration: none;
-}
-
-.front-door-task li > a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  gap: 32px;
 }
 
 @media (min-width: 768px) {
-  .front-door-search {
-    padding-top: 88px;
-  }
-
-  .front-door h1 {
-    font-size: 44px;
-    line-height: 52px;
-  }
-
-  .front-door h2 {
-    font-size: 24px;
-    line-height: 32px;
-  }
-
-  .front-door-search > p {
-    font-size: 19px;
-    line-height: 30px;
-  }
-
-  .front-door-errors,
-  .front-door-tasks {
-    margin-top: 72px;
-  }
-
-  .front-door-tasks {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 48px;
+  .whats-new.is-short {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 48px;
   }
 }
 
-/* 3 cards in a row only where each title fits on 1 line. */
-@media (min-width: 960px) {
-  .front-door-errors ul {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
+.vp-doc .whats-new-entry,
+.whats-new-entry {
+  margin: 0;
+  list-style: none;
+  padding-top: 16px;
+  border-top: 1px solid var(--vp-c-divider);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .front-door-errors li {
-    transition: border-color 0.2s;
-  }
+.vp-doc .whats-new:not(.is-short) .whats-new-entry {
+  padding: 20px 0 24px;
+}
+
+.vp-doc .whats-new-month + .whats-new > .whats-new-entry:first-child {
+  border-top: 0;
+}
+
+.vp-doc .whats-new-entry p,
+.whats-new-entry p {
+  margin: 0;
+}
+
+.whats-new-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.whats-new-kind {
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.whats-new-kind.is-law {
+  background-color: var(--vp-c-warning-soft);
+  color: var(--vp-c-warning-1);
+}
+
+.whats-new-kind.is-portal {
+  background-color: var(--vp-c-indigo-soft);
+  color: var(--vp-c-indigo-1);
+}
+
+.whats-new-kind.is-app {
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc .whats-new-title,
+.whats-new-title {
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  color: var(--vp-c-text-1);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: 0;
+}
+
+.vp-doc .whats-new-title a,
+.whats-new-title a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.vp-doc .whats-new-title a:hover,
+.whats-new-title a:hover {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+}
+
+.vp-doc .whats-new-summary,
+.whats-new-summary {
+  margin-top: 4px;
+  color: var(--vp-c-text-2);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.whats-new-from {
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
+.vp-doc .whats-new-release,
+.whats-new-release {
+  margin-top: 6px;
+  color: var(--vp-c-text-3);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.home-more {
+  margin-top: 28px;
+}
+
+.home-more a {
+  color: var(--vp-c-brand-1);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.home-more a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- More ways in ---------- */
+
+.home-also ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.home-also li {
+  color: var(--vp-c-text-2);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.home-also strong {
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
+.home-also a {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+}
+
+.home-also a:hover {
+  text-decoration: underline;
 }

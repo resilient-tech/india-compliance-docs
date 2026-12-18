@@ -4,12 +4,12 @@ import SearchDocs from './SearchDocs.vue'
 
 const { theme } = useData()
 
-// A reader who lands here often came from an old link to an error.
+// An old link often pointed at a page that has moved; these are the places most readers want.
 const pages = [
   { text: 'Introduction', link: '/docs/getting-started/introduction' },
-  { text: 'GST errors on invoices', link: '/docs/miscellaneous/transaction_validations' },
-  { text: 'e-Invoice and e-Waybill errors', link: '/docs/ewaybill-and-einvoice/troubleshooting' },
-  { text: 'GST returns errors', link: '/docs/gst-reports/troubleshooting' },
+  { text: 'GST setup', link: '/docs/configuration/gst_setup' },
+  { text: 'GSTR-1', link: '/docs/gst-reports/gstr1' },
+  { text: "What's new", link: '/whats-new' },
 ]
 </script>
 
