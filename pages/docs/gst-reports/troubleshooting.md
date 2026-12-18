@@ -198,7 +198,7 @@ To see what each action does, read [Reconcile purchases](../purchase-reconciliat
 
 ### Request Timed Out
 
-**Why:** a full year can take longer to generate than your server allows.
+**Why:** the reconciliation of a full year takes longer than your server allows.
 
 **Fix:** in **Period**, select **Custom**. Enter the dates of 1 month and click **Generate**. Do this for each month, then select the longer period.
 
