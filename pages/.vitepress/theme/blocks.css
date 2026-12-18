@@ -120,7 +120,8 @@
   background-color: var(--vp-c-bg);
 }
 
-.vp-doc .example :is(figure, p) > :is(img, video) {
+.vp-doc .example :is(figure, p) > :is(img, video),
+.vp-doc .example :is(figure, p) > picture > img {
   border-radius: 6px;
   background-color: var(--vp-c-bg);
 }
@@ -212,8 +213,8 @@
   margin-bottom: 0;
 }
 
-/* On phones the rail and indent go, so captures and tables get the full width. */
-@media (width < 640px) {
+/* On phones and on paper the rail and indent go, so captures and tables get the full width. */
+@media print, (width < 640px) {
   .vp-doc .steps {
     padding-left: 0;
   }
@@ -239,6 +240,7 @@
 }
 
 .vp-doc figure > img,
+.vp-doc figure > picture > img,
 .vp-doc figure > video {
   display: block;
   width: 100%;
@@ -310,12 +312,39 @@
 
 .vp-doc .clip-play {
   justify-self: start;
+  text-align: start;
   min-height: 24px;
   padding: 0;
   color: var(--vp-c-brand-1);
   font-size: 15px;
   font-weight: 600;
   line-height: 24px;
+}
+
+/* The length sits on the thumbnail's lower corner, so the label stays one line on the narrowest phone. */
+.vp-doc .clip-lead:not(.is-open) .clip-length {
+  position: absolute;
+  top: calc(var(--pad) + var(--thumb) * 9 / 16 - 3px);
+  left: calc(var(--pad) + var(--thumb) - 3px);
+  padding: 0 4px;
+  border-radius: 3px;
+  background-color: rgb(0 0 0 / 0.72);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  pointer-events: none;
+  transform: translate(-100%, -100%);
+}
+
+.vp-doc .clip-length-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .vp-doc .clip-play:focus-visible {
@@ -349,8 +378,14 @@
 }
 
 /* An image without a caption stays in its paragraph, and gets the same edge. */
-.vp-doc p > img {
+.vp-doc p > img,
+.vp-doc p > picture > img {
   border: 1px solid var(--vp-c-divider);
+}
+
+/* blocks.mjs wraps a screenshot that has a phone crop; the wrapper adds no box of its own. */
+.vp-doc picture {
+  display: contents;
 }
 
 .vp-doc figcaption {
@@ -500,7 +535,9 @@
   /* Chrome keeps a button inline-block, so nowrap stops it wrapping inside its own box. */
   position: relative;
   max-width: 100%;
-  padding: 0;
+  /* The box reaches 24px: the margin takes back the padding above, so the line keeps its height and the underline stays put. */
+  margin-top: -4px;
+  padding: 4px 0 0;
   border: 0;
   border-bottom: 1px dashed var(--vp-c-text-3);
   border-radius: 0;
@@ -513,7 +550,7 @@
   cursor: help;
 }
 
-/* Reaches 24px tall without changing the line height. */
+/* A wider reach still, past the box. */
 .vp-doc .term::before {
   content: "";
   position: absolute;
@@ -597,7 +634,8 @@
 
 /* ---------- Tables: a fade marks the edge a wide table still scrolls past ---------- */
 
-.vp-doc td {
+/* Only an amount cell, marked by blocks.mjs: in text, tabular figures widen the hyphen. */
+.vp-doc td.num {
   font-variant-numeric: tabular-nums;
 }
 
