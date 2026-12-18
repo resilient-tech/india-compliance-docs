@@ -1,5 +1,27 @@
 <script setup lang="ts">
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vitepress'
+
 const year = new Date().getFullYear()
+const footer = ref<HTMLElement>()
+const route = useRoute()
+
+// The footer's columns start and end with the page's content column, which sits differently on the home page, on a page with an outline and on one without.
+function align() {
+  const column = document.querySelector('.ic-home .home-hero, .VPDoc .content-container')
+  if (!column || !footer.value) return
+  const box = column.getBoundingClientRect()
+  footer.value.style.setProperty('--start', `${box.left}px`)
+  footer.value.style.setProperty('--end', `${document.documentElement.clientWidth - box.right}px`)
+  footer.value.classList.add('is-aligned')
+}
+
+onMounted(() => {
+  align()
+  window.addEventListener('resize', align, { passive: true })
+})
+onBeforeUnmount(() => window.removeEventListener('resize', align))
+watch(() => route.path, () => nextTick(align))
 
 const groups = [
   {
@@ -29,7 +51,7 @@ const groups = [
 </script>
 
 <template>
-  <footer class="home-footer">
+  <footer ref="footer" class="home-footer">
     <div class="home-footer-inner">
       <div class="home-footer-brand">
         <p class="home-footer-name"><a href="https://indiacompliance.app/">India Compliance</a></p>

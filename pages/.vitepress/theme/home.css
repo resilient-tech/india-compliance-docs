@@ -142,7 +142,20 @@
 
 .month-strip ol {
   display: flex;
+  align-items: center;
   gap: 4px;
+}
+
+/* The dates keep room for the dot under them, so the month lifts by the same amount to share their line. */
+.month-strip .month-strip-name {
+  flex: none;
+  margin-bottom: 4px;
+  padding-right: 10px;
+  border-right: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
 }
 
 .month-strip li {
@@ -150,8 +163,9 @@
 }
 
 .month-strip a {
+  position: relative;
   display: block;
-  padding: 4px 0;
+  padding: 4px 0 8px;
   border-radius: 6px;
   color: var(--vp-c-text-2);
   font-size: 13px;
@@ -166,9 +180,32 @@
   color: var(--vp-c-text-1);
 }
 
-.month-strip a.is-active {
+/* The next return due takes the tint of its "Due" badge. */
+.month-strip a.is-due {
   background-color: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
+}
+
+.month-strip a.is-active {
+  color: var(--vp-c-text-1);
+}
+
+/* The stop in view gets the rail's filled dot, so it never reads as the due tint. */
+.month-strip a::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--vp-c-brand-1);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.month-strip a.is-active::after {
+  opacity: 1;
 }
 
 /* The rail stays in view while the month scrolls past it. */
@@ -249,6 +286,15 @@
   font-size: 15px;
 }
 
+/* The next return due takes the tint of its "Due" badge. */
+.month-tick.is-due .month-tick-day {
+  margin: -2px -6px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
 /* In December the 31st is also the GSTR-9 date. */
 .month-tick-note {
   position: absolute;
@@ -258,6 +304,15 @@
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
+}
+
+/* A date a day from today says so on its own line, in today's colour, so no today tick crowds it. */
+.month-tick-today {
+  color: var(--vp-c-brand-1);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
 }
 
 /* Today has its own tick: a ring on the rail and a dashed line out to its label, clear of the due dates. */
@@ -290,20 +345,6 @@
   border-radius: 50%;
   background-color: var(--vp-c-bg);
   transform: translateY(-50%);
-}
-
-/* Today on a due date sits just above that date. */
-.month-today.is-on-tick {
-  right: 26px;
-  transform: translateY(calc(-50% - 20px));
-}
-
-.month-today.is-on-tick.is-plain {
-  right: 20px;
-}
-
-.month-today.is-on-tick::after {
-  display: none;
 }
 
 .month-marker {
@@ -476,6 +517,14 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The ring pads its number and gives the padding back, so the number stays on the column edge. */
+.screen-fields .ring {
+  display: inline-block;
+  margin: 2px -6px 0;
+  padding: 1px 6px;
+  outline-offset: 0;
+}
+
 .screen-rows {
   margin-top: 16px;
   border-top: 1px solid var(--vp-c-divider);
@@ -614,6 +663,7 @@
 @media (prefers-reduced-motion: reduce) {
   .month-marker,
   .month-strip a,
+  .month-strip a::after,
   .month-rail li .month-tick,
   .month-stop .screen {
     transition: none;
@@ -666,9 +716,10 @@
   line-height: 21px;
 }
 
+/* One link pattern for every list of pages: a teal title, as on the docs' cards. */
 .home-also li a {
   display: block;
-  color: var(--vp-c-text-1);
+  color: var(--vp-c-brand-1);
   font-size: 15px;
   font-weight: 600;
   line-height: 24px;
@@ -682,11 +733,12 @@
 }
 
 .home-also li a:hover {
-  color: var(--vp-c-brand-1);
   text-decoration: underline;
 }
 
 .home-steps ol {
+  --badge: 32px;
+
   display: grid;
   gap: 12px;
   margin-top: 20px;
@@ -713,31 +765,21 @@
   counter-increment: step;
 }
 
+/* The step badge is shared with the docs' steps and numbered cards, in blocks.css. */
 .home-steps li::before {
   content: counter(step);
-  display: flex;
   flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--vp-c-brand-1);
-  border-radius: 50%;
-  color: var(--vp-c-brand-1);
   font-size: 15px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
 }
 
 .home-steps li a {
-  color: var(--vp-c-text-1);
+  color: var(--vp-c-brand-1);
   font-size: 16px;
   font-weight: 600;
   line-height: 24px;
 }
 
 .home-steps li a:hover {
-  color: var(--vp-c-brand-1);
   text-decoration: underline;
 }
 
@@ -777,18 +819,19 @@
   }
 }
 
-.home-footer-inner {
-  display: grid;
-  gap: 40px;
-  padding-top: 56px;
-  padding-bottom: 48px;
+/* Once HomeFooter.vue has measured the page's content column, the footer takes the same edges. */
+.home-footer.is-aligned :is(.home-footer-inner, .home-footer-base) {
+  max-width: none;
+  padding-right: var(--end);
+  padding-left: var(--start);
 }
 
-@media (min-width: 960px) {
-  .home-footer-inner {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    gap: 64px;
-  }
+/* The name sits above the links, so the links keep their width in a content column as narrow as 664px. */
+.home-footer-inner {
+  display: grid;
+  gap: 32px;
+  padding-top: 56px;
+  padding-bottom: 48px;
 }
 
 .home-footer-name {
@@ -884,6 +927,11 @@
     background-position: top;
     background-repeat: no-repeat;
     background-size: calc(100% - 96px) 1px;
+  }
+
+  .home-footer.is-aligned .home-footer-base {
+    background-position: var(--start) 0;
+    background-size: calc(100% - var(--start) - var(--end)) 1px;
   }
 }
 

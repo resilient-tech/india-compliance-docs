@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import Term from './Term.vue'
+import { type Day, indiaToday, lastFinancialYear, monthName, nextDue, todayOnRail } from '../composables/gstMonth'
 
 // day: where the stop sits on the rail; 0 is every day, and the annual return sits below the month.
 const stops = [
@@ -47,67 +49,76 @@ const top = (day: number) => (day === 0 ? '8%' : day === 99 ? '96%' : `${18 + ((
 // A word like e-Invoice never breaks at its hyphen.
 const whole = (text: string) => text.replace(/e-(Invoice|Waybill)/g, 'e\u2011$1')
 
+// A short form gets its meaning on its first use on the page; Term looks the meaning up.
+const seen = new Set<string>()
+const pieces = (text: string) =>
+  whole(text).split(/\b(ITC|TDS|IMS)\b/).map((part, i) => ({ part, term: i % 2 === 1 && !seen.has(part) && !!seen.add(part) }))
+const copy = Object.fromEntries(stops.map((stop) => [stop.id, { title: pieces(stop.title), text: pieces(stop.text) }]))
+
 const activeId = ref(stops[0].id)
-const monthName = ref('')
+const monthLong = ref('')
+const monthShort = ref('')
 // The example screens show the last month and the last financial year, so they never look out of date.
 const period = ref('November')
 const periodYear = ref(2026)
 const financialYear = ref('2025-26')
-const today = ref(0)
-const thisMonth = ref(0)
-const nextId = ref('')
-const nextText = ref('')
+const today = ref<Day>()
+const due = ref<ReturnType<typeof nextDue>>()
 
 let observer: IntersectionObserver | undefined
+let settleTimer = 0
+
+// A jump such as the End key can skip the middle band, so when scrolling stops, the stop across the middle, or else the nearest, wins.
+function settle() {
+  const middle = innerHeight / 2
+  let best: HTMLElement | undefined
+  let distance = Infinity
+  document.querySelectorAll<HTMLElement>('.month-stop').forEach((el) => {
+    const box = el.getBoundingClientRect()
+    const d = box.top > middle ? box.top - middle : box.bottom < middle ? middle - box.bottom : 0
+    if (d < distance) [best, distance] = [el, d]
+  })
+  if (best) activeId.value = best.dataset.stop!
+}
+
+// Safari has no scrollend event, so it settles once scrolling pauses.
+function onScroll() {
+  clearTimeout(settleTimer)
+  settleTimer = window.setTimeout(settle, 150)
+}
+
+let stopListening = () => {}
 
 onMounted(() => {
-  // The date in India, so a reader abroad or near midnight sees the right return.
-  const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'numeric', year: 'numeric' })
-      .formatToParts(new Date())
-      .map((p) => [p.type, Number(p.value)]),
-  )
-  const name = (year: number, month: number) =>
-    new Date(Date.UTC(year, month - 1, 1)).toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' })
-  const { day, month, year } = parts
+  const now = indiaToday()
+  const { month, year } = now
   const last = month === 1 ? [year - 1, 12] : [year, month - 1]
-  monthName.value = name(year, month)
-  today.value = day
-  thisMonth.value = month
-  period.value = name(last[0], last[1])
+  monthLong.value = monthName(year, month)
+  monthShort.value = monthName(year, month, 'short')
+  today.value = now
+  period.value = monthName(last[0], last[1])
   periodYear.value = last[0]
-  const fyStart = month >= 4 ? year - 1 : year - 2
-  financialYear.value = `${fyStart}-${String((fyStart + 1) % 100).padStart(2, '0')}`
-  if (day <= 11) {
-    nextId.value = 'gstr1'
-    nextText.value = `11 ${name(year, month)}, for ${name(last[0], last[1])}`
-  } else if (day > 20) {
-    const next = month === 12 ? [year + 1, 1] : [year, month + 1]
-    nextId.value = 'gstr1'
-    nextText.value = `11 ${name(next[0], next[1])}, for ${name(year, month)}`
-  } else {
-    nextId.value = 'gstr3b'
-    nextText.value = `20 ${name(year, month)}, for ${name(last[0], last[1])}`
-  }
+  financialYear.value = lastFinancialYear(now)
+  due.value = nextDue(now)
 
-  // The stop in the middle of the screen lights its date on the rail and on the phone strip.
-  observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) activeId.value = (entry.target as HTMLElement).dataset.stop!
-      }
-    },
-    { rootMargin: '-45% 0px -45% 0px' },
-  )
+  // The stop across the middle of the screen lights its date on the rail and on the phone strip; the band only says when to look.
+  observer = new IntersectionObserver(settle, { rootMargin: '-45% 0px -45% 0px' })
   document.querySelectorAll('.month-stop').forEach((el) => observer!.observe(el))
+  const [event, handler] = 'onscrollend' in window ? ['scrollend', settle] : ['scroll', onScroll]
+  window.addEventListener(event, handler, { passive: true })
+  stopListening = () => window.removeEventListener(event, handler)
 })
 
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  stopListening()
+  clearTimeout(settleTimer)
+})
 
 const active = () => stops.find((stop) => stop.id === activeId.value)!
 
 // GSTR-9 is due on 31 December, so in December its date on the rail is the 31st.
-const yearDay = computed(() => (thisMonth.value === 12 ? 31 : 99))
+const yearDay = computed(() => (today.value?.month === 12 ? 31 : 99))
 const dates = computed(() => [
   { stop: 'sale', day: 0, text: 'Daily' },
   { stop: 'gstr1', day: 11, text: '11' },
@@ -115,11 +126,13 @@ const dates = computed(() => [
   { stop: 'gstr3b', day: 20, text: '20' },
   { stop: 'gstr9', day: yearDay.value, text: yearDay.value === 31 ? '31' : 'Yearly' },
 ])
-const plainDays = computed(() => (yearDay.value === 31 ? [1] : [1, 31]))
+const keyDays = computed(() => dates.value.map((date) => date.day).filter((day) => day > 0 && day < 99))
+const onRail = computed(() => (today.value ? todayOnRail(today.value, keyDays.value, yearDay.value === 31 ? [1] : [1, 31]) : undefined))
+const plainDays = computed(() => (yearDay.value === 31 ? [1] : [1, 31]).filter((day) => !onRail.value?.hidePlain.includes(day)))
+// The marker shows from the first paint; at Daily it is the dot alone, with no date lit.
 const markerDay = () => (active().id === 'gstr9' ? yearDay.value : active().day)
-// Today on a marked day labels that day; on any other day it gets its own tick, so it never reads as a due date.
-const todayOnTick = computed(() => [1, 11, 14, 20, 31].includes(today.value))
 const isActive = (id: string) => active().short === stops.find((stop) => stop.id === id)!.short
+const isDue = (id: string) => due.value?.stop === id
 const title = (id: string) => stops.find((stop) => stop.id === id)!.title
 
 // The date scrolls its stop to the middle of the screen, where the stop lights up, and moves the focus to its heading.
@@ -138,12 +151,13 @@ function go(event: MouseEvent, id: string) {
     <!-- vp-raw keeps the router from taking the click, so the stop scrolls to the middle and not under the nav bar. -->
     <nav class="month-strip vp-raw" aria-label="Dates">
       <ol>
+        <li v-if="monthShort" class="month-strip-name">{{ monthShort }}</li>
         <li v-for="date in dates" :key="date.stop">
           <a
             :href="`#stop-${date.stop}`"
-            :class="{ 'is-active': isActive(date.stop) }"
+            :class="{ 'is-active': isActive(date.stop), 'is-due': isDue(date.stop) }"
             :aria-current="isActive(date.stop) ? 'location' : undefined"
-            :aria-label="`${date.stop === 'gstr9' ? 'Yearly' : date.text}: ${title(date.stop)}`"
+            :aria-label="`${date.stop === 'gstr9' ? 'Yearly' : date.text}: ${title(date.stop)}${isDue(date.stop) ? ', next due' : ''}`"
             @click="go($event, date.stop)"
           >{{ date.stop === 'gstr9' ? 'Yearly' : date.text }}</a>
         </li>
@@ -153,27 +167,24 @@ function go(event: MouseEvent, id: string) {
     <nav class="month-rail vp-raw" aria-label="Dates">
       <div class="month-rail-track">
         <div aria-hidden="true">
-          <span class="month-name">{{ monthName }}</span>
+          <span v-if="monthLong" class="month-name">{{ monthLong }}</span>
           <span v-for="day in plainDays" :key="day" class="month-tick" :style="{ top: top(day) }">{{ day }}</span>
-          <template v-if="today">
-            <span v-if="todayOnTick" class="month-today is-on-tick" :class="{ 'is-plain': plainDays.includes(today) }" :style="{ top: top(today) }">Today</span>
-            <template v-else>
-              <span class="month-today" :style="{ top: top(today) }">Today, {{ today }}</span>
-              <span class="month-today-dot" :style="{ top: top(today) }" />
-            </template>
+          <template v-if="today && !onRail?.key">
+            <span class="month-today" :style="{ top: top(today.day) }">Today, {{ today.day }}</span>
+            <span class="month-today-dot" :style="{ top: top(today.day) }" />
           </template>
-          <span v-if="markerDay()" class="month-marker" :style="{ top: top(markerDay()) }" />
+          <span class="month-marker" :style="{ top: top(markerDay()) }" />
         </div>
         <ol>
           <li v-for="date in dates" :key="date.stop" :style="{ top: top(date.day) }">
             <a
               class="month-tick is-key"
-              :class="{ 'is-word': !date.day || date.day === 99 }"
+              :class="{ 'is-word': !date.day || date.day === 99, 'is-due': isDue(date.stop) }"
               :href="`#stop-${date.stop}`"
               :aria-current="isActive(date.stop) ? 'location' : undefined"
-              :aria-label="`${date.day === 31 ? '31, Yearly' : date.text}: ${title(date.stop)}`"
+              :aria-label="`${date.day === 31 ? '31, Yearly' : date.text}: ${title(date.stop)}${isDue(date.stop) ? ', next due' : ''}`"
               @click="go($event, date.stop)"
-            >{{ date.text }}<span v-if="date.day === 31" class="month-tick-note">Yearly</span></a>
+            ><span v-if="date.day === onRail?.key" class="month-tick-today">{{ onRail.note }}</span><span class="month-tick-day">{{ date.text }}</span><span v-if="date.day === 31" class="month-tick-note">Yearly</span></a>
           </li>
         </ol>
       </div>
@@ -191,10 +202,14 @@ function go(event: MouseEvent, id: string) {
         <div class="month-copy">
           <p class="month-when">
             {{ stop.when }}
-            <span v-if="stop.id === nextId" class="month-next">Next due {{ nextText }}</span>
+            <span v-if="isDue(stop.id)" class="month-next">{{ due!.text }}</span>
           </p>
-          <h2 :id="`stop-${stop.id}`" tabindex="-1">{{ whole(stop.title) }}</h2>
-          <p class="month-text">{{ whole(stop.text) }}</p>
+          <h2 :id="`stop-${stop.id}`" tabindex="-1">
+            <template v-for="(piece, i) in copy[stop.id].title" :key="i"><Term v-if="piece.term">{{ piece.part }}</Term><template v-else>{{ piece.part }}</template></template>
+          </h2>
+          <p class="month-text">
+            <template v-for="(piece, i) in copy[stop.id].text" :key="i"><Term v-if="piece.term">{{ piece.part }}</Term><template v-else>{{ piece.part }}</template></template>
+          </p>
           <a class="month-link" :href="stop.link.href">{{ stop.link.text }}</a>
         </div>
 
