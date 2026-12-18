@@ -23,7 +23,7 @@ structured_data:
 
 # Introduction
 
-India Compliance is a free app that adds Indian GST and TDS to [ERPNext](https://github.com/frappe/erpnext). It adds the GST to your invoices and prepares your GST returns.
+India Compliance is a free, open-source app that adds Indian GST and TDS to [ERPNext](https://github.com/frappe/erpnext). It puts the GST on your invoices and bills, and prepares your GST returns from the same books.
 
 ## Start here {#where-to-go-next}
 
@@ -35,10 +35,10 @@ Do these in order:
    Add the app to your ERPNext site.
 2. [Set up GST](/docs/configuration/gst_setup)
    Add your GSTINs and HSN codes, and turn on the GST settings that you need.
-3. [Make a sale](/docs/configuration/sales_transaction)
+3. [Make your first sale](/docs/configuration/sales_transaction)
    Bill a customer. India Compliance adds the GST.
 4. [Set up the GST Returns API](/docs/purchase-reconciliation/purchase_reconciliation_setup)
-   You need it for GSTR-1, GSTR-3B, IMS and purchase reconciliation. First open an [India Compliance Account](/docs/getting-started/india_compliance_account). If your site is on Frappe Cloud, you do not need the account.
+   You need it for GSTR-1, GSTR-3B, IMS and purchase reconciliation. Open an [India Compliance Account](/docs/getting-started/india_compliance_account) first, unless your site is on Frappe Cloud.
 
 :::
 
@@ -77,4 +77,4 @@ Do these in order:
 | An error from the e-Invoice or e-Waybill portal | [e-Invoice and e-Waybill errors](../ewaybill-and-einvoice/troubleshooting) |
 | An error when you prepare, file or reconcile a return | [GST returns errors](../gst-reports/troubleshooting) |
 
-India Compliance uses the [Frappe Framework](https://github.com/frappe/frappe). Frappe makes ERPNext and the framework, and both are open source.
+India Compliance is open source, and built on the [Frappe Framework](https://github.com/frappe/frappe) like ERPNext.
