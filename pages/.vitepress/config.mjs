@@ -82,6 +82,8 @@ export default defineConfig({
     markdown: {
         // VitePress 2 renamed lazyLoading to lazyLoad.
         image: { lazyLoad: true },
+        // Every table was a Tab stop, even one that fits; theme/index.ts makes one a stop only while it scrolls.
+        tableTabIndex: false,
         config: (md) => {
             blocks(md)
             blogMarkdown(md)
