@@ -20,7 +20,7 @@ var faq_list = [
   ],
   [
     "What do you log?",
-    `We respect your data and privacy. We only make access logs for the API request for billing purposes. We also log failed responses to improve the service. For more details, refer to the <a href="privacy.html">Privacy Policy</a>.`,
+    `We respect your data and privacy. We only make access logs for the API request for billing purposes. We also log failed responses to improve the service. For more details, refer to the <a href="/privacy">Privacy Policy</a>.`,
   ],
   [
     'What does "Credit" mean?',

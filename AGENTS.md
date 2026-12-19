@@ -16,6 +16,9 @@ are accountants using ERPNext.
 - Every new page gets a sidebar entry in `pages/.vitepress/config.mjs`.
 - A moved or deleted page gets a line in `pages/public/_redirects` in the same
   pull request. `yarn docs:check` verifies it.
+- A commit that changes no content on many pages (a rename, a format change)
+  goes in `.git-blame-ignore-revs` after it merges, so each page keeps its
+  last-updated date.
 - Pull request title: `docs(<section>): what changed`.
 - The website (indiacompliance.app): `website/`, static HTML served as it is.
   Check a deploy with `python3 scripts/check_website.py check <url>`. Title:
