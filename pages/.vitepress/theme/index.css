@@ -282,7 +282,7 @@ html:not(.app-ready) .VPSidebarItem.collapsed.level-0.has-active {
   padding-bottom: 1.5rem;
 }
 
-/* The phone's site menu button says what it is, apart from the docs pages' own list below it. */
+/* The phone's one menu button says what it is. */
 .VPNavBar button.VPNavBarHamburger {
   gap: 8px;
   width: auto;

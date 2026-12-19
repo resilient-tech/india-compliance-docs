@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { openSearch } from '../search'
 
-// VitePress closes the phone's page list on Escape and gives the focus back to the Pages button; Close does the same.
+// VitePress closes the tablet's page list on Escape and gives the focus back to the Pages button; Close does the same.
 function close() {
   dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape' }))
 }
