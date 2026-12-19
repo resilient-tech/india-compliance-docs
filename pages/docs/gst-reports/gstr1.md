@@ -104,6 +104,8 @@ After the upload, India Compliance compares each section on the GST Portal with 
 
 ![GSTR-1 for October 2026 with the status Ready to File](./assets/gstr1_stills_ready.png "At this status, India Compliance shows only the File tab.")
 
+If the status stays at **Uploaded**, India Compliance did not finish the comparison. Click **Proceed to File**.
+
 ### File with the EVC OTP
 
 ::: warning
@@ -130,29 +132,7 @@ The status changes to **Filed**.
 
 ## If something goes wrong
 
-::: details GST HSN Code is missing in one or more invoices. Please ensure all invoices include the HSN Code, as it is Mandatory for filing GSTR-1.
-**Fix:** set **HSN/SAC** on the item row of the invoice. See [Fix GST returns errors](./troubleshooting#gst-hsn-code-is-missing-in-one-or-more-invoices-please-ensure-all-invoices-include-the-hsn-code-as-it-is-mandatory-for-filing-gstr-1).
-:::
-
-::: details Data uploading is completed with errors
-**Fix:** correct the invoices on the **Upload Errors** tab. See [Fix GST returns errors](./troubleshooting#data-uploading-is-completed-with-errors).
-:::
-
-::: details Summary for the following categories has not matched. Please sync with GSTIN.
-**Fix:** click **Sync with GSTIN**. See [Fix GST returns errors](./troubleshooting#summary-for-the-following-categories-has-not-matched-please-sync-with-gstin).
-:::
-
-::: details The status stays at Uploaded
-**Fix:** click **Proceed to File**. See [Fix GST returns errors](./troubleshooting#the-status-stays-at-uploaded).
-:::
-
-::: details OTP is either expired or incorrect.
-**Fix:** click **Resend OTP** and enter the new OTP. See [Fix GST returns errors](./troubleshooting#otp-is-either-expired-or-incorrect).
-:::
-
-::: details Latest Summary is not available. Please generate summary and try again.
-**Fix:** click **Upload** again. See [Fix GST returns errors](./troubleshooting#latest-summary-is-not-available-please-generate-summary-and-try-again).
-:::
+If GSTR-1 shows a message, find the message and its fix in [Fix GST returns errors](./troubleshooting#preparing-gstr-1).
 
 ## Change GSTR-1 before you file {#reset-gstr-1}
 

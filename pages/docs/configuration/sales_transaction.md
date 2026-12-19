@@ -59,7 +59,7 @@ Click **Save**, then click **Submit**.
 The invoice to Malnad Silkweave Pvt Ltd has IGST of ₹18,000. Its total is ₹1,18,000.
 :::
 
-If a message stops you, find it in [Fix GST errors on invoices](../miscellaneous/transaction_validations). If you find a wrong address after you submit, see [The address on a submitted invoice is wrong](../miscellaneous/transaction_validations#wrong-address-on-submitted-invoice).
+If a message stops you, find it in [Fix GST errors on invoices](../miscellaneous/transaction_validations). If you find a wrong address after you submit, see [Change the address on a submitted invoice](../miscellaneous/transaction_validations#wrong-address-on-submitted-invoice).
 
 ## Print the tax invoice {#printing-gst-tax-invoice}
 

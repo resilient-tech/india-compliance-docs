@@ -67,7 +67,7 @@ Click **Save**, then click **Submit**.
 The invoice from Frappe has ₹4,500 in your input IGST account. Its total is ₹29,500.
 :::
 
-If you find a wrong address after you submit, see [The address on a submitted invoice is wrong](../miscellaneous/transaction_validations#wrong-address-on-submitted-invoice).
+If you find a wrong address after you submit, see [Change the address on a submitted invoice](../miscellaneous/transaction_validations#wrong-address-on-submitted-invoice).
 
 If GST does not cover the purchase, such as goods that never enter India, see [Out of Scope of GST](./out_of_scope_of_gst). If you import goods, see [Import goods with a Bill of Entry](./import_and_bill_of_entry).
 
