@@ -16,6 +16,8 @@ import { WHATS_NEW_FEED, whatsNewFeed, writeWhatsNewFeed } from './whats-new-fee
 const writerPages = ['docs/blocks.md', 'docs/glossary.md']
 // Notes for blog writers; never a page.
 const blogNotes = ['blog/_template.md', 'blog/README.md']
+// The design system gallery is for review: pull-request previews build it, the published site leaves it out.
+const reviewPages = process.env.CF_PAGES_BRANCH === 'main' ? ['design-system.md'] : []
 
 export default defineConfig({
     // VitePress filters search by this value, and Algolia records take it from each page when crawled.
@@ -41,7 +43,7 @@ export default defineConfig({
     description: "Documentation and User Guide for India Compliance App",
 
     lastUpdated: true,
-    srcExclude: process.env.NODE_ENV === 'production' ? [...writerPages, ...blogNotes] : blogNotes,
+    srcExclude: [...(process.env.NODE_ENV === 'production' ? writerPages : []), ...blogNotes, ...reviewPages],
     cleanUrls: "without-subfolders",
 
     // for specific page  meta(head) tags
@@ -70,7 +72,11 @@ export default defineConfig({
         // A commit that changed no content, such as a bulk rename, leaves the page's date alone.
         const dates = gitDates(path.join(siteConfig.srcDir, pageData.filePath))
         if (dates && pageData.lastUpdated) pageData.lastUpdated = dates.updated
-        fm.head = docsPage(pageData, siteConfig.site, dates?.published)
+        // A page keeps its own head tags, such as the design system page's noindex; the tags docsPage makes are dropped first, as dev reruns this.
+        const own = (fm.head ?? []).filter((entry) => entry !== WHATS_NEW_FEED).filter(([tag, attrs]) => !(tag === 'link' && attrs?.rel === 'canonical')
+            && !(tag === 'script' && attrs?.type === 'application/ld+json')
+            && !/^(og|twitter):/.test(attrs?.property ?? attrs?.name ?? ''))
+        fm.head = [...own, ...docsPage(pageData, siteConfig.site, dates?.published)]
         if (pageData.relativePath === 'whats-new.md') fm.head.push(WHATS_NEW_FEED)
     },
 

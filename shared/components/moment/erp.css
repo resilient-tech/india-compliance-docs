@@ -1,0 +1,921 @@
+/* ERPNext v16's own colours and sizes, sampled from the docs' demo-site captures in light and dark, so a drawn screen reads as the real one. */
+:root {
+  --erp-bg: #ffffff;
+  --erp-text: #171717;
+  --erp-heading: #0f0f0f;
+  --erp-label: #525252;
+  --erp-muted: #7c7c7c;
+  --erp-input: #f3f3f3;
+  --erp-input-ro: #f8f8f8;
+  --erp-ro-text: #7c7c7c;
+  --erp-div: #ededed;
+  --erp-btn: #f3f3f3;
+  --erp-btn-hover: #e2e2e2;
+  --erp-primary: #171717;
+  --erp-on-primary: #ffffff;
+  --erp-pill-bg: #fff4d3;
+  --erp-pill: #bb6f0c;
+  --erp-green-bg: #e4f5ec;
+  --erp-green: #137a49;
+  --erp-red-bg: #ffe7e7;
+  --erp-red: #b41d1d;
+  --erp-cell: #525252;
+  --erp-table-head: #f3f3f3;
+  --erp-check: #f5f5f5;
+  --erp-check-edge: #e2e2e2;
+  --erp-menu: #ffffff;
+  --erp-menu-text: #383838;
+  --erp-menu-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.06), 0 10px 28px rgb(0 0 0 / 0.1);
+  --erp-modal: #ffffff;
+  --erp-scrim: rgb(23 23 23 / 0.32);
+  --erp-req: #f79596;
+}
+
+.dark {
+  --erp-bg: #171717;
+  --erp-text: #d9d9d9;
+  --erp-heading: #f8f8f8;
+  --erp-label: #999999;
+  --erp-muted: #7a7a7a;
+  --erp-input: #292929;
+  --erp-input-ro: #1f1f1f;
+  --erp-ro-text: #7a7a7a;
+  --erp-div: #242424;
+  --erp-btn: #292929;
+  --erp-btn-hover: #333333;
+  --erp-primary: #f8f8f8;
+  --erp-on-primary: #171717;
+  --erp-pill-bg: #452608;
+  --erp-pill: #e9a144;
+  --erp-green-bg: #12301f;
+  --erp-green: #4cd48f;
+  --erp-red-bg: #592222;
+  --erp-red: #ff7575;
+  --erp-cell: #999999;
+  --erp-table-head: #292929;
+  --erp-check: #282828;
+  --erp-check-edge: #262626;
+  --erp-menu: #242424;
+  --erp-menu-text: #afafaf;
+  --erp-menu-shadow: 0 0 0 1px #313131, 0 12px 32px rgb(0 0 0 / 0.5);
+  --erp-modal: #171717;
+  --erp-scrim: rgb(0 0 0 / 0.5);
+  --erp-req: #c23838;
+}
+
+/* ERPNext sets its whole interface in Inter, 14px on a 20px line. */
+:where(.erp-window, .erp-btn, .erp-tabs, .erp-field, .erp-table-field, .erp-menu, .erp-dialog-layer) {
+  font-family: var(--ic-font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: normal;
+  text-align: left;
+  color: var(--erp-text);
+}
+
+:where(.erp-window, .erp-btn, .erp-tabs, .erp-field, .erp-table-field, .erp-menu, .erp-dialog-layer),
+:where(.erp-window, .erp-btn, .erp-tabs, .erp-field, .erp-table-field, .erp-menu, .erp-dialog-layer) * {
+  box-sizing: border-box;
+}
+
+.erp-window svg,
+.erp-btn svg,
+.erp-field svg,
+.erp-dialog-layer svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Window and page header ---------- */
+
+.erp-window {
+  overflow: hidden;
+  border-radius: var(--ic-radius-xl);
+  background: var(--erp-bg);
+  box-shadow: 0 0 0 1px var(--erp-div), 0 20px 44px -30px rgb(0 0 0 / 0.35);
+}
+
+.erp-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 49px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--erp-div);
+}
+
+.erp-title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--erp-heading);
+  white-space: nowrap;
+}
+
+.erp-doctype,
+.erp-sep {
+  font-weight: 400;
+  color: var(--erp-muted);
+}
+
+/* A pill, a check's label and table cells are ERPNext's only text under 14px; on a screen drawn smaller they grow, so they never render under 12px. */
+.erp-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--ic-radius-pill);
+  font-size: max(12px, 12px / var(--erp-zoom, 1));
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--erp-pill);
+  background: var(--erp-pill-bg);
+}
+
+.erp-pill[data-tone='green'] {
+  color: var(--erp-green);
+  background: var(--erp-green-bg);
+}
+
+.erp-pill[data-tone='red'] {
+  color: var(--erp-red);
+  background: var(--erp-red-bg);
+}
+
+.erp-pill[data-tone='grey'] {
+  color: var(--erp-label);
+  background: var(--erp-btn);
+}
+
+.erp-actions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* ---------- Buttons ---------- */
+
+.erp-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: var(--ic-radius-lg);
+  white-space: nowrap;
+  color: var(--erp-text);
+  background: var(--erp-btn);
+}
+
+.erp-btn.is-primary {
+  color: var(--erp-on-primary);
+  background: var(--erp-primary);
+}
+
+/* ---------- Tabs ---------- */
+
+.erp-tabs {
+  display: flex;
+  gap: 30px;
+  height: 42px;
+  padding: 0 16px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--erp-div);
+}
+
+.erp-tab {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--erp-muted);
+}
+
+.erp-tab.is-active {
+  color: var(--erp-heading);
+  box-shadow: inset 0 -1px 0 var(--erp-text);
+}
+
+/* ---------- Form body and fields ---------- */
+
+.erp-body {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 30px;
+  align-items: start;
+  padding: 23px 30px 30px;
+}
+
+.erp-field {
+  min-width: 0;
+}
+
+.erp-field.is-wide,
+.erp-table-field {
+  grid-column: 1 / -1;
+}
+
+.erp-field.is-span {
+  grid-column: span var(--erp-span);
+}
+
+.erp-label {
+  margin-bottom: 7px;
+  white-space: nowrap;
+  color: var(--erp-label);
+}
+
+.erp-req {
+  color: var(--erp-req);
+}
+
+.erp-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: var(--ic-radius-md);
+  color: var(--erp-text);
+  background: var(--erp-input);
+}
+
+.erp-control.is-readonly {
+  color: var(--erp-ro-text);
+  background: var(--erp-input-ro);
+}
+
+/* A read-only link, such as the customer on a submitted invoice, shows in bold ink. */
+.erp-control.is-link {
+  font-weight: 600;
+  color: var(--erp-text);
+}
+
+.erp-value {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.erp-id-short {
+  display: none;
+}
+
+/* A long identifier in one column of the form shows its start and end, around a middle ellipsis. */
+.erp-field:not(.is-wide, .is-span) .erp-id-full {
+  display: none;
+}
+
+.erp-field:not(.is-wide, .is-span) .erp-id-short {
+  display: inline;
+}
+
+.erp-select-icon {
+  margin: 0 1px 0 auto;
+  opacity: 0.8;
+}
+
+.erp-check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+}
+
+.erp-checkbox {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--erp-check);
+  box-shadow: inset 0 0 0 1px var(--erp-check-edge), inset 0 1.5px 2px rgb(0 0 0 / 0.05);
+}
+
+.erp-checkbox.is-checked {
+  color: var(--erp-on-primary);
+  background: var(--erp-primary);
+  box-shadow: none;
+}
+
+.erp-checkbox svg {
+  width: 10px;
+  height: 10px;
+}
+
+.erp-check-label {
+  font-size: max(13px, 12px / var(--erp-zoom, 1));
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ---------- Table: a form's child table, borders and header as ERPNext draws them ---------- */
+
+/* One grid for the whole table, so a column is as wide as its widest amount in every row. */
+.erp-table {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--erp-table-cols);
+  border: 1px solid var(--erp-div);
+  border-radius: var(--ic-radius-lg);
+  font-size: max(13px, 12px / var(--erp-zoom, 1));
+}
+
+.erp-table-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  height: 43px;
+}
+
+.erp-table-row + .erp-table-row + .erp-table-row {
+  border-top: 1px solid var(--erp-div);
+}
+
+/* The table has no overflow clip, so the ring drawn round it stays whole; the header's own corners follow the border. */
+.erp-table-head {
+  height: 32px;
+  border-radius: 7px 7px 0 0;
+  color: var(--erp-cell);
+  background: var(--erp-table-head);
+}
+
+.erp-table-cell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  border-left: 1px solid var(--erp-div);
+}
+
+.erp-table-cell:first-child {
+  border-left: 0;
+}
+
+.erp-table-cell.is-num {
+  justify-content: flex-end;
+  /* An amount too long for its cell then runs out on the right, where the check can see it. */
+  justify-content: safe flex-end;
+  color: var(--erp-cell);
+}
+
+/* ---------- Dropdown menu ---------- */
+
+.erp-menu {
+  position: relative;
+  width: max-content;
+  min-width: 160px;
+  padding: 6px;
+  border-radius: 10px;
+  color: var(--erp-menu-text);
+  background: var(--erp-menu);
+  box-shadow: var(--erp-menu-shadow);
+}
+
+/* A menu inside its dropdown button opens under it, as in ERPNext. */
+.erp-btn > .erp-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 4;
+}
+
+.erp-menu-item {
+  position: relative;
+  padding: 5px 9px;
+  border-radius: var(--ic-radius-md);
+  white-space: nowrap;
+}
+
+/* ---------- Dialog: the layer is the scrim, the box sits on it ---------- */
+
+.erp-dialog-layer {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 574px);
+  justify-content: center;
+  padding: 40px 16px;
+  border-radius: var(--ic-radius-xl);
+  background: var(--erp-scrim);
+}
+
+.erp-dialog {
+  position: relative;
+  border-radius: 12px;
+  background: var(--erp-modal);
+  box-shadow: 0 0 0 1px var(--erp-div), 0 24px 64px rgb(0 0 0 / 0.22);
+}
+
+.erp-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--erp-div);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+  color: var(--erp-heading);
+}
+
+.erp-dialog-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px 30px;
+  padding: 16px;
+}
+
+.erp-dialog-body > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.erp-dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px;
+  border-top: 1px solid var(--erp-div);
+}
+
+/* ---------- Moment: the step list, then the screen drawn at real size ---------- */
+
+.ic-moment {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.ic-moment .ic-moment-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ic-step;
+}
+
+.ic-moment .ic-moment-steps > li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--ic-radius-lg);
+  font: 400 14px/22px var(--ic-font-body);
+  color: var(--ic-text-2);
+  counter-increment: ic-step;
+  transition: color 200ms var(--ic-ease-out), background-color 200ms var(--ic-ease-out);
+}
+
+.ic-moment .ic-moment-steps > li::before {
+  content: counter(ic-step);
+  content: counter(ic-step) / '';
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--ic-radius-md);
+  font-weight: 600;
+  color: var(--ic-accent);
+  background: color-mix(in srgb, var(--ic-accent) 10%, var(--ic-bg));
+  transition: color 200ms var(--ic-ease-out), background-color 200ms var(--ic-ease-out);
+}
+
+/* The step the screen shows: its row tinted and its number filled, so it reads at a glance. */
+.ic-moment .ic-moment-steps > li[aria-current] {
+  color: var(--ic-text-1);
+  background: var(--ic-bg-soft);
+}
+
+.ic-moment .ic-moment-steps > li[aria-current]::before {
+  color: var(--ic-bg);
+  background: var(--ic-accent);
+}
+
+.ic-moment .ic-moment-step {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ic-radius-sm);
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+}
+
+.ic-moment .ic-moment-step:enabled {
+  cursor: pointer;
+}
+
+.ic-moment .ic-moment-step:focus-visible {
+  outline: 2px solid var(--ic-accent);
+  outline-offset: 2px;
+}
+
+.ic-moment .ic-moment-steps > li:has(> .ic-moment-step:enabled) {
+  cursor: pointer;
+}
+
+.ic-moment .ic-moment-steps small {
+  display: block;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ic-text-3);
+}
+
+/* A step's note is not a docs source line, so it has no rule above it. */
+.ic-moment .ic-moment-steps small::before {
+  content: none;
+}
+
+/* The screen's font size is the canvas width over 100, so the em breakpoints below are fractions of the real width. */
+.ic-moment-screen {
+  container: ic-moment / inline-size;
+  font-size: calc(var(--moment-w) / 100);
+}
+
+/* A moment set to crop moves its breakpoints out of reach, so it always shows its crop. */
+.ic-moment.is-crop .ic-moment-screen {
+  font-size: 100px;
+}
+
+/* The window and its dialog share one grid cell, so the screen is tall enough for an open dialog, in a crop too. */
+.ic-moment-canvas {
+  --erp-zoom: 1;
+  position: relative;
+  display: grid;
+  width: var(--moment-w);
+  margin-inline: auto;
+  font-size: 14px;
+  zoom: var(--erp-zoom);
+}
+
+.ic-moment-canvas > * {
+  grid-area: 1 / 1;
+}
+
+@container ic-moment (width >= 86em) {
+  .ic-moment-canvas {
+    --erp-zoom: 0.86;
+  }
+
+  .ic-moment-canvas [data-crop='only'] {
+    display: none;
+  }
+}
+
+@container ic-moment (width >= 93em) {
+  .ic-moment-canvas {
+    --erp-zoom: 0.93;
+  }
+}
+
+@container ic-moment (width >= 100em) {
+  .ic-moment-canvas {
+    --erp-zoom: 1;
+  }
+}
+
+@container ic-moment (width >= 115em) {
+  .ic-moment-canvas {
+    --erp-zoom: 1.15;
+  }
+}
+
+/* Too narrow for 0.86 of the real size: show the crop, the marked parts at real size under a two-line header. */
+@container ic-moment (width < 86em) {
+  .ic-moment-canvas {
+    width: auto;
+  }
+
+  .ic-moment-canvas .erp-head {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    height: auto;
+    padding: 10px 16px 12px;
+  }
+
+  .ic-moment-canvas .erp-title {
+    display: contents;
+  }
+
+  .ic-moment-canvas .erp-doctype {
+    flex-basis: 100%;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .ic-moment-canvas .erp-sep,
+  .ic-moment-canvas .erp-actions > :not([data-crop]),
+  .ic-moment-canvas .erp-tabs,
+  .ic-moment-canvas .erp-body > :not([data-crop]) {
+    display: none;
+  }
+
+  .ic-moment-canvas .erp-body {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    padding: 16px 16px 20px;
+  }
+
+  .ic-moment-canvas .erp-field.is-span {
+    grid-column: 1 / -1;
+  }
+
+  .ic-moment-canvas .erp-id-full {
+    display: none;
+  }
+
+  .ic-moment-canvas .erp-id-short {
+    display: inline;
+  }
+
+  /* Header buttons sit at the right edge of a crop, so a menu opens leftwards to stay on the screen. */
+  .ic-moment-canvas .erp-actions .erp-btn > .erp-menu {
+    right: 0;
+    left: auto;
+  }
+}
+
+/* The still ring sits on its target in the markup; once the player runs, its own ring takes over. */
+.ic-moment:not([data-playing]) [data-ring]::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--ic-accent);
+  border-radius: var(--ic-radius-md);
+  pointer-events: none;
+}
+
+/* Inside a moment a menu and a dialog are closed until the script opens them; Moment.vue opens those it leaves open. */
+.ic-moment-canvas .erp-menu {
+  position: absolute;
+  z-index: 4;
+  transform-origin: top left;
+  transition: opacity 150ms var(--ic-ease-out), translate 150ms var(--ic-ease-out), scale 150ms var(--ic-ease-out), visibility 0s 150ms;
+}
+
+.ic-moment-canvas .erp-menu[data-open] {
+  transition: opacity var(--ic-dur-menu) var(--ic-ease-out), translate var(--ic-dur-menu) var(--ic-ease-out), scale var(--ic-dur-menu) var(--ic-ease-out), visibility 0s;
+}
+
+.ic-moment-canvas .erp-menu:not([data-open]) {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -4px;
+  scale: 0.98;
+}
+
+/* The layer asks only for the dialog's room, so a window taller than the dialog keeps its own height. */
+.ic-moment-canvas .erp-dialog-layer {
+  z-index: 6;
+  align-content: start;
+  padding: 40px 16px 16px;
+  transition: opacity var(--ic-dur-dialog-out) var(--ic-ease-out), visibility 0s var(--ic-dur-dialog-out);
+}
+
+.ic-moment-canvas .erp-dialog-layer[data-open] {
+  transition: opacity var(--ic-dur-dialog-in) var(--ic-ease-out), visibility 0s;
+}
+
+.ic-moment-canvas .erp-dialog-layer:not([data-open]) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.ic-moment-canvas .erp-dialog {
+  transition: translate var(--ic-dur-dialog-out) var(--ic-ease-out), scale var(--ic-dur-dialog-out) var(--ic-ease-out);
+}
+
+.ic-moment-canvas .erp-dialog-layer[data-open] .erp-dialog {
+  transition-duration: var(--ic-dur-dialog-in);
+}
+
+.ic-moment-canvas .erp-dialog-layer:not([data-open]) .erp-dialog {
+  translate: 0 14px;
+  scale: 0.985;
+}
+
+/* The window is as tall as its form; only under an open dialog that needs more room does it grow to fill the screen. */
+.ic-moment-canvas > .erp-window {
+  align-self: start;
+  transition: filter var(--ic-dur-dialog-out) var(--ic-ease-out);
+}
+
+/* The form behind an open dialog blurs, so the eye goes to the dialog. */
+.ic-moment-canvas:has(> .erp-dialog-layer[data-open]) > .erp-window {
+  align-self: stretch;
+  filter: blur(1.5px);
+  transition-duration: var(--ic-dur-dialog-in);
+}
+
+/* A crop is as narrow as a phone, so its dialog takes the whole width, as ERPNext's does there. */
+@container ic-moment (width < 86em) {
+  .ic-moment-canvas .erp-dialog-layer {
+    padding: 24px 0 16px;
+  }
+}
+
+/* ---------- Player: what an animated moment changes as it plays ---------- */
+
+/* The player sets a state at once, to jump to a step or start again; nothing animates while it does. */
+.ic-moment[data-instant] *,
+.ic-moment[data-instant] *::after {
+  transition: none !important;
+}
+
+.ic-moment-canvas {
+  transition: opacity 300ms var(--ic-ease-out);
+}
+
+.ic-moment-canvas[data-fade] {
+  opacity: 0;
+}
+
+.ic-moment-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 8;
+  box-sizing: border-box;
+  border: 2px solid var(--ic-accent);
+  border-radius: var(--ic-radius-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: translate var(--ic-dur-ring) var(--ic-ease-out), width var(--ic-dur-ring) var(--ic-ease-out), height var(--ic-dur-ring) var(--ic-ease-out), opacity 180ms var(--ic-ease-out);
+}
+
+.ic-moment-ring[data-snap] {
+  transition: opacity 180ms var(--ic-ease-out);
+}
+
+.ic-moment-ring[data-shown],
+.ic-moment-cursor[data-shown] {
+  opacity: 1;
+}
+
+/* The cursor glides like a hand: it gathers speed, then settles. */
+.ic-moment-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 9;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  pointer-events: none;
+  transition: translate 700ms cubic-bezier(0.45, 0, 0.2, 1), opacity 250ms var(--ic-ease-out);
+}
+
+.ic-moment-cursor svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35));
+  transition: scale var(--ic-dur-feedback) var(--ic-ease-out);
+}
+
+.ic-moment-cursor[data-down] svg {
+  scale: 0.86;
+}
+
+.ic-moment-canvas .erp-btn {
+  transition: scale var(--ic-dur-feedback) var(--ic-ease-out), background-color var(--ic-dur-feedback) var(--ic-ease-out);
+}
+
+.ic-moment-canvas .erp-btn[data-pressed] {
+  scale: 0.95;
+}
+
+.ic-moment-canvas .erp-btn:not(.is-primary)[data-pressed] {
+  background: var(--erp-btn-hover);
+}
+
+.erp-value[data-typing]::after {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  margin-left: 1px;
+  vertical-align: -3px;
+  background: currentColor;
+  animation: erp-caret 0.9s steps(1) infinite;
+}
+
+@keyframes erp-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* A part that arrives fades in, then its values show from left to right. */
+.ic-moment-canvas [data-reveal] {
+  transition: opacity 350ms var(--ic-ease-out);
+}
+
+.ic-moment-canvas [data-reveal] [data-value] {
+  clip-path: inset(0);
+  transition: clip-path 550ms var(--ic-ease-out) 120ms;
+}
+
+.ic-moment-canvas [data-reveal='out'] {
+  opacity: 0;
+}
+
+.ic-moment-canvas [data-reveal='out'] [data-value] {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* A part that swaps holds each of its looks in one cell; the markup shows the last, the end state. */
+.erp-swap {
+  display: inline-grid;
+  align-items: center;
+  justify-items: start;
+}
+
+/* A crossfade with no slide, so the ring can frame a look the moment it shows. */
+.erp-swap > * {
+  grid-area: 1 / 1;
+  transition: opacity 200ms var(--ic-ease-out), visibility 0s;
+}
+
+.erp-swap > :not(:last-child),
+.erp-swap > [data-swap='past'],
+.erp-swap > [data-swap='next'] {
+  visibility: hidden;
+  opacity: 0;
+  transition-delay: 0s, 200ms;
+}
+
+.erp-swap > [data-swap='now'] {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.erp-actions .erp-swap {
+  justify-items: end;
+}
+
+.erp-btns {
+  display: flex;
+  gap: 10px;
+}
+
+.ic-moment-pause {
+  justify-self: end;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--ic-divider);
+  border-radius: 50%;
+  color: var(--ic-text-1);
+  background: var(--ic-bg-elv);
+  cursor: pointer;
+}
+
+.ic-moment-pause svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ic-moment[data-playing='true'] .ic-moment-play-icon,
+.ic-moment:not([data-playing='true']) .ic-moment-pause-icon {
+  display: none;
+}
+
+/* The pause button does nothing until the player runs the moment. */
+.ic-moment:not([data-playing]) .ic-moment-pause {
+  display: none;
+}
+
+/* With less motion there is no cursor, and a part that changes only fades; nothing slides, travels or blurs in. */
+@media (prefers-reduced-motion: reduce) {
+  .ic-moment-cursor {
+    display: none;
+  }
+
+  .ic-moment-canvas *,
+  .ic-moment-canvas *::after {
+    transition-property: opacity, visibility !important;
+    transition-duration: 200ms !important;
+    transition-delay: 0s !important;
+  }
+}

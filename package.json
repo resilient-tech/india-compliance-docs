@@ -21,6 +21,7 @@
         "fonts": "node scripts/subset_fonts.mjs",
         "check:fonts": "node scripts/subset_fonts.mjs --check",
         "check:weight": "node scripts/check_weight.mjs",
+        "check:moments": "node scripts/check_moments.mjs",
         "posters": "node scripts/make_posters.mjs",
         "brand": "node scripts/make_brand.mjs"
     },
