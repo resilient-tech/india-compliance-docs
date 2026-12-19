@@ -10,9 +10,9 @@ const SUMMARY = 'India Compliance is a free app that adds Indian GST and TDS to 
     + 'It adds GST to invoices, generates e-Invoices and e-Waybills, prepares GST returns and matches purchases with GSTR-2B.'
 const LABELS = { tip: 'Tip', info: 'Info', warning: 'Warning', danger: 'Danger', check: 'Check', example: 'Example' }
 
-// A docs page has a copy unless it is for writers or Vue code makes it, as on Versions: then its Markdown says little.
+// A docs page, the home page among them, has a copy unless it is for writers or Vue code makes it, as on Versions: then its Markdown says little.
 export function hasCopy(siteConfig, page, skip) {
-    return page.startsWith('docs/') && !skip.includes(page)
+    return (page.startsWith('docs/') || page === 'index.md') && !skip.includes(page)
         && !/^<script\b/m.test(fs.readFileSync(path.join(siteConfig.srcDir, page), 'utf8'))
 }
 
@@ -22,7 +22,7 @@ function docsPages(siteConfig, skip) {
     const files = siteConfig.pages.filter((page) => hasCopy(siteConfig, page, skip))
     const sections = sidebar.map(({ text, items }) => ({
         text,
-        pages: items.map(({ link }) => `${link.slice(1)}.md`).filter((page) => files.includes(page)),
+        pages: items.map(({ link }) => (link === '/' ? 'index.md' : `${link.slice(1)}.md`)).filter((page) => files.includes(page)),
     }))
     const listed = sections.flatMap((section) => section.pages)
     const rest = files.filter((page) => !listed.includes(page))
@@ -92,7 +92,7 @@ export function pageMarkdown(siteConfig, page) {
         data.unreleased && `Not released yet. Planned for version ${versions.join(' and version ')}.`,
         ...(data.changes ?? []).map(({ v, text }) => `**Version ${v}:** ${text}`),
     ].filter(Boolean)
-    const head = [`# ${title}`, `URL: ${SITE}/${page.replace(/\.md$/, '')}`, ...notes]
+    const head = [`# ${title}`, `URL: ${SITE}/${page.replace(/(^index)?\.md$/, '')}`, ...notes]
 
     const out = []
     const open = []
@@ -125,8 +125,8 @@ export function pageMarkdown(siteConfig, page) {
             open.pop()
             continue
         }
-        // The head has the title.
-        if (/^# /.test(line)) continue
+        // The head has the title, and a component's own tags mean nothing outside the site.
+        if (/^# /.test(line) || /^<\/?[A-Z]\w*>$/.test(line.trim())) continue
         const tab = open.at(-1) === 'tabs' && /^\s*== (.+)$/.exec(line)
         if (tab) {
             out.push(`${indent}**${tab[1]}**`)

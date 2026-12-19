@@ -33,7 +33,7 @@ export function splitCode(title) {
 // site is a built folder (pages/.vitepress/dist) or a site address.
 export async function readPage(site, path) {
     site = site.replace(/\/$/, '')
-    if (existsSync(site)) return readFileSync(`${site}${path}.html`, 'utf8')
+    if (existsSync(site)) return readFileSync(`${site}${path === '/' ? '/index' : path}.html`, 'utf8')
     const response = await fetch(site + path)
     if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`)
     return response.text()

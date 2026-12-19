@@ -12,8 +12,7 @@ import NotFound from './components/NotFound.vue'
 import SearchDocs from './components/SearchDocs.vue'
 import LocalNavSearch from './components/LocalNavSearch.vue'
 import SidebarTop from './components/SidebarTop.vue'
-import HomeTimeline from './components/HomeTimeline.vue'
-import HomeFooter from './components/HomeFooter.vue'
+import GstMonth from './components/GstMonth.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import WhatsNewList from './components/WhatsNewList.vue'
 import CopyMarkdown from './components/CopyMarkdown.vue'
@@ -222,7 +221,8 @@ const renamedAnchors: Record<string, Record<string, string>> = {
     'installation': 'install-india-compliance',
     'manual': 'on-your-own-server',
   },
-  '/docs/getting-started/introduction': {
+  // The Introduction moved to the home page; its old address redirects there and keeps the #fragment.
+  '/': {
     'where-to-go-next': 'start-here',
     'key-features': 'what-you-can-do',
   },
@@ -598,8 +598,7 @@ export default {
     app.component('BlogTopic', BlogTopic)
     app.component('Term', Term)
     app.component('SearchDocs', SearchDocs)
-    app.component('HomeTimeline', HomeTimeline)
-    app.component('HomeFooter', HomeFooter)
+    app.component('GstMonth', GstMonth)
     app.component('WhatsNewList', WhatsNewList)
     enhanceAppWithTabs(app)
   },

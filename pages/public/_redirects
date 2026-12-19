@@ -6,14 +6,14 @@
 /guide/faqs /docs/ewaybill-and-einvoice/generating_e_invoice 301
 /guide/generating_e_invoice /docs/ewaybill-and-einvoice/generating_e_invoice 301
 /guide/generating_e_waybill /docs/ewaybill-and-einvoice/generating_e_waybill 301
-/guide/getting-started /docs/getting-started/introduction 301
+/guide/getting-started / 301
 /guide/gst_reports /docs/gst-reports/gstr3b 301
 /guide/gst_settings /docs/ewaybill-and-einvoice/gst_settings 301
 /guide/gst_setup /docs/configuration/gst_setup 301
 /guide/gstin_verification /docs/miscellaneous/gstin_verification 301
 /guide/india_compliance_account /docs/getting-started/india_compliance_account 301
 /guide/installation /docs/getting-started/installation 301
-/guide/introduction /docs/getting-started/introduction 301
+/guide/introduction / 301
 /guide/migration-guide /docs/configuration/how_gst_is_applied 301
 /guide/other_transaction /docs/configuration/other_transaction 301
 /guide/purchase_transaction /docs/configuration/purchase_transaction 301
@@ -31,7 +31,7 @@
 /docs/guide/e-invoice-and-eway/gst_settings /docs/ewaybill-and-einvoice/gst_settings 301
 /docs/guide/getting-started/india_compliance_account /docs/getting-started/india_compliance_account 301
 /docs/guide/getting-started/installation /docs/getting-started/installation 301
-/docs/guide/getting-started/introduction /docs/getting-started/introduction 301
+/docs/guide/getting-started/introduction / 301
 /docs/guide/gst-configuration/gst_setup /docs/configuration/gst_setup 301
 /docs/guide/gst-configuration/other_transaction /docs/configuration/other_transaction 301
 /docs/guide/gst-configuration/purchase_transaction /docs/configuration/purchase_transaction 301
@@ -60,12 +60,13 @@
 /docs/gst-reports/itc_04 /docs/configuration/job_work 301
 /docs/miscellaneous/gst_reports /docs/gst-reports/gstr3b 301
 /docs/miscellaneous/purchase_reconciliation_tool /docs/purchase-reconciliation/reconciling_purchase 301
+/docs/getting-started/introduction / 301
 
 # Aliases and truncated paths
-/docs /docs/getting-started/introduction 301
-/docs/ /docs/getting-started/introduction 301
-/guide /docs/getting-started/introduction 301
-/docs/guide /docs/getting-started/introduction 301
+/docs / 301
+/docs/ / 301
+/guide / 301
+/docs/guide / 301
 
 # Blog pages that no longer exist
 /blog/posts/gst_2_0_tax_updates /blog/posts/update-taxes-for-items 301

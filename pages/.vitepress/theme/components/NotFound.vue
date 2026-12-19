@@ -23,7 +23,7 @@ onMounted(() => {
 
 // An old link often pointed at a page that has moved; these are the places most readers want.
 const pages = [
-  { text: 'Introduction', link: '/docs/getting-started/introduction' },
+  { text: 'Introduction', link: '/' },
   { text: 'GST setup', link: '/docs/configuration/gst_setup' },
   { text: 'GSTR-1', link: '/docs/gst-reports/gstr1' },
   { text: "What's new", link: '/whats-new' },

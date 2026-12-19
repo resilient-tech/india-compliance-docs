@@ -46,10 +46,10 @@ for (const path of errorPages) {
 }
 
 // Every page in the sidebar is searched by its sidebar label and by its title; any heading on the page counts.
-const sidebar = await readPage(site, '/docs/getting-started/introduction')
+const sidebar = await readPage(site, '/')
 const links = [...sidebar.matchAll(/VPSidebarItem level-1[^>]*>[\s\S]*?<a class="VPLink link link" href="([^"#]+)"[^>]*>[\s\S]*?<bdi[^>]*>([^<]+)<\/bdi>/g)]
     .map(([, href, label]) => ({ path: href.replace(/\.html$/, ''), label: text(label) }))
-if (!links.length) throw new Error('No sidebar links found in introduction.html; check the sidebar markup')
+if (!links.length) throw new Error('No sidebar links found in index.html; check the sidebar markup')
 const sections = []
 // A ## heading that cannot be the first hit, and why. The check fails on an entry whose heading is gone.
 const elsewhere = {

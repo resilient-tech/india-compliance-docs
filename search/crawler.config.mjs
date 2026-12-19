@@ -69,7 +69,8 @@ export default {
         },
         {
             indexName,
-            pathsToMatch: [`${site}/docs/**`, ...errorPages.map((path) => `!${path}`)],
+            // The home page is the Introduction.
+            pathsToMatch: [`${site}/`, `${site}/docs/**`, ...errorPages.map((path) => `!${path}`)],
             recordExtractor: extractor({ lvl0Selector: sidebarGroup, lvl0Default: 'Documentation', pageRank: 10 }),
         },
         {

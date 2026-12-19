@@ -191,10 +191,9 @@
   margin-top: 0;
 }
 
-/* One step badge for task steps, numbered cards and the home page's start steps; --badge sets its size. */
+/* One step badge for task steps and numbered cards; --badge sets its size. */
 .vp-doc .steps > h3::before,
-.vp-doc .cards > ol > li::before,
-.home-steps li::before {
+.vp-doc .cards > ol > li::before {
   width: var(--badge);
   height: var(--badge);
   border-radius: 6px;
@@ -634,7 +633,7 @@ html.dark .vp-doc picture.shot-light {
 
 /* ---------- Glossary term ---------- */
 
-:is(.vp-doc, .ic-home) .term {
+.vp-doc .term {
   /* Chrome keeps a button inline-block, so nowrap stops it wrapping inside its own box. */
   position: relative;
   max-width: 100%;
@@ -656,19 +655,19 @@ html.dark .vp-doc picture.shot-light {
 }
 
 /* A wider reach still, past the box. */
-:is(.vp-doc, .ic-home) .term::before {
+.vp-doc .term::before {
   content: "";
   position: absolute;
   inset: -4px -2px;
 }
 
 /* In a heading the dotted line read as a spelling mark. */
-:is(.vp-doc, .ic-home) :is(h1, h2, h3, h4, h5, h6) .term {
+.vp-doc :is(h1, h2, h3, h4, h5, h6) .term {
   border-bottom-color: transparent;
 }
 
-:is(.vp-doc, .ic-home) .term:hover,
-:is(.vp-doc, .ic-home) .term[aria-expanded="true"] {
+.vp-doc .term:hover,
+.vp-doc .term[aria-expanded="true"] {
   border-bottom-color: var(--vp-c-brand-1);
 }
 

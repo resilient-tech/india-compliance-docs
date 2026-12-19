@@ -42,23 +42,7 @@ export function nextDue(today: Day) {
   const days = Math.round((stamp(due) - stamp(today)) / DAY_MS)
   return {
     stop: due.stop,
-    // Set only when the due date falls in this month, the month the rail shows.
-    railDay: due.month === month ? due.day : 0,
     days,
     text: `Due ${relative(days)}, ${due.day} ${monthName(due.year, due.month)}, for ${due.period}`,
   }
-}
-
-// Today one day from a date on the rail would crowd it, so the date carries today as a note instead.
-export function todayOnRail(today: Day, keyDays: number[], plainDays: number[]) {
-  const due = nextDue(today)
-  const key = keyDays.find((d) => Math.abs(d - today.day) <= 1)
-  if (key) {
-    const diff = key - today.day
-    const word = diff === 0 ? 'today' : diff === 1 ? 'tomorrow' : 'yesterday'
-    const isDue = key === due.railDay
-    return { key, note: isDue ? `Due ${word}` : word[0].toUpperCase() + word.slice(1), hidePlain: [] as number[] }
-  }
-  // A plain 1 or 31 is only a scale mark, so today takes its place.
-  return { key: 0, note: '', hidePlain: plainDays.filter((d) => Math.abs(d - today.day) <= 1) }
 }

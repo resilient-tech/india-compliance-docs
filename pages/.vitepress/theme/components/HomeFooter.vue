@@ -6,9 +6,9 @@ const year = new Date().getFullYear()
 const footer = ref<HTMLElement>()
 const route = useRoute()
 
-// The footer's columns start and end with the page's content column, which sits differently on the home page, on a page with an outline and on one without.
+// The footer's columns start and end with the page's content column, which sits differently on a page with an outline and on one without.
 function align() {
-  const column = document.querySelector('.ic-home .home-hero, .VPDoc .content-container')
+  const column = document.querySelector('.VPDoc .content-container')
   if (!column || !footer.value) return
   const box = column.getBoundingClientRect()
   footer.value.style.setProperty('--start', `${box.left}px`)
@@ -27,7 +27,7 @@ const groups = [
   {
     title: 'Product',
     links: [
-      { text: 'Docs', href: '/docs/getting-started/introduction' },
+      { text: 'Docs', href: '/' },
       { text: "What's new", href: '/whats-new' },
       { text: 'Blog', href: '/blog/' },
     ],

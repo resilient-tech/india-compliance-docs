@@ -1,805 +1,116 @@
-/* ---------- Home page: one claim, then a month of GST work, what else it covers, and how to start ---------- */
+/* ---------- Your GST month: the dates of the month on the home page, each a link to its page ---------- */
 
-.ic-home {
-  --rail: 112px;
-  --rail-gap: 56px;
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 0 24px 96px;
+.vp-doc .gst-month {
+  margin-top: 16px;
+  padding: 14px 20px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
 }
 
-@media (min-width: 640px) {
-  .ic-home {
-    padding: 0 48px 112px;
-  }
-}
-
-@media (min-width: 960px) {
-  .ic-home {
-    padding: 0 64px 128px;
-  }
-}
-
-/* The home page has no permalink icons, so the empty anchors only add a tab stop. */
-.ic-home .header-anchor {
-  display: none;
-}
-
-.ic-home a {
-  text-underline-offset: 3px;
-}
-
-/* ---------- Claim ---------- */
-
-.home-hero {
-  padding-top: 40px;
-}
-
-@media (min-width: 960px) {
-  .home-hero {
-    margin-left: calc(var(--rail) + var(--rail-gap));
-    padding-top: 80px;
-  }
-}
-
-.home-hero h1 {
-  max-width: 16ch;
-  color: var(--vp-c-text-1);
-  font-size: 34px;
-  font-weight: 600;
-  line-height: 42px;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-@media (min-width: 640px) {
-  .home-hero h1 {
-    font-size: 48px;
-    line-height: 56px;
-  }
-}
-
-.home-hero > p:first-of-type {
-  max-width: 36rem;
-  margin-top: 20px;
-  color: var(--vp-c-text-2);
-  font-size: 18px;
-  line-height: 29px;
-  text-wrap: pretty;
-}
-
-@media (min-width: 640px) {
-  .home-hero > p:first-of-type {
-    font-size: 19px;
-    line-height: 30px;
-  }
-}
-
-.home-actions {
-  margin-top: 32px;
-}
-
-.home-actions .home-start {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 22px;
-  border-radius: 8px;
-  background-color: var(--vp-button-brand-bg);
-  color: var(--vp-button-brand-text);
-  font-size: 16px;
-  font-weight: 600;
-  transition: background-color 0.2s;
-}
-
-.home-actions .home-start:hover {
-  background-color: var(--vp-button-brand-hover-bg);
-}
-
-/* ---------- The month ---------- */
-
-.month {
-  margin-top: 40px;
-}
-
-@media (min-width: 960px) {
-  .month {
-    display: grid;
-    grid-template-columns: var(--rail) minmax(0, 1fr);
-    gap: var(--rail-gap);
-    margin-top: 24px;
-  }
-}
-
-.month-rail {
-  display: none;
-}
-
-/* On a phone the rail becomes a strip of the dates under the nav bar. */
-/* The nav bar scrolls away on a phone, so the strip sticks to the top of the screen. */
-.month-strip {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  margin: 0 -24px;
-  padding: 8px 24px;
-  border-bottom: 1px solid var(--vp-c-divider);
-  background-color: var(--vp-c-bg);
-}
-
-@media (min-width: 640px) {
-  .month-strip {
-    margin: 0 -48px;
-    padding: 8px 48px;
-  }
-}
-
-@media (min-width: 960px) {
-  .month-strip {
-    display: none;
-  }
-}
-
-.month-strip ol {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-/* The dates keep room for the dot under them, so the month lifts by the same amount to share their line. */
-.month-strip .month-strip-name {
-  flex: none;
-  margin-bottom: 4px;
-  padding-right: 10px;
-  border-right: 1px solid var(--vp-c-divider);
-  color: var(--vp-c-text-2);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 20px;
-}
-
-.month-strip li {
-  flex: 1;
-}
-
-.month-strip a {
-  position: relative;
-  display: block;
-  padding: 4px 0 8px;
-  border-radius: 6px;
-  color: var(--vp-c-text-2);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 20px;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-  transition: background-color 0.3s, color 0.3s;
-}
-
-.month-strip a:hover {
-  color: var(--vp-c-text-1);
-}
-
-/* The next return due takes the tint of its "Due" badge. */
-.month-strip a.is-due {
-  background-color: var(--vp-c-brand-soft);
+/* Empty until the page loads, so it keeps its line and the list never jumps. */
+.vp-doc .gst-month-due {
+  min-height: 24px;
+  margin: 0;
   color: var(--vp-c-brand-1);
-}
-
-.month-strip a.is-active {
-  color: var(--vp-c-text-1);
-}
-
-/* The stop in view gets the rail's filled dot, so it never reads as the due tint. */
-.month-strip a::after {
-  content: "";
-  position: absolute;
-  bottom: 3px;
-  left: calc(50% - 2px);
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background-color: var(--vp-c-brand-1);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.month-strip a.is-active::after {
-  opacity: 1;
-}
-
-/* The tint alone did not say why the date stands out. */
-.month-strip-due {
-  margin-left: 4px;
-  font-size: 10px;
-  font-weight: 700;
-  /* No taller than the date, so the strip keeps its height. */
-  line-height: 0;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-/* The rail stays in view while the month scrolls past it. */
-@media (min-width: 960px) {
-  .month-rail {
-    position: sticky;
-    top: calc(var(--vp-nav-height) + 48px);
-    display: block;
-    align-self: start;
-    height: calc(100vh - var(--vp-nav-height) - 96px);
-    max-height: 640px;
-  }
-}
-
-.month-rail-track {
-  position: relative;
-  height: 100%;
-  border-right: 1px solid var(--vp-c-divider);
-}
-
-.month-name {
-  position: absolute;
-  top: 0;
-  right: 16px;
-  color: var(--vp-c-text-2);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 18px;
-}
-
-.month-tick,
-.month-rail li {
-  position: absolute;
-  right: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--vp-c-text-2);
-  font-size: 12px;
-  line-height: 16px;
-  font-variant-numeric: tabular-nums;
-  transform: translateY(-50%);
-}
-
-/* A date is a link to its stop; the item places it on the rail. */
-.month-rail li .month-tick {
-  position: relative;
-  padding-left: 8px;
-  transform: none;
-  transition: color 0.2s;
-}
-
-.month-rail li .month-tick:hover {
-  color: var(--vp-c-brand-1);
-}
-
-.month-tick::after {
-  content: "";
-  width: 10px;
-  height: 1px;
-  background-color: var(--vp-c-divider);
-}
-
-.month-tick.is-key {
-  color: var(--vp-c-text-1);
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 24px;
 }
 
-.month-tick.is-key::after {
-  width: 16px;
-  height: 2px;
-  background-color: var(--vp-c-text-3);
+/* The month is a line with a dot at each date. */
+.vp-doc .gst-month ul {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.month-tick.is-word {
+.vp-doc .gst-month li,
+.vp-doc .gst-month li + li {
+  position: relative;
+  margin: 0;
+  padding: 16px 12px 0 0;
+  border-top: 1px solid var(--vp-c-divider);
   font-size: 15px;
+  line-height: 22px;
 }
 
-/* The next return due takes the tint of its "Due" badge. */
-.month-tick.is-due .month-tick-day {
-  margin: -2px -6px;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-}
-
-/* In December the 31st is also the GSTR-9 date. */
-.month-tick-note {
-  position: absolute;
-  top: 100%;
-  right: 26px;
-  color: var(--vp-c-text-2);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-}
-
-/* A date a day from today says so on its own line, in today's colour, so no today tick crowds it. */
-.month-tick-today {
-  color: var(--vp-c-brand-1);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 16px;
-  white-space: nowrap;
-}
-
-/* Today has its own tick: a ring on the rail and a dashed line out to its label, clear of the due dates. */
-.month-today {
-  position: absolute;
-  right: 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--vp-c-brand-1);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 16px;
-  white-space: nowrap;
-  transform: translateY(-50%);
-}
-
-.month-today::after {
+.vp-doc .gst-month li::before {
   content: "";
-  width: 40px;
-  border-top: 1px dashed var(--vp-c-brand-1);
-}
-
-.month-today-dot {
   position: absolute;
-  right: -5px;
+  top: -5px;
+  left: 0;
   width: 9px;
   height: 9px;
-  border: 2px solid var(--vp-c-brand-1);
+  border: 1px solid var(--vp-c-text-3);
   border-radius: 50%;
   background-color: var(--vp-c-bg);
-  transform: translateY(-50%);
 }
 
-.month-marker {
-  position: absolute;
-  z-index: 1;
-  right: -6px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background-color: var(--vp-c-brand-1);
-  box-shadow: 0 0 0 4px var(--vp-c-brand-soft);
-  transform: translateY(-50%);
-  transition: top 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.month-stop {
-  display: grid;
-  gap: 24px;
-  padding: 48px 0;
-  border-top: 1px solid var(--vp-c-divider);
-}
-
-/* On a phone the date strip above has its own line. */
-.month-stop:first-child {
-  border-top: 0;
-}
-
-@media (min-width: 960px) {
-  .month-stop {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 56px;
-    align-items: center;
-    padding: 44px 0;
-    border-top: 0;
-  }
-
-  .month-stop .screen {
-    box-shadow: none;
-    transition: box-shadow 0.4s ease-out;
-  }
-
-  .month-stop.is-active .screen {
-    box-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.35);
-  }
-}
-
-.month-when {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  color: var(--vp-c-brand-1);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 22px;
-}
-
-.month-next {
-  padding: 1px 8px;
-  border-radius: 6px;
-  background-color: var(--vp-c-brand-soft);
-  font-size: 12px;
+.vp-doc .gst-month li strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
   font-weight: 500;
   line-height: 20px;
-}
-
-.month-copy h2 {
-  margin-top: 8px;
-  color: var(--vp-c-text-1);
-  font-size: 26px;
-  font-weight: 600;
-  line-height: 34px;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-
-@media (min-width: 640px) {
-  .month-copy h2 {
-    font-size: 30px;
-    line-height: 38px;
-  }
-}
-
-.month-text {
-  max-width: 30rem;
-  margin-top: 12px;
-  color: var(--vp-c-text-2);
-  font-size: 16px;
-  line-height: 26px;
-}
-
-.month-link {
-  display: inline-block;
-  margin-top: 16px;
-  color: var(--vp-c-brand-1);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 24px;
-  text-decoration: underline;
-}
-
-.month-note {
-  padding-top: 24px;
-  border-top: 1px solid var(--vp-c-divider);
-  color: var(--vp-c-text-2);
-  font-size: 14px;
-  line-height: 22px;
-}
-
-/* ---------- Screens: product moments drawn in the docs' own type and colours ---------- */
-
-.screen {
-  margin: 0;
-  padding: 20px 22px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
-  background-color: var(--vp-c-bg);
-  box-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.35);
-  color: var(--vp-c-text-1);
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.screen-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 10px;
-}
-
-.screen-head b {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.screen-head span {
-  color: var(--vp-c-text-2);
-  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
-.screen .chip {
-  margin-left: auto;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: 20px;
-}
-
-.screen-fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px 16px;
-  margin: 18px 0 0;
-}
-
-.screen-fields dt {
-  color: var(--vp-c-text-2);
-  font-size: 12px;
-  line-height: 18px;
-}
-
-.screen-fields dd {
-  margin: 2px 0 0;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-/* The ring pads its number and gives the padding back, so the number stays on the column edge. */
-.screen-fields .ring {
-  display: inline-block;
-  margin: 2px -6px 0;
-  padding: 1px 6px;
-  outline-offset: 0;
-}
-
-.screen-rows {
-  margin-top: 16px;
-  border-top: 1px solid var(--vp-c-divider);
-}
-
-.screen-rows > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.screen-rows > div:last-child {
-  border-bottom: 0;
-}
-
-.screen-rows span {
-  color: var(--vp-c-text-2);
-}
-
-.screen-rows b {
-  white-space: nowrap;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
-.screen-rows.is-checks span::before {
-  content: "✓";
-  margin-right: 8px;
-  color: var(--vp-c-brand-1);
-  font-weight: 700;
-}
-
-/* The capture kit's green ring marks what the stop is about. */
-.screen .ring {
-  border-radius: 6px;
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 3px;
-}
-
-.screen-rows > .ring {
-  margin: 4px 0;
-  padding: 8px;
-  border-bottom: 0;
-}
-
-.screen-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.screen-steps li {
-  padding: 8px 10px;
-  border-radius: 8px;
-  background-color: var(--vp-c-bg-soft);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.screen-steps li::before {
-  content: "✓";
-  margin-right: 6px;
-  color: var(--vp-c-brand-1);
-}
-
-/* Three steps share a phone's width, so each label stays on one line without its tick. */
-@media (max-width: 480px) {
-  .screen-steps li {
-    padding: 8px 6px;
-    font-size: 12px;
-    white-space: nowrap;
-    text-align: center;
-  }
-
-  .screen-steps li::before {
-    display: none;
-  }
-}
-
-.screen-bars {
-  display: grid;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.screen-bars > div {
-  display: grid;
-  grid-template-columns: 128px minmax(0, 1fr) 28px;
-  align-items: center;
-  gap: 12px;
-  padding: 4px 0;
-}
-
-.screen-bars > .ring {
-  padding: 4px 6px;
-}
-
-.screen-bars span {
-  color: var(--vp-c-text-2);
-  font-size: 13px;
-}
-
-/* An <i> is italic by default, and that alone makes the browser fetch Inter's italic font. */
-.screen-bars i {
-  position: relative;
-  font-style: normal;
-  height: 8px;
-  border-radius: 4px;
-  background-color: var(--vp-c-bg-soft);
-  overflow: hidden;
-}
-
-.screen-bars i::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: var(--w);
-  border-radius: 4px;
+/* The next return due takes the colour of the line above that says when. */
+.vp-doc .gst-month li.is-due::before {
+  border-color: var(--vp-c-brand-1);
   background-color: var(--vp-c-brand-1);
 }
 
-.screen-bars i.warn::before {
-  background-color: var(--vp-c-warning-1);
-}
-
-.screen-bars b {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .month-marker,
-  .month-strip a,
-  .month-strip a::after,
-  .month-rail li .month-tick,
-  .month-stop .screen {
-    transition: none;
-  }
-}
-
-/* ---------- After the month ---------- */
-
-.home-section {
-  margin-top: 88px;
-}
-
-@media (min-width: 960px) {
-  .home-section {
-    margin-left: calc(var(--rail) + var(--rail-gap));
-  }
-}
-
-.home-section h2 {
-  color: var(--vp-c-text-1);
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 32px;
-  letter-spacing: -0.01em;
-}
-
-.home-also ul {
-  display: grid;
-  margin-top: 16px;
-}
-
-@media (min-width: 640px) {
-  .home-also ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 32px;
-  }
-}
-
-@media (min-width: 960px) {
-  .home-also ul {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.home-also li {
-  padding: 12px 0 14px;
-  border-top: 1px solid var(--vp-c-divider);
-  color: var(--vp-c-text-2);
-  font-size: 14px;
-  line-height: 21px;
-}
-
-/* One link pattern for every list of pages: a teal title, as on the docs' cards. */
-.home-also li a {
-  display: block;
+.vp-doc .gst-month li.is-due strong {
   color: var(--vp-c-brand-1);
-  font-size: 15px;
   font-weight: 600;
-  line-height: 24px;
 }
 
-.home-also > p {
-  margin-top: 16px;
+.vp-doc .gst-month > p:last-child {
+  margin: 16px 0 0;
   color: var(--vp-c-text-2);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 13px;
+  line-height: 20px;
 }
 
-.home-also li a:hover {
-  text-decoration: underline;
-}
-
-.home-steps ol {
-  --badge: 32px;
-
-  display: grid;
-  gap: 12px;
-  margin-top: 20px;
-  counter-reset: step;
-}
-
-@media (min-width: 640px) {
-  .home-steps ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 32px;
+/* Five columns do not fit a phone, so the line runs down the left. */
+@media (width < 640px) {
+  .vp-doc .gst-month {
+    padding: 12px 16px 14px;
   }
-}
 
-@media (min-width: 960px) {
-  .home-steps ol {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .vp-doc .gst-month ul {
+    grid-template-columns: 1fr;
+    margin: 12px 0 0 4px;
   }
-}
 
-.home-steps li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  counter-increment: step;
-}
+  .vp-doc .gst-month li,
+  .vp-doc .gst-month li + li {
+    padding: 0 0 10px 18px;
+    border-top: 0;
+    border-left: 1px solid var(--vp-c-divider);
+  }
 
-/* The step badge is shared with the docs' steps and numbered cards, in blocks.css. */
-.home-steps li::before {
-  content: counter(step);
-  flex: none;
-  font-size: 15px;
-}
+  .vp-doc .gst-month li:last-child {
+    padding-bottom: 0;
+  }
 
-.home-steps li a {
-  color: var(--vp-c-brand-1);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 24px;
-}
+  .vp-doc .gst-month li::before {
+    top: 6px;
+    left: -5px;
+  }
 
-.home-steps li a:hover {
-  text-decoration: underline;
+  .vp-doc .gst-month li strong {
+    display: inline-block;
+    width: 56px;
+    margin: 0;
+  }
 }
 
 /* ---------- Footer ---------- */
-
-/* VitePress spaces the home page from its own footer; this footer ends the page instead. */
-.VPHome:has(.home-footer) {
-  margin-bottom: 0 !important;
-}
 
 .home-footer {
   border-top: 1px solid var(--vp-c-divider);

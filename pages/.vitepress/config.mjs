@@ -170,8 +170,10 @@ export default defineConfig({
 
         nav: nav(),
 
+        // The site opens on the Introduction, so the home page has the docs sidebar too; VitePress matches the key to the page's file.
         sidebar: {
             "/docs/": sidebarDocs(),
+            "/index.md": sidebarDocs(),
         },
 
         search: {
@@ -242,11 +244,6 @@ export default defineConfig({
 
 function nav() {
     return [
-        {
-            text: "Docs",
-            link: "/docs/getting-started/introduction",
-            activeMatch: "/docs/",
-        },
         { text: "What's new", link: "/whats-new", activeMatch: "/whats-new" },
         { text: "Blog", link: "/blog/", activeMatch: "/blog/" }
     ];
@@ -258,7 +255,7 @@ function sidebarDocs() {
             text: "Get started",
             collapsed: true,
             items: [
-                { text: "Introduction", link: "/docs/getting-started/introduction" },
+                { text: "Introduction", link: "/" },
                 { text: "Install India Compliance", link: "/docs/getting-started/installation" },
                 { text: "India Compliance Account", link: "/docs/getting-started/india_compliance_account" },
                 { text: "Versions", link: "/docs/versions" },
