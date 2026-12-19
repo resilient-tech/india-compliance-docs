@@ -127,6 +127,6 @@ export function writeFeed(outDir, blog) {
   fs.writeFileSync(path.join(outDir, 'blog/feed.xml'), atomFeed(blog))
 }
 
-function xml(text) {
+export function xml(text) {
   return String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c])
 }

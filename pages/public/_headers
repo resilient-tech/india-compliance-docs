@@ -21,3 +21,7 @@ https://india-compliance-docs.pages.dev/*
 # A browser applies the stylesheet to application/xml; with the Atom type some download the file instead.
 /blog/feed.xml
   Content-Type: application/xml; charset=utf-8
+
+# What's new has the same kind of feed, shown in a browser by whats-new/feed.css.
+/whats-new/feed.xml
+  Content-Type: application/xml; charset=utf-8
