@@ -28,11 +28,11 @@
   min-height: 24px;
   font-size: 14px;
   font-weight: 600;
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .vp-doc .blog-crumb a:hover {
-  text-decoration: underline;
+  text-decoration-line: underline;
 }
 
 .vp-doc .blog-lede {
@@ -91,7 +91,7 @@
   font-weight: 500;
   line-height: 22px;
   color: var(--vp-c-text-2);
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .vp-doc a.blog-chip:hover {
@@ -143,12 +143,12 @@
   min-height: 28px;
   font-weight: 500;
   color: var(--vp-c-text-1);
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .vp-doc a.blog-byline-link:hover .blog-byline-name {
   color: var(--vp-c-brand-1);
-  text-decoration: underline;
+  text-decoration-line: underline;
 }
 
 .vp-doc .blog-byline-role,
@@ -315,7 +315,7 @@
   column-gap: 16px;
   min-height: 48px;
   padding: 12px 0;
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .vp-doc .blog-docs-title {
@@ -337,7 +337,7 @@
 }
 
 .vp-doc .blog-docs a:hover .blog-docs-title {
-  text-decoration: underline;
+  text-decoration-line: underline;
 }
 
 .vp-doc .blog-author-card {
@@ -385,11 +385,11 @@
   min-height: 32px;
   font-size: 14px;
   font-weight: 600;
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .vp-doc a.blog-back:hover {
-  text-decoration: underline;
+  text-decoration-line: underline;
 }
 
 .vp-doc .blog-written-by {
@@ -442,7 +442,7 @@
   font-size: 13px;
   font-weight: 500;
   color: var(--vp-c-text-1);
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .vp-doc .blog-author-links-icons a {
@@ -486,11 +486,11 @@
   min-height: 32px;
   font-size: 14px;
   font-weight: 600;
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .vp-doc a.blog-subscribe:hover {
-  text-decoration: underline;
+  text-decoration-line: underline;
 }
 
 .vp-doc .blog-filter ul {
@@ -518,7 +518,7 @@
   font-size: 13px;
   font-weight: 500;
   color: var(--vp-c-text-1);
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .vp-doc .blog-filter :is(a, button):hover {
@@ -560,10 +560,9 @@
   color: var(--vp-c-brand-1);
 }
 
+/* A tab shows its bar on hover, so the line sits where the selected tab's does. */
 .vp-doc nav.blog-filter a:hover {
-  border-bottom-color: var(--vp-c-divider);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  border-bottom-color: color-mix(in srgb, currentColor 50%, transparent);
 }
 
 .vp-doc nav.blog-filter a[aria-current] {
@@ -571,7 +570,7 @@
   background-color: transparent;
   color: var(--vp-c-text-1);
   font-weight: 600;
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 /* One row on a phone, scrolled sideways to the screen's edges, so the first post comes sooner.
@@ -702,7 +701,7 @@
 .vp-doc .blog-lead-title a {
   color: var(--vp-c-text-1);
   font-weight: 600;
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 /* The title link covers the lead, picture included; the topic and author links sit above it. */
@@ -719,6 +718,7 @@
 
 .vp-doc .blog-lead:hover .blog-lead-title a {
   color: var(--vp-c-brand-1);
+  text-decoration-line: underline;
 }
 
 .vp-doc .blog-lead-desc {
@@ -746,7 +746,7 @@
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
-  text-decoration: none;
+  text-decoration-line: none;
   transform: translateY(-200%);
 }
 
@@ -765,11 +765,11 @@
   min-height: 32px;
   font-size: 14px;
   font-weight: 600;
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .vp-doc .blog-topic-docs:hover {
-  text-decoration: underline;
+  text-decoration-line: underline;
 }
 
 .vp-doc .blog-year-heading {
@@ -852,7 +852,7 @@
 .vp-doc .blog-row-title a {
   color: var(--vp-c-text-1);
   font-weight: 600;
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .vp-doc .blog-row-title a::after {
@@ -863,6 +863,7 @@
 
 .vp-doc .blog-row:hover .blog-row-title a {
   color: var(--vp-c-brand-1);
+  text-decoration-line: underline;
 }
 
 .vp-doc .blog-row-desc {
@@ -965,12 +966,6 @@
 }
 
 /* ---------- Focus and motion ---------- */
-
-:is(.blog-post-page, .blog-list-page) .vp-doc a:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
 
 .vp-doc .blog-row-title a:focus-visible {
   outline: none;
