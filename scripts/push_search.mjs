@@ -137,19 +137,21 @@ async function push() {
         return
     }
     const { taskId } = await crawler('PATCH', '/config', crawlerConfig)
-    for (let i = 0; taskId && i < 60; i++) {
-        if (!(await crawler('GET', `/tasks/${taskId}`)).pending) break
-        await new Promise((resolve) => setTimeout(resolve, 2000))
+    let pending = Boolean(taskId)
+    for (let i = 0; pending && i < 60; i++) {
+        pending = (await crawler('GET', `/tasks/${taskId}`)).pending
+        if (pending) await new Promise((resolve) => setTimeout(resolve, 2000))
     }
+    // A recrawl started before the config is saved would run the old one.
+    if (pending) fail(`The crawler did not save the new config in 2 minutes (task ${taskId}); no recrawl started. Run Search push again.`)
     await crawler('POST', '/reindex')
     console.log(`Pushed the crawler config (changed: ${changed.join(', ')}) and started a recrawl.`)
 }
 
-// Key order and the spacing of extractor source do not count as a change.
+// Key order does not count as a change; every character of a string does, extractor source included.
 function canonical(value) {
     if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`
     if (value && typeof value === 'object') return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`).join(',')}}`
-    if (typeof value === 'string') return JSON.stringify(value.replace(/\s+/g, ' ').trim())
     return JSON.stringify(value ?? null)
 }
 

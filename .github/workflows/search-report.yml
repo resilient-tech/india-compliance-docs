@@ -11,6 +11,11 @@ permissions:
   contents: read
   issues: write
 
+# One run at a time, so two runs cannot both open the issue.
+concurrency:
+  group: search-report
+  cancel-in-progress: false
+
 env:
   TITLE: Docs searches with no results
 
