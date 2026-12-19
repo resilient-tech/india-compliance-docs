@@ -1,7 +1,7 @@
 ---
 description: "Keep GST off a sale or a purchase that GST does not cover, with the Out of Scope of GST tick box in India Compliance. See when India Compliance ticks it for you, and what your GST returns show."
 
-og_title : Out of Scope of GST - India Compliance Documentation
+og_title : Out of scope of GST - India Compliance Documentation
 og_url : https://docs.indiacompliance.app/docs/configuration/out_of_scope_of_gst
 
 unreleased: true
@@ -9,14 +9,14 @@ unreleased: true
 structured_data:
   - "@context": "https://schema.org"
     "@type": "WebPage"
-    name: "Out of Scope of GST - India Compliance Documentation"
+    name: "Out of scope of GST - India Compliance Documentation"
     description: "Keep GST off a sale or a purchase that GST does not cover, with the Out of Scope of GST tick box in India Compliance. See when India Compliance ticks it for you, and what your GST returns show."
     mainEntityOfPage:
       "@type": "WebPage"
       "@id": "https://docs.indiacompliance.app/docs/configuration/out_of_scope_of_gst"
 ---
 
-# Out of Scope of GST
+# Out of scope of GST
 
 If GST does not cover a sale or a purchase, tick **Out of Scope of GST** on it. India Compliance then adds no GST, and your GST returns do not include the transaction.
 

@@ -22,7 +22,7 @@ structured_data:
 
 India Compliance prepares your <Term k="gstr-1">GSTR-1</Term> from your sales in ERPNext, uploads it to the GST Portal and files it.
 
-From version 16, this page is **GSTR-1**. In version 15, it is **GSTR-1 Beta**, next to the legacy GSTR-1 report.
+Version 16 renames **GSTR-1 Beta** to **GSTR-1** and removes the legacy GSTR-1 report.
 
 If you file every month, the due date is the 11th of the next month. If you file every quarter, the due date is the 13th of the month after the quarter.
 <small>Source: [Form GSTR-1 FAQs, GST Portal](https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm)</small>
@@ -96,7 +96,11 @@ The e-invoice system sends each invoice with an <Term>IRN</Term> to the GST Port
 
 ![Reconcile tab with the B2B, export and credit note rows that are not on the GST Portal](./assets/gstr1_stills_reconcile.webp "The invoice to Malnad Silkweave Pvt Ltd is on the GST Portal already. The other 3 documents are not.")
 
-Click **Upload**. India Compliance sends the documents that are missing or different on the GST Portal. It also deletes the documents on the GST Portal that are not in your books.
+::: warning
+The upload also deletes the documents on the GST Portal that are not in your books. Check them on the **Reconcile** tab first.
+:::
+
+Click **Upload**. India Compliance sends the documents that are missing or different on the GST Portal.
 
 If the period has draft invoices, India Compliance asks you to confirm. It does not upload the drafts.
 

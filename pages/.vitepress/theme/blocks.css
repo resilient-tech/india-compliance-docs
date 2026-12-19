@@ -738,6 +738,11 @@ html.dark .vp-doc picture.shot-light {
     display: table;
     width: 100%;
   }
+
+  /* In a table of 4 columns the amounts wrapped while the text had room; a column of amounts now takes the width of its longest amount. */
+  .vp-doc table:has(tr > :nth-child(4)):not(:has(tr > :nth-child(5))) :is(th, td).end {
+    width: 1%;
+  }
 }
 
 /* Only an amount cell, marked by blocks.mjs: in text, tabular figures widen the hyphen. */

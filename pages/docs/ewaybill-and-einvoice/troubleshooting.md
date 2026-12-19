@@ -85,17 +85,17 @@ These codes come from the e-Invoice portal. Most of them show after "Error gener
 
 **Fix:** find your API user on the portal, or [create one](./gst_settings#gsp-credentials). Then enter its username and password on the **Credentials** tab.
 
-### 1019: Incorrect Password
-
-**Why:** the password on the **Credentials** tab of **GST Settings** is not the current password of your API user.
-
-**Fix:** enter the current password of this API user on the **Credentials** tab.
-
 ### 1018: Client Id is not mapped to this user
 
 **Why:** the API user belongs to another GSP, so the portal does not accept it from India Compliance.
 
 **Fix:** [create an API user](./gst_settings#gsp-credentials) with **Adaequare Info Private Limited** as the GSP. Then enter it on the **Credentials** tab.
+
+### 1019: Incorrect Password
+
+**Why:** the password on the **Credentials** tab of **GST Settings** is not the current password of your API user.
+
+**Fix:** enter the current password of this API user on the **Credentials** tab.
 
 ### 2150: Duplicate IRN
 
@@ -104,6 +104,22 @@ These codes come from the e-Invoice portal. Most of them show after "Error gener
 **Fix:** if they are the same, do nothing. India Compliance adds the IRN to the invoice. If they are different, the message [An e-Invoice already exists for Invoice No …](#an-e-invoice-already-exists-for-invoice-no-sinv-26-00012-but-with-different-details-compared-to-the-current-invoice) shows. Do the fix for that message.
 
 If the IRN is more than 2 days old, the e-Invoice portal does not give its details. If **Fetch e-Invoice details from GST Portal** is ticked in **GST Settings**, India Compliance gets them from the GST Portal. It does this only when you click **e-Invoice > Generate**. If the GST Portal sends an OTP, enter it. If the setting is not ticked, India Compliance adds the IRN without the check.
+
+### 2273: Dispatch from PIN code cannot be 999999
+
+**Why:** the address in **Dispatch Address Name** is outside India. India Compliance sends PIN code 999999 for it, and the portal accepts this code only for an export.
+
+**Fix:** select the address in India that the goods leave from. Then generate the e-Invoice again.
+
+### 2300: Supplier GSTIN should be of type Regular or SED or Casual Taxable Person
+
+**Why:** e-Invoicing is off for your GSTIN on the e-Invoice portal, or the portal does not have your latest details from the GST Portal.
+
+**Fix:** enable your GSTIN, as for [3026](#_3026-e-invoice-options-are-not-enabled-for-this-gstin). If it is already enabled, sync it one time:
+
+1. Open [Taxpayer Search](https://einvoice1.gst.gov.in/Others/TaxpayerSearch) on the e-Invoice portal.
+2. Enter your GSTIN and click **Go**. Then click **Update**.
+3. On the invoice, click **e-Invoice > Generate**.
 
 ### 3026: E-Invoice Options are not enabled for this GSTIN
 
@@ -115,16 +131,6 @@ If the IRN is more than 2 days old, the e-Invoice portal does not give its detai
 2. On the invoice, click **e-Invoice > Generate**.
 
 If the portal does not let you enable your GSTIN, sync it first, as for [2300](#_2300-supplier-gstin-should-be-of-type-regular-or-sed-or-casual-taxable-person).
-
-### 2300: Supplier GSTIN should be of type Regular or SED or Casual Taxable Person
-
-**Why:** e-Invoicing is off for your GSTIN on the e-Invoice portal, or the portal does not have your latest details from the GST Portal.
-
-**Fix:** enable your GSTIN, as for [3026](#_3026-e-invoice-options-are-not-enabled-for-this-gstin). If it is already enabled, sync it one time:
-
-1. Open [Taxpayer Search](https://einvoice1.gst.gov.in/Others/TaxpayerSearch) on the e-Invoice portal.
-2. Enter your GSTIN and click **Go**. Then click **Update**.
-3. On the invoice, click **e-Invoice > Generate**.
 
 ### 3028: GSTIN is invalid
 
@@ -146,12 +152,6 @@ If the portal does not let you enable your GSTIN, sync it first, as for [2300](#
 
 - If it is cancelled, ask your customer for their current GSTIN.
 - If it is active, the e-Invoice portal has old details. Find the GSTIN in [Taxpayer Search](https://einvoice1.gst.gov.in/Others/TaxpayerSearch) and click **Update**. Then generate the e-Invoice again.
-
-### 2273: Dispatch from PIN code cannot be 999999
-
-**Why:** the address in **Dispatch Address Name** is outside India. India Compliance sends PIN code 999999 for it, and the portal accepts this code only for an export.
-
-**Fix:** select the address in India that the goods leave from. Then generate the e-Invoice again.
 
 ## Generating an e-Invoice
 
