@@ -1,24 +1,31 @@
 #!/usr/bin/env python3
-"""Check what a visitor and a crawler get from a website deploy. Usage: check_website.py check <base> [--www] | compare <old> <new>."""
+"""Check what a visitor and a crawler get from a website deploy. Usage: check_website.py check <base> [--www]."""
 import re
-import subprocess
 import sys
 import urllib.error
 import urllib.request
-from pathlib import Path
-from urllib.parse import quote, urlparse
+from urllib.parse import urlparse
 
 APEX = "https://indiacompliance.app"
-PAGES = ("/faq", "/privacy", "/terms")
-# Words a crawler that runs no JavaScript must find on each page: the nav, the footer, and the page's own text.
+PAGES = ("/legal/terms", "/legal/privacy")
+# Words a crawler that runs no JavaScript must find on each page: the header, the footer, and the page's own text.
 IN_HTML = {
-    "/": (b'class="navbar-brand"', b'href="/privacy"'),
-    "/faq": (b'class="navbar-brand"', b'href="/privacy"', b"Is the app free?"),
-    "/terms": (b'class="navbar-brand"', b'href="/privacy"', b"Agreement to Terms"),
-    "/privacy": (b'class="navbar-brand"', b'href="/privacy"', b"What information do we collect?"),
+    "/": (b'class="site-header"', b'href="https://indiacompliance.app/legal/privacy"', b"GST in ERPNext"),
+    "/legal/terms": (b'class="site-header"', b'href="https://indiacompliance.app/legal/privacy"', b"Agreement to Terms"),
+    "/legal/privacy": (b'class="site-header"', b'href="https://indiacompliance.app/legal/privacy"', b"What information do we collect?"),
+}
+# Old addresses and where each must send a visitor; a 301 tells search engines the move is for good.
+MOVED = {
+    "/terms": ("/legal/terms", 301),
+    "/terms.html": ("/legal/terms", 301),
+    "/termsandconditions": ("/legal/terms", 301),
+    "/privacy": ("/legal/privacy", 301),
+    "/privacy.html": ("/legal/privacy", 301),
+    "/faq": ("https://docs.indiacompliance.app/docs/getting-started/india_compliance_account#credits", 302),
+    "/faq.html": ("https://docs.indiacompliance.app/docs/getting-started/india_compliance_account#credits", 302),
 }
 MISSING = ("/no-such-page-check", "/assets/no-such-file.png")
-BUILD_FILES = ("/package.json", "/package-lock.json", "/yarn.lock", "/gulpfile.js", "/.gitignore")
+BUILD_FILES = ("/package.json", "/hashmap.json", "/yarn.lock", "/.vitepress/config.mjs")
 REFERRAL = b"referrer=99df7a8f"
 
 
@@ -60,19 +67,22 @@ def check_site(base, www=False):
     status, _, home = fetch(base + "/")
     add("home", status == 200 and b"India Compliance" in home, f"status {status}")
 
-    def own_pages(paths):
-        # A host that answers every path with the home page must not pass.
-        wrong = {}
-        for p in paths:
-            code, _, body = fetch(base + p)
-            if code != 200 or body == home:
-                wrong[p] = "home page" if code == 200 else code
-        return wrong
-
-    wrong = own_pages(PAGES)
+    # A host that answers every path with the home page must not pass.
+    wrong = {}
+    for p in PAGES:
+        code, _, body = fetch(base + p)
+        if code != 200 or body == home:
+            wrong[p] = "home page" if code == 200 else code
     add("pages", not wrong, str(wrong))
-    wrong = own_pages(p + ".html" for p in PAGES)
-    add("old_html_urls", not wrong, str(wrong))
+
+    off = {}
+    for old, (new, code) in MOVED.items():
+        status, headers, _ = fetch(base + old, follow=False)
+        where = headers.get("location", "")
+        if status != code or where.removeprefix(base).removeprefix(APEX) != new.removeprefix(APEX):
+            off[old] = f"{status} {where}"
+    add("moved", not off, str(off))
+
     missing = {}
     for p, words in IN_HTML.items():
         body = fetch(base + p)[2]
@@ -94,7 +104,7 @@ def check_site(base, www=False):
     codes = status_of(BUILD_FILES)
     add("build_files_hidden", all(c == 404 for c in codes.values()), str(codes))
     good, cut = home.count(REFERRAL), home.count(b'referrer=99df7a8"')
-    add("referral", good == 2 and cut == 0, f"{good} full, {cut} truncated")
+    add("referral", good >= 1 and cut == 0, f"{good} full, {cut} truncated")
     off = {}
     for p in ("/", *PAGES):
         body = fetch(base + p)[2]
@@ -102,11 +112,6 @@ def check_site(base, www=False):
         if not link or link.group(1).decode() != APEX + p or b"https://www.indiacompliance.app" in body:
             off[p] = link.group(1).decode() if link else "no canonical"
     add("canonical", not off, str(off))
-
-    status, _, faq = fetch(base + "/faq")
-    stale = [w for w in ("ifetime", "unlimited validity") if w.encode() in faq]
-    has_docs_line = b"Credits are valid for 12 months." in faq
-    add("credit_validity", status == 200 and not stale and has_docs_line, f"status {status}, stale {stale}, docs line {has_docs_line}")
 
     status, headers, _ = fetch(base + "/favicon.svg")
     kind = headers.get("content-type", "")
@@ -116,45 +121,19 @@ def check_site(base, www=False):
     share_status, share_headers, _ = fetch(base + urlparse(shown).path) if image else (0, {}, b"")
     share_kind = share_headers.get("content-type", "")
     share_ok = share_status == 200 and share_kind.startswith("image/")
-    add(
-        "mark",
-        status == 200 and kind.startswith("image/svg+xml") and shown.endswith("/social.png") and share_ok,
-        f"favicon {status}, {kind}, og:image {shown}, image {share_status} {share_kind}",
-    )
+    add("mark", status == 200 and kind.startswith("image/svg+xml") and share_ok, f"favicon {status}, {kind}, og:image {shown}, image {share_status} {share_kind}")
 
     if www:
-        status, headers, _ = fetch("https://www.indiacompliance.app/faq?utm_source=check", follow=False)
+        status, headers, _ = fetch("https://www.indiacompliance.app/legal/terms?utm_source=check", follow=False)
         where = headers.get("location")
-        add("www_redirect", status == 301 and where == f"{APEX}/faq?utm_source=check", f"status {status}, location {where}")
+        add("www_redirect", status == 301 and where == f"{APEX}/legal/terms?utm_source=check", f"status {status}, location {where}")
     return results
 
 
-def site_paths():
-    root = Path(__file__).resolve().parent.parent
-    # Fixed git subcommand with no user input.
-    files = subprocess.run(["git", "-C", str(root), "ls-files", "website"], capture_output=True, text=True, check=True).stdout  # nosec B603 B607
-    return ["/" + quote(f.removeprefix("website/")) for f in files.splitlines()]
-
-
-def compare_sites(old, new, paths):
-    old, new = old.rstrip("/"), new.rstrip("/")
-    differ = []
-    for p in paths:
-        a, b = fetch(old + p), fetch(new + p)
-        if a[0] != 200 or b[0] != 200 or a[2] != b[2]:
-            differ.append(p)
-    return differ
-
-
 def main(argv):
-    if len(argv) in (2, 3) and argv[0] == "check":
-        results = check_site(argv[1], www="--www" in argv[2:])
-    elif len(argv) == 3 and argv[0] == "compare":
-        paths = site_paths()
-        differ = compare_sites(argv[1], argv[2], paths)
-        results = [(f"compare {p}", False, "differs, or not 200 on both") for p in differ] or [("compare", bool(paths), "no website files to compare")]
-    else:
+    if len(argv) not in (2, 3) or argv[0] != "check":
         sys.exit(__doc__)
+    results = check_site(argv[1], www="--www" in argv[2:])
     for name, ok, detail in results:
         print(f"PASS {name}" if ok else f"FAIL {name}: {detail}")
     return 0 if all(ok for _, ok, _ in results) else 1

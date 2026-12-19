@@ -1,8 +1,0 @@
-# Response headers for indiacompliance.app (Cloudflare Pages serves website/ as it is).
-
-/*
-  Strict-Transport-Security: max-age=31536000
-
-# The project's pages.dev address serves the same site; only indiacompliance.app belongs in search results.
-https://india-compliance-website.pages.dev/*
-  X-Robots-Tag: noindex

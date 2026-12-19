@@ -1,8 +1,8 @@
 name: Docs checks
 
+# Every pull request, whatever its base, so each PR in a stack shows its own result.
 on:
   pull_request:
-    branches: [main]
 
 permissions:
   contents: read

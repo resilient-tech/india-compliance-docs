@@ -1,0 +1,63 @@
+name: Website checks
+
+# Every pull request, whatever its base, so each PR in a stack shows its own result.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  website:
+    name: Build and check the website
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+
+      # Run the Yarn 1 that package.json pins, as the Cloudflare build does; Yarn 4 rejects the lockfile.
+      - run: corepack enable
+
+      - id: install
+        run: yarn install --frozen-lockfile
+
+      - name: Build
+        id: build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: yarn website:build
+
+      # Each check runs even when the one before it fails, so one run shows every problem.
+      - name: Check the font characters
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: yarn check:fonts
+
+      # Chromium measures what each page sends over the wire; the preview serves the build compressed, as Cloudflare does.
+      - name: Check page weight
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          npx playwright-core install --with-deps chromium
+          npx vitepress preview website --port 4174 &
+          timeout 60 bash -c "until curl -sf http://localhost:4174/ > /dev/null; do sleep 1; done"
+          node scripts/check_weight.mjs http://localhost:4174 --budgets scripts/weight-budgets-website.json
+
+      # Every value on a drawn ERPNext screen stays on one line and readable, on every page that has one.
+      - name: Check product moments
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          if ! curl -sf http://localhost:4174/ > /dev/null; then
+            npx playwright-core install --with-deps chromium
+            npx vitepress preview website --port 4174 &
+            timeout 60 bash -c "until curl -sf http://localhost:4174/ > /dev/null; do sleep 1; done"
+          fi
+          node scripts/check_moments.mjs http://localhost:4174 --site website --pages / --part layout

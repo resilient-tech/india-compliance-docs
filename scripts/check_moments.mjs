@@ -1,8 +1,8 @@
-// node scripts/check_moments.mjs <baseURL> [--pages /,/design-system] [--part layout|behaviour]
+// node scripts/check_moments.mjs <baseURL> [--pages /,/design-system] [--part layout|behaviour] [--site docs|website]
 // Layout: loads each page at 375, 768, 1280 and 1440 wide, in light and dark, and checks every drawn ERPNext screen ([data-moment]):
 // no text in it wraps onto a second line, no value is cut off, and no text renders below 12px, measured from the rendered boxes
 // so a scaled screen counts as it shows. An animated moment is checked at the end of each of its steps.
-// With / in --pages it also checks the docs home: each stop's screen is a still moment, no player loads, and on paper every still shows and passes the same checks.
+// With / in --pages on the docs site it also checks the docs home: each stop's screen is a still moment, no player loads, and on paper every still shows and passes the same checks.
 // Behaviour: plays the moments on /design-system and checks the step player against the cases (a) to (i) below.
 // Exits 1 with one line per failure.
 import fs from 'node:fs'
@@ -31,8 +31,9 @@ const option = (name) => {
 }
 const pages = (option('--pages') ?? '/,/design-system').split(',')
 const part = option('--part')
+const site = option('--site') ?? 'docs'
 const [baseURL] = args
-if (!baseURL) throw new Error('Usage: node scripts/check_moments.mjs <baseURL> [--pages /,/design-system] [--part layout|behaviour]')
+if (!baseURL) throw new Error('Usage: node scripts/check_moments.mjs <baseURL> [--pages /,/design-system] [--part layout|behaviour] [--site docs|website]')
 
 // Runs in the page: returns one line per problem.
 function inspect(minText) {
@@ -689,7 +690,7 @@ async function behaviour() {
 
 try {
   if (part !== 'behaviour') await layout()
-  if (part !== 'behaviour' && pages.includes('/')) await home()
+  if (part !== 'behaviour' && site === 'docs' && pages.includes('/')) await home()
   if (part !== 'layout') await behaviour()
 } finally {
   await browser.close()

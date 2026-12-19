@@ -1,0 +1,17 @@
+# Redirects for indiacompliance.app (Cloudflare Pages); VitePress copies this file to the site root.
+# Format: <old path> <new path> <status>. The first match wins.
+# Keep a line for good: links to the old address may still exist.
+
+# The old static site, until Dec 2026
+/terms /legal/terms 301
+/terms.html /legal/terms 301
+/termsandconditions /legal/terms 301
+/termsandconditions.html /legal/terms 301
+/privacy /legal/privacy 301
+/privacy.html /legal/privacy 301
+/index1 / 301
+/index1.html / 301
+
+# The credit questions move to the pricing page; until it is live they are answered on the docs credits page.
+/faq https://docs.indiacompliance.app/docs/getting-started/india_compliance_account#credits 302
+/faq.html https://docs.indiacompliance.app/docs/getting-started/india_compliance_account#credits 302

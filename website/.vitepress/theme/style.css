@@ -1,0 +1,897 @@
+/* The website's own styles, read from the shared tokens; DESIGN.md says how the parts look. */
+
+/* ---------- Base ---------- */
+
+/* The website sets code in the system end of the mono stack: JetBrains Mono would take a page past its 100 KB of fonts. */
+:root {
+  --ic-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  color-scheme: light;
+  scroll-padding-top: 88px;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font: 400 16px/28px var(--ic-font-body);
+  color: var(--ic-text-1);
+  background: var(--ic-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+pre {
+  margin: 0;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--ic-font-heading);
+  font-weight: 600;
+  color: var(--ic-text-1);
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--ic-accent);
+  text-decoration: none;
+  border-radius: var(--ic-radius-sm);
+}
+
+a:hover {
+  color: var(--ic-accent-2);
+}
+
+/* The Underline Rule: a link in running text is underlined, as teal alone is too close to ink. */
+:where(.lede, .section-head p, .cost-body p, .start-path p, .start-help, .job-rest, .legal-doc, .not-found p, .facts) a:not(.button, .link-arrow) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
+}
+
+:where(.lede, .section-head p, .cost-body p, .start-path p, .start-help, .job-rest, .legal-doc, .not-found p, .facts) a:not(.button, .link-arrow):hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ic-accent);
+  outline-offset: 2px;
+}
+
+code {
+  font-family: var(--ic-font-mono);
+  font-size: 0.875em;
+}
+
+:not(pre) > code {
+  padding: 2px 6px;
+  border-radius: var(--ic-radius-sm);
+  background: var(--ic-neutral-soft);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 8px 16px;
+  border-radius: var(--ic-radius-lg);
+  font-weight: 600;
+  color: var(--ic-text-1);
+  background: var(--ic-bg-elv);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.08);
+  translate: 0 -200%;
+}
+
+.skip-link:focus-visible {
+  translate: 0;
+}
+
+/* The same column and side padding as the docs home and the shared footer. */
+.wrap {
+  --pad: 24px;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    --pad: 48px;
+  }
+}
+
+@media (min-width: 960px) {
+  .wrap {
+    --pad: 64px;
+  }
+}
+
+/* ---------- Buttons and links ---------- */
+
+/* The Ink Button Rule: the main action is ink on paper; teal stays for links. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: var(--ic-radius-lg);
+  font: 600 16px/24px var(--ic-font-body);
+  color: var(--ic-button-text);
+  background: var(--ic-button-bg);
+  white-space: nowrap;
+  transition: background-color var(--ic-dur-feedback) var(--ic-ease-out);
+}
+
+.button:hover {
+  color: var(--ic-button-text);
+  background: var(--ic-button-hover-bg);
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  font-weight: 600;
+}
+
+.link-arrow::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  /* Lucide's arrow-right, as a mask so it takes the link's colour. */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: translate var(--ic-dur-feedback) var(--ic-ease-out);
+}
+
+.link-arrow:hover::after {
+  translate: 2px 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--ic-divider);
+  background: color-mix(in srgb, var(--ic-bg) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+}
+
+@media (min-width: 640px) {
+  .site-header-inner {
+    gap: 24px;
+    min-height: 64px;
+  }
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ic-text-1);
+}
+
+.site-brand:hover {
+  color: var(--ic-text-1);
+}
+
+.site-brand .ic-mark-name {
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .site-brand .ic-mark-name {
+    font-size: 17px;
+  }
+}
+
+.site-nav {
+  margin-left: auto;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 8px;
+}
+
+/* On a phone the bar keeps one row; Blog and GitHub are in the footer. */
+.site-nav .wide {
+  display: none;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 6px;
+  font: 500 14px/20px var(--ic-font-body);
+  color: var(--ic-text-2);
+}
+
+.site-nav a:hover {
+  color: var(--ic-text-1);
+}
+
+.site-start {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+@media (min-width: 640px) {
+  .site-nav .wide {
+    display: list-item;
+  }
+}
+
+/* ---------- Sections ---------- */
+
+main {
+  display: block;
+}
+
+.layout-home section {
+  padding-block: 64px;
+}
+
+@media (min-width: 960px) {
+  .layout-home section {
+    padding-block: 96px;
+  }
+}
+
+/* A section below the first screen is laid out when it nears the screen. */
+.layout-home section:not(.hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+/* The rule between sections stops at the content column, as the footer's does. */
+.layout-home section + section {
+  position: relative;
+}
+
+.layout-home section + section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: var(--pad);
+  left: var(--pad);
+  border-top: 1px solid var(--ic-divider);
+}
+
+.section-head {
+  display: grid;
+  gap: 16px;
+  max-width: 44rem;
+}
+
+h2 {
+  font-size: 30px;
+  line-height: 38px;
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 960px) {
+  h2 {
+    font-size: 40px;
+    line-height: 48px;
+  }
+}
+
+h3 {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+
+.section-head p,
+.cost-body p {
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--ic-text-2);
+}
+
+/* ---------- Home: hero ---------- */
+
+.layout-home .hero {
+  display: grid;
+  gap: 40px;
+  padding-top: 40px;
+}
+
+@media (min-width: 960px) {
+  .layout-home .hero {
+    gap: 64px;
+    padding-top: 80px;
+  }
+}
+
+.hero-copy {
+  display: grid;
+  gap: 24px;
+  max-width: 46rem;
+}
+
+.hero h1 {
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 640px) {
+  .hero h1 {
+    font-size: 56px;
+    line-height: 62px;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero h1 {
+    font-size: 64px;
+    line-height: 70px;
+  }
+}
+
+.lede {
+  max-width: 38rem;
+  font-size: 19px;
+  line-height: 31px;
+  color: var(--ic-text-2);
+}
+
+.hero .actions {
+  margin-top: 8px;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  font: 500 14px/24px var(--ic-font-body);
+  color: var(--ic-text-2);
+}
+
+.facts a {
+  color: inherit;
+}
+
+/* From 1100px the moment sits beside the copy, as its crop, so the whole task shows in the first screen; the facts run along the foot. */
+@media (min-width: 1100px) {
+  .layout-home .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas: 'copy moment' 'facts facts';
+    align-items: center;
+    gap: 56px;
+  }
+
+  .hero-copy {
+    grid-area: copy;
+  }
+
+  .hero-moment {
+    grid-area: moment;
+  }
+
+  .hero .facts {
+    grid-area: facts;
+    padding-top: 24px;
+    border-top: 1px solid var(--ic-divider);
+  }
+
+  .hero h1 {
+    font-size: 54px;
+    line-height: 60px;
+  }
+
+  .hero-moment .ic-moment .ic-moment-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* The hero keeps the step labels short, so the screen reaches the first view on a phone too; a screen reader still reads each note. */
+.hero-moment .ic-moment .ic-moment-steps small {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Home: jobs ---------- */
+
+.jobs-body {
+  display: grid;
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.job-list {
+  display: grid;
+  border-top: 1px solid var(--ic-divider);
+}
+
+@media (min-width: 768px) {
+  .job-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+}
+
+/* From 960px the jobs read down one column, with the filed return beside them as the proof. */
+@media (min-width: 960px) {
+  .jobs-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+
+  .job-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jobs-moment {
+    position: sticky;
+    top: 112px;
+  }
+}
+
+.job-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 0 32px;
+  border-bottom: 1px solid var(--ic-divider);
+}
+
+.job-list p {
+  max-width: 30rem;
+  color: var(--ic-text-2);
+}
+
+.job-list .link-arrow {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 15px;
+}
+
+.job-rest {
+  margin-top: 28px;
+  color: var(--ic-text-2);
+}
+
+/* ---------- Home: cost ---------- */
+
+.cost {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 960px) {
+  .cost {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 64px;
+  }
+}
+
+.cost-body {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  max-width: 36rem;
+}
+
+/* ---------- Home: start ---------- */
+
+.start-grid {
+  display: grid;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+@media (min-width: 960px) {
+  .start-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+}
+
+.start-path {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid var(--ic-divider);
+  border-radius: var(--ic-radius-lg);
+}
+
+.start-path p {
+  color: var(--ic-text-2);
+}
+
+.start-path p:has(.button) {
+  margin-top: auto;
+}
+
+.start-note {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.start-help {
+  margin-top: 24px;
+  color: var(--ic-text-2);
+}
+
+.copy-code {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ic-divider);
+  border-radius: var(--ic-radius-lg);
+  background: var(--ic-bg-soft);
+}
+
+.copy-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--ic-divider);
+  font: 500 13px/20px var(--ic-font-body);
+  color: var(--ic-text-3);
+}
+
+.copy-code pre {
+  overflow-x: auto;
+  padding: 14px 16px 16px;
+  font: 400 14px/24px var(--ic-font-mono);
+  color: var(--ic-text-1);
+}
+
+.copy-line {
+  display: block;
+  white-space: pre;
+}
+
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--ic-radius-md);
+  font: inherit;
+  color: var(--ic-text-2);
+  background: none;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  color: var(--ic-text-1);
+  border-color: var(--ic-border);
+  background: var(--ic-bg);
+}
+
+.copy-button[hidden] {
+  display: none;
+}
+
+/* ---------- Home: closing ---------- */
+
+.closing {
+  display: grid;
+  gap: 28px;
+  justify-items: center;
+  text-align: center;
+}
+
+.closing h2 {
+  max-width: 20ch;
+}
+
+.closing .actions {
+  justify-content: center;
+}
+
+@media (min-width: 960px) {
+  .closing h2 {
+    font-size: 48px;
+    line-height: 56px;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* ---------- Legal pages ---------- */
+
+.legal {
+  max-width: 60rem;
+  padding-block: 56px 96px;
+}
+
+.legal-head {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--ic-divider);
+}
+
+.legal-head h1 {
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.025em;
+}
+
+.legal-head p {
+  font: 500 14px/22px var(--ic-font-body);
+  color: var(--ic-text-3);
+}
+
+.legal-doc {
+  max-width: 36rem;
+  margin-top: 32px;
+}
+
+/* From 1100px the contents stay beside the text, so a reader deep in a section can jump to another. */
+@media (min-width: 1100px) {
+  .legal-doc {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 36rem);
+    column-gap: 64px;
+    max-width: none;
+  }
+
+  .legal-doc > * {
+    grid-column: 2;
+  }
+
+  .legal-doc > .legal-toc {
+    position: sticky;
+    top: 96px;
+    grid-column: 1;
+    grid-row: 1 / span 40;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .legal-doc > :nth-child(1 of :not(.legal-toc)) {
+    margin-top: 0;
+  }
+}
+
+.legal-doc > p,
+.legal-doc section > p,
+.legal-doc ul {
+  margin-top: 16px;
+}
+
+.legal-doc ul {
+  padding-left: 22px;
+}
+
+.legal-doc li + li {
+  margin-top: 8px;
+}
+
+.legal-doc li p {
+  margin: 0;
+}
+
+.legal-doc li ul {
+  margin-top: 8px;
+}
+
+.legal-toc {
+  margin-top: 40px;
+  padding: 20px 24px;
+  border-radius: var(--ic-radius-lg);
+  background: var(--ic-bg-soft);
+}
+
+.legal-toc ol {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-toc li + li {
+  margin: 0;
+}
+
+.legal-doc .legal-toc a {
+  display: inline-flex;
+  gap: 8px;
+  min-height: 28px;
+  padding: 2px 0;
+  font-size: 15px;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.legal-toc a span {
+  min-width: 1.6em;
+  color: var(--ic-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.legal-doc section {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--ic-divider);
+}
+
+.legal-doc h2 {
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: -0.015em;
+}
+
+.legal-doc h2 .legal-anchor {
+  color: inherit;
+  text-decoration: none;
+}
+
+.legal-doc h2 a:hover {
+  color: var(--ic-accent);
+}
+
+/* A clause that a link lands on gets the teal wash, so the reader sees which one it is. */
+.legal-doc :target {
+  border-radius: var(--ic-radius-sm);
+  box-shadow: 0 0 0 6px var(--ic-accent-soft);
+  background: var(--ic-accent-soft);
+}
+
+.legal-doc section:target {
+  box-shadow: none;
+  background: none;
+}
+
+/* ---------- Not found ---------- */
+
+.not-found {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  padding-block: 96px 128px;
+}
+
+.not-found h1 {
+  max-width: 18ch;
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.03em;
+}
+
+.not-found p {
+  max-width: 36rem;
+  color: var(--ic-text-2);
+}
+
+.not-found .actions {
+  margin-top: 12px;
+}
+
+.eyebrow {
+  font: 600 14px/20px var(--ic-font-body);
+  color: var(--ic-accent);
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .legal-toc {
+    display: none;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #000;
+    background: #fff;
+  }
+
+  .legal {
+    max-width: none;
+    padding: 0;
+  }
+
+  .legal-doc section {
+    break-inside: auto;
+  }
+
+  .legal-doc h2 {
+    break-after: avoid;
+  }
+
+  .legal-doc a {
+    color: inherit;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+/* The shared footer leans on the docs' base styles for its lists and paragraphs. */
+.site-footer p,
+.site-footer ul {
+  margin: 0;
+}
+
+.site-footer ul {
+  padding: 0;
+  list-style: none;
+}

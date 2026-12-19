@@ -11,7 +11,7 @@ The [India Compliance](https://github.com/resilient-tech/india-compliance) websi
 
 | Folder | What it is | Live at |
 | --- | --- | --- |
-| `website/` | The website: static HTML, served as it is | [indiacompliance.app](https://indiacompliance.app/) |
+| `website/` | The website, built with VitePress | [indiacompliance.app](https://indiacompliance.app/) |
 | `pages/` | The docs and the blog, built with VitePress | [docs.indiacompliance.app](https://docs.indiacompliance.app/) |
 | `capture/` | The kit that records the docs' screenshots and videos | |
 | `scripts/` | Checks for pull requests, deploys and the scheduled workflows in `.github/workflows/` | |
@@ -26,9 +26,17 @@ yarn install
 yarn docs:dev
 ```
 
-Website: it has no build step. Serve the folder over HTTP, because the header and footer load with JavaScript. This script also answers `/faq` with `faq.html`, as Cloudflare does:
+Website:
 
 ```bash
+yarn install
+yarn website:dev
+```
+
+The website is built in multi-page mode, so the dev server is not quite what visitors get. To see the build as Cloudflare serves it, where `/legal/terms` answers with `legal/terms.html`:
+
+```bash
+yarn website:build
 python3 scripts/serve_website.py
 ```
 
@@ -40,10 +48,10 @@ Cloudflare Pages deploys both sites from `main`, each from its own project:
 
 | Project | Builds | Domain |
 | --- | --- | --- |
-| `india-compliance-website` | `website/`, as it is | indiacompliance.app (`www` redirects to it) |
+| `india-compliance-website` | `website/`, with `yarn website:build` | indiacompliance.app (`www` redirects to it) |
 | `india-compliance-docs` | `pages/`, with `yarn docs:build` | docs.indiacompliance.app |
 
-- A pull request gets a preview of each site it changes. A change in `website/` builds only the website, and a change anywhere else builds only the docs.
+- A pull request gets a preview of each site it changes. A change in `website/` builds only the website; a change in `shared/`, `package.json` or `yarn.lock` builds both; a change anywhere else builds only the docs.
 - Each project posts its own check and comment on the pull request, named after it: "Deploying india-compliance-website" has the website's preview link.
 - Check a website deploy, preview or live:
 

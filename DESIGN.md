@@ -204,6 +204,8 @@ Weights are 400, 500 and 600. 700 appears only on two small marks on the docs ho
 
 **The Same Fonts Rule.** Both sites use these three families and nothing else. Fonts are files served from the site itself; the content security policy blocks `data:` fonts.
 
+**The Website Code Rule.** On the website, code is set in the system end of the mono stack (ui-monospace, SFMono-Regular, Menlo, Consolas). JetBrains Mono would take a page past its 100 KB of fonts; the docs keep it.
+
 **The No Symbol Characters Rule.** A tick, an arrow or an icon is an SVG, never a symbol character. A symbol character makes the browser fetch another font subset.
 
 ## Layout
