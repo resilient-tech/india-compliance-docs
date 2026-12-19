@@ -40,7 +40,7 @@ The GST Portal gives API access only to the companies that you select. Resilient
 
 2. Click **Select**. The GSP and the ASP then show in **GSP/ASP Access History Table**.
 
-![Manage API Access with Adaequare Info Pvt Ltd as the GSP, Resilient Tech as the ASP and a duration of 30 days](./assets/select_gsp_asp.webp)
+![GSP/ASP Access History Table with Adaequare Info Pvt Ltd as the GSP, Resilient Tech as the ASP and a duration of 30 days](./assets/select_gsp_asp.webp)
 
 ::: warning API access ends after 30 days
 After 30 days, do steps 1 and 2 again.

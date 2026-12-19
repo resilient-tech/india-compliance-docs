@@ -304,6 +304,15 @@ html:not(.app-ready) .VPSidebarItem.collapsed.level-0.has-active {
   padding-bottom: 1.5rem;
 }
 
+/* On a touch screen the appearance switch keeps its look; a clear frame around it takes a 44px tap. */
+@media (pointer: coarse) {
+  .VPSwitch::before {
+    content: "";
+    position: absolute;
+    inset: -12px -3px;
+  }
+}
+
 /* The phone's one menu button says what it is. */
 .VPNavBar button.VPNavBarHamburger {
   gap: 8px;
@@ -336,6 +345,8 @@ html:not(.app-ready) .VPSidebarItem.collapsed.level-0.has-active {
   --vp-c-border: var(--ic-border);
   --vp-c-gutter: var(--ic-gutter);
   --vp-c-default-soft: var(--ic-neutral-soft);
+  /* The edge of a control with no label of its own, such as the appearance switch. */
+  --vp-input-border-color: var(--ic-control-border);
 
   --vp-c-brand-1: var(--ic-accent);
   --vp-c-brand-2: var(--ic-accent-2);
@@ -441,8 +452,11 @@ h4,
   clip: auto;
   clip-path: none;
   transform: translateY(-200%);
+  /* Its shadow reached down into the page from above the screen, a grey smudge in the top-left corner. */
+  box-shadow: none;
 }
 
 .VPSkipLink.visually-hidden:focus {
   transform: none;
+  box-shadow: var(--vp-shadow-3);
 }

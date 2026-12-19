@@ -138,8 +138,10 @@ const markerDay = () => (active().id === 'gstr9' ? yearDay.value : active().day)
 const isActive = (id: string) => active().short === stops.find((stop) => stop.id === id)!.short
 const isDue = (id: string) => due.value?.stop === id
 const title = (id: string) => stops.find((stop) => stop.id === id)!.title
-// The tint alone said nothing to a screen reader or at a glance; the label says when, the strip says "Due".
+// The tint alone said nothing to a screen reader or at a glance; the hidden text says when, the strip says "Due".
 const dueNote = (id: string) => (isDue(id) ? `, ${due.value!.text}` : '')
+// A link's name starts with the date it shows, so a reader who says "click 20" reaches it; the rest is hidden text, not aria-label.
+const more = (id: string) => `: ${title(id)}${dueNote(id)}`
 
 // The date scrolls its stop to the middle of the screen, where the stop lights up, and moves the focus to its heading.
 function go(event: MouseEvent, id: string) {
@@ -163,9 +165,8 @@ function go(event: MouseEvent, id: string) {
             :href="`#stop-${date.stop}`"
             :class="{ 'is-active': isActive(date.stop), 'is-due': isDue(date.stop) }"
             :aria-current="isActive(date.stop) ? 'location' : undefined"
-            :aria-label="`${date.stop === 'gstr9' ? 'Yearly' : date.text}: ${title(date.stop)}${dueNote(date.stop)}`"
             @click="go($event, date.stop)"
-          >{{ date.stop === 'gstr9' ? 'Yearly' : date.text }}<span v-if="isDue(date.stop)" class="month-strip-due">Due</span></a>
+          >{{ date.stop === 'gstr9' ? 'Yearly' : date.text }}<span class="visually-hidden">{{ more(date.stop) }}</span><span v-if="isDue(date.stop)" class="month-strip-due" aria-hidden="true">Due</span></a>
         </li>
       </ol>
     </nav>
@@ -191,9 +192,8 @@ function go(event: MouseEvent, id: string) {
               :class="{ 'is-word': !date.day || date.day === 99, 'is-due': isDue(date.stop) }"
               :href="`#stop-${date.stop}`"
               :aria-current="isActive(date.stop) ? 'location' : undefined"
-              :aria-label="`${date.day === 31 ? '31, Yearly' : date.text}: ${title(date.stop)}${dueNote(date.stop)}`"
               @click="go($event, date.stop)"
-            ><span v-if="date.day === onRail?.key" class="month-tick-today">{{ onRail.note }}</span><span class="month-tick-day">{{ date.text }}</span><span v-if="date.day === 31" class="month-tick-note">Yearly</span></a>
+            ><span class="month-tick-day">{{ date.text }}</span><span v-if="date.day === 31" class="month-tick-note"><span class="visually-hidden">, </span>Yearly</span><span class="visually-hidden">{{ more(date.stop) }}</span><span v-if="date.day === onRail?.key" class="month-tick-today" :aria-hidden="isDue(date.stop) || undefined"><span class="visually-hidden">, </span>{{ onRail.note }}</span></a>
           </li>
         </ol>
       </div>

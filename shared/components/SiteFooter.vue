@@ -148,7 +148,7 @@ watch(() => route.path, () => nextTick(align))
 
 .site-footer ul {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   margin-top: 11px;
 }
 
