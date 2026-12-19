@@ -20,7 +20,9 @@ export default defineConfig({
     // common meta(head) tags
     head: [
 
-        ['link', { rel: 'icon', href: 'https://docs.indiacompliance.app/favicon.ico' }],
+        ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
+        ['link', { rel: 'icon', href: '/favicon.ico', sizes: '48x48' }],
+        ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
 
         ['meta', { name: 'viewport', content: 'width=device-width,initial-scale=1' }],
         ['meta', { name: 'author', content: 'Resilient Tech' }],
@@ -30,16 +32,16 @@ export default defineConfig({
         ['meta', { name: 'revisit-after', content: '7 days' }],
         
         ['meta', { name: 'og:type', content: 'website' }],
-        ['meta', { name: 'og:image', property: 'og:image', content: 'https://docs.indiacompliance.app/logo.jpg' }],
-        ['meta', { name: 'og:image:alt', content: 'India Compliance Logo' }],
+        ['meta', { name: 'og:image', property: 'og:image', content: 'https://docs.indiacompliance.app/social.png' }],
+        ['meta', { name: 'og:image:alt', content: 'India Compliance' }],
         ['meta', { name: 'og:image:width', content: '1200' }],
-        ['meta', { name: 'og:image:height', content: '675' }],
+        ['meta', { name: 'og:image:height', content: '630' }],
 
         ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-        ['meta', { name: 'twitter:image', content: 'https://docs.indiacompliance.app/logo.jpg' }],
-        ['meta', { name: 'twitter:image:alt', content: 'India Compliance Logo' }],
+        ['meta', { name: 'twitter:image', content: 'https://docs.indiacompliance.app/social.png' }],
+        ['meta', { name: 'twitter:image:alt', content: 'India Compliance' }],
         ['meta', { name: 'twitter:image:width', content: '1200' }],
-        ['meta', { name: 'twitter:image:height', content: '675' }],
+        ['meta', { name: 'twitter:image:height', content: '630' }],
 
         // A sidebar group opens and closes only with JavaScript; without it, every group stays open.
         ['noscript', {}, '<style>.VPSidebarItem.collapsed > .items { display: block !important } .VPSidebarItem > .item > .caret { display: none }</style>'],
@@ -151,6 +153,8 @@ export default defineConfig({
     },
 
     themeConfig: {
+        logo: { light: '/stamp-ink.svg', dark: '/stamp-ink-dark.svg', alt: '' },
+
         // The versions that get new features. The docs describe the first one.
         versions: [16, 15],
 

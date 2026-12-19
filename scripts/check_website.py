@@ -97,6 +97,12 @@ def check_site(base, www=False):
     has_docs_line = b"Credits are valid for 12 months." in faq
     add("credit_validity", status == 200 and not stale and has_docs_line, f"status {status}, stale {stale}, docs line {has_docs_line}")
 
+    status, headers, _ = fetch(base + "/favicon.svg")
+    kind = headers.get("content-type", "")
+    image = re.search(rb'<meta[^>]*property="og:image"[^>]*content="([^"]*)"', home)
+    shown = image.group(1).decode() if image else "no og:image"
+    add("mark", status == 200 and kind.startswith("image/svg+xml") and shown.endswith("/social.png"), f"favicon {status}, {kind}, og:image {shown}")
+
     if www:
         status, headers, _ = fetch("https://www.indiacompliance.app/faq?utm_source=check", follow=False)
         where = headers.get("location")

@@ -5,7 +5,7 @@ import { SITE } from './data.mjs'
 
 export const BLOG_TITLE = 'India Compliance blog'
 export const BLOG_LEDE = 'GST accounting and filing in ERPNext, by the team that builds India Compliance.'
-const LOGO = { url: `${SITE}/logo.jpg`, width: 1200, height: 675, alt: 'India Compliance logo' }
+const LOGO = { url: `${SITE}/social.png`, width: 1200, height: 630, alt: 'India Compliance' }
 const PUBLISHER = { '@type': 'Organization', name: 'Resilient Tech', url: 'https://www.resilient.tech/' }
 
 // Sets the title and description of a generated page, and returns the head tags for any blog page.
