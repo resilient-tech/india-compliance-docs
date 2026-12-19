@@ -1,5 +1,8 @@
 // What's new: the home page shows the first 4, and /whats-new shows all of them.
 // Add an entry when a release ships a change that a user sees, or when a GST rule or the GST Portal changes. Newest first.
+// In: law and portal changes (a new rule, a rate change, a due-date extension, a GSTN advisory, a changed form), India Compliance
+// features that users see, behaviour changes the reader must act on, and features removed or replaced.
+// Out: bug fixes, internal work and docs-only changes. A fix goes in only if users had to work around it, such as a wrong amount in a return.
 // date: the day the release came out. kind: law (a GST rule), portal (a government portal) or app (India Compliance).
 // from: the day a change starts, when that is later than the release. source: the notification or advisory for a law or portal change.
 // link: the docs page; leave it out when there is none.
