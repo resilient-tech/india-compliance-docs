@@ -25,6 +25,10 @@ export default {
       for (const item of list.querySelectorAll(".nav-item")) if (item.getBoundingClientRect().right > right) item.style.visibility = "hidden";
     });
     await d.wait(600);
-    await d.shot("status", [page.locator(".page-head:visible").first(), field("pan")], { ring: field("gstin") });
+    await d.shot("status", [page.locator(".page-head:visible").first(), field("pan")], {
+      ring: field("gstin"),
+      // The phone's tab bar scrolls to the Tax tab, so the tabs hidden for the wide page come back.
+      phone: { before: () => page.evaluate(() => document.querySelectorAll(".form-tabs-list .nav-item").forEach((item) => (item.style.visibility = ""))) },
+    });
   },
 };
