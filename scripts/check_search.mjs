@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Fail when the docs search does not send a reader to the right place. It asks Algolia, as the search box does:
 // - for every ### on the error pages, the code ("2150") and the message text must find that heading first;
-// - for every page in the sidebar, its sidebar label and its title must find that page first.
+// - for every page in the sidebar, its sidebar label and its title must find that page first;
+// - for every ## on those pages, its text must find that heading first, unless another page has a ## with the same text.
 // The index changes only when the crawler runs, so a heading added since then fails until the next crawl.
 //
 // Run: node scripts/check_search.mjs [site or built folder]   (default https://docs.indiacompliance.app)
@@ -49,13 +50,19 @@ const sidebar = await readPage(site, '/docs/getting-started/introduction')
 const links = [...sidebar.matchAll(/VPSidebarItem level-1[^>]*>[\s\S]*?<a class="VPLink link link" href="([^"#]+)"[^>]*>[\s\S]*?<bdi[^>]*>([^<]+)<\/bdi>/g)]
     .map(([, href, label]) => ({ path: href.replace(/\.html$/, ''), label: text(label) }))
 if (!links.length) throw new Error('No sidebar links found in introduction.html; check the sidebar markup')
+const sections = []
 for (const { path, label } of links) {
     const html = await readPage(site, path)
     const lang = /<html[^>]*\slang="([^"]+)"/.exec(html)?.[1]
     const title = text(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? '')
     checks.push({ path, lang, kind: 'label', query: label, page: true })
     if (title && title !== label) checks.push({ path, lang, kind: 'title', query: title, page: true })
+    for (const [, id, inner] of html.matchAll(/<h2\b[^>]*?\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)) sections.push({ path, lang, kind: 'section', id, query: text(inner) })
 }
+// "If something goes wrong" is on many pages, and only one of them can be the first hit.
+const pagesWith = Map.groupBy(sections, (section) => section.query.toLowerCase())
+const shared = [...pagesWith].filter(([, found]) => new Set(found.map((section) => section.path)).size > 1)
+checks.push(...sections.filter((section) => !shared.some(([query]) => query === section.query.toLowerCase())))
 
 // A few at a time, well inside the search key's rate limit.
 for (let i = 0; i < checks.length; i += 6) {
@@ -74,10 +81,13 @@ for (const check of checks) {
 }
 
 const failed = checks.filter((check) => !check.ok)
-const errors = checks.filter((check) => !check.page)
+const errors = checks.filter((check) => !check.page && check.kind !== 'section')
 const pages = checks.filter((check) => check.page)
+const own = checks.filter((check) => check.kind === 'section')
 console.log(`\n${errors.filter((check) => check.ok).length} of ${errors.length} error searches land on their own heading.`)
 console.log(`${pages.filter((check) => check.ok).length} of ${pages.length} page searches land on their own page.`)
+console.log(`${own.filter((check) => check.ok).length} of ${own.length} section searches land on their own ## heading.`)
+console.log(`Not checked, as more than one page has them: ${shared.map(([, found]) => `"${found[0].query}" (${new Set(found.map((section) => section.path)).size} pages)`).join(', ')}.`)
 
 // Search shows each hit under its sidebar group, read at crawl time; a renamed group stays stale until the next crawl.
 const groups = new Set([...sidebar.matchAll(/<h2 class="text"[^>]*><bdi[^>]*>([^<]+)</g)].map(([, name]) => text(name)).concat('Blog'))
