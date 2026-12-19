@@ -96,14 +96,15 @@ export default {
 
       await still("reverse_charge", async () => {
         await open("purchase-invoice", docs.legal);
-        await columns("taxes", { account_head: 210 });
+        await columns("taxes", { charge_type: 130, account_head: 200, rate: 80, net_amount: 135, tax_amount: 115, total: 115 });
         await d.shot("reverse_charge", [field("taxes_and_charges"), field("taxes"), field("total_taxes_and_charges")], {
           pad: 8,
           ring: [text(gridRow("taxes", 3)), text(gridRow("taxes", 4))],
           phone: {
+            width: 465,
             css: [
               d.only("taxes_and_charges", "taxes", "total_taxes_and_charges"),
-              d.columns("taxes", { account_head: 180, tax_amount: 75, total: 90 }),
+              d.columns("taxes", { account_head: 190, tax_amount: 100, total: 110 }),
             ].join("\n"),
           },
         });
@@ -159,7 +160,8 @@ export default {
         await d.wait(1000);
         await d.shot("template", [head, field("title"), field("taxes")], {
           ring: [text(gridRow("taxes", 3)), text(gridRow("taxes", 4))],
-          phone: { css: d.columns("taxes", { account_head: 220, add_deduct_tax: 120 }) },
+          // The template's whole name needs a page a little wider than 400 px.
+          phone: { width: 470, css: d.columns("taxes", { account_head: 220, add_deduct_tax: 120 }) },
         });
       });
 
@@ -233,13 +235,13 @@ export default {
           pad: 12,
           ring: [text(cell(food, 0), 9), text(cell(food, 4), 9)],
           // The phone still leaves out the date, so the account shows in full with its debit and credit.
-          phone: { width: 440, css: d.reportColumns({ 2: 200, 3: 100, 4: 100 }), ring: [text(cell(food, 2), 9), text(cell(food, 4), 9)] },
+          phone: { width: 540, css: d.reportColumns({ 2: 255, 3: 110, 4: 110 }), ring: [text(cell(food, 2), 9), text(cell(food, 4), 9)] },
         });
       });
 
       await still("forex_item", async () => {
         await open("purchase-invoice", docs.forex);
-        await d.shot("forex_item", field("items"), { pad: 8 });
+        await d.shot("forex_item", field("items"), { pad: 8, phone: { css: d.columns("items", { item_code: 215, amount: 110 }) } });
       });
 
       await still("forex_taxes", async () => {
@@ -259,7 +261,7 @@ export default {
         await d.shot("forex_taxes", [field("taxes_and_charges"), field("taxes")], {
           pad: 8,
           ring: text(gridRow("taxes", 3)),
-          phone: { css: d.columns("taxes", { account_head: 170, tax_amount: 90, add_deduct_tax: 80 }) },
+          phone: { width: 460, css: d.columns("taxes", { account_head: 170, tax_amount: 100, add_deduct_tax: 125 }) },
         });
       });
 
