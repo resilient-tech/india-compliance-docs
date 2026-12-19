@@ -21,7 +21,8 @@ const PHONE_HEAD = `
   .page-head .standard-items-section { margin-left: auto }
 `;
 // The ring is docs green; a dark still takes the green VitePress uses on a dark page.
-const RING = { light: "#18794e", dark: "#3dd68c" };
+// The docs link underline: brand green at 70% on light, 55% on dark (theme/index.css), so a ring reads as the same mark.
+const RING = { light: "rgb(15 107 92 / 70%)", dark: "rgb(94 209 185 / 55%)" };
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -223,7 +224,7 @@ function director(page, events, now, capture, still, crops, captureDark) {
             top: `${y - 9}px`,
             width: `${w + 18}px`,
             height: `${h + 18}px`,
-            border: `3px solid ${ring}`,
+            border: `2px solid ${ring}`,
             borderRadius: "12px",
             zIndex: 9999,
             pointerEvents: "none",
