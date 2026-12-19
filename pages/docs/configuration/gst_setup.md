@@ -1,5 +1,6 @@
 ---
-description: "Set up GST in ERPNext with India Compliance, once, before your first invoice. Add the GSTIN and the address of your company, the HSN/SAC codes of your items, and the GSTINs of your customers and suppliers."
+title: Set up GST in ERPNext
+description: "Set up GST in ERPNext before your first invoice. Add your company's GSTIN and address, the HSN/SAC code of each item, and the GSTINs of customers and suppliers."
 ---
 
 # Set up GST

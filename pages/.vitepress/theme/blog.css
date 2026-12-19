@@ -26,13 +26,14 @@
   display: inline-flex;
   align-items: center;
   min-height: 24px;
+  color: var(--vp-c-brand-1);
   font-size: 14px;
   font-weight: 600;
   text-decoration-line: none;
 }
 
 .vp-doc .blog-crumb a:hover {
-  text-decoration-line: underline;
+  color: var(--vp-c-brand-2);
 }
 
 .vp-doc .blog-lede {
@@ -148,7 +149,6 @@
 
 .vp-doc a.blog-byline-link:hover .blog-byline-name {
   color: var(--vp-c-brand-1);
-  text-decoration-line: underline;
 }
 
 .vp-doc .blog-byline-role,
@@ -315,7 +315,12 @@
   column-gap: 16px;
   min-height: 48px;
   padding: 12px 0;
+  color: var(--vp-c-brand-1);
   text-decoration-line: none;
+}
+
+.vp-doc .blog-docs a:hover {
+  color: var(--vp-c-brand-2);
 }
 
 .vp-doc .blog-docs-title {
@@ -334,10 +339,6 @@
 .vp-doc .blog-docs svg {
   grid-column: 2;
   grid-row: 1 / span 2;
-}
-
-.vp-doc .blog-docs a:hover .blog-docs-title {
-  text-decoration-line: underline;
 }
 
 .vp-doc .blog-author-card {
@@ -383,13 +384,14 @@
   align-items: center;
   gap: 6px;
   min-height: 32px;
+  color: var(--vp-c-brand-1);
   font-size: 14px;
   font-weight: 600;
   text-decoration-line: none;
 }
 
 .vp-doc a.blog-back:hover {
-  text-decoration-line: underline;
+  color: var(--vp-c-brand-2);
 }
 
 .vp-doc .blog-written-by {
@@ -484,13 +486,14 @@
   align-items: center;
   gap: 6px;
   min-height: 32px;
+  color: var(--vp-c-brand-1);
   font-size: 14px;
   font-weight: 600;
   text-decoration-line: none;
 }
 
 .vp-doc a.blog-subscribe:hover {
-  text-decoration-line: underline;
+  color: var(--vp-c-brand-2);
 }
 
 .vp-doc .blog-filter ul {
@@ -718,7 +721,6 @@
 
 .vp-doc .blog-lead:hover .blog-lead-title a {
   color: var(--vp-c-brand-1);
-  text-decoration-line: underline;
 }
 
 .vp-doc .blog-lead-desc {
@@ -743,6 +745,7 @@
   border-radius: 0.5rem;
   background-color: var(--vp-c-bg);
   box-shadow: var(--vp-shadow-3);
+  color: var(--vp-c-brand-1);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -763,13 +766,14 @@
   align-items: center;
   gap: 6px;
   min-height: 32px;
+  color: var(--vp-c-brand-1);
   font-size: 14px;
   font-weight: 600;
   text-decoration-line: none;
 }
 
 .vp-doc .blog-topic-docs:hover {
-  text-decoration-line: underline;
+  color: var(--vp-c-brand-2);
 }
 
 .vp-doc .blog-year-heading {
@@ -863,7 +867,6 @@
 
 .vp-doc .blog-row:hover .blog-row-title a {
   color: var(--vp-c-brand-1);
-  text-decoration-line: underline;
 }
 
 .vp-doc .blog-row-desc {

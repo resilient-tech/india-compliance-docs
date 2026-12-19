@@ -25,6 +25,12 @@ export default {
       "enable_e_waybill_from_asset_movement",
     ].map(field);
     await d.shot("documents", [column("enable_e_waybill"), field("auto_generate_e_waybill")], { ring: documents });
-    await d.shot("threshold", [field("e_waybill_threshold"), field("e_waybill_threshold_for_intrastate")]);
+    // The table's 3 headings need a phone page a little wider than 400 px to show in full.
+    await d.shot("threshold", [field("e_waybill_threshold"), field("e_waybill_threshold_for_intrastate")], {
+      phone: {
+        width: 490,
+        css: d.columns("e_waybill_threshold_for_intrastate", { state: 75, intrastate_applicable: 175, intrastate_threshold: 175 }),
+      },
+    });
   },
 };

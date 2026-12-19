@@ -1,4 +1,5 @@
 ---
+title: Find the right GST report in ERPNext
 description: Find the India Compliance report you need in ERPNext, from GSTR-1 totals and missing e-Invoices to ITC, GST balances and job work.
 
 changes:

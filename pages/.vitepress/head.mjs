@@ -1,11 +1,11 @@
 // Canonical link, share tags and structured data, made from each page's own title, description and path.
 import { SITE } from './blog/data.mjs'
 
-export const LOGO = { url: `${SITE}/logo.jpg`, width: 1920, height: 1080, alt: 'India Compliance logo' }
+export const LOGO = { url: `${SITE}/logo.jpg`, width: 1920, height: 1080, alt: 'Resilient Tech logo' }
 export const PUBLISHER = { '@type': 'Organization', name: 'Resilient Tech', url: 'https://www.resilient.tech/' }
 
 // Head tags for a docs page, the home page and What's new; the blog makes its own in blog/meta.mjs.
-export function docsPage(pageData, site) {
+export function docsPage(pageData, site, published) {
   const page = pageData.relativePath
   const url = page === 'index.md' ? `${SITE}/` : `${SITE}/${page.replace(/\.md$/, '')}`
   const title = pageData.title
@@ -17,8 +17,9 @@ export function docsPage(pageData, site) {
         headline: title,
         description,
         url,
-        // VitePress reads the git date before transformPageData runs.
+        ...(published && { datePublished: new Date(published).toISOString() }),
         ...(pageData.lastUpdated && { dateModified: new Date(pageData.lastUpdated).toISOString() }),
+        author: PUBLISHER,
         image: LOGO.url,
         inLanguage: 'en-IN',
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },

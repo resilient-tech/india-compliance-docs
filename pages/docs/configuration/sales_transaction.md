@@ -1,5 +1,6 @@
 ---
-description: Make a GST Sales Invoice in ERPNext. India Compliance adds CGST and SGST or IGST from the place of supply. Then print the GST tax invoice and see the GST of each item.
+title: Make a GST sales invoice in ERPNext
+description: Make a GST Sales Invoice in ERPNext. India Compliance adds CGST and SGST or IGST from the place of supply. Then print the GST tax invoice.
 ---
 
 # Make a GST sales invoice

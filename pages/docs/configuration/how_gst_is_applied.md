@@ -1,5 +1,5 @@
 ---
-description: "How India Compliance picks the GST on each transaction: CGST and SGST or IGST, the GST rate of each item, and your GST accounts. Change a rate, use your own accounts, or mark an item without ITC."
+description: "India Compliance picks CGST and SGST or IGST, each item's GST rate and your GST accounts. Change a rate, use your own accounts, or mark an item without ITC."
 ---
 
 # How India Compliance picks GST

@@ -1,5 +1,6 @@
 ---
-description: Generate an e-Waybill from ERPNext with India Compliance. Update its vehicle or transporter, extend, print or cancel it, generate e-Waybills in bulk or with a JSON file, and cover goods sent for job work.
+title: Generate an e-Waybill from ERPNext
+description: Generate an e-Waybill from ERPNext. Update its vehicle or transporter, extend, print or cancel it, and generate e-Waybills in bulk or for job work.
 
 changes:
   - v: 16

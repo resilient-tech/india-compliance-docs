@@ -1,4 +1,5 @@
 ---
+title: Use one account on many ERPNext sites
 description: Use 1 India Compliance Account on many ERPNext sites. Log in on each site, or set the API secret once for all the sites on a bench.
 ---
 

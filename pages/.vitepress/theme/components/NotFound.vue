@@ -117,6 +117,6 @@ const pages = [
 }
 
 .not-found-pages a:hover {
-  text-decoration-line: underline;
+  color: var(--vp-c-brand-2);
 }
 </style>

@@ -1,9 +1,11 @@
+import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { blocks } from './blocks.mjs'
 import { loadBlog } from './blog/data.mjs'
 import { blogMarkdown } from './blog/markdown.mjs'
-import { atomFeed, blogPage, writeFeed } from './blog/meta.mjs'
+import { atomFeed, blogLastmod, blogPage, writeFeed } from './blog/meta.mjs'
+import { gitDates } from './git-dates.mjs'
 import { docsPage } from './head.mjs'
 import { hasCopy, serveLlms, writeLlms } from './llms.mjs'
 import { keepTerms } from './terms.mjs'
@@ -62,12 +64,17 @@ export default defineConfig({
         }
 
         pageData.markdownCopy = hasCopy(siteConfig, pageData.relativePath, writerPages)
-        fm.head = docsPage(pageData, siteConfig.site)
+        // A commit that changed no content, such as a bulk rename, leaves the page's date alone.
+        const dates = gitDates(path.join(siteConfig.srcDir, pageData.filePath))
+        if (dates && pageData.lastUpdated) pageData.lastUpdated = dates.updated
+        fm.head = docsPage(pageData, siteConfig.site, dates?.published)
     },
 
     sitemap: {
         hostname: 'https://docs.indiacompliance.app/',
-        lastmodDateOnly: false
+        lastmodDateOnly: false,
+        // Blog pages hide the git date, so their sitemap date comes from the posts.
+        transformItems: (items) => blogLastmod(items, loadBlog()),
     },
 
     markdown: {

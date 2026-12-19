@@ -1,4 +1,5 @@
 ---
+title: Reverse ITC in ERPNext
 description: Reverse ITC with a Journal Entry in ERPNext. India Compliance puts the reversal in Table 4(B) of GSTR-3B.
 ---
 

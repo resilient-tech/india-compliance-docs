@@ -1,5 +1,6 @@
 ---
-description: Fill GSTR-9, the GST annual return, from India Compliance reports in ERPNext. Which report to use for each row for FY 2025-26, with credit notes, last year's ITC and reversals.
+title: Fill GSTR-9 from ERPNext reports
+description: Fill GSTR-9, the GST annual return, from India Compliance reports in ERPNext. See which report to use for each row for FY 2025-26.
 ---
 
 # Fill GSTR-9 from your reports

@@ -1,5 +1,6 @@
 ---
-description: Deduct TDS in ERPNext with India Compliance. Select a Tax Withholding Category for each supplier, and India Compliance deducts the TDS when their bills cross the threshold.
+title: Deduct TDS on purchases in ERPNext
+description: Deduct TDS in ERPNext. Select a Tax Withholding Category for each supplier, and India Compliance deducts the TDS when their bills cross the threshold.
 
 changes:
   - v: 16

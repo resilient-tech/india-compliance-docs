@@ -26,10 +26,10 @@ yarn install
 yarn docs:dev
 ```
 
-Website: it has no build step. Serve the folder over HTTP, because the header and footer load with JavaScript:
+Website: it has no build step. Serve the folder over HTTP, because the header and footer load with JavaScript. This script also answers `/faq` with `faq.html`, as Cloudflare does:
 
 ```bash
-python3 -m http.server 8080 --directory website
+python3 scripts/serve_website.py
 ```
 
 Then open http://localhost:8080.

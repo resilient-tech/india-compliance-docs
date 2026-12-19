@@ -1,5 +1,5 @@
 ---
-description: Set up the GST Returns API for GSTR-1, IMS and purchase reconciliation in ERPNext. Turn on API access on the GST Portal, then add your GST Portal username in GST Settings.
+description: Set up the GST Returns API for GSTR-1, IMS and purchase reconciliation. Turn on API access on the GST Portal, then add your GST Portal username in GST Settings.
 ---
 
 # Set up the GST Returns API

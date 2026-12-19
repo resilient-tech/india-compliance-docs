@@ -47,6 +47,13 @@ export default {
 
     await open(`stock-entry/${data.challan}`);
     await page.waitForFunction(() => cur_frm?.doc?.docstatus === 1);
+    // As a user drags the columns, each account name shows in full.
+    await page.evaluate(() => {
+      const widths = { charge_type: 140, account_head: 210, rate: 90, tax_amount: 150, base_total: 150 };
+      for (const [name, width] of Object.entries(widths)) {
+        cur_frm.fields_dict.taxes.grid.wrapper.find(`.grid-static-col[data-fieldname="${name}"]`).css({ width, flex: `0 0 ${width}px` });
+      }
+    });
     await d.scrollTo(section("taxes_and_charges"), 120);
     await d.wait(400);
     await d.shot("challan", [section("taxes_and_charges"), section("total_taxes")], {
@@ -66,7 +73,7 @@ export default {
       ring: slim(reference, 2),
       // A narrow page cuts the tab after Other Info at the edge.
       phone: {
-        css: [d.columns("doc_references", { link_doctype: 140, link_name: 180 }), ".form-tabs-list .nav-item:not(:has(.active)) { display: none !important }"].join("\n"),
+        css: [d.columns("doc_references", { link_doctype: 175, link_name: 150 }), ".form-tabs-list .nav-item:not(:has(.active)) { display: none !important }"].join("\n"),
       },
     });
 
@@ -110,11 +117,12 @@ export default {
       });
     };
 
+    // SGST equals CGST, so the report leaves it out and each heading fits on 1 line.
     await report("table_4", "Sent for Job Work (Table 4)", {
-      posting_date: 116, invoice_no: 140, item_code: 142, qty: 92, taxable_value: 124, cgst_amount: 128, sgst_amount: 128,
-    }, { width: 440, columns: { 3: 168, 5: 116, 6: 104 } });
+      posting_date: 115, invoice_no: 190, item_code: 165, qty: 100, taxable_value: 125, cgst_amount: 126,
+    }, { width: 480, columns: { 3: 165, 5: 125, 6: 126 } });
     await report("table_5a", "Received back from Job Worker (Table 5A)", {
       posting_date: 110, original_challan_no: 160, invoice_no: 230, item_code: 160, qty: 100,
-    }, { width: 460, columns: { 2: 150, 3: 112, 4: 168 } });
+    }, { width: 530, columns: { 2: 141, 3: 160, 4: 165 } });
   },
 };

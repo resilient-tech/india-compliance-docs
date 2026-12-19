@@ -67,6 +67,20 @@ function postHead(post, blog) {
   ]
 }
 
+// The sitemap date of a blog page: a post's last update, or the newest post that a list page shows.
+export function blogLastmod(items, blog) {
+  const changed = (post) => (post.updated ?? post.date).time
+  return items.map((item) => {
+    const url = `/${item.url}`
+    const slug = url.split('/').pop()
+    const posts = url === '/blog/' ? blog.posts
+      : url.startsWith('/blog/topics/') ? blog.posts.filter((post) => post.topics.includes(slug))
+        : url.startsWith('/blog/authors/') ? blog.posts.filter((post) => post.authors.includes(slug))
+          : blog.posts.filter((post) => post.url === url)
+    return posts.length ? { ...item, lastmod: new Date(Math.max(...posts.map(changed))).toISOString() } : item
+  })
+}
+
 function breadcrumbs(items) {
   return {
     '@type': 'BreadcrumbList',

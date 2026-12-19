@@ -1,5 +1,6 @@
 ---
-description: Check the GSTIN or UIN of a new customer or supplier in ERPNext with India Compliance. You see its status, and India Compliance fills in the name and the address.
+title: Check the GSTIN of a party in ERPNext
+description: Check the GSTIN or UIN of a new customer or supplier in ERPNext. You see its status, and India Compliance fills in the name and the address.
 ---
 
 # Check the GSTIN of a new party

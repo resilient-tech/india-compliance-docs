@@ -74,10 +74,12 @@ export default {
       await d.shot("duty", [field("items"), field("total_taxable_value"), field("taxes")], {
         pad: 8,
         ring: text(gridRow("items", 1)),
+        // Wider, so each value and the shorter headings fit on 1 line; the long Customs heading takes 2.
         phone: {
+          width: 495,
           css: [
             d.only("items", "total_taxable_value", "taxes"),
-            d.columns("items", { assessable_value: 110, customs_duty: 120, taxable_value: 110 }),
+            d.columns("items", { assessable_value: 150, customs_duty: 155, taxable_value: 125 }),
             d.columns("taxes", { account_head: 160, rate: 60, tax_amount: 120 }),
           ].join("\n"),
         },
@@ -109,6 +111,8 @@ export default {
       const form = field("gstr3b_form");
       await form.locator("table").first().waitFor();
       const row = (label) => form.locator("tr", { hasText: label }).first();
+      // Each heading of the form on 1 line, such as Integrated Tax.
+      await page.addStyleTag({ content: '[data-fieldname="gstr3b_form"] th { white-space: nowrap }' });
       await d.shot("gstr3b", [form.locator("h5", { hasText: "Eligible ITC" }).first(), row("Net ITC Available")], {
         pad: 12,
         ring: text(row("Import of goods")),

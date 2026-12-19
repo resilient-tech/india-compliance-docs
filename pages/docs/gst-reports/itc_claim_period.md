@@ -1,5 +1,5 @@
 ---
-description: The ITC claim period of a bill is the month whose GSTR-3B claims its ITC. See how India Compliance sets it, how to change it, and how to claim ITC in a later month.
+description: The ITC claim period of a bill is the month whose GSTR-3B claims its ITC. See how India Compliance sets it, how to change it, and how to claim ITC later.
 ---
 
 # ITC claim period
