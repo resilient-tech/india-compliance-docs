@@ -22,7 +22,7 @@ const dates = computed(() => {
 <template>
   <Moment :id="id" mode="still" crop :steps="steps" :script="script">
     <ErpWindow title="GST Sales Register">
-      <!-- The date range and Overview share one line only from 360px, so a narrower crop keeps the dates alone. -->
+      <!-- The date range and Overview do not fit one line of a 327px crop, so Overview is a wide part. -->
       <div class="erp-filters" data-crop>
         <ErpField :value="dates" link />
         <ErpField value="Overview" kind="select" data-crop="wide" />

@@ -3,7 +3,7 @@ import { computed, inject } from 'vue'
 import { ringTarget, type Column } from './types'
 import './erp.css'
 
-// report draws a query report's grid, not a form's child table; numbers adds its row numbers, 'wide' only in a crop from 360px.
+// report draws a query report's grid, not a form's child table; numbers adds its row numbers, 'wide' only in a crop from 380px.
 // Each row takes the table's name and its place, as a menu item does: the first row of taxes is taxes-1. bold lists group rows by place.
 const props = defineProps<{
   columns: Column[]
@@ -23,7 +23,7 @@ const isTotal = (r: number) => props.total && r === props.rows.length - 1
 const cols = computed(() => props.columns.map((column) => (typeof column === 'string' ? { label: column } : column)))
 // ERPNext right-aligns a column of amounts, quantities and rates; an amount always fits, and text columns share the rest.
 const numeric = computed(() => cols.value.map((_, i) => props.rows.every((row) => /^[-–]?\s*₹?\s*[\d,]+(\.\d+)?\s*%?$/.test(row[i]))))
-// A crop under 360px drops the wide columns, so it gets its own set of tracks.
+// A crop under 380px drops the wide columns, so it gets its own set of tracks.
 const tracks = (narrow: boolean) =>
   [
     ...(props.numbers && !(narrow && props.numbers === 'wide') ? ['minmax(34px, max-content)'] : []),

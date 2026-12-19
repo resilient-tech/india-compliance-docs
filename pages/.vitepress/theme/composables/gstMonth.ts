@@ -56,7 +56,7 @@ export function shownMonths({ day, month, year }: Day) {
     const d = new Date(Date.UTC(year, month - 1 - n, 1))
     return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1 }
   }
-  return { filed: back(day > 11 ? 1 : 2), matched: back(day >= 14 ? 1 : 2), checked: back(day >= 12 ? 1 : 2) }
+  return { filed: back(day > 11 ? 1 : 2), matched: back(day >= 14 ? 1 : 2), matchedLast: day >= 14, checked: back(day >= 12 ? 1 : 2) }
 }
 
 // Today one day from a date on the rail would crowd it, so the date carries today as a note instead.

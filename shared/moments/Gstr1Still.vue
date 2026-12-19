@@ -7,7 +7,7 @@ import type { Action, Column, Step } from '../components/moment/types'
 
 withDefaults(defineProps<{ id?: string; month: string; year: number }>(), { id: 'gstr1-still' })
 
-// The GSTR-1 page centres its document counts and shows values to 3 decimal places; the counts need a crop of 360px or more.
+// The GSTR-1 page centres its document counts and shows values to 3 decimal places; the counts are a wide column, as all three do not fit a 327px crop.
 const steps: Step[] = [{ text: 'GSTR‑1 for the month is filed' }]
 const script: Action[] = [{ do: 'ring', to: 'status' }]
 const columns: Column[] = ['Description', { label: 'Total Docs', center: true, wide: true }, 'Taxable Value']

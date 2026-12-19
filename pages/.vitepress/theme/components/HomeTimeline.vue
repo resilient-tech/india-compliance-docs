@@ -70,6 +70,7 @@ const monthShort = ref('')
 const financialYear = ref('2025-26')
 const filed = ref({ month: 11, year: 2026 })
 const matched = ref({ month: 11, year: 2026 })
+const matchedLast = ref(true)
 const checked = ref({ month: 11, year: 2026 })
 const today = ref<Day>()
 // The rail's end mark is the month's last day, so November ends at 30.
@@ -110,6 +111,7 @@ onMounted(() => {
   const shown = shownMonths(now)
   filed.value = shown.filed
   matched.value = shown.matched
+  matchedLast.value = shown.matchedLast
   checked.value = shown.checked
   due.value = nextDue(now)
 
@@ -235,7 +237,7 @@ function go(event: MouseEvent, id: string) {
           <SaleStill v-if="stop.id === 'sale'" />
           <BillStill v-else-if="stop.id === 'bill'" />
           <Gstr1Still v-else-if="stop.id === 'gstr1'" :month="monthName(filed.year, filed.month)" :year="filed.year" />
-          <Gstr2bStill v-else-if="stop.id === 'gstr2b'" :month="matched.month" :year="matched.year" />
+          <Gstr2bStill v-else-if="stop.id === 'gstr2b'" :month="matched.month" :year="matched.year" :last-month="matchedLast" />
           <Gstr3bStill v-else-if="stop.id === 'gstr3b'" :month="monthName(checked.year, checked.month)" :year="checked.year" />
           <Gstr9Still v-else :financial-year="financialYear" />
         </figure>

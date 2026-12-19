@@ -292,11 +292,14 @@
   flex: none;
 }
 
-/* A page's labelled filters share the row in equal columns, 30px apart, as a form's fields do. */
+/* A page's labelled filters share the row in equal columns, 30px apart, as a form's fields do, and never shrink below their value. */
 .erp-filters:has(.erp-label) {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   column-gap: 30px;
+}
+
+.erp-filters:has(.erp-label) > * {
+  flex: 1 1 0;
+  min-width: max-content;
 }
 
 .erp-check {
@@ -747,8 +750,8 @@
   }
 }
 
-/* A crop under 360px wide keeps only what fits: parts and table columns marked wide leave it. */
-@container ic-moment (width < 360px) {
+/* A crop under 380px wide keeps only what fits: parts and table columns marked wide leave it. */
+@container ic-moment (width < 380px) {
   .ic-moment-canvas [data-crop='wide'] {
     display: none;
   }
