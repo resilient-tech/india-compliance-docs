@@ -37,16 +37,20 @@ jobs:
 
       - name: Draft the entries
         run: |
-          gh api 'repos/resilient-tech/india-compliance/releases?per_page=30' > "$RUNNER_TEMP/releases.json"
-          gh pr list --state all --limit 100 --search "in:title \"$TITLE\"" --json number,title,state,headRefName,body \
-            --jq 'map(select(.title == env.TITLE))' > "$RUNNER_TEMP/drafts.json"
+          gh api --paginate 'repos/resilient-tech/india-compliance/releases?per_page=100' --jq '.[]' | jq -s . > "$RUNNER_TEMP/releases.json"
+          # Only drafts this workflow opened on a branch here count; anyone can open a pull request with the same title.
+          gh pr list --state all --limit 100 --search "in:title \"$TITLE\"" --json number,title,state,headRefName,isCrossRepository,author,body \
+            --jq 'map(select(.title == env.TITLE and .author.login == "app/github-actions" and (.isCrossRepository | not) and (.headRefName | test("^whats-new/draft-[0-9]+$"))))' \
+            > "$RUNNER_TEMP/drafts.json"
           # Every release an earlier draft named, merged or closed, stays handled, so a closed draft does not come back.
-          handled=$(jq -r '[.[].body | capture("<!-- releases: (?<tags>[^>]*) -->").tags] | join(" ")' "$RUNNER_TEMP/drafts.json")
+          handled=$(jq -r '[.[].body | capture("<!-- releases: (?<tags>[^>]*) -->").tags | scan("v[0-9]+\\.[0-9]+\\.[0-9]+")] | join(" ")' "$RUNNER_TEMP/drafts.json")
           number=$(jq -r 'map(select(.state == "OPEN"))[0].number // empty' "$RUNNER_TEMP/drafts.json")
+          # Run the script from main, whatever the draft branch holds.
+          cp scripts/whats_new_draft.mjs "$RUNNER_TEMP/"
 
           if [ -n "$number" ]; then
             branch=$(jq -r "map(select(.number == $number))[0].headRefName" "$RUNNER_TEMP/drafts.json")
-            git fetch --depth 1 origin "$branch"
+            git fetch --depth 1 origin "refs/heads/$branch"
             git checkout -B "$branch" FETCH_HEAD
           else
             branch="whats-new/draft-$GITHUB_RUN_ID"
@@ -54,7 +58,7 @@ jobs:
           fi
 
           # shellcheck disable=SC2086 # one argument per tag
-          added=$(node scripts/whats_new_draft.mjs "$RUNNER_TEMP/releases.json" $handled)
+          added=$(node "$RUNNER_TEMP/whats_new_draft.mjs" "$RUNNER_TEMP/releases.json" $handled)
           if [ -z "$added" ]; then
             echo "No release newer than What's new."
             exit 0
@@ -67,7 +71,7 @@ jobs:
           git push origin "$branch"
 
           if [ -n "$number" ]; then
-            tags=$(jq -r "map(select(.number == $number))[0].body | capture(\"<!-- releases: (?<tags>[^>]*) -->\").tags" "$RUNNER_TEMP/drafts.json")
+            tags=$(jq -r "map(select(.number == $number))[0].body | capture(\"<!-- releases: (?<tags>[^>]*) -->\").tags | [scan(\"v[0-9]+\\\\.[0-9]+\\\\.[0-9]+\")] | join(\" \")" "$RUNNER_TEMP/drafts.json")
           fi
           tags=$(echo "${tags:-} $added" | xargs -n1 | sort -uV | xargs)
           links=$(for tag in $tags; do echo "- [$tag](https://github.com/resilient-tech/india-compliance/releases/tag/$tag)"; done)

@@ -1,6 +1,7 @@
 // Check every outside link in a built site and write the broken ones as Markdown. Usage: check_outside_links.mjs <dist> <report.md>
 // Exits 0 either way; the report is empty when every link works.
 import fs from 'node:fs'
+import http from 'node:http'
 import https from 'node:https'
 import path from 'node:path'
 
@@ -54,14 +55,19 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 // browsers accept; this second try reads only the status code, so it skips the certificate check.
 function statusOver(url, redirects = 5) {
     return new Promise((resolve) => {
-        const req = https.get(url, { headers: HEADERS, rejectUnauthorized: false, timeout: TIMEOUT_MS }, (res) => {
-            res.destroy()
-            const next = res.headers.location
-            if (res.statusCode >= 300 && res.statusCode < 400 && next && redirects > 0) resolve(statusOver(new URL(next, url).href, redirects - 1))
-            else resolve({ status: res.statusCode })
-        })
-        req.on('timeout', () => req.destroy(new Error('timeout')))
-        req.on('error', (error) => resolve({ error: error.code || error.message }))
+        try {
+            const client = url.startsWith('https:') ? https : http
+            const req = client.get(url, { headers: HEADERS, rejectUnauthorized: false, timeout: TIMEOUT_MS }, (res) => {
+                res.destroy()
+                const next = res.headers.location
+                if (res.statusCode >= 300 && res.statusCode < 400 && next && redirects > 0) resolve(statusOver(new URL(next, url).href, redirects - 1))
+                else resolve({ status: res.statusCode })
+            })
+            req.on('timeout', () => req.destroy(new Error('timeout')))
+            req.on('error', (error) => resolve({ error: error.code || error.message }))
+        } catch (error) {
+            resolve({ error: error.code || error.message })
+        }
     })
 }
 
@@ -71,7 +77,7 @@ async function fetchOnce(url) {
         await res.body?.cancel()
         return { status: res.status }
     } catch (error) {
-        const fallback = url.startsWith('https:') ? await statusOver(url) : {}
+        const fallback = await statusOver(url)
         return fallback.status ? fallback : { error: error.cause?.code || fallback.error || error.name }
     }
 }

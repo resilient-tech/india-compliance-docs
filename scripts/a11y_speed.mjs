@@ -102,7 +102,15 @@ async function measure(path, viewport) {
 
 const violations = new Map()
 const metrics = []
+// A page that moved would otherwise be checked as the 404 page, and pass.
+const missing = []
 for (const path of PAGES) {
+    const { status } = await fetch(base + path)
+    if (status !== 200) {
+        missing.push({ path, status })
+        console.log(`${path}: HTTP ${status}, not checked`)
+        continue
+    }
     for (const viewport of Object.keys(VIEWPORTS)) {
         for (const scheme of SCHEMES) {
             for (const v of await audit(path, viewport, scheme)) {
@@ -124,12 +132,17 @@ const slow = metrics.filter((m) => m.lcp > LCP_MS || m.cls > CLS)
 console.log(`${violations.size} serious or critical axe findings; ${slow.length} page loads over the LCP or CLS limit.`)
 for (const v of violations.values()) console.log(`${v.impact}: ${v.id} on ${v.path} (${v.variants.join('; ')})`)
 
-if (!violations.size && !slow.length) {
+if (!violations.size && !slow.length && !missing.length) {
     fs.writeFileSync(reportFile, '')
     process.exit(0)
 }
 
 const lines = ['The weekly check runs axe and measures each key page of a build of main, served on the runner. Fix each item, then tick it.', '']
+if (missing.length) {
+    lines.push('## Pages not found', '', 'Point `PAGES` in `scripts/a11y_speed.mjs` at where each page lives now:', '')
+    for (const { path, status } of missing) lines.push(`- [ ] ${path} (HTTP ${status})`)
+    lines.push('')
+}
 if (violations.size) {
     lines.push('## Accessibility', '', 'Serious and critical axe findings, by page:', '')
     for (const v of violations.values()) {
