@@ -50,10 +50,24 @@ function startScreen() {
   return start
 }
 
+// Most readers are accountants with no GitHub account, so email comes first.
+function askUs() {
+  const help = paragraph('ic-search-help', 'If no page has the answer, email us at ')
+  const email = Object.assign(document.createElement('a'), { className: 'ic-search-email', textContent: 'hello@indiacompliance.app' })
+  const github = Object.assign(document.createElement('a'), {
+    href: 'https://github.com/resilient-tech/india-compliance-web/issues/new',
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    textContent: 'tell us on GitHub',
+  })
+  help.append(email, ' or ', github)
+  return help
+}
+
 function emptyScreen() {
   const empty = document.createElement('div')
   empty.className = 'ic-search-empty'
-  empty.append(paragraph('ic-search-empty-text', 'If you have an error message, find it on one of these pages:'), links(errorPages, 'error'))
+  empty.append(paragraph('ic-search-empty-text', 'If you have an error message, find it on one of these pages:'), links(errorPages, 'error'), askUs())
   return empty
 }
 
@@ -72,10 +86,10 @@ function fill(container: Element) {
   if (start) start.hidden = query !== '' || !!modal.querySelector(':scope > .DocSearch-Dropdown')
 
   const noResults = modal.querySelector('.DocSearch-NoResults')
-  if (noResults && !noResults.querySelector(':scope > .ic-search-empty')) {
-    // Above DocSearch's GitHub line, which getMissingResultsUrl adds.
-    noResults.insertBefore(emptyScreen(), noResults.querySelector(':scope > .DocSearch-Help'))
-  }
+  if (noResults && !noResults.querySelector(':scope > .ic-search-empty')) noResults.append(emptyScreen())
+  // The mail starts with what the reader searched for, so we know what they could not find.
+  const email = noResults?.querySelector<HTMLAnchorElement>('.ic-search-email')
+  if (email) email.href = `mailto:hello@indiacompliance.app?subject=${encodeURIComponent(`Docs search: ${query}`)}`
 }
 
 // The router opens a link before this runs; the search then closes over the new page.
