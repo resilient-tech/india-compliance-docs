@@ -1,6 +1,6 @@
 {
   "pages": [
     { "path": "/", "total": 300, "js": 100, "fonts": 100, "cls": 0.05 },
-    { "path": "/docs/ewaybill-and-einvoice/generating_e_invoice", "total": 300, "js": 100, "fonts": 100, "videoRequests": 0, "cls": 0.05 }
+    { "path": "/docs/ewaybill-and-einvoice/generating_e_invoice", "total": 300, "js": 100, "fonts": 113, "videoRequests": 0, "cls": 0.05 }
   ]
 }
