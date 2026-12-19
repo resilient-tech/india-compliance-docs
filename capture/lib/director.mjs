@@ -447,7 +447,10 @@ function director(page, events, now, capture, still, crops, captureDark) {
             const { left, right } = bar.getBoundingClientRect();
             for (const tab of bar.querySelectorAll(".nav-item")) {
               const r = tab.getBoundingClientRect();
-              if (r.width && (r.left < left - 1 || r.right > right + 1)) tab.dataset.docsCut = tab.style.visibility = "hidden";
+              if (!r.width || (r.left >= left - 1 && r.right <= right + 1)) continue;
+              // Its own visibility goes back after the still, so a tab a story hid stays hidden.
+              tab.dataset.docsCut = tab.style.visibility;
+              tab.style.visibility = "hidden";
             }
           }
         });
@@ -487,7 +490,7 @@ function director(page, events, now, capture, still, crops, captureDark) {
         await page.evaluate((tables) => {
           document.getElementById("docs-phone-css")?.remove();
           document.querySelectorAll("[data-docs-cut]").forEach((tab) => {
-            tab.style.visibility = "";
+            tab.style.visibility = tab.dataset.docsCut;
             delete tab.dataset.docsCut;
           });
           document.getElementById("docs-ring")?.remove();
