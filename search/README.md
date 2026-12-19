@@ -17,7 +17,7 @@ The search box on docs.indiacompliance.app uses Algolia: app `RFULW5EJJD`, index
 
 - **Search push** (`.github/workflows/search-push.yml`) runs after a merge to `main` that changes this folder, the glossary or an error page. It builds the site, then `scripts/push_search.mjs` pushes the settings and all synonyms, and replaces every synonym on the index. It sends the crawler config, and starts a recrawl, only when the config differs from the live one.
 - **Docs checks** runs `node scripts/push_search.mjs --check` on every pull request. A bad file fails there, before the merge.
-- **Search check** recrawls each night when a page changed. It checks that each error code and message finds its heading, that each sidebar page is the first hit for its sidebar label and for its title, and that each `##` heading on those pages is the first hit for its own text. It skips a `##` heading that more than one page has, such as "If something goes wrong", and lists it.
+- **Search check** recrawls each night when a page changed. It checks that each error code and message finds its heading, that each sidebar page is the first hit for its sidebar label and for its title, and that each `##` heading on those pages is the first hit for its own text. It skips a `##` heading that more than one page has, such as "If something goes wrong". A `##` heading may instead land on its own page's title when that title has all its words. The few that go to another page by design are listed, with the reason, in `elsewhere` in `scripts/check_search.mjs`.
 - **Search report** updates the issue "Docs searches with no results" every Monday with the past week's searches that found nothing.
 
 ## Add a synonym
