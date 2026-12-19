@@ -1,5 +1,6 @@
 ---
-description: Make a credit note or a debit note in ERPNext for a sale or a purchase. India Compliance calculates the GST, gets the e-Invoice, and reports the note in GSTR-1 and GSTR-3B.
+title: Credit notes and debit notes in ERPNext
+description: Make a credit note or a debit note in ERPNext. India Compliance calculates the GST, gets the e-Invoice and reports the note in GSTR-1 and GSTR-3B.
 ---
 
 # Credit notes and debit notes

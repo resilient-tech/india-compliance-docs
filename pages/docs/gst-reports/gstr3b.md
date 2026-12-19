@@ -1,4 +1,5 @@
 ---
+title: Prepare GSTR-3B in ERPNext
 description: Prepare GSTR-3B from your sales and purchases in ERPNext with India Compliance. Check each amount, compare it with the GST Portal, and file it there.
 ---
 

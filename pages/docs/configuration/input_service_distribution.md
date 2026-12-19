@@ -1,5 +1,6 @@
 ---
-description: Distribute ITC from an Input Service Distributor (ISD) to your branches in ERPNext. Record the bill on the ISD address, create an ISD Distribution Invoice for each branch, and get the ISD Recipient Invoice.
+title: Distribute ITC as an ISD in ERPNext
+description: Distribute ITC from an Input Service Distributor (ISD) to your branches in ERPNext. Record the bill on the ISD address, then create an ISD Distribution Invoice.
 ---
 
 # Distribute ITC as an Input Service Distributor (ISD) {#input-service-distributor-isd}

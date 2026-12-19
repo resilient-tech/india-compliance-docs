@@ -1,5 +1,6 @@
 ---
-description: Prepare GSTR-1 from your sales in ERPNext with India Compliance. Compare it with your GST accounts, upload it to the GST Portal, and file it with an EVC OTP or a JSON file.
+title: Prepare and file GSTR-1 from ERPNext
+description: Prepare GSTR-1 from your sales in ERPNext. Compare it with your GST accounts, upload it to the GST Portal, and file it with an EVC OTP or a JSON file.
 
 changes:
   - v: 16

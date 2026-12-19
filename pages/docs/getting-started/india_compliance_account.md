@@ -1,4 +1,5 @@
 ---
+title: Open an account and buy API credits
 description: Open an India Compliance Account, buy API credits and check your balance. See what credits cost, which actions use them and how long they are valid.
 ---
 

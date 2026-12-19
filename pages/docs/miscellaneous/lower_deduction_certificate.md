@@ -1,5 +1,6 @@
 ---
-description: Record a supplier's lower or nil TDS certificate in ERPNext. India Compliance deducts TDS at the rate of the certificate until its limit is used up, then at the normal rate.
+title: Lower deduction certificate in ERPNext
+description: Record a supplier's lower or nil TDS certificate in ERPNext. India Compliance deducts TDS at the certificate rate up to its limit, then at the normal rate.
 ---
 
 # Use a lower deduction certificate
