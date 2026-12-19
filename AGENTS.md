@@ -35,5 +35,7 @@ are accountants using ERPNext.
 
 - Writing, trimming or restructuring a page → `ic-user-docs`
 - Recording a video or taking a still → `ic-docs-capture`
+- Changing how the site looks or reads (theme CSS, components, layout, home
+  page, navigation) → `ic-docs-design`
 - Before a page's pull request → an agent that didn't write it reviews the page
   against `ic-user-docs` and fixes what fails, with facts unchanged

@@ -180,14 +180,24 @@ One row per setting, each with a "when" in the reader's words.
 ```markdown
 # Fix <area> errors
 
-## <The exact message, copied from the screen>
+## <When it happens: "Generating an e-Waybill">
+
+### <The message as the app shows it>
 
 **Why:** <1 line>.
+
 **Fix:** <1 to 3 steps>.
+
+### 2150: Duplicate IRN
 ```
 
-Readers paste the message into search, so the heading is the message. Find the
-code that shows it first: list an error only where the reader can meet it.
+Readers paste the message or its code into search, so the heading is the
+message, word for word, with its own full stop. Keep it plain: no quotes, bold
+or code marks. The page sets every message in one plain heading style, so a
+mark reads as decoration. A message with a code from a portal is `NNNN: message`: the
+page shows the code as a chip, and search finds the heading by the code alone.
+Find the code that shows the message first: list an error only where the reader
+can meet it.
 
 An error has 1 full entry, on the error page of its area. A task page keeps a short accordion for it: the message, a 1-line fix and a link to the full entry.
 If the area has no error page, the accordion is the full entry.
@@ -246,6 +256,12 @@ Add `.symptom` and keep its id, so it shows as a plain heading, not as a quoted 
   generally, where possible.
 - Cut "please", "simply", "easily", "shall", hype like "powerful", and openers
   like "This guide will help you".
+- Write "if applicable" for a condition that the reader knows from the law:
+  "generates the e-Invoice and the e-Waybill, if applicable". A paraphrase such
+  as "if the law asks for them" is longer and says less.
+- Promise nothing about support: no response times, no "we reply within". The
+  help address is hello@indiacompliance.app. `api-support@` is only for orders
+  and billing on the India Compliance Account page.
 
 ## Before and after
 
