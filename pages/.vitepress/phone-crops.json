@@ -1,10 +1,8 @@
 {
   "blog/assets/subcontracting_workflow_subcontract_return.webp": { "x": 1019, "y": 0, "w": 800, "h": 256, "badge": "tr" },
   "docs/configuration/assets/credit_and_debit_notes_create.webp": { "x": 1111, "y": 0, "w": 800, "h": 504, "badge": "tr" },
-  "docs/configuration/assets/credit_and_debit_notes_stills_debit_note.webp": { "x": 1256, "y": 0, "w": 640, "h": 765, "badge": "tl" },
   "docs/configuration/assets/exports_and_sez_customer.webp": { "x": 20, "y": 0, "w": 950, "h": 754, "badge": "tr" },
   "docs/configuration/assets/exports_and_sez_goods_shipping_bill.webp": { "x": 950, "y": 0, "w": 930, "h": 576, "badge": "tr" },
-  "docs/configuration/assets/exports_and_sez_stills_e_invoice.webp": { "x": 180, "y": 0, "w": 1075, "h": 568, "badge": "tr" },
   "docs/configuration/assets/gst_on_service_invoice_customer.webp": { "x": 50, "y": 20, "w": 930, "h": 1012, "badge": "tr" },
   "docs/configuration/assets/gst_setup_address.webp": { "x": 30, "y": 292, "w": 945, "h": 882, "badge": "tr" },
   "docs/configuration/assets/gst_setup_company_address.webp": { "x": 30, "y": 292, "w": 945, "h": 882, "badge": "tr" },
@@ -52,6 +50,5 @@
   "docs/purchase-reconciliation/assets/reconciling_purchase_stills_exact_match.webp": { "x": 332, "y": 16, "w": 1160, "h": 1922, "badge": "tr" },
   "docs/purchase-reconciliation/assets/reconciling_purchase_stills_match_summary.webp": { "x": 40, "y": 566, "w": 942, "h": 880, "badge": "tr" },
   "docs/purchase-reconciliation/assets/reconciling_purchase_stills_mismatch.webp": { "x": 332, "y": 16, "w": 1160, "h": 1998, "badge": "tr" },
-  "docs/purchase-reconciliation/assets/reconciling_purchase_stills_only_in_2b.webp": { "x": 332, "y": 16, "w": 1160, "h": 1976, "badge": "tr" },
-  "docs/purchase-reconciliation/assets/reconciling_purchase_stills_pi_status.webp": { "x": 40, "y": 476, "w": 930, "h": 302, "badge": "tr" }
+  "docs/purchase-reconciliation/assets/reconciling_purchase_stills_only_in_2b.webp": { "x": 332, "y": 16, "w": 1160, "h": 1976, "badge": "tr" }
 }
