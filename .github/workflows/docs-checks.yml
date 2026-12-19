@@ -40,12 +40,13 @@ jobs:
         run: yarn docs:lint
 
       - name: Build
+        id: build
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: yarn docs:build
 
       # Builds the synonyms from the built error pages and checks search/, as the push after merge does, without pushing.
       - name: Check the search setup
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: node scripts/push_search.mjs --check pages/.vitepress/dist
 
       - name: Check URLs against the base branch
