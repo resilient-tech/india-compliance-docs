@@ -41,6 +41,9 @@ export default defineConfig({
         ['meta', { name: 'twitter:image:width', content: '1200' }],
         ['meta', { name: 'twitter:image:height', content: '675' }],
 
+        // A sidebar group opens and closes only with JavaScript; without it, every group stays open.
+        ['noscript', {}, '<style>.VPSidebarItem.collapsed > .items { display: block !important } .VPSidebarItem > .item > .caret { display: none }</style>'],
+
     ],
 
 
@@ -182,17 +185,11 @@ export default defineConfig({
                 indexName: "indiacompliance",
                 // The first screen lists the error pages and the monthly tasks (theme/search.ts); a recent search would push them down.
                 disableUserPersonalization: true,
-                // DocSearch puts the query in quotes after noResultsText, then this link; theme/search.ts adds the error pages between them.
-                // VitePress sends this function to the browser as text, so it uses nothing from this file.
-                getMissingResultsUrl: () => "https://github.com/resilient-tech/india-compliance-web/issues/new",
                 translations: {
                     modal: {
                         searchBox: { placeholderText: "Type a word or paste the error message" },
-                        noResultsScreen: {
-                            noResultsText: "No page matches",
-                            reportMissingResultsText: "If no page has the answer,",
-                            reportMissingResultsLinkText: "tell us on GitHub",
-                        },
+                        // DocSearch puts the query in quotes after this; theme/search.ts adds the error pages and the ways to ask us below it.
+                        noResultsScreen: { noResultsText: "No page matches" },
                     },
                 },
             }
@@ -252,6 +249,7 @@ function nav() {
     ];
 }
 
+// The group of the open page opens by itself; Troubleshooting stays open; the rest start closed.
 function sidebarDocs() {
     return [
         {
@@ -277,6 +275,7 @@ function sidebarDocs() {
         },
         {
             text: "Sales",
+            collapsed: true,
             items: [
                 { text: "Sales transactions", link: "/docs/configuration/sales_transaction" },
                 { text: "Generate an e-Invoice", link: "/docs/ewaybill-and-einvoice/generating_e_invoice" },
@@ -289,6 +288,7 @@ function sidebarDocs() {
         },
         {
             text: "Purchases",
+            collapsed: true,
             items: [
                 { text: "Purchase transactions", link: "/docs/configuration/purchase_transaction" },
                 { text: "Reverse charge", link: "/docs/configuration/reverse_charge" },
@@ -300,21 +300,18 @@ function sidebarDocs() {
             ]
         },
         {
+            // In the order of the month on the home page: GSTR-1 by the 11th, then reconcile with GSTR-2B and IMS, then GSTR-3B by the 20th.
             text: "Returns",
+            collapsed: true,
             items: [
                 { text: "GSTR-1", link: "/docs/gst-reports/gstr1" },
+                { text: "Reconcile purchases", link: "/docs/purchase-reconciliation/reconciling_purchase" },
+                { text: "Auto reconcile", link: "/docs/purchase-reconciliation/auto_reconcile" },
+                { text: "Invoice Management System", link: "/docs/gst-reports/gst_ims" },
                 { text: "GSTR-3B", link: "/docs/gst-reports/gstr3b" },
                 { text: "GSTR-9", link: "/docs/gst-reports/gstr9" },
                 { text: "Job work and ITC-04", link: "/docs/configuration/job_work" },
                 { text: "Returns export", link: "/docs/gst-reports/gst_return_export" },
-            ]
-        },
-        {
-            text: "Reconciliation",
-            items: [
-                { text: "Reconcile purchases", link: "/docs/purchase-reconciliation/reconciling_purchase" },
-                { text: "Auto reconcile", link: "/docs/purchase-reconciliation/auto_reconcile" },
-                { text: "Invoice Management System", link: "/docs/gst-reports/gst_ims" },
             ]
         },
         {
@@ -327,8 +324,9 @@ function sidebarDocs() {
             ]
         },
         {
+            // Open on every page, so a reader who is stuck sees the error pages.
             text: "Troubleshooting",
-            collapsed: true,
+            collapsed: false,
             items: [
                 { text: "GST errors on invoices", link: "/docs/miscellaneous/transaction_validations" },
                 { text: "e-Invoice and e-Waybill errors", link: "/docs/ewaybill-and-einvoice/troubleshooting" },

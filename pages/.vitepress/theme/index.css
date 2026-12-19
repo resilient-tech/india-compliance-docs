@@ -210,6 +210,20 @@ p > picture > img {
   white-space: nowrap;
 }
 
+/* The built page draws every collapsible group closed, and VitePress opens the current page's group once the app starts.
+   Until then this opens it, so the sidebar does not jump on every page load. */
+html:not(.app-ready) .VPSidebarItem.collapsed.has-active > .items {
+  display: block;
+}
+
+html:not(.app-ready) .VPSidebarItem.collapsed.has-active > .item .caret-icon {
+  transform: rotate(90deg);
+}
+
+html:not(.app-ready) .VPSidebarItem.collapsed.level-0.has-active {
+  padding-bottom: 1.5rem;
+}
+
 /* The phone's one menu button says what it is. */
 .VPNavBar button.VPNavBarHamburger {
   gap: 8px;
