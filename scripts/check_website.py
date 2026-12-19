@@ -10,7 +10,13 @@ from urllib.parse import quote
 
 APEX = "https://indiacompliance.app"
 PAGES = ("/faq", "/privacy", "/terms")
-TEMPLATES = ("/assets/templates/header.html", "/assets/templates/footer.html")
+# Words a crawler that runs no JavaScript must find on each page: the nav, the footer, and the page's own text.
+IN_HTML = {
+    "/": (b'class="navbar-brand"', b'href="/privacy"'),
+    "/faq": (b'class="navbar-brand"', b'href="/privacy"', b"Is the app free?"),
+    "/terms": (b'class="navbar-brand"', b'href="/privacy"', b"Agreement to Terms"),
+    "/privacy": (b'class="navbar-brand"', b'href="/privacy"', b"What information do we collect?"),
+}
 MISSING = ("/no-such-page-check", "/assets/no-such-file.png")
 BUILD_FILES = ("/package.json", "/package-lock.json", "/yarn.lock", "/gulpfile.js", "/.gitignore")
 REFERRAL = b"referrer=99df7a8f"
@@ -67,8 +73,9 @@ def check_site(base, www=False):
     add("pages", not wrong, str(wrong))
     wrong = own_pages(p + ".html" for p in PAGES)
     add("old_html_urls", not wrong, str(wrong))
-    wrong = own_pages(TEMPLATES)
-    add("templates", not wrong, str(wrong))
+    missing = {p: [w.decode() for w in words if w not in fetch(base + p)[2]] for p, words in IN_HTML.items()}
+    missing = {p: words for p, words in missing.items() if words}
+    add("in_html", not missing, str(missing))
     codes = status_of(MISSING)
     add("not_found", all(c == 404 for c in codes.values()), str(codes))
 
@@ -92,7 +99,7 @@ def check_site(base, www=False):
             off[p] = link.group(1).decode() if link else "no canonical"
     add("canonical", not off, str(off))
 
-    status, _, faq = fetch(base + "/assets/js/faq.js")
+    status, _, faq = fetch(base + "/faq")
     stale = [w for w in ("ifetime", "unlimited validity") if w.encode() in faq]
     has_docs_line = b"Credits are valid for 12 months." in faq
     add("credit_validity", status == 200 and not stale and has_docs_line, f"status {status}, stale {stale}, docs line {has_docs_line}")
