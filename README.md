@@ -14,7 +14,7 @@ The [India Compliance](https://github.com/resilient-tech/india-compliance) websi
 | `website/` | The website: static HTML, served as it is | [indiacompliance.app](https://indiacompliance.app/) |
 | `pages/` | The docs and the blog, built with VitePress | [docs.indiacompliance.app](https://docs.indiacompliance.app/) |
 | `capture/` | The kit that records the docs' screenshots and videos | |
-| `scripts/` | Checks for pull requests and deploys | |
+| `scripts/` | Checks for pull requests, deploys and the scheduled workflows in `.github/workflows/` | |
 | `search/` | The docs search setup in Algolia: [how it works](search/README.md) | |
 
 ## Run it on your computer
