@@ -49,11 +49,12 @@ const top = (day: number) => (day === 0 ? '8%' : day === 99 ? '96%' : `${18 + ((
 // A word like e-Invoice never breaks at its hyphen.
 const whole = (text: string) => text.replace(/e-(Invoice|Waybill)/g, 'e\u2011$1')
 
-// A short form gets its meaning on its first use on the page; Term looks the meaning up.
+// A short form gets its meaning on its first use in the text; Term looks the meaning up.
+// A heading has none: its dotted underline read as a spelling mark at that size.
 const seen = new Set<string>()
 const pieces = (text: string) =>
   whole(text).split(/\b(ITC|TDS|IMS)\b/).map((part, i) => ({ part, term: i % 2 === 1 && !seen.has(part) && !!seen.add(part) }))
-const copy = Object.fromEntries(stops.map((stop) => [stop.id, { title: pieces(stop.title), text: pieces(stop.text) }]))
+const copy = Object.fromEntries(stops.map((stop) => [stop.id, { title: whole(stop.title), text: pieces(stop.text) }]))
 
 const activeId = ref(stops[0].id)
 const monthLong = ref('')
@@ -63,6 +64,8 @@ const period = ref('November')
 const periodYear = ref(2026)
 const financialYear = ref('2025-26')
 const today = ref<Day>()
+// The rail's end mark is the month's last day, so November ends at 30.
+const lastDay = computed(() => (today.value ? new Date(Date.UTC(today.value.year, today.value.month, 0)).getUTCDate() : 31))
 const due = ref<ReturnType<typeof nextDue>>()
 
 let observer: IntersectionObserver | undefined
@@ -127,13 +130,16 @@ const dates = computed(() => [
   { stop: 'gstr9', day: yearDay.value, text: yearDay.value === 31 ? '31' : 'Yearly' },
 ])
 const keyDays = computed(() => dates.value.map((date) => date.day).filter((day) => day > 0 && day < 99))
-const onRail = computed(() => (today.value ? todayOnRail(today.value, keyDays.value, yearDay.value === 31 ? [1] : [1, 31]) : undefined))
-const plainDays = computed(() => (yearDay.value === 31 ? [1] : [1, 31]).filter((day) => !onRail.value?.hidePlain.includes(day)))
+const ends = computed(() => (yearDay.value === 31 ? [1] : [1, lastDay.value]))
+const onRail = computed(() => (today.value ? todayOnRail(today.value, keyDays.value, ends.value) : undefined))
+const plainDays = computed(() => ends.value.filter((day) => !onRail.value?.hidePlain.includes(day)))
 // The marker shows from the first paint; at Daily it is the dot alone, with no date lit.
 const markerDay = () => (active().id === 'gstr9' ? yearDay.value : active().day)
 const isActive = (id: string) => active().short === stops.find((stop) => stop.id === id)!.short
 const isDue = (id: string) => due.value?.stop === id
 const title = (id: string) => stops.find((stop) => stop.id === id)!.title
+// The tint alone said nothing to a screen reader or at a glance; the label says when, the strip says "Due".
+const dueNote = (id: string) => (isDue(id) ? `, ${due.value!.text}` : '')
 
 // The date scrolls its stop to the middle of the screen, where the stop lights up, and moves the focus to its heading.
 function go(event: MouseEvent, id: string) {
@@ -157,9 +163,9 @@ function go(event: MouseEvent, id: string) {
             :href="`#stop-${date.stop}`"
             :class="{ 'is-active': isActive(date.stop), 'is-due': isDue(date.stop) }"
             :aria-current="isActive(date.stop) ? 'location' : undefined"
-            :aria-label="`${date.stop === 'gstr9' ? 'Yearly' : date.text}: ${title(date.stop)}${isDue(date.stop) ? ', next due' : ''}`"
+            :aria-label="`${date.stop === 'gstr9' ? 'Yearly' : date.text}: ${title(date.stop)}${dueNote(date.stop)}`"
             @click="go($event, date.stop)"
-          >{{ date.stop === 'gstr9' ? 'Yearly' : date.text }}</a>
+          >{{ date.stop === 'gstr9' ? 'Yearly' : date.text }}<span v-if="isDue(date.stop)" class="month-strip-due">Due</span></a>
         </li>
       </ol>
     </nav>
@@ -168,7 +174,10 @@ function go(event: MouseEvent, id: string) {
       <div class="month-rail-track">
         <div aria-hidden="true">
           <span v-if="monthLong" class="month-name">{{ monthLong }}</span>
-          <span v-for="day in plainDays" :key="day" class="month-tick" :style="{ top: top(day) }">{{ day }}</span>
+          <!-- A bare 1 read as a stray mark, so the ends of the month carry its name. -->
+          <template v-if="monthShort">
+            <span v-for="day in plainDays" :key="day" class="month-tick" :style="{ top: top(day) }">{{ day }} {{ monthShort }}</span>
+          </template>
           <template v-if="today && !onRail?.key">
             <span class="month-today" :style="{ top: top(today.day) }">Today, {{ today.day }}</span>
             <span class="month-today-dot" :style="{ top: top(today.day) }" />
@@ -182,7 +191,7 @@ function go(event: MouseEvent, id: string) {
               :class="{ 'is-word': !date.day || date.day === 99, 'is-due': isDue(date.stop) }"
               :href="`#stop-${date.stop}`"
               :aria-current="isActive(date.stop) ? 'location' : undefined"
-              :aria-label="`${date.day === 31 ? '31, Yearly' : date.text}: ${title(date.stop)}${isDue(date.stop) ? ', next due' : ''}`"
+              :aria-label="`${date.day === 31 ? '31, Yearly' : date.text}: ${title(date.stop)}${dueNote(date.stop)}`"
               @click="go($event, date.stop)"
             ><span v-if="date.day === onRail?.key" class="month-tick-today">{{ onRail.note }}</span><span class="month-tick-day">{{ date.text }}</span><span v-if="date.day === 31" class="month-tick-note">Yearly</span></a>
           </li>
@@ -205,7 +214,7 @@ function go(event: MouseEvent, id: string) {
             <span v-if="isDue(stop.id)" class="month-next">{{ due!.text }}</span>
           </p>
           <h2 :id="`stop-${stop.id}`" tabindex="-1">
-            <template v-for="(piece, i) in copy[stop.id].title" :key="i"><Term v-if="piece.term">{{ piece.part }}</Term><template v-else>{{ piece.part }}</template></template>
+            {{ copy[stop.id].title }}
           </h2>
           <p class="month-text">
             <template v-for="(piece, i) in copy[stop.id].text" :key="i"><Term v-if="piece.term">{{ piece.part }}</Term><template v-else>{{ piece.part }}</template></template>

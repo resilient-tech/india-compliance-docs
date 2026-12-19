@@ -193,8 +193,11 @@
   margin-bottom: 40px;
 }
 
-.blog-post-page .vp-doc > div :is(p, li, figcaption) {
-  text-wrap: pretty;
+/* On a phone most paragraphs are 2 or 3 lines, and pretty broke them early, as if by hand. */
+@media (min-width: 640px) {
+  .blog-post-page .vp-doc > div :is(p, li, figcaption) {
+    text-wrap: pretty;
+  }
 }
 
 .blog-post-page .vp-doc > div > h2 {
@@ -399,6 +402,12 @@
   color: var(--vp-c-text-2);
 }
 
+/* 2px above and below the 20px line make a 24px target. */
+.vp-doc .blog-written-by > a,
+.vp-doc .blog-written-by > span > a {
+  padding: 2px 0;
+}
+
 .vp-doc .blog-written-by > span {
   color: var(--vp-c-text-1);
 }
@@ -522,6 +531,49 @@
   background-color: var(--vp-c-brand-soft);
 }
 
+/* A filter that is on shows a tick, as a toggle does, so it reads apart from the blog's topic links. */
+.vp-doc .blog-filter button[aria-pressed="true"]::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 5px;
+  margin: 0 1px 0 -2px;
+  border-bottom: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  transform: translateY(-2px) rotate(-45deg);
+}
+
+/* The blog's topics open a page each, so they look like links in a row of tabs, not like the filter buttons of What's new. */
+.vp-doc nav.blog-filter ul {
+  gap: 4px 12px;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc nav.blog-filter a {
+  justify-content: center;
+  min-width: 24px;
+  margin-bottom: -1px;
+  padding: 0 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc nav.blog-filter a:hover {
+  border-bottom-color: var(--vp-c-divider);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.vp-doc nav.blog-filter a[aria-current] {
+  border-bottom-color: var(--vp-c-brand-1);
+  background-color: transparent;
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
 /* One row on a phone, scrolled sideways to the screen's edges, so the first post comes sooner.
    The counts go, as the topic pages show them anyway; the padding keeps the focus ring inside the row. */
 @media (max-width: 639px) {
@@ -554,6 +606,28 @@
     display: none;
   }
 
+  /* What's new has 4 filters: they wrap onto a second line, counts and all, so none is cut at the edge. */
+  .vp-doc .whats-new-filter ul {
+    flex-wrap: wrap;
+    margin: 12px 0 0;
+    padding: 4px 0;
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .vp-doc .whats-new-filter .blog-filter-count {
+    display: inline;
+  }
+
+  /* The tab line sits under the links, so the row has no room below them; the focus ring goes inside the link. */
+  .vp-doc nav.blog-filter ul {
+    padding-bottom: 0;
+  }
+
+  .vp-doc nav.blog-filter a:focus-visible {
+    outline-offset: -2px;
+  }
+
   @supports (animation-timeline: scroll()) {
     .vp-doc .blog-filter ul {
       mask-image: linear-gradient(
@@ -565,6 +639,34 @@
       );
       animation: scroll-edges linear both;
       animation-timeline: scroll(self inline);
+    }
+
+    .vp-doc .whats-new-filter ul {
+      mask-image: none;
+      animation: none;
+    }
+
+    /* A wider fade than a table's, so the cut topic at the edge reads as "more this way". */
+    .vp-doc nav.blog-filter ul {
+      animation-name: topic-edges;
+    }
+
+    @keyframes topic-edges {
+      0% {
+        --fade-start: 0px;
+        --fade-end: 56px;
+      }
+
+      4%,
+      96% {
+        --fade-start: 56px;
+        --fade-end: 56px;
+      }
+
+      100% {
+        --fade-start: 56px;
+        --fade-end: 0px;
+      }
     }
   }
 }
@@ -631,24 +733,25 @@
   text-wrap: pretty;
 }
 
+/* Like the site's skip link: above the screen at full size, it slides in on focus over the page, so nothing moves or resizes. */
 .vp-doc .blog-skip {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.vp-doc .blog-skip:focus-visible {
-  position: static;
-  display: inline-flex;
-  width: auto;
-  height: auto;
-  margin-top: 16px;
-  clip-path: none;
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 999;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--vp-c-bg);
+  box-shadow: var(--vp-shadow-3);
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.vp-doc .blog-skip:focus {
+  transform: none;
 }
 
 .vp-doc .blog-years:focus {
@@ -739,6 +842,11 @@
   font-weight: 600;
   letter-spacing: normal;
   text-wrap: balance;
+}
+
+/* As tall as the 24px line, so the link is a 24px target. */
+.vp-doc :is(.blog-row-title, .blog-lead-title) a {
+  display: inline-block;
 }
 
 .vp-doc .blog-row-title a {
