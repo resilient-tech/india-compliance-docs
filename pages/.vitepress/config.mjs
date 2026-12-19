@@ -184,17 +184,11 @@ export default defineConfig({
                 indexName: "indiacompliance",
                 // The first screen lists the error pages and the monthly tasks (theme/search.ts); a recent search would push them down.
                 disableUserPersonalization: true,
-                // DocSearch puts the query in quotes after noResultsText, then this link; theme/search.ts adds the error pages between them.
-                // VitePress sends this function to the browser as text, so it uses nothing from this file.
-                getMissingResultsUrl: () => "https://github.com/resilient-tech/india-compliance-web/issues/new",
                 translations: {
                     modal: {
                         searchBox: { placeholderText: "Type a word or paste the error message" },
-                        noResultsScreen: {
-                            noResultsText: "No page matches",
-                            reportMissingResultsText: "If no page has the answer,",
-                            reportMissingResultsLinkText: "tell us on GitHub",
-                        },
+                        // DocSearch puts the query in quotes after this; theme/search.ts adds the error pages and the ways to ask us below it.
+                        noResultsScreen: { noResultsText: "No page matches" },
                     },
                 },
             }
