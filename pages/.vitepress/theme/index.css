@@ -296,72 +296,42 @@ html:not(.app-ready) .VPSidebarItem.collapsed.level-0.has-active {
   font-weight: 500;
 }
 
-/* Warm minimal: warm neutrals carry the page, black buttons, and one teal-green for links and state. */
+/* The tokens switch with the theme, so one block maps VitePress onto them in light and dark.
+   It beats VitePress's own .dark rules only by loading after them, so index.css stays imported after vitepress/theme. */
 :root {
-  /* Manrope gives headings their shape; Inter, which VitePress ships, keeps long pages easy to read. */
-  --vp-font-family-base: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --vp-font-family-heading: 'Manrope Variable', 'Inter', ui-sans-serif, sans-serif;
-  --vp-font-family-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+  --vp-font-family-base: var(--ic-font-body);
+  --vp-font-family-heading: var(--ic-font-heading);
+  --vp-font-family-mono: var(--ic-font-mono);
 
-  --vp-c-bg: #fcfcfb;
-  --vp-c-bg-alt: #f7f7f5;
-  --vp-c-bg-soft: #f3f3f1;
-  --vp-c-bg-elv: #ffffff;
-  --vp-c-text-1: #1a1a19;
-  --vp-c-text-2: #57574f;
-  --vp-c-text-3: #6e6e66;
-  --vp-c-divider: #e6e6e2;
-  --vp-c-border: #d9d9d4;
-  --vp-c-gutter: #e6e6e2;
-  --vp-c-default-soft: #ededea;
+  --vp-c-bg: var(--ic-bg);
+  --vp-c-bg-alt: var(--ic-bg-alt);
+  --vp-c-bg-soft: var(--ic-bg-soft);
+  --vp-c-bg-elv: var(--ic-bg-elv);
+  --vp-c-text-1: var(--ic-text-1);
+  --vp-c-text-2: var(--ic-text-2);
+  --vp-c-text-3: var(--ic-text-3);
+  --vp-c-divider: var(--ic-divider);
+  --vp-c-border: var(--ic-border);
+  --vp-c-gutter: var(--ic-gutter);
+  --vp-c-default-soft: var(--ic-neutral-soft);
 
-  --vp-c-brand-1: #0f6b5c;
-  --vp-c-brand-2: #0b5649;
-  --vp-c-brand-3: #128a76;
-  --vp-c-brand-4: #0b5649;
-  --vp-c-brand: var(--vp-c-brand-1);
-  --vp-c-brand-soft: rgb(15 107 92 / 0.1);
-  --vp-home-hero-name-color: var(--vp-c-text-1);
+  --vp-c-brand-1: var(--ic-accent);
+  --vp-c-brand-2: var(--ic-accent-2);
+  --vp-c-brand-3: var(--ic-accent-3);
+  --vp-c-brand-4: var(--ic-accent-2);
+  --vp-c-brand: var(--ic-accent);
+  --vp-c-brand-soft: var(--ic-accent-soft);
+  --vp-home-hero-name-color: var(--ic-text-1);
 
-  /* Ink on paper: the main button is the text colour; green stays for links and state. */
-  --vp-button-brand-bg: #1a1a19;
-  --vp-button-brand-hover-bg: #3a3a37;
-  --vp-button-brand-active-bg: #3a3a37;
-  --vp-button-brand-text: #fcfcfb;
-  --vp-button-brand-hover-text: #fcfcfb;
-  --vp-button-brand-active-text: #fcfcfb;
+  --vp-button-brand-bg: var(--ic-button-bg);
+  --vp-button-brand-hover-bg: var(--ic-button-hover-bg);
+  --vp-button-brand-active-bg: var(--ic-button-hover-bg);
+  --vp-button-brand-text: var(--ic-button-text);
+  --vp-button-brand-hover-text: var(--ic-button-text);
+  --vp-button-brand-active-text: var(--ic-button-text);
   --vp-button-brand-border: transparent;
   --vp-button-brand-hover-border: transparent;
   --vp-button-brand-active-border: transparent;
-}
-
-.dark {
-  --vp-c-bg: #121211;
-  --vp-c-bg-alt: #0f0f0e;
-  --vp-c-bg-soft: #1b1b1a;
-  --vp-c-bg-elv: #171716;
-  --vp-c-bg-soft-lighter: #252523;
-  --vp-c-text-1: #f0f0ee;
-  --vp-c-text-2: #a8a8a2;
-  --vp-c-text-3: #8e8e88;
-  --vp-c-divider: #2a2a28;
-  --vp-c-border: #3a3a37;
-  --vp-c-gutter: #0f0f0e;
-  --vp-c-default-soft: #242422;
-
-  --vp-c-brand-1: #5ed1b9;
-  --vp-c-brand-2: #8ee0cf;
-  --vp-c-brand-3: #3fbfa5;
-  --vp-c-brand-4: #8ee0cf;
-  --vp-c-brand: var(--vp-c-brand-1);
-  --vp-c-brand-soft: rgb(94 209 185 / 0.14);
-
-  --vp-button-brand-bg: #f0f0ee;
-  --vp-button-brand-hover-bg: #d6d6d2;
-  --vp-button-brand-active-bg: #d6d6d2;
-  --vp-button-brand-text: #121211;
-  --vp-button-brand-hover-text: #121211;
-  --vp-button-brand-active-text: #121211;
 }
 
 h1,
@@ -369,8 +339,7 @@ h2,
 h3,
 h4,
 .VPNavBarTitle .title,
-.VPSidebarItem.level-0 > .item .text,
-.home-footer-name {
+.VPSidebarItem.level-0 > .item .text {
   font-family: var(--vp-font-family-heading);
 }
 

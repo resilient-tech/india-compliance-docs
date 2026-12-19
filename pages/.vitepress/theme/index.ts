@@ -15,7 +15,7 @@ import SidebarTop from './components/SidebarTop.vue'
 import NavScreenPages from './components/NavScreenPages.vue'
 import HomeTimeline from './components/HomeTimeline.vue'
 import HomeFooter from './components/HomeFooter.vue'
-import SiteFooter from './components/SiteFooter.vue'
+import LayoutFooter from './components/LayoutFooter.vue'
 import WhatsNewList from './components/WhatsNewList.vue'
 import CopyMarkdown from './components/CopyMarkdown.vue'
 import EmailPage from './components/EmailPage.vue'
@@ -24,6 +24,7 @@ import VersionBanner from './components/VersionBanner.vue'
 import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
 import { markLanded, searchScreens } from './search'
 
+import '../../../shared/tokens.css';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/jetbrains-mono';
 import './index.css';
@@ -532,7 +533,7 @@ export default {
     'doc-before': () => h(VersionBanner),
     'doc-footer-before': () => [h(CopyMarkdown), h(EmailPage)],
     'not-found': () => h(NotFound),
-    'layout-bottom': () => h(SiteFooter),
+    'layout-bottom': () => h(LayoutFooter),
     'layout-top': () => h(LocalNavSearch),
     'sidebar-nav-before': () => h(SidebarTop),
     'nav-screen-content-after': () => h(NavScreenPages),
