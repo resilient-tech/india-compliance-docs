@@ -6,7 +6,7 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 APEX = "https://indiacompliance.app"
 PAGES = ("/faq", "/privacy", "/terms")
@@ -112,7 +112,15 @@ def check_site(base, www=False):
     kind = headers.get("content-type", "")
     image = re.search(rb'<meta[^>]*property="og:image"[^>]*content="([^"]*)"', home)
     shown = image.group(1).decode() if image else "no og:image"
-    add("mark", status == 200 and kind.startswith("image/svg+xml") and shown.endswith("/social.png"), f"favicon {status}, {kind}, og:image {shown}")
+    # The tag names the production host, so the image is fetched from the site being checked.
+    share_status, share_headers, _ = fetch(base + urlparse(shown).path) if image else (0, {}, b"")
+    share_kind = share_headers.get("content-type", "")
+    share_ok = share_status == 200 and share_kind.startswith("image/")
+    add(
+        "mark",
+        status == 200 and kind.startswith("image/svg+xml") and shown.endswith("/social.png") and share_ok,
+        f"favicon {status}, {kind}, og:image {shown}, image {share_status} {share_kind}",
+    )
 
     if www:
         status, headers, _ = fetch("https://www.indiacompliance.app/faq?utm_source=check", follow=False)
