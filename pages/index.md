@@ -35,9 +35,9 @@ India Compliance is a free, open-source app that adds Indian GST and TDS to [ERP
 - **11th** [GSTR-1](/docs/gst-reports/gstr1)
 - **14th** [Reconcile purchases](/docs/purchase-reconciliation/reconciling_purchase)
 - **20th** [GSTR-3B](/docs/gst-reports/gstr3b)
-- **Yearly** [GSTR-9](/docs/gst-reports/gstr9)
+- **Yearly** [GSTR-9](/docs/gst-reports/gstr9), by 31 December
 
-The dates are for monthly filers. If you file every quarter, GSTR-1 is due by the 13th and GSTR-3B by the 22nd or 24th of the month after the quarter.
+The dates are for monthly filers. If you file every quarter, GSTR-1 is due by the 13th of the month after the quarter. GSTR-3B is due by the 22nd or the 24th, by your state.
 
 </GstMonth>
 
