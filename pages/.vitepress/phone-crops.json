@@ -48,13 +48,10 @@
   "docs/gst-reports/assets/gstr3b_stills_new.webp": { "x": 960, "y": 0, "w": 960, "h": 514, "badge": "tl" },
   "docs/miscellaneous/assets/gst_errors_naming_series.webp": { "x": 12, "y": 0, "w": 948, "h": 1450, "badge": "tr" },
   "docs/miscellaneous/assets/gst_errors_row.webp": { "x": 24, "y": 24, "w": 944, "h": 560, "badge": "tr" },
-  "docs/purchase-reconciliation/assets/reconciling_purchase_stills_copy.webp": { "x": 349, "y": 64, "w": 1130, "h": 1911, "badge": "br" },
-  "docs/purchase-reconciliation/assets/reconciling_purchase_stills_download_2b.webp": { "x": 342, "y": 62, "w": 1142, "h": 754, "badge": "bl" },
-  "docs/purchase-reconciliation/assets/reconciling_purchase_stills_download_all.webp": { "x": 342, "y": 62, "w": 1142, "h": 906, "badge": "bl" },
-  "docs/purchase-reconciliation/assets/reconciling_purchase_stills_exact_match.webp": { "x": 350, "y": 64, "w": 1124, "h": 1818, "badge": "br" },
+  "docs/purchase-reconciliation/assets/reconciling_purchase_stills_copy.webp": { "x": 332, "y": 16, "w": 1160, "h": 1964, "badge": "tr" },
+  "docs/purchase-reconciliation/assets/reconciling_purchase_stills_exact_match.webp": { "x": 332, "y": 16, "w": 1160, "h": 1922, "badge": "tr" },
   "docs/purchase-reconciliation/assets/reconciling_purchase_stills_match_summary.webp": { "x": 40, "y": 566, "w": 942, "h": 880, "badge": "tr" },
-  "docs/purchase-reconciliation/assets/reconciling_purchase_stills_mismatch.webp": { "x": 349, "y": 64, "w": 1130, "h": 1903, "badge": "br" },
-  "docs/purchase-reconciliation/assets/reconciling_purchase_stills_only_in_2b.webp": { "x": 346, "y": 64, "w": 1134, "h": 1879, "badge": "br" },
-  "docs/purchase-reconciliation/assets/reconciling_purchase_stills_only_in_books_email.webp": { "x": 694, "y": 140, "w": 1172, "h": 1252, "badge": "tr" },
+  "docs/purchase-reconciliation/assets/reconciling_purchase_stills_mismatch.webp": { "x": 332, "y": 16, "w": 1160, "h": 1998, "badge": "tr" },
+  "docs/purchase-reconciliation/assets/reconciling_purchase_stills_only_in_2b.webp": { "x": 332, "y": 16, "w": 1160, "h": 1976, "badge": "tr" },
   "docs/purchase-reconciliation/assets/reconciling_purchase_stills_pi_status.webp": { "x": 40, "y": 476, "w": 930, "h": 302, "badge": "tr" }
 }
