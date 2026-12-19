@@ -27,10 +27,10 @@ export default {
     const route = async (path) => {
       await page.goto(new URL(`/desk/${path}`, page.url()).href);
       await d.ready();
-      // The "Saved" toast and the name of a filter would sit over the page. White behind the form of a table row, so
+      // The "Saved" toast and the name of a filter would sit over the page. The page colour behind the form of a table row, so
       // no word of the page is cut at its edge.
       await page.addStyleTag({
-        content: "#alert-container,.tooltip{display:none!important} #freeze{opacity:1!important;background:#fff!important}",
+        content: "#alert-container,.tooltip{display:none!important} #freeze{opacity:1!important;background:var(--bg-color)!important}",
       });
       await page.evaluate(() => window.cur_frm?.sidebar?.sidebar?.parent().hide());
       await d.wait(700);
