@@ -6,9 +6,9 @@ import './erp.css'
 const props = defineProps<{ columns: string[]; rows: string[][]; label?: string; k?: string }>()
 const ring = inject(ringTarget, undefined)
 const ringed = computed(() => (props.k && ring?.value === props.k ? '' : undefined))
-// ERPNext right-aligns a column of amounts, quantities and rates; an amount always fits, and text columns share the rest.
+// ERPNext right-aligns a column of amounts, quantities and rates; an amount always fits, and text columns share the rest but never shrink below their text.
 const numeric = computed(() => props.columns.map((_, i) => props.rows.every((row) => /^[-–]?\s*₹?\s*[\d,]+(\.\d+)?\s*%?$/.test(row[i]))))
-const template = computed(() => numeric.value.map((num) => (num ? 'minmax(max-content, 1fr)' : 'minmax(0, 2fr)')).join(' '))
+const template = computed(() => numeric.value.map((num) => (num ? 'minmax(max-content, 1fr)' : 'minmax(min-content, 2fr)')).join(' '))
 </script>
 
 <template>
