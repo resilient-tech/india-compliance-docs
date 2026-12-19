@@ -71,7 +71,7 @@
 .vp-doc .blog-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -303,8 +303,10 @@
   border-top: 1px solid var(--vp-c-divider);
 }
 
+/* The row keeps its 12px above and below the words, 4px of it outside the link, so two links are 9px apart across the rule. */
 .vp-doc .blog-docs li {
   margin: 0;
+  padding: 4px 0;
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
@@ -313,8 +315,8 @@
   grid-template-columns: 1fr auto;
   align-items: center;
   column-gap: 16px;
-  min-height: 48px;
-  padding: 12px 0;
+  min-height: 40px;
+  padding: 8px 0;
   color: var(--vp-c-brand-1);
   text-decoration-line: none;
 }
@@ -548,7 +550,7 @@
 
 /* The blog's topics open a page each, so they look like links in a row of tabs, not like the filter buttons of What's new. */
 .vp-doc nav.blog-filter ul {
-  gap: 4px 12px;
+  gap: 8px 12px;
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
@@ -581,7 +583,7 @@
 @media (max-width: 639px) {
   .vp-doc .blog-filter ul {
     flex-wrap: nowrap;
-    gap: 6px;
+    gap: 8px;
     margin: 12px -24px 0;
     padding: 4px 24px;
     overflow-x: auto;
@@ -670,6 +672,14 @@
         --fade-end: 0px;
       }
     }
+  }
+}
+
+/* On a touch screen the What's new filters and the blog's topics are 44px tall, as a thumb is wider than a pointer. */
+@media (pointer: coarse) {
+  .vp-doc .blog-filter :is(a, button) {
+    min-height: 44px;
+    border-radius: 22px;
   }
 }
 

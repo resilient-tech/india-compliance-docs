@@ -298,6 +298,37 @@ html:not(.app-ready) .VPSidebarItem.collapsed.level-0.has-active {
   padding-bottom: 1.5rem;
 }
 
+/* A thumb is wider than a pointer: on a touch screen each sidebar row, its caret and the menu's GitHub link are 44px. */
+@media (pointer: coarse) {
+  .VPSidebarItem > .item {
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .VPSidebarItem > .item > .link {
+    min-height: 44px;
+  }
+
+  /* The caret's icon stays where it was; the wider box reaches into the sidebar's padding. */
+  .VPSidebarItem > .item > .caret {
+    width: 44px;
+    height: 44px;
+    margin-inline-end: -13px;
+  }
+
+  .VPNavScreen .social-links .VPSocialLink {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* The switch keeps its look; a clear frame around it takes the tap. */
+  .VPSwitch::before {
+    content: "";
+    position: absolute;
+    inset: -12px -3px;
+  }
+}
+
 /* The phone's one menu button says what it is. */
 .VPNavBar button.VPNavBarHamburger {
   gap: 8px;
@@ -328,6 +359,9 @@ html:not(.app-ready) .VPSidebarItem.collapsed.level-0.has-active {
   --vp-c-text-3: #6e6e66;
   --vp-c-divider: #e6e6e2;
   --vp-c-border: #d9d9d4;
+  /* The edge of a control that has no label of its own, such as the appearance switch, at 3:1 against the page (WCAG 1.4.11). */
+  --ic-c-control-border: #86867f;
+  --vp-input-border-color: var(--ic-c-control-border);
   --vp-c-gutter: #e6e6e2;
   --vp-c-default-soft: #ededea;
 
@@ -362,6 +396,7 @@ html:not(.app-ready) .VPSidebarItem.collapsed.level-0.has-active {
   --vp-c-text-3: #8e8e88;
   --vp-c-divider: #2a2a28;
   --vp-c-border: #3a3a37;
+  --ic-c-control-border: #6a6a64;
   --vp-c-gutter: #0f0f0e;
   --vp-c-default-soft: #242422;
 
@@ -466,8 +501,11 @@ h4,
   clip: auto;
   clip-path: none;
   transform: translateY(-200%);
+  /* Its shadow reached down into the page from above the screen, a grey smudge in the top-left corner. */
+  box-shadow: none;
 }
 
 .VPSkipLink.visually-hidden:focus {
   transform: none;
+  box-shadow: var(--vp-shadow-3);
 }
