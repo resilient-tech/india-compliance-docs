@@ -188,6 +188,12 @@ p > picture > img {
   color: var(--vp-c-brand-1);
 }
 
+/* The title row centres its items, so the stamp is moved up until its base bar sits on the name's baseline. */
+.VPNavBarTitle .nav-mark {
+  margin-inline-end: 8px;
+  transform: translateY(-1.5px);
+}
+
 /* ---------- Links: ink in running text, plain everywhere else ----------
    A link in text keeps the body colour, so the column reads calm, and a green underline marks it.
    A link outside running text sits where only links sit: a nav, a list of pages, a card. It has no underline and turns green on hover.
