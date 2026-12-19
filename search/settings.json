@@ -5,8 +5,9 @@
     "maxValuesPerFacet": 100,
     "minProximity": 1,
     "searchableAttributes": [
-        "hierarchy.lvl1,sidebar",
+        "heading,sidebar",
         "unordered(hierarchy.lvl0)",
+        "unordered(hierarchy.lvl1)",
         "unordered(hierarchy.lvl2)",
         "unordered(hierarchy.lvl3)",
         "unordered(hierarchy.lvl4)",

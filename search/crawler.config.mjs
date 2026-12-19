@@ -13,6 +13,8 @@ function extractor({ lvl0Selector, lvl0Default, pageRank }) {
         source: `({ $, helpers }) => {
   // Glossary popovers repeat a definition inside every sentence that uses the term.
   $(".term-card").remove();
+  // The permalink after each heading would end its text with a zero-width space.
+  $(".vp-doc .header-anchor").remove();
   // The page's sidebar label, so a search for it finds the page when the title uses other words.
   const sidebar = $(".VPSidebarItem.level-1.is-active > .item a .text bdi").first().text().trim();
   const records = helpers.docsearch({
@@ -33,6 +35,9 @@ function extractor({ lvl0Selector, lvl0Default, pageRank }) {
   });
   // Only the title record carries it; on every record, a page would crowd out better matches elsewhere.
   for (const record of records) if (sidebar && record.type === "lvl1") record.sidebar = sidebar;
+  // Every record repeats the page title in hierarchy.lvl1, so a section whose own heading matches the search
+  // ranked below other sections of a page whose title shares a word. Each heading record gets its own text here.
+  for (const record of records) if (record.type !== "content") record.heading = record.hierarchy[record.type];
   return records;
 }`,
     }
