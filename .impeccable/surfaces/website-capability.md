@@ -25,7 +25,7 @@ Proof:
 Constraints:
 
 - The website rules in PRODUCT.md and DESIGN.md.
-- Page load: first load at most 150 KB compressed and 25 KB of JavaScript, plus at most 10 KB for each moment. A page with three moments is at most 180 KB.
+- Page load: first load at most 150 KB compressed and 25 KB of JavaScript. The moments count inside the 150 KB, and each moment is at most 10 KB.
 - Moments copy ERPNext closely, trimmed to the fields that matter. No screen recordings. No value wraps; no text below 12 px; one moment plays at a time.
 - Check every figure in a moment against the demo companies' states and the law.
 - The e-Invoice and e-Waybill page is about the feature in ERPNext. No API product pages or API prices.

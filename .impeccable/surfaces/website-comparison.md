@@ -25,7 +25,7 @@ Constraints:
 
 - Fair, factual, dated and sourced. No "best" or "number one" claims. No claim about another product that its own public pages do not support.
 - Each page shows the date it was last checked. Check it again when a price or the law changes.
-- The website rules in PRODUCT.md and DESIGN.md. Page load: first load at most 150 KB compressed and 25 KB of JavaScript, plus at most 10 KB for each moment.
+- The website rules in PRODUCT.md and DESIGN.md. Page load: first load at most 150 KB compressed and 25 KB of JavaScript. The moments count inside the 150 KB, and each moment is at most 10 KB.
 - No comparisons of API products.
 
 Direction:

@@ -23,7 +23,7 @@ Constraints:
 
 - The website rules in PRODUCT.md and DESIGN.md: teal is the one accent, the stamp in ink beside the name in the header, light and dark, readable at 375 px.
 - Voice: measured marketing copy. Weigh every word. Say what the reader gets; never a list of features.
-- Page load: first load at most 150 KB compressed, fonts included. At most 100 KB of fonts and 25 KB of JavaScript. Each moment adds at most 10 KB. VitePress multi-page mode.
+- Page load: first load at most 150 KB compressed, fonts included. At most 100 KB of fonts and 25 KB of JavaScript. The moments count inside the 150 KB, and each moment is at most 10 KB. VitePress multi-page mode.
 - Moments: drawn close copies of real ERPNext screens, trimmed to the fields that matter, with demo data. Three steps or fewer. No value wraps; no text below 12 px. A pause control; one moment plays at a time. No screen recordings and no video.
 - No testimonials, customer counts or usage numbers until the proof decision below allows them. Never invent them.
 - No error content. No API product pages or API prices.

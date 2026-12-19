@@ -18,7 +18,7 @@ Proof:
 
 - The real prices from the docs credits page: the price steps with GST, the free trial, the smallest order, what uses a credit and how long credits last.
 - The rules: the app is free; 1 request to a government portal is 1 credit; sign-in is free; Frappe Cloud includes the credits.
-- One worked order and one worked estimate with demo data. For example: a business that generates 1,500 e-Invoices a month.
+- One worked order and one worked estimate with demo data. For example, an estimate for an assumed 1,500 e-Invoices a month. The figure is an assumed volume for the example, not usage data.
 
 Constraints:
 
