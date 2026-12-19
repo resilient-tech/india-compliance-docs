@@ -1,4 +1,4 @@
-// Stills for "Reverse ITC and pay GST on advances". No video.
+// Stills for "Reverse ITC" (other_transaction.md) and "GST on advances received" (gst_on_advances.md). No video.
 // The Journal Entry gives back 10% of the ITC on the office rent. The advance is Tanvi Agro Foods' of December 2026.
 export default {
   world: "resilient",
