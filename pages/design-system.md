@@ -25,6 +25,7 @@ import ErpMenu from '../shared/components/moment/ErpMenu.vue'
 import ErpTable from '../shared/components/moment/ErpTable.vue'
 import ErpTabs from '../shared/components/moment/ErpTabs.vue'
 import ErpWindow from '../shared/components/moment/ErpWindow.vue'
+import EInvoiceOnSubmit from '../shared/moments/EInvoiceOnSubmit.vue'
 
 // Made up for the demo: 64 random hex characters, as long as a real IRN.
 const irn = 'd08b1f0a908d9187567130829fd2b0e65137c7eb01fc3fb0fb005c95f96d09ad'
@@ -285,6 +286,28 @@ A still shows the menu or the dialog its script leaves open, wide and as a crop.
 </template>
 </ErpDialog>
 </Moment>
+</div>
+</div>
+
+## An animated moment
+
+The first moment the website plays: the vehicle number goes on a draft invoice, the invoice is submitted, and its IRN and e-Waybill number land on it. The step player plays one moment at a time, the one most in view, and only while the page shows. The pause button stops it on the frame it shows, and a step in the list shows that step's end state. With less motion there is no cursor, and each step fades in.
+
+<div class="ds-moment">
+<EInvoiceOnSubmit />
+</div>
+
+Without scripts, or as a still in the docs, the same moment shows its end state, with the ring on the result.
+
+<div class="ds-moment">
+<EInvoiceOnSubmit id="e-invoice-on-submit-still" mode="still" />
+</div>
+
+As a crop, light and dark. Only one of the two plays at a time.
+
+<div class="ds-pair ds-narrow-pair">
+<div v-for="dark in [false, true]" :key="String(dark)" class="ds-panel ds-narrow" :class="{ dark }">
+<EInvoiceOnSubmit :id="dark ? 'e-invoice-on-submit-crop-dark' : 'e-invoice-on-submit-crop'" crop />
 </div>
 </div>
 
