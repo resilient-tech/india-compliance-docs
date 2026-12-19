@@ -47,6 +47,10 @@
         "name": "ISD (Input Service Distributor)",
         "means": "An office that receives the invoices for services that many branches use. It passes the input tax credit to those branches."
     },
+    "tds": {
+        "name": "TDS (tax deducted at source)",
+        "means": "Income tax that you deduct when you pay a supplier, for example for professional fees. You pay it to the government for the supplier."
+    },
     "lut": {
         "name": "LUT (Letter of Undertaking)",
         "means": "A declaration that you file on the GST Portal. With it, you can export without payment of IGST."

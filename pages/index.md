@@ -28,7 +28,7 @@ Free, open-source app for ERPNext.
 ## Also covered
 
 - [Exports and SEZ](/docs/configuration/exports_and_sez)
-  With IGST or under a LUT
+  With IGST or under a <Term>LUT</Term>
 - [Imports](/docs/configuration/import_and_bill_of_entry)
   Bill of Entry and IGST on imports
 - [Reverse charge](/docs/configuration/reverse_charge)

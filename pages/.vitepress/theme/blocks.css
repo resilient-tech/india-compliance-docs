@@ -191,11 +191,10 @@
   margin-top: 0;
 }
 
-.vp-doc .steps > h3::before {
-  content: counter(step);
-  position: absolute;
-  top: 0;
-  left: calc(-1 * (var(--badge) + 16px));
+/* One step badge for task steps, numbered cards and the home page's start steps; --badge sets its size. */
+.vp-doc .steps > h3::before,
+.vp-doc .cards > ol > li::before,
+.home-steps li::before {
   width: var(--badge);
   height: var(--badge);
   border-radius: 6px;
@@ -206,7 +205,15 @@
   font-size: 14px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  line-height: var(--badge);
   text-align: center;
+}
+
+.vp-doc .steps > h3::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: calc(-1 * (var(--badge) + 16px));
 }
 
 .vp-doc .steps > :last-child {
@@ -554,6 +561,8 @@
 
 /* A numbered list is done in order, so it stays in 1 column and reads top to bottom. */
 .vp-doc .cards > ol {
+  --badge: 28px;
+
   grid-template-columns: 1fr;
   counter-reset: card;
 }
@@ -577,17 +586,8 @@
 .vp-doc .cards > ol > li::before {
   content: counter(card);
   position: absolute;
-  top: 13px;
+  top: 12px;
   left: 16px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 26px;
-  text-align: center;
 }
 
 .vp-doc .cards > :is(ul, ol) > li:hover,
@@ -595,10 +595,11 @@
   border-color: var(--vp-c-brand-1);
 }
 
+/* A teal title, so the card reads as a link on a touch screen too, where there is no hover. */
 .vp-doc .cards > :is(ul, ol) > li > a:first-child {
   display: block;
   margin-bottom: 2px;
-  color: var(--vp-c-text-1);
+  color: var(--vp-c-brand-1);
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
@@ -620,7 +621,7 @@
 
 /* ---------- Glossary term ---------- */
 
-.vp-doc .term {
+:is(.vp-doc, .ic-home) .term {
   /* Chrome keeps a button inline-block, so nowrap stops it wrapping inside its own box. */
   position: relative;
   max-width: 100%;
@@ -640,14 +641,14 @@
 }
 
 /* A wider reach still, past the box. */
-.vp-doc .term::before {
+:is(.vp-doc, .ic-home) .term::before {
   content: "";
   position: absolute;
   inset: -4px -2px;
 }
 
-.vp-doc .term:hover,
-.vp-doc .term[aria-expanded="true"] {
+:is(.vp-doc, .ic-home) .term:hover,
+:is(.vp-doc, .ic-home) .term[aria-expanded="true"] {
   border-bottom-color: var(--vp-c-brand-1);
 }
 
@@ -669,6 +670,12 @@
   color: var(--vp-c-text-2);
   font-size: 14px;
   line-height: 1.55;
+
+  /* The card sits inside its term, so a term in a heading would pass it the heading's type. */
+  font-family: var(--vp-font-family-base);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-wrap: wrap;
 }
 
 .term-card strong {
