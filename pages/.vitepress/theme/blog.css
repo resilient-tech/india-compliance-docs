@@ -545,7 +545,7 @@
 
 /* The blog's topics open a page each, so they look like links in a row of tabs, not like the filter buttons of What's new. */
 .vp-doc nav.blog-filter ul {
-  gap: 4px 20px;
+  gap: 4px 12px;
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
@@ -553,7 +553,7 @@
   justify-content: center;
   min-width: 24px;
   margin-bottom: -1px;
-  padding: 0 2px;
+  padding: 0 6px;
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: 0;
@@ -619,9 +619,13 @@
     display: inline;
   }
 
-  /* The tab line sits under the links. */
+  /* The tab line sits under the links, so the row has no room below them; the focus ring goes inside the link. */
   .vp-doc nav.blog-filter ul {
     padding-bottom: 0;
+  }
+
+  .vp-doc nav.blog-filter a:focus-visible {
+    outline-offset: -2px;
   }
 
   @supports (animation-timeline: scroll()) {
