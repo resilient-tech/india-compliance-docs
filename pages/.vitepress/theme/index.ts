@@ -44,6 +44,8 @@ const eInvoice = '/docs/ewaybill-and-einvoice/generating_e_invoice'
 const eSettings = '/docs/ewaybill-and-einvoice/gst_settings'
 const reverseItc = '/docs/configuration/other_transaction'
 const advances = '/docs/configuration/gst_on_advances'
+const autoRecon = '/docs/purchase-reconciliation/auto_reconcile'
+const onFixedDays = '/docs/purchase-reconciliation/reconciling_purchase#reconcile-automatically-on-fixed-days'
 const movedAnchors: Record<string, string> = {
   '/docs/gst-reports/gstr3b#gst-balance-report': `${reports}#gst-balance`,
   // The old GST Reports page held 3 reports; its redirect lands on GSTR-3B.
@@ -91,6 +93,14 @@ const movedAnchors: Record<string, string> = {
   [`${reverseItc}#reversal-of-gst-on-advance-payment`]: `${advances}#use-the-advance-in-the-invoice`,
   [`${reverseItc}#gstr-1-report`]: `${advances}#check-the-advance-in-gstr-1`,
   [`${reverseItc}#gst-advance-detail-report`]: `${advances}#see-the-advances-that-you-did-not-use-yet`,
+  // Auto reconcile is now the last section of Reconcile purchases; its _redirects line covers links from outside the site.
+  [autoRecon]: onFixedDays,
+  [`${autoRecon}#setup-auto-reconciliation`]: onFixedDays,
+  [`${autoRecon}#before-you-begin`]: onFixedDays,
+  [`${autoRecon}#steps`]: onFixedDays,
+  [`${autoRecon}#select-the-days`]: '/docs/purchase-reconciliation/reconciling_purchase#select-the-days',
+  [`${autoRecon}#log-in-to-the-gst-portal-for-each-gstin`]: '/docs/purchase-reconciliation/reconciling_purchase#log-in-to-the-gst-portal-for-each-gstin',
+  [`${autoRecon}#if-auto-reconciliation-does-not-run`]: '/docs/purchase-reconciliation/reconciling_purchase#if-auto-reconciliation-does-not-run',
 }
 
 // Anchors renamed in Dec 2026 to the words of their heading; a link to the old one lands on the same heading.
@@ -283,9 +293,6 @@ const renamedAnchors: Record<string, Record<string, string>> = {
     'proper-gst-account': 'gst-accounts',
     'wrong-address-on-submitted-invoice': 'a-submitted-invoice-has-the-address-of-the-wrong-office',
     'document-name': 'naming-series-should-not-exceed-16-characters-for-gst',
-  },
-  '/docs/purchase-reconciliation/auto_reconcile': {
-    'setup-auto-reconciliation': 'steps',
   },
   '/docs/purchase-reconciliation/purchase_reconciliation_setup': {
     'configuration-on-gst-portal': 'turn-on-api-access-on-the-gst-portal',

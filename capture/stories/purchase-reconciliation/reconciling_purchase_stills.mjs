@@ -1,5 +1,5 @@
-// Stills for reconciling_purchase.md, on the same September 2026 data as the video. The last 3 are for auto_reconcile.md
-// and purchase_reconciliation_setup.md.
+// Stills for reconciling_purchase.md, on the same September 2026 data as the video. The last 3 are for its auto
+// reconciliation section and purchase_reconciliation_setup.md.
 export default {
   world: "resilient",
   url: "/desk/purchase-reconciliation-tool",
@@ -143,7 +143,7 @@ export default {
     // The status has no space above it, so ring the whole field.
     await d.shot("pi_status", [field("supplier"), field("bill_date"), status], { ring: field("bill_no") });
 
-    // auto_reconcile.md: the download that starts a login for every GSTIN.
+    // Auto reconciliation: the download that starts a login for every GSTIN.
     await page.setViewportSize({ width: 1008, height: 1100 });
     await page.goto(new URL("/desk/purchase-reconciliation-tool", page.url()).href);
     await d.ready();
