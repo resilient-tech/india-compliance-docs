@@ -5,7 +5,7 @@ The search box on docs.indiacompliance.app uses Algolia: app `RFULW5EJJD`, index
 | File | What it sets |
 | --- | --- |
 | `crawler.config.mjs` | The crawler: which pages it reads, the selectors for each record, and the page rank of each kind of page. It holds no key; the crawler keeps its own. |
-| `settings.json` | The index settings: searchable attributes, ranking, typo rules. |
+| `settings.json` | The index settings: searchable attributes, ranking, typo rules. A page's title and its sidebar label rank first, then the sidebar group, then the other headings and the text. |
 | `synonyms.json` | The synonyms kept by hand. |
 
 `scripts/build_synonyms.mjs` adds two kinds of synonyms to the hand-kept ones:
@@ -17,7 +17,7 @@ The search box on docs.indiacompliance.app uses Algolia: app `RFULW5EJJD`, index
 
 - **Search push** (`.github/workflows/search-push.yml`) runs after a merge to `main` that changes this folder, the glossary or an error page. It builds the site, then `scripts/push_search.mjs` pushes the settings and all synonyms, and replaces every synonym on the index. It sends the crawler config, and starts a recrawl, only when the config differs from the live one.
 - **Docs checks** runs `node scripts/push_search.mjs --check` on every pull request. A bad file fails there, before the merge.
-- **Search check** recrawls each night when a page changed, and checks that each error code and message finds its heading.
+- **Search check** recrawls each night when a page changed. It checks that each error code and message finds its heading, and that each sidebar page is the first hit for its sidebar label and for its title.
 - **Search report** updates the issue "Docs searches with no results" every Monday with the past week's searches that found nothing.
 
 ## Add a synonym

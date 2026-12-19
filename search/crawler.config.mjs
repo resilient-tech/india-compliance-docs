@@ -13,7 +13,9 @@ function extractor({ lvl0Selector, lvl0Default, pageRank }) {
         source: `({ $, helpers }) => {
   // Glossary popovers repeat a definition inside every sentence that uses the term.
   $(".term-card").remove();
-  return helpers.docsearch({
+  // The page's sidebar label, so a search for it finds the page when the title uses other words.
+  const sidebar = $(".VPSidebarItem.level-1.is-active > .item a .text bdi").first().text().trim();
+  const records = helpers.docsearch({
     recordProps: {
       // Search shows each hit under the page's sidebar group.
       lvl0: { selectors: ${JSON.stringify(lvl0Selector)}, defaultValue: ${JSON.stringify(lvl0Default)} },
@@ -29,6 +31,9 @@ function extractor({ lvl0Selector, lvl0Default, pageRank }) {
     aggregateContent: true,
     recordVersion: "v3",
   });
+  // Only the title record carries it; on every record, a page would crowd out better matches elsewhere.
+  for (const record of records) if (sidebar && record.type === "lvl1") record.sidebar = sidebar;
+  return records;
 }`,
     }
 }
