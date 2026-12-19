@@ -1,7 +1,8 @@
-// node scripts/check_moments.mjs <baseURL> [--pages /design-system,/] [--part layout|behaviour]
+// node scripts/check_moments.mjs <baseURL> [--pages /,/design-system] [--part layout|behaviour]
 // Layout: loads each page at 375, 768, 1280 and 1440 wide, in light and dark, and checks every drawn ERPNext screen ([data-moment]):
 // no text in it wraps onto a second line, no value is cut off, and no text renders below 12px, measured from the rendered boxes
 // so a scaled screen counts as it shows. An animated moment is checked at the end of each of its steps.
+// With / in --pages it also checks the docs home: each stop's screen is a still moment, no player loads, and on paper every still shows and passes the same checks.
 // Behaviour: plays the moments on /design-system and checks the step player against the cases (a) to (i) below.
 // Exits 1 with one line per failure.
 import fs from 'node:fs'
@@ -28,10 +29,10 @@ const option = (name) => {
   const at = args.indexOf(name)
   return at === -1 ? undefined : args.splice(at, 2)[1]
 }
-const pages = (option('--pages') ?? '/design-system').split(',')
+const pages = (option('--pages') ?? '/,/design-system').split(',')
 const part = option('--part')
 const [baseURL] = args
-if (!baseURL) throw new Error('Usage: node scripts/check_moments.mjs <baseURL> [--pages /design-system,/] [--part layout|behaviour]')
+if (!baseURL) throw new Error('Usage: node scripts/check_moments.mjs <baseURL> [--pages /,/design-system] [--part layout|behaviour]')
 
 // Runs in the page: returns one line per problem.
 function inspect(minText) {
@@ -160,6 +161,53 @@ async function layout() {
         await context.close()
       }
     }
+  }
+}
+
+// ---------- Home: each stop of the month shows a still moment ----------
+
+// Runs in the page: one line per stop whose screen is not a still, or per still that does not show.
+function homeStills() {
+  const problems = []
+  const screens = [...document.querySelectorAll('.month-stop .screen')]
+  if (!screens.length) return ['no stop screens on the page']
+  for (const screen of screens) {
+    const stop = screen.closest('[data-stop]')?.dataset.stop
+    const still = screen.querySelector('[data-moment][data-mode="still"]')
+    if (!still) {
+      problems.push(`${stop}: the screen holds no still moment`)
+      continue
+    }
+    const box = still.querySelector('.ic-moment-screen')?.getBoundingClientRect()
+    // A hidden or see-through still keeps its box, so its box alone does not say it shows.
+    if (!box?.width || !box.height || !still.checkVisibility({ visibilityProperty: true, opacityProperty: true })) problems.push(`${stop}: the still does not show`)
+  }
+  if (document.querySelector('[data-moment][data-mode="animated"]')) problems.push('an animated moment is on the page')
+  return problems
+}
+
+async function home() {
+  for (const width of [375, 1280]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: 'light' })
+    const page = await context.newPage()
+    const player = []
+    page.on('request', (request) => /\/player\.[^/]*\.js/.test(request.url()) && player.push(request.url()))
+    const response = await page.goto(new URL('/', baseURL).href, { waitUntil: 'networkidle' })
+    if (!response || response.status() >= 400) {
+      fail(`home ${width}: the page answered ${response ? response.status() : 'no response'}`)
+      await context.close()
+      continue
+    }
+    await page.evaluate(() => document.fonts.ready)
+    const problems = (await page.evaluate(homeStills)).map((problem) => `home ${width}: ${problem}`)
+    if (player.length) problems.push(`home ${width}: the step player loads`)
+    // Paper: every still prints, and passes the screen's checks there too: no text wraps or is cut, none under 12px.
+    await page.emulateMedia({ media: 'print' })
+    problems.push(...(await page.evaluate(homeStills)).map((problem) => `home ${width} print: ${problem}`))
+    problems.push(...(await page.evaluate(inspect, MIN_TEXT)).map((problem) => `home ${width} print: ${problem}`))
+    problems.forEach(fail)
+    if (!problems.length) pass(`home ${width}, screen and print`)
+    await context.close()
   }
 }
 
@@ -641,6 +689,7 @@ async function behaviour() {
 
 try {
   if (part !== 'behaviour') await layout()
+  if (part !== 'behaviour' && pages.includes('/')) await home()
   if (part !== 'layout') await behaviour()
 } finally {
   await browser.close()

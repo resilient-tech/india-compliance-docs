@@ -49,6 +49,16 @@ export function nextDue(today: Day) {
   }
 }
 
+// Law: GSTR-1 is due by the 11th and GSTR-2B comes out on the 14th (CGST Rule 60(7)), so until then the example screens show the month before.
+// GSTR-3B turns to last month on the 12th, when its due date becomes the next one, so it matches the due tag.
+export function shownMonths({ day, month, year }: Day) {
+  const back = (n: number) => {
+    const d = new Date(Date.UTC(year, month - 1 - n, 1))
+    return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1 }
+  }
+  return { filed: back(day > 11 ? 1 : 2), matched: back(day >= 14 ? 1 : 2), matchedLast: day >= 14, checked: back(day >= 12 ? 1 : 2) }
+}
+
 // Today one day from a date on the rail would crowd it, so the date carries today as a note instead.
 export function todayOnRail(today: Day, keyDays: number[], plainDays: number[]) {
   const due = nextDue(today)

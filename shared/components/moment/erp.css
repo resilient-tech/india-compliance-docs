@@ -15,8 +15,8 @@
   --erp-on-primary: #ffffff;
   --erp-pill-bg: #fff4d3;
   --erp-pill: #bb6f0c;
-  --erp-green-bg: #e4f5ec;
-  --erp-green: #137a49;
+  --erp-green-bg: #e4faeb;
+  --erp-green: #14804d;
   --erp-red-bg: #ffe7e7;
   --erp-red: #b41d1d;
   --erp-cell: #525252;
@@ -47,8 +47,8 @@
   --erp-on-primary: #171717;
   --erp-pill-bg: #452608;
   --erp-pill: #e9a144;
-  --erp-green-bg: #12301f;
-  --erp-green: #4cd48f;
+  --erp-green-bg: #0e3521;
+  --erp-green: #7dc5a2;
   --erp-red-bg: #592222;
   --erp-red: #ff7575;
   --erp-cell: #999999;
@@ -122,6 +122,7 @@
 
 /* A pill, a check's label and table cells are ERPNext's only text under 14px; on a screen drawn smaller they grow, so they never render under 12px. */
 .erp-pill {
+  position: relative;
   display: inline-flex;
   align-items: center;
   height: 20px;
@@ -248,7 +249,7 @@
   background: var(--erp-input-ro);
 }
 
-/* A read-only link, such as the customer on a submitted invoice, shows in bold ink. */
+/* A Link field, such as the customer on a submitted invoice, and a filled required field show in bold ink. */
 .erp-control.is-link {
   font-weight: 600;
   color: var(--erp-text);
@@ -277,6 +278,28 @@
 .erp-select-icon {
   margin: 0 1px 0 auto;
   opacity: 0.8;
+}
+
+/* A report's filters sit side by side, each as wide as its value, and wrap onto the next line when the screen is narrow. */
+.erp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 16px;
+}
+
+.erp-filters > * {
+  flex: none;
+}
+
+/* A page's labelled filters share the row in equal columns, 30px apart, as a form's fields do, and never shrink below their value. */
+.erp-filters:has(.erp-label) {
+  column-gap: 30px;
+}
+
+.erp-filters:has(.erp-label) > * {
+  flex: 1 1 0;
+  min-width: max-content;
 }
 
 .erp-check {
@@ -315,7 +338,7 @@
   white-space: nowrap;
 }
 
-/* ---------- Table: a form's child table, borders and header as ERPNext draws them ---------- */
+/* ---------- Table: a form's child table or a query report's grid, borders and header as ERPNext draws them ---------- */
 
 /* One grid for the whole table, so a column is as wide as its widest amount in every row. */
 .erp-table {
@@ -328,10 +351,20 @@
 }
 
 .erp-table-row {
+  position: relative;
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   height: 43px;
+}
+
+/* A report's group and total rows are bold, their amounts in ink. */
+.erp-table-row.is-bold {
+  font-weight: 600;
+}
+
+.erp-table-row.is-bold .erp-table-cell {
+  color: var(--erp-text);
 }
 
 .erp-table-row + .erp-table-row + .erp-table-row {
@@ -365,6 +398,49 @@
   /* An amount too long for its cell then runs out on the right, where the check can see it. */
   justify-content: safe flex-end;
   color: var(--erp-cell);
+}
+
+.erp-table-cell.is-center {
+  justify-content: center;
+}
+
+/* A Link column, such as Account Head, shows its cells in bold ink. */
+.erp-table-cell.is-link {
+  font-weight: 600;
+  color: var(--erp-text);
+}
+
+/* A query report's grid: 14px ink text with even-width figures, a 34px header, 33px rows, row numbers and a 19px title. */
+.erp-table-field.is-report > .erp-label {
+  margin-bottom: 12px;
+  font-size: 19px;
+  line-height: 28px;
+}
+
+.erp-table-field.is-report > .erp-table {
+  font-size: max(14px, 12px / var(--erp-zoom, 1));
+  font-variant-numeric: tabular-nums;
+}
+
+.erp-table-field.is-report .erp-table-row {
+  height: 33px;
+}
+
+.erp-table-field.is-report .erp-table-head {
+  height: 34px;
+}
+
+.erp-table-field.is-report .erp-table-cell {
+  color: var(--erp-text);
+}
+
+.erp-table-cell.is-number {
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.erp-table-row.is-total {
+  border-top: 2px solid var(--erp-div);
 }
 
 /* ---------- Dropdown menu ---------- */
@@ -650,6 +726,38 @@
   .ic-moment-canvas .erp-actions .erp-btn > .erp-menu {
     right: 0;
     left: auto;
+  }
+}
+
+/* From 400px a crop's header is one line, as ERPNext's is: doctype / title, then the pill, which wraps under a title too long to share it. */
+@container ic-moment (400px <= width < 86em) {
+  .ic-moment-canvas .erp-window:not(.is-stacked) .erp-head {
+    row-gap: 4px;
+    padding: 12px 16px;
+  }
+
+  .ic-moment-canvas .erp-window:not(.is-stacked) .erp-title {
+    display: block;
+  }
+
+  .ic-moment-canvas .erp-window:not(.is-stacked) .erp-doctype {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .ic-moment-canvas .erp-window:not(.is-stacked) .erp-sep {
+    display: inline;
+  }
+}
+
+/* A crop under 380px wide keeps only what fits: parts and table columns marked wide leave it. */
+@container ic-moment (width < 380px) {
+  .ic-moment-canvas [data-crop='wide'] {
+    display: none;
+  }
+
+  .ic-moment-canvas .erp-table {
+    grid-template-columns: var(--erp-table-cols-narrow, var(--erp-table-cols));
   }
 }
 

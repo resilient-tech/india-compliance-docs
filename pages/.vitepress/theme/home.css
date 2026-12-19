@@ -390,13 +390,13 @@
     border-top: 0;
   }
 
-  .month-stop .screen {
-    box-shadow: none;
+  .month-stop .screen .erp-window {
+    box-shadow: 0 0 0 1px var(--erp-div);
     transition: box-shadow 0.4s ease-out;
   }
 
-  .month-stop.is-active .screen {
-    box-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.35);
+  .month-stop.is-active .screen .erp-window {
+    box-shadow: 0 0 0 1px var(--erp-div), 0 20px 44px -30px rgba(0, 0, 0, 0.35);
   }
 }
 
@@ -461,210 +461,22 @@
   line-height: 22px;
 }
 
-/* ---------- Screens: product moments drawn in the docs' own type and colours ---------- */
+/* ---------- Screens: a still of the real ERPNext screen, cropped to what the stop is about ---------- */
 
 .screen {
   margin: 0;
-  padding: 20px 22px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
-  background-color: var(--vp-c-bg);
-  box-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.35);
-  color: var(--vp-c-text-1);
-  font-size: 14px;
-  line-height: 20px;
 }
 
-.screen-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 10px;
+/* The stop's own copy says what the screen shows, so the still's step list stays hidden. */
+.month-stop .screen .ic-moment-steps {
+  display: none;
 }
 
-.screen-head b {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.screen-head span {
-  color: var(--vp-c-text-2);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-
-.screen .chip {
-  margin-left: auto;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: 20px;
-}
-
-.screen-fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px 16px;
-  margin: 18px 0 0;
-}
-
-.screen-fields dt {
-  color: var(--vp-c-text-2);
-  font-size: 12px;
-  line-height: 18px;
-}
-
-.screen-fields dd {
-  margin: 2px 0 0;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-/* The ring pads its number and gives the padding back, so the number stays on the column edge. */
-.screen-fields .ring {
-  display: inline-block;
-  margin: 2px -6px 0;
-  padding: 1px 6px;
-  outline-offset: 0;
-}
-
-.screen-rows {
-  margin-top: 16px;
-  border-top: 1px solid var(--vp-c-divider);
-}
-
-.screen-rows > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.screen-rows > div:last-child {
-  border-bottom: 0;
-}
-
-.screen-rows span {
-  color: var(--vp-c-text-2);
-}
-
-.screen-rows b {
-  white-space: nowrap;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
-.screen-rows.is-checks span::before {
-  content: "✓";
-  margin-right: 8px;
-  color: var(--vp-c-brand-1);
-  font-weight: 700;
-}
-
-/* The capture kit's green ring marks what the stop is about. */
-.screen .ring {
-  border-radius: 6px;
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 3px;
-}
-
-.screen-rows > .ring {
-  margin: 4px 0;
-  padding: 8px;
-  border-bottom: 0;
-}
-
-.screen-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.screen-steps li {
-  padding: 8px 10px;
-  border-radius: 8px;
-  background-color: var(--vp-c-bg-soft);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.screen-steps li::before {
-  content: "✓";
-  margin-right: 6px;
-  color: var(--vp-c-brand-1);
-}
-
-/* Three steps share a phone's width, so each label stays on one line without its tick. */
-@media (max-width: 480px) {
-  .screen-steps li {
-    padding: 8px 6px;
-    font-size: 12px;
-    white-space: nowrap;
-    text-align: center;
+/* On paper a screen is never split across 2 sheets. */
+@media print {
+  .month-stop .screen {
+    break-inside: avoid;
   }
-
-  .screen-steps li::before {
-    display: none;
-  }
-}
-
-.screen-bars {
-  display: grid;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.screen-bars > div {
-  display: grid;
-  grid-template-columns: 128px minmax(0, 1fr) 28px;
-  align-items: center;
-  gap: 12px;
-  padding: 4px 0;
-}
-
-.screen-bars > .ring {
-  padding: 4px 6px;
-}
-
-.screen-bars span {
-  color: var(--vp-c-text-2);
-  font-size: 13px;
-}
-
-/* An <i> is italic by default, and that alone makes the browser fetch Inter's italic font. */
-.screen-bars i {
-  position: relative;
-  font-style: normal;
-  height: 8px;
-  border-radius: 4px;
-  background-color: var(--vp-c-bg-soft);
-  overflow: hidden;
-}
-
-.screen-bars i::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: var(--w);
-  border-radius: 4px;
-  background-color: var(--vp-c-brand-1);
-}
-
-.screen-bars i.warn::before {
-  background-color: var(--vp-c-warning-1);
-}
-
-.screen-bars b {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -672,7 +484,7 @@
   .month-strip a,
   .month-strip a::after,
   .month-rail li .month-tick,
-  .month-stop .screen {
+  .month-stop .screen .erp-window {
     transition: none;
   }
 }

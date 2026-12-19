@@ -5,7 +5,8 @@ import './erp.css'
 
 const props = withDefaults(
   defineProps<{
-    label: string
+    // A report's filter has no label.
+    label?: string
     value?: string
     kind?: 'data' | 'readonly' | 'select' | 'check'
     required?: boolean
@@ -13,11 +14,11 @@ const props = withDefaults(
     // Columns of the form's three it spans, when one is too narrow and the whole row too wide.
     span?: number
     identifier?: boolean
-    // A Link field: read only, ERPNext shows its value in bold ink.
+    // A Link field, or a filled required one: ERPNext shows its value in bold ink.
     link?: boolean
     k?: string
   }>(),
-  { value: '', kind: 'data' },
+  { label: '', value: '', kind: 'data' },
 )
 // The ring frames the control; data-part names the whole field, label and all, for a reveal.
 const ring = inject(ringTarget, undefined)
@@ -35,10 +36,10 @@ const short = computed(() => (props.identifier && props.value.length > 25 ? `${p
       <span class="erp-check-label" data-value>{{ label }}</span>
     </div>
     <template v-else>
-      <div class="erp-label">{{ label }}<span v-if="required" class="erp-req"> *</span></div>
+      <div v-if="label" class="erp-label">{{ label }}<span v-if="required" class="erp-req"> *</span></div>
       <div
         class="erp-control"
-        :class="{ 'is-readonly': kind === 'readonly', 'is-link': kind === 'readonly' && link }"
+        :class="{ 'is-readonly': kind === 'readonly', 'is-link': link }"
         :data-k="k"
         :data-ring="ringed"
       >

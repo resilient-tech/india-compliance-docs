@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import Term from './Term.vue'
-import { type Day, indiaToday, lastFinancialYear, monthName, nextDue, todayOnRail } from '../composables/gstMonth'
+import SaleStill from '../../../../shared/moments/SaleStill.vue'
+import BillStill from '../../../../shared/moments/BillStill.vue'
+import Gstr1Still from '../../../../shared/moments/Gstr1Still.vue'
+import Gstr2bStill from '../../../../shared/moments/Gstr2bStill.vue'
+import Gstr3bStill from '../../../../shared/moments/Gstr3bStill.vue'
+import Gstr9Still from '../../../../shared/moments/Gstr9Still.vue'
+import { type Day, indiaToday, lastFinancialYear, monthName, nextDue, shownMonths, todayOnRail } from '../composables/gstMonth'
 
 // day: where the stop sits on the rail; 0 is every day, and the annual return sits below the month.
 const stops = [
@@ -15,31 +21,31 @@ const stops = [
     id: 'bill', day: 0, short: 'Daily', when: 'Daily', title: 'ITC on every bill',
     text: 'Each bill shows the input tax credit that you can claim. TDS is deducted when it applies.',
     link: { text: 'Purchase invoices', href: '/docs/configuration/purchase_transaction' },
-    label: 'Example Purchase Invoice with IGST, the ITC to claim and TDS deducted',
+    label: 'Example Purchase Invoice with IGST as the ITC to claim, and TDS deducted',
   },
   {
     id: 'gstr1', day: 11, short: '11', when: '11th', title: 'File GSTR-1',
     text: 'Prepared from your sales, then uploaded and filed with an OTP, without leaving ERPNext.',
     link: { text: 'GSTR-1', href: '/docs/gst-reports/gstr1' },
-    label: 'Example GSTR-1 for last month, generated, uploaded and filed',
+    label: 'Example filed GSTR-1 with its B2B and export invoices',
   },
   {
     id: 'gstr2b', day: 14, short: '14', when: '14th', title: 'Match with GSTR-2B',
     text: 'Match your purchases with GSTR-2B, and accept or reject supplier invoices in IMS.',
     link: { text: 'Reconcile purchases', href: '/docs/purchase-reconciliation/reconciling_purchase' },
-    label: 'Example match summary of purchases against GSTR-2B',
+    label: 'Example match summary against GSTR-2B: 2 bills match exactly and 1 is only in your books',
   },
   {
     id: 'gstr3b', day: 20, short: '20', when: '20th', title: 'Check GSTR-3B',
     text: 'Filled from your books. Check it against the GST Portal, then file it there.',
     link: { text: 'GSTR-3B', href: '/docs/gst-reports/gstr3b' },
-    label: 'Example GSTR-3B for last month with the tax to pay',
+    label: 'Example GSTR-3B Details: the ITC of the 2 matched bills and of an import of services, and the total',
   },
   {
     id: 'gstr9', day: 99, short: 'Yearly', when: 'Once a year, by 31 December', title: 'Fill GSTR-9',
     text: 'Your GST reports give the amount for each table of the annual return.',
     link: { text: 'GSTR-9', href: '/docs/gst-reports/gstr9' },
-    label: 'Example GSTR-9 tables and the reports that give their amounts',
+    label: 'Example GST Sales Register for the last financial year, with the sales for tables 4 and 5 of GSTR-9',
   },
 ]
 
@@ -59,10 +65,13 @@ const copy = Object.fromEntries(stops.map((stop) => [stop.id, { title: whole(sto
 const activeId = ref(stops[0].id)
 const monthLong = ref('')
 const monthShort = ref('')
-// The example screens show the last month and the last financial year, so they never look out of date.
-const period = ref('November')
-const periodYear = ref(2026)
+// The example screens follow today, so they never look out of date: the last financial year, GSTR-1 for a month already filed,
+// and the match and GSTR-3B for a month whose GSTR-2B is out, so no screen runs ahead of the due tags.
 const financialYear = ref('2025-26')
+const filed = ref({ month: 11, year: 2026 })
+const matched = ref({ month: 11, year: 2026 })
+const matchedLast = ref(true)
+const checked = ref({ month: 11, year: 2026 })
 const today = ref<Day>()
 // The rail's end mark is the month's last day, so November ends at 30.
 const lastDay = computed(() => (today.value ? new Date(Date.UTC(today.value.year, today.value.month, 0)).getUTCDate() : 31))
@@ -95,13 +104,15 @@ let stopListening = () => {}
 onMounted(() => {
   const now = indiaToday()
   const { month, year } = now
-  const last = month === 1 ? [year - 1, 12] : [year, month - 1]
   monthLong.value = monthName(year, month)
   monthShort.value = monthName(year, month, 'short')
   today.value = now
-  period.value = monthName(last[0], last[1])
-  periodYear.value = last[0]
   financialYear.value = lastFinancialYear(now)
+  const shown = shownMonths(now)
+  filed.value = shown.filed
+  matched.value = shown.matched
+  matchedLast.value = shown.matchedLast
+  checked.value = shown.checked
   due.value = nextDue(now)
 
   // The stop across the middle of the screen lights its date on the rail and on the phone strip; the band only says when to look.
@@ -223,74 +234,12 @@ function go(event: MouseEvent, id: string) {
         </div>
 
         <figure class="screen" role="img" :aria-label="stop.label">
-          <template v-if="stop.id === 'sale'">
-            <div class="screen-head"><b>Sales Invoice</b><span>SINV-26-00037</span><em class="chip">e-Invoice generated</em></div>
-            <dl class="screen-fields">
-              <div><dt>Customer</dt><dd>Rangoli Apparels Pvt Ltd</dd></div>
-              <div><dt>Place of supply</dt><dd>29-Karnataka</dd></div>
-              <div><dt>e-Waybill</dt><dd><span class="ring">2310 4521 8890</span></dd></div>
-            </dl>
-            <div class="screen-rows">
-              <div><span>Taxable value</span><b>₹ 3,00,000.00</b></div>
-              <div><span>IGST 5%</span><b>₹ 15,000.00</b></div>
-            </div>
-          </template>
-
-          <template v-else-if="stop.id === 'bill'">
-            <div class="screen-head"><b>Purchase Invoice</b><span>PINV-26-00031</span><em class="chip">GSTIN active</em></div>
-            <dl class="screen-fields">
-              <div><dt>Supplier</dt><dd>Frappe Technologies Pvt Ltd</dd></div>
-              <div><dt>Professional fees</dt><dd>₹ 60,000.00</dd></div>
-            </dl>
-            <div class="screen-rows">
-              <div><span>IGST 18%</span><b>₹ 10,800.00</b></div>
-              <div class="ring"><span>ITC you can claim</span><b>₹ 10,800.00</b></div>
-              <div><span>TDS on professional fees, 10%</span><b>₹ 6,000.00</b></div>
-            </div>
-          </template>
-
-          <template v-else-if="stop.id === 'gstr1'">
-            <div class="screen-head"><b>GSTR-1</b><span>{{ period }} {{ periodYear }}</span></div>
-            <ol class="screen-steps">
-              <li>Generated</li>
-              <li>Uploaded</li>
-              <li class="ring">Filed</li>
-            </ol>
-            <div class="screen-rows">
-              <div><span>B2B, 42 invoices</span><b>₹ 18,40,000.00</b></div>
-              <div><span>Exports, 3 invoices</span><b>₹ 2,75,000.00</b></div>
-              <div><span>Credit notes, 2</span><b>– ₹ 36,000.00</b></div>
-            </div>
-          </template>
-
-          <template v-else-if="stop.id === 'gstr2b'">
-            <div class="screen-head"><b>Purchase Reconciliation</b><span>GSTR-2B, {{ period }}</span></div>
-            <div class="screen-bars">
-              <div class="ring"><span>Exact match</span><i style="--w: 84%" /><b>38</b></div>
-              <div><span>Suggested match</span><i style="--w: 7%" /><b>3</b></div>
-              <div><span>Mismatch</span><i class="warn" style="--w: 2%" /><b>1</b></div>
-              <div><span>Only in GSTR-2B</span><i class="warn" style="--w: 2%" /><b>1</b></div>
-              <div><span>Only in your books</span><i class="warn" style="--w: 4%" /><b>2</b></div>
-            </div>
-          </template>
-
-          <template v-else-if="stop.id === 'gstr3b'">
-            <div class="screen-head"><b>GSTR-3B</b><span>{{ period }} {{ periodYear }}</span><em class="chip">From your books</em></div>
-            <div class="screen-rows">
-              <div><span>3.1(a) Tax on outward supplies</span><b>₹ 4,12,500.00</b></div>
-              <div><span>4(A)(5) All other ITC</span><b>₹ 2,96,300.00</b></div>
-              <div class="ring"><span>Tax to pay in cash</span><b>₹ 1,16,200.00</b></div>
-            </div>
-          </template>
-
-          <template v-else>
-            <div class="screen-head"><b>GSTR-9</b><span>{{ financialYear }}</span></div>
-            <div class="screen-rows is-checks">
-              <div><span>Tables 4 and 5</span><b>GST Sales Register</b></div>
-              <div><span>Table 6</span><b>Summary of ITC Availed</b></div>
-              <div><span>Table 17</span><b>HSN-wise Summary</b></div>
-            </div>
-          </template>
+          <SaleStill v-if="stop.id === 'sale'" />
+          <BillStill v-else-if="stop.id === 'bill'" />
+          <Gstr1Still v-else-if="stop.id === 'gstr1'" :month="monthName(filed.year, filed.month)" :year="filed.year" />
+          <Gstr2bStill v-else-if="stop.id === 'gstr2b'" :month="matched.month" :year="matched.year" :last-month="matchedLast" />
+          <Gstr3bStill v-else-if="stop.id === 'gstr3b'" :month="monthName(checked.year, checked.month)" :year="checked.year" />
+          <Gstr9Still v-else :financial-year="financialYear" />
         </figure>
       </section>
 
