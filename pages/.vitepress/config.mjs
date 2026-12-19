@@ -211,6 +211,10 @@ export default defineConfig({
             alias: [{
                 find: /^.*\/VPDocFooterLastUpdated\.vue$/,
                 replacement: fileURLToPath(new URL('./theme/components/LastUpdated.vue', import.meta.url)),
+            }, {
+                // "On this page" marks a section once its heading is in the top third of the screen.
+                find: /^.*\/VPDocAsideOutline\.vue$/,
+                replacement: fileURLToPath(new URL('./theme/components/DocAsideOutline.vue', import.meta.url)),
             }],
         },
         build: {

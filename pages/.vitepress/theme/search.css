@@ -228,6 +228,22 @@ html body:has(.DocSearch-Container) {
   }
 }
 
+/* The error entry a link or search hit landed on keeps a rule in the gutter, as the entries look alike. */
+.vp-doc section.error-entry:has(> .is-target) {
+  position: relative;
+}
+
+.vp-doc section.error-entry:has(> .is-target)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -14px;
+  width: 3px;
+  border-radius: 2px;
+  background-color: var(--vp-c-brand-1);
+}
+
 /* Less motion: the mark shows and goes, with no fade. */
 @media (prefers-reduced-motion: reduce) {
   .vp-doc .is-landed {
