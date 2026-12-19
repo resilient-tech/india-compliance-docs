@@ -194,47 +194,55 @@ p > picture > img {
   transform: translateY(-1.5px);
 }
 
-/* ---------- Links: underlined in running text, underlined on hover everywhere else ----------
-   Green sits at 2.7:1 against the black text in light and 1.6:1 in dark, under the 3:1 that colour alone needs, so the underline marks a link in text.
-   One underline for every link, so a rule elsewhere only turns the line on with text-decoration-line. */
-a,
+/* ---------- Links: ink in running text, plain everywhere else ----------
+   A link in text keeps the body colour, so the column reads calm, and a green underline marks it.
+   A link outside running text sits where only links sit: a nav, a list of pages, a card. It has no underline and turns green on hover.
+   Rules elsewhere only set colour and shape; the underline is set here alone. */
+:root {
+  /* At 70% the line keeps 3:1 against the page: 3.3:1. */
+  --ic-link-line: color-mix(in srgb, var(--vp-c-brand-1) 70%, transparent);
+}
+
+.dark {
+  /* The dark green is brighter, so 55% keeps 3:1: 3.8:1. */
+  --ic-link-line: color-mix(in srgb, var(--vp-c-brand-1) 55%, transparent);
+}
+
 .vp-doc a,
-.custom-block a,
-.copy-markdown button {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  /* At 70% the line keeps 3:1 against the page in both themes. */
-  text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
+.vp-doc .custom-block a,
+.version-banner a,
+.DocSearch-NoResults :is(.DocSearch-Help, .ic-search-help) a,
+.home-footer-brand p:not(.home-footer-name) a,
+.month-link {
+  color: var(--vp-c-text-1);
+  font-weight: 500;
+  text-decoration: underline 1px var(--ic-link-line);
+  text-underline-offset: 0.28em;
 }
 
-a:hover,
 .vp-doc a:hover,
-.custom-block a:hover,
-.copy-markdown button:hover {
-  text-decoration-thickness: 2px;
-  text-decoration-color: currentColor;
+.vp-doc .custom-block a:hover,
+.version-banner a:hover,
+.DocSearch-NoResults :is(.DocSearch-Help, .ic-search-help) a:hover,
+.home-footer-brand p:not(.home-footer-name) a:hover,
+.month-link:hover {
+  color: var(--vp-c-brand-1);
+  text-decoration-color: var(--vp-c-brand-1);
 }
 
-/* The hover reads from the thicker line, so the callout's link no longer fades. */
+/* VitePress fades a callout's link on hover; the green says hover instead. */
 .custom-block a:hover {
   opacity: 1;
 }
 
-/* A link outside running text sits where only links sit: a nav, a list of pages, a card. It shows its line on hover. */
-.VPNavBarMenuLink:hover > span,
-.VPSidebarItem.is-link > .item > .link:hover .text,
-.VPDocAsideOutline .outline-link:hover,
-.VPDocFooter .edit-link-button:hover,
-.VPDocFooter .pager-link:hover .title,
-.vp-doc .cards > :is(ul, ol) > li:hover:not(:has(> a:not(:first-child):hover)) > a:first-child {
-  text-decoration-line: underline;
+/* A source line is muted, and its link with it until hover. */
+.vp-doc small a {
+  color: inherit;
 }
 
-/* A nav link draws its line on the words inside it, and a line's thickness and colour do not pass down, so they are set there too. */
-a:hover *,
-.vp-doc .cards > :is(ul, ol) > li:hover > a:first-child {
-  text-decoration-thickness: 2px;
-  text-decoration-color: currentColor;
+/* A bold link keeps the weight of the words around it. */
+.vp-doc :is(strong, b) > a {
+  font-weight: inherit;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -242,6 +250,14 @@ a:hover *,
   .vp-doc a,
   .custom-block a {
     transition: color 0.2s, text-decoration-color 0.2s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a,
+  .vp-doc a,
+  .custom-block a {
+    transition: none;
   }
 }
 
@@ -398,7 +414,6 @@ h4,
 
 .copy-markdown button:hover {
   color: var(--vp-c-brand-2);
-  text-decoration-line: underline;
 }
 
 .copy-markdown button::before {

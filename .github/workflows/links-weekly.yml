@@ -1,0 +1,57 @@
+name: Weekly outside links
+
+# Every Monday, check every outside link in a build of main, and keep one issue listing the broken ones.
+# It reads the links from the build, because the live site turns away GitHub's runners.
+on:
+  schedule:
+    # 10:00 IST on Monday.
+    - cron: "30 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+# One run at a time, so two runs cannot both open the issue.
+concurrency:
+  group: links-weekly
+  cancel-in-progress: false
+
+env:
+  TITLE: "Docs: broken outside links"
+
+jobs:
+  links:
+    name: Check outside links
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The build reads page dates from git.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+
+      # Run the Yarn 1 that package.json pins; Yarn 4 rejects the lockfile.
+      - run: corepack enable
+
+      - run: yarn install --frozen-lockfile
+
+      - run: yarn docs:build
+
+      - name: Check the links
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/check_outside_links.mjs pages/.vitepress/dist report.md
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: scripts/update_issue.sh "$TITLE" report.md

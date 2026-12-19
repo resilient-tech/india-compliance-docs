@@ -26,6 +26,7 @@
     },
     "keywords": [],
     "devDependencies": {
+        "@axe-core/playwright": "4.14.1",
         "@fontsource-variable/jetbrains-mono": "5.3.1",
         "@fontsource-variable/manrope": "5.3.2",
         "gray-matter": "^4.0.3",

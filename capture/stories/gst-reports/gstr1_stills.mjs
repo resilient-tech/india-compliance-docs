@@ -107,26 +107,33 @@ export default {
     await tab("books").click();
     await fit();
     await d.wait(500);
-    await d.shot("books", [head, cell(1, 6)], { pad: 4 });
+    // On a phone the GST accounts sit above the tabs, so the phone still starts at the tabs and keeps each section's name and value.
+    await d.shot("books", [head, cell(1, 6)], {
+      pad: 4,
+      phone: { width: 490, css: d.reportColumns({ 1: 285, 3: 140 }), targets: [tabs, cell(1, 6)] },
+    });
 
     await visible("a.description", "B2B Regular").click();
     await pane(".dt-cell__content", data.karnataka).waitFor();
     await fit();
     await d.wait(500);
-    await d.shot("b2b", [tabs, cell(6, 1)]);
+    // The phone still keeps the invoice and the customer the text names.
+    await d.shot("b2b", [tabs, cell(6, 1)], { phone: { width: 430, css: d.reportColumns({ 2: 150, 4: 210 }), targets: [tabs, cell(4, 1)] } });
     // Version 16 has no icon font, so its back arrow is empty and has no size to click.
     await page.evaluate(() => $(".tab-back-button:visible").first().trigger("click"));
     await d.wait(500);
 
     const closeButton = await collapse();
-    // On a phone the GST accounts sit above the tabs; the still keeps the description and the 3 taxes, a little wider so each shows in full.
-    await d.shot("ledgers", [tabs, visible(".gst-ledger-difference"), closeButton], {
+    // The time the books were computed sits under the table, so the still ends below it, not across it.
+    const computed = visible(".gst-return-tabs .tab-pane.active").getByText(/^Created /).first();
+    // On a phone the GST accounts sit above the tabs; the still keeps the Total Liability row and its 3 taxes, which the text compares with them.
+    await d.shot("ledgers", [tabs, visible(".gst-ledger-difference"), closeButton, computed], {
       pad: 8,
       ring: [text(total(0)), text(total(6))],
       phone: {
-        width: 480,
-        css: d.reportColumns({ 1: 125, 4: 95, 5: 90, 6: 90 }),
-        targets: [visible(".gst-ledger-difference"), tabs, closeButton],
+        width: 540,
+        css: [d.reportColumns({ 1: 135, 4: 112, 5: 112, 6: 112 }), ".gst-return-tabs .tab-pane.active .dt-scrollable { display: none !important }"].join("\n"),
+        targets: [visible(".gst-ledger-difference"), tabs, closeButton, computed],
         ring: [text(total(1)), text(total(6))],
       },
     });
@@ -137,7 +144,7 @@ export default {
     await d.shot("reconcile", [tabs, await collapse()], {
       pad: 8,
       ring: [text(cell(0, 0)), text(cell(6, 4))],
-      phone: { width: 440, css: d.reportColumns({ 1: 245, 3: 125 }), ring: [text(cell(1, 0)), text(cell(3, 4))] },
+      phone: { width: 460, css: d.reportColumns({ 1: 265, 3: 130 }), ring: [text(cell(1, 0)), text(cell(3, 4))] },
     });
 
     await tab("filed").click();
@@ -153,7 +160,8 @@ export default {
     }, `${String(new Date(`${data.month} 1`).getMonth() + 1).padStart(2, "0")}${data.year}`);
     await visible(".form-message.orange").waitFor();
     await d.wait(400);
-    await d.shot("changed", [head, field("month_or_quarter")]);
+    // On a phone the message runs under its close button.
+    await d.shot("changed", [head, field("month_or_quarter")], { phone: { css: ".form-message { padding-right: 44px !important }" } });
     await page.evaluate(() => cur_frm.set_intro(""));
 
     await show("errors");
@@ -162,8 +170,16 @@ export default {
     await d.wait(600);
     await d.shot("errors", [tabs, cell(5, 0)], {
       ring: [text(cell(0, 0)), text(cell(5, 0))],
-      // Wider, so the code, the message and the invoice each show in full.
-      phone: { width: 560, css: d.reportColumns({ 2: 65, 3: 245, 4: 150 }), targets: [tabs, cell(4, 0)], ring: [text(cell(2, 0)), text(cell(4, 0))] },
+      // Wider, so the code and the invoice each show in full; the message is a sentence, so it takes 2 lines.
+      phone: {
+        width: 480,
+        css: [
+          d.reportColumns({ 2: 101, 3: 170, 4: 145 }),
+          ".dt-cell__content--col-3 { white-space: normal !important; height: auto !important } .dt-row, .dt-row .dt-cell { height: auto !important }",
+        ].join("\n"),
+        targets: [tabs, cell(4, 0)],
+        ring: [text(cell(2, 0)), text(cell(4, 0))],
+      },
     });
 
     await show("ready");

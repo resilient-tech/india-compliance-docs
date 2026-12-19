@@ -1,12 +1,12 @@
 // Page titles, share tags, structured data and the Atom feed for the blog, all made from the blog's data.
 import fs from 'node:fs'
 import path from 'node:path'
+import { jsonLd, LOGO, meta, PUBLISHER, shareTags } from '../head.mjs'
 import { SITE } from './data.mjs'
 
 export const BLOG_TITLE = 'India Compliance blog'
 export const BLOG_LEDE = 'GST accounting and filing in ERPNext, by the team that builds India Compliance.'
-const LOGO = { url: `${SITE}/social.png`, width: 1200, height: 630, alt: 'India Compliance' }
-const PUBLISHER = { '@type': 'Organization', name: 'Resilient Tech', url: 'https://www.resilient.tech/' }
+const FEED = ['link', { rel: 'alternate', type: 'application/atom+xml', title: BLOG_TITLE, href: '/blog/feed.xml' }]
 
 // Sets the title and description of a generated page, and returns the head tags for any blog page.
 export function blogPage(pageData, blog) {
@@ -35,6 +35,7 @@ export function blogPage(pageData, blog) {
   if (author || topic) crumbs.push({ name: pageData.title, url })
   return [
     ...shareTags({ type: 'website', title, description: pageData.description, url, image: LOGO }),
+    FEED,
     jsonLd([schema, crumbs.length > 1 && breadcrumbs(crumbs)]),
   ]
 }
@@ -45,6 +46,7 @@ function postHead(post, blog) {
   const image = { ...post.image, alt: post.title }
   return [
     ...shareTags({ type: 'article', title: post.title, description: post.description, url, image }),
+    FEED,
     meta('article:published_time', post.date.iso),
     meta('article:modified_time', modified.iso),
     ...post.topics.map((topic) => meta('article:tag', blog.topics[topic].label)),
@@ -65,30 +67,18 @@ function postHead(post, blog) {
   ]
 }
 
-function shareTags({ type, title, description, url, image }) {
-  return [
-    ['link', { rel: 'canonical', href: url }],
-    ['link', { rel: 'alternate', type: 'application/atom+xml', title: BLOG_TITLE, href: '/blog/feed.xml' }],
-    meta('og:type', type),
-    meta('og:site_name', 'India Compliance'),
-    meta('og:title', title),
-    meta('og:description', description),
-    meta('og:url', url),
-    meta('og:image', image.url),
-    meta('og:image:alt', image.alt),
-    ...(image.width ? [meta('og:image:width', String(image.width)), meta('og:image:height', String(image.height))] : []),
-    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:title', content: title }],
-    ['meta', { name: 'twitter:description', content: description }],
-    ['meta', { name: 'twitter:image', content: image.url }],
-    ['meta', { name: 'twitter:image:alt', content: image.alt }],
-    ...(image.width ? [['meta', { name: 'twitter:image:width', content: String(image.width) }], ['meta', { name: 'twitter:image:height', content: String(image.height) }]] : []),
-  ]
-}
-
-// OpenGraph reads property; VitePress drops a site-wide tag only when a page tag has the same name.
-function meta(property, content) {
-  return ['meta', { property, name: property, content }]
+// The sitemap date of a blog page: a post's last update, or the newest post that a list page shows.
+export function blogLastmod(items, blog) {
+  const changed = (post) => (post.updated ?? post.date).time
+  return items.map((item) => {
+    const url = `/${item.url}`
+    const slug = url.split('/').pop()
+    const posts = url === '/blog/' ? blog.posts
+      : url.startsWith('/blog/topics/') ? blog.posts.filter((post) => post.topics.includes(slug))
+        : url.startsWith('/blog/authors/') ? blog.posts.filter((post) => post.authors.includes(slug))
+          : blog.posts.filter((post) => post.url === url)
+    return posts.length ? { ...item, lastmod: new Date(Math.max(...posts.map(changed))).toISOString() } : item
+  })
 }
 
 function breadcrumbs(items) {
@@ -96,12 +86,6 @@ function breadcrumbs(items) {
     '@type': 'BreadcrumbList',
     itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: item.url })),
   }
-}
-
-// Escaped so that a title holding </script> cannot end the script element.
-function jsonLd(graph) {
-  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph.filter(Boolean) })
-  return ['script', { type: 'application/ld+json' }, json.replace(/[<>&\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`)]
 }
 
 export function atomFeed(blog) {
@@ -143,6 +127,6 @@ export function writeFeed(outDir, blog) {
   fs.writeFileSync(path.join(outDir, 'blog/feed.xml'), atomFeed(blog))
 }
 
-function xml(text) {
+export function xml(text) {
   return String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c])
 }

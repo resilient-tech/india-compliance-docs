@@ -111,14 +111,6 @@ def rule_errors(src, dst, rules, live):
         yield f"{src} -> {dst}: anchor does not exist"
 
 
-def og_url_error(u):
-    """A moved file keeps its old og_url unless someone updates it."""
-    f = page_file("/index" if u == "/" else u)
-    m = re.search(r"^og_url\s*:\s*(\S+)", Path(f).read_text(encoding="utf8"), re.M)
-    if m and m.group(1).rstrip("/") != "https://docs.indiacompliance.app" + u.rstrip("/"):
-        return f"{f}: og_url is {m.group(1)}, page is served at {u}"
-
-
 def image_size(path):
     """Width and height of a PNG, or of a WebP from its first chunk: VP8X, VP8L (lossless) or VP8 (lossy)."""
     head = Path(path).read_bytes()[:30]
@@ -167,7 +159,6 @@ def main(base):
         for src in sorted(base_sources(base) - rules.keys() - live)
     ]
     errors += [e for src, dst in rules.items() for e in rule_errors(src, dst, rules, live)]
-    errors += filter(None, map(og_url_error, sorted(live)))
     errors += crop_errors()
     print(f"{len(rules)} redirect rules, {len(live)} live pages, base {base}")
     for e in errors:

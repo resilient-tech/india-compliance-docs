@@ -163,17 +163,11 @@ watch(() => route.path, () => nextTick(align))
 
 .site-footer a:hover {
   color: var(--ic-accent);
-  text-decoration-line: underline;
 }
 
 .site-footer-brand a {
   color: var(--ic-text-1);
   font-weight: 500;
-}
-
-/* A link inside the sentence is running text, so it keeps its line. */
-.site-footer-brand p:not(.site-footer-name) a {
-  text-decoration-line: underline;
 }
 
 .site-footer-name a {

@@ -446,11 +446,9 @@
 .month-link {
   display: inline-block;
   margin-top: 16px;
-  color: var(--vp-c-brand-1);
   font-size: 15px;
   font-weight: 600;
   line-height: 24px;
-  text-decoration-line: underline;
 }
 
 .month-note {
@@ -732,15 +730,15 @@
   line-height: 24px;
 }
 
+.home-also li a:hover {
+  color: var(--vp-c-brand-2);
+}
+
 .home-also > p {
   margin-top: 16px;
   color: var(--vp-c-text-2);
   font-size: 14px;
   line-height: 22px;
-}
-
-.home-also li a:hover {
-  text-decoration-line: underline;
 }
 
 .home-steps ol {
@@ -787,7 +785,7 @@
 }
 
 .home-steps li a:hover {
-  text-decoration-line: underline;
+  color: var(--vp-c-brand-2);
 }
 
 /* ---------- Footer: shared/components/SiteFooter.vue ---------- */
@@ -905,8 +903,7 @@ button.whats-new-kind:hover {
 
 .vp-doc .whats-new-title a:hover,
 .whats-new-title a:hover {
-  color: var(--vp-c-brand-1);
-  text-decoration-line: underline;
+  color: var(--vp-c-brand-2);
 }
 
 .vp-doc .whats-new-summary,

@@ -1,19 +1,7 @@
 ---
 pageClass: error-list
 outline: 2
-description: Find the message that India Compliance shows for GSTR-1, GSTR-3B, GSTR-2A, GSTR-2B, purchase reconciliation, IMS, the GST Balance report or ITC-04 and job work. See its cause and how to fix it.
-
-og_title : Fix GST returns errors - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/gst-reports/troubleshooting
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Fix GST returns errors - India Compliance Documentation"
-    description: "Find the message that India Compliance shows for GSTR-1, GSTR-3B, GSTR-2A, GSTR-2B, purchase reconciliation, IMS, the GST Balance report or ITC-04 and job work. See its cause and how to fix it."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/gst-reports/troubleshooting"
+description: Find a message that India Compliance shows for GSTR-1, GSTR-3B, GSTR-2A, GSTR-2B, purchase reconciliation, IMS or ITC-04. See its cause and how to fix it.
 ---
 
 # Fix GST returns errors

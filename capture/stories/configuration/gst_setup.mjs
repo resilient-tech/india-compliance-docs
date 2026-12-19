@@ -49,10 +49,12 @@ export default {
     });
     await page.waitForFunction("cur_frm.doc.total_taxes_and_charges === 18000");
     await d.wait(800);
-    // Widen the column, as a user drags it, so each account name shows in full.
+    // Widen the columns, as a user drags them, so each account name and heading shows in full.
     await page.evaluate(() => {
-      const { wrapper } = cur_frm.fields_dict.taxes.grid;
-      wrapper.find('.grid-static-col[data-fieldname="account_head"]').css({ width: 180, flex: "0 0 180px" });
+      const widths = { charge_type: 130, account_head: 185, rate: 80, net_amount: 135, tax_amount: 115, total: 115 };
+      for (const [name, width] of Object.entries(widths)) {
+        cur_frm.fields_dict.taxes.grid.wrapper.find(`.grid-static-col[data-fieldname="${name}"]`).css({ width, flex: `0 0 ${width}px` });
+      }
     });
     // A small pad, here and below, keeps the edge of the part above out of the still.
     await d.shot("invoice", part(section("customer"), field("taxes")), {
@@ -62,7 +64,7 @@ export default {
         css: [
           d.only("customer", "items", "taxes"),
           d.columns("items", { item_code: 200, amount: 140 }),
-          d.columns("taxes", { account_head: 175, rate: 60, tax_amount: 105 }),
+          d.columns("taxes", { account_head: 168, rate: 70, tax_amount: 100 }),
         ].join("\n"),
       },
     });
