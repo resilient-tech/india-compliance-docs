@@ -220,6 +220,40 @@
   margin: 0;
 }
 
+/* A grouped header names its columns, so it sits over them. */
+.blog-post-page .vp-doc .blog-table th[colspan] {
+  text-align: center;
+}
+
+/* A cell the GST Portal greys out: that credit cannot pay that tax. */
+.blog-post-page .vp-doc .blog-table td.blocked {
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, var(--vp-c-divider) 6px 7px);
+}
+
+/* An account tree reads like the Chart of Accounts: guide lines in place of bullets. */
+.blog-post-page .vp-doc .account-tree {
+  margin: 20px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+.blog-post-page .vp-doc .account-tree ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.blog-post-page .vp-doc .account-tree ul ul {
+  margin-left: 6px;
+  padding-left: 18px;
+  border-left: 1px solid var(--vp-c-divider);
+}
+
+.blog-post-page .vp-doc .account-tree li {
+  margin: 4px 0;
+}
+
 /* ---------- Post footer: docs, more posts, the author, a way back ---------- */
 
 .vp-doc .blog-post-footer {
