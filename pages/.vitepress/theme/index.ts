@@ -1,5 +1,5 @@
 import type { Theme } from 'vitepress'
-import DefaultTheme from 'vitepress/theme';
+import DefaultTheme from 'vitepress/theme-without-fonts';
 import { inBrowser, onContentUpdated, useRoute } from 'vitepress';
 import mediumZoom from "medium-zoom";
 import { h, nextTick, onMounted, watch } from 'vue';
@@ -25,8 +25,7 @@ import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
 import { markLanded, searchScreens } from './search'
 
 import '../../../shared/tokens.css';
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/jetbrains-mono';
+import '../../../shared/fonts.css';
 import './index.css';
 import './blocks.css';
 import './blog.css';

@@ -297,7 +297,7 @@ html:not(.app-ready) .VPSidebarItem.collapsed.level-0.has-active {
 }
 
 /* The tokens switch with the theme, so one block maps VitePress onto them in light and dark.
-   It beats VitePress's own .dark rules only by loading after them, so index.css stays imported after vitepress/theme. */
+   It beats VitePress's own .dark rules only by loading after them, so index.css stays imported after vitepress/theme-without-fonts. */
 :root {
   --vp-font-family-base: var(--ic-font-body);
   --vp-font-family-heading: var(--ic-font-heading);

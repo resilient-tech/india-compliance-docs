@@ -17,13 +17,15 @@
         "capture:mp4": "node capture/capture.mjs mp4",
         "docs:lint": "python3 scripts/lint_docs.py",
         "blog:cards": "node scripts/blog_cards.mjs",
-        "search:check": "node scripts/check_search.mjs"
+        "search:check": "node scripts/check_search.mjs",
+        "fonts": "node scripts/subset_fonts.mjs"
     },
     "keywords": [],
     "devDependencies": {
         "gray-matter": "^4.0.3",
         "markdown-it-container": "^4.0.0",
         "playwright-core": "1.61.1",
+        "subset-font": "2.10.0",
         "vitepress": "2.0.0-alpha.21",
         "vitepress-plugin-tabs": "^0.9.1",
         "vue": "^3.5.13"
