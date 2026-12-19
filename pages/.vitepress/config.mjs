@@ -159,6 +159,10 @@ export default defineConfig({
     },
 
     vite: {
+        server: {
+            // shared/ sits outside pages/, so the dev server may serve the repo root, whatever folder it starts in.
+            fs: { allow: [fileURLToPath(new URL('../../', import.meta.url))] },
+        },
         resolve: {
             // The last-updated line in one date format, whatever the reader's browser language.
             alias: [{

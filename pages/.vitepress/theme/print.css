@@ -14,7 +14,7 @@
   .VPDocFooter > :not(.edit-info),
   .VPDocFooter .edit-link,
   .VPFooter,
-  .home-footer {
+  .site-footer {
     display: none !important;
   }
 

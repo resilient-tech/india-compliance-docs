@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T09:06:23+00:00",
+  "title": "Design System: India Compliance",
+  "extensions": {
+    "colorMeta": {
+      "stamp-teal": {
+        "role": "primary",
+        "displayName": "Stamp teal",
+        "canonical": "#0f6b5c",
+        "dark": "#5ed1b9",
+        "cssVariable": "--ic-accent",
+        "tonalRamp": [
+          "#000f0b",
+          "#002e24",
+          "#004c40",
+          "#136d5e",
+          "#4a8f80",
+          "#77b2a5",
+          "#a4d7ca",
+          "#ddf5ee"
+        ]
+      },
+      "stamp-teal-deep": {
+        "role": "primary",
+        "displayName": "Stamp teal deep",
+        "canonical": "#0b5649",
+        "dark": "#8ee0cf",
+        "cssVariable": "--ic-accent-2",
+        "tonalRamp": [
+          "#000f0b",
+          "#002d24",
+          "#004b3f",
+          "#2d6a5d",
+          "#588c80",
+          "#82b0a4",
+          "#add4ca",
+          "#e1f3ee"
+        ]
+      },
+      "stamp-teal-bright": {
+        "role": "primary",
+        "displayName": "Stamp teal bright",
+        "canonical": "#128a76",
+        "dark": "#3fbfa5",
+        "cssVariable": "--ic-accent-3",
+        "tonalRamp": [
+          "#00100b",
+          "#002f23",
+          "#004d3f",
+          "#006e5d",
+          "#2a937f",
+          "#62b7a4",
+          "#93dbca",
+          "#d6f7ee"
+        ]
+      },
+      "stamp-teal-wash": {
+        "role": "primary",
+        "displayName": "Stamp teal wash",
+        "canonical": "rgb(15 107 92 / 0.1)",
+        "dark": "rgb(94 209 185 / 0.14)",
+        "cssVariable": "--ic-accent-soft",
+        "tonalRamp": [
+          "#000f0b",
+          "#002e24",
+          "#004c40",
+          "#136d5e",
+          "#4a8f80",
+          "#77b2a5",
+          "#a4d7ca",
+          "#ddf5ee"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fcfcfb",
+        "dark": "#121211",
+        "cssVariable": "--ic-bg",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#40403f",
+          "#5e5e5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "paper-alt": {
+        "role": "neutral",
+        "displayName": "Paper alt",
+        "canonical": "#f7f7f5",
+        "dark": "#0f0f0e",
+        "cssVariable": "--ic-bg-alt",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#40403f",
+          "#5e5e5d",
+          "#80807f",
+          "#a5a5a3",
+          "#cacac9",
+          "#eeeeed"
+        ]
+      },
+      "paper-soft": {
+        "role": "neutral",
+        "displayName": "Paper soft",
+        "canonical": "#f3f3f1",
+        "dark": "#1b1b1a",
+        "cssVariable": "--ic-bg-soft",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#40403f",
+          "#5e5e5d",
+          "#80807f",
+          "#a5a5a3",
+          "#cacac9",
+          "#eeeeed"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Paper raised",
+        "canonical": "#ffffff",
+        "dark": "#171716",
+        "cssVariable": "--ic-bg-elv",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1a1a19",
+        "dark": "#f0f0ee",
+        "cssVariable": "--ic-text-1",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#40403f",
+          "#5e5e5d",
+          "#80807f",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink muted",
+        "canonical": "#57574f",
+        "dark": "#a8a8a2",
+        "cssVariable": "--ic-text-2",
+        "tonalRamp": [
+          "#0b0b09",
+          "#24241f",
+          "#404039",
+          "#5e5e56",
+          "#818179",
+          "#a5a59e",
+          "#cbcbc5",
+          "#efefec"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Ink faint",
+        "canonical": "#6e6e66",
+        "dark": "#8e8e88",
+        "cssVariable": "--ic-text-3",
+        "tonalRamp": [
+          "#0b0b09",
+          "#24241f",
+          "#40403a",
+          "#5e5e57",
+          "#818179",
+          "#a5a59e",
+          "#cbcbc4",
+          "#efefeb"
+        ]
+      },
+      "ink-hover": {
+        "role": "neutral",
+        "displayName": "Ink hover",
+        "canonical": "#3a3a37",
+        "dark": "#d6d6d2",
+        "cssVariable": "--ic-button-hover-bg",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242422",
+          "#40403d",
+          "#5e5e5b",
+          "#80807e",
+          "#a5a5a2",
+          "#cbcbc8",
+          "#eeeeed"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e6e6e2",
+        "dark": "#2a2a28",
+        "cssVariable": "--ic-divider",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#40403e",
+          "#5e5e5c",
+          "#80807e",
+          "#a5a5a2",
+          "#cbcbc7",
+          "#eeeeec"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "canonical": "#d9d9d4",
+        "dark": "#3a3a37",
+        "cssVariable": "--ic-border",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242422",
+          "#40403e",
+          "#5e5e5b",
+          "#80807d",
+          "#a5a5a1",
+          "#cbcbc6",
+          "#efefec"
+        ]
+      },
+      "neutral-soft": {
+        "role": "neutral",
+        "displayName": "Neutral soft",
+        "canonical": "#ededea",
+        "dark": "#242422",
+        "cssVariable": "--ic-neutral-soft",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#40403f",
+          "#5e5e5c",
+          "#80807e",
+          "#a5a5a2",
+          "#cbcbc8",
+          "#eeeeed"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "the docs home headline. The website uses larger display sizes for its headlines, set in the same font, weight and tight tracking."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "the title of a docs page."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "a section heading, with a hairline above it."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "a sub-section. A numbered step heading is 18px on a 28px line."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "running text. A line stops at the measure (33rem, about 66 characters)."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "cards, callouts, the footer and other interface text. This is the most used size."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "meta lines, the version banner, chips (12px) and the footer's base line."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "inline code and code blocks."
+      }
+    },
+    "shadows": [
+      {
+        "name": "screen-lift",
+        "value": "0 20px 44px -30px rgba(0, 0, 0, 0.35)",
+        "purpose": "A drawn product screen; on the docs home only the stop in view."
+      },
+      {
+        "name": "float",
+        "value": "0 3px 12px rgba(0, 0, 0, 0.07), 0 1px 4px rgba(0, 0, 0, 0.07)",
+        "purpose": "A control over content (VitePress --vp-shadow-2)."
+      },
+      {
+        "name": "popover",
+        "value": "0 12px 32px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.08)",
+        "purpose": "Popovers and the skip link (VitePress --vp-shadow-3)."
+      },
+      {
+        "name": "search-box",
+        "value": "0 1px 2px rgb(0 0 0 / 0.04), 0 4px 12px -4px rgb(0 0 0 / 0.08)",
+        "purpose": "The search box on the docs home."
+      },
+      {
+        "name": "teal-halo",
+        "value": "0 0 0 4px var(--ic-accent-soft)",
+        "purpose": "The rail marker; 6px for a heading that search lands on."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "token": "--ic-ease-out",
+        "purpose": "Every arrival. No bounce."
+      },
+      {
+        "name": "feedback",
+        "value": "120ms",
+        "token": "--ic-dur-feedback",
+        "purpose": "Press and hover feedback (100 to 150ms)."
+      },
+      {
+        "name": "menu",
+        "value": "200ms",
+        "token": "--ic-dur-menu",
+        "purpose": "A menu opens."
+      },
+      {
+        "name": "dialog-in",
+        "value": "320ms",
+        "token": "--ic-dur-dialog-in",
+        "purpose": "A dialog and its scrim arrive."
+      },
+      {
+        "name": "dialog-out",
+        "value": "200ms",
+        "token": "--ic-dur-dialog-out",
+        "purpose": "A dialog leaves; exits are faster than entrances."
+      },
+      {
+        "name": "ring",
+        "value": "600ms",
+        "token": "--ic-dur-ring",
+        "purpose": "The ring travels from cause to result."
+      },
+      {
+        "name": "reduced",
+        "value": "fade",
+        "purpose": "With reduced motion: no cursor, no ring travel; steps change state with a fade."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "960px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "pageLoad": {
+      "website": {
+        "firstLoadKB": 150,
+        "fontsKB": 100,
+        "javascriptKB": 25,
+        "perMomentKB": 10,
+        "lighthouseMobile": 95,
+        "lcpSeconds": 2
+      },
+      "docs": {
+        "firstLoadKB": 300,
+        "fontsKB": 100,
+        "javascriptKB": 100,
+        "note": "Compressed, above the fold, screenshots excluded."
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Main button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink on paper; one per view.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Get started</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: var(--ic-radius-lg, 8px); background: var(--ic-button-bg, #1a1a19); color: var(--ic-button-text, #fcfcfb); font: 600 16px/1 var(--ic-font-body, Inter, sans-serif); text-decoration: none; transition: background-color var(--ic-dur-feedback, 120ms) var(--ic-ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-primary:hover { background: var(--ic-button-hover-bg, #3a3a37); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ic-accent, #0f6b5c); outline-offset: 2px; } .ds-btn-primary:active { background: var(--ic-button-hover-bg, #3a3a37); }"
+    },
+    {
+      "name": "Text link",
+      "kind": "custom",
+      "refersTo": "link",
+      "description": "Teal and underlined in running text.",
+      "html": "<p class=\"ds-text\">Complete the <a class=\"ds-link\" href=\"#\">GST setup</a> first.</p>",
+      "css": ".ds-text { color: var(--ic-text-1, #1a1a19); font: 400 16px/28px var(--ic-font-body, Inter, sans-serif); } .ds-link { color: var(--ic-accent, #0f6b5c); text-decoration: underline 1px color-mix(in srgb, currentColor 70%, transparent); text-underline-offset: 0.2em; } .ds-link:hover { color: var(--ic-accent-2, #0b5649); text-decoration-thickness: 2px; text-decoration-color: currentColor; } .ds-link:focus-visible { outline: 2px solid var(--ic-accent, #0f6b5c); outline-offset: 2px; border-radius: var(--ic-radius-sm, 4px); } .ds-link:active { color: var(--ic-accent-2, #0b5649); }"
+    },
+    {
+      "name": "Link card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A hairline card whose whole box is the link.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-title\">Generate an e-Invoice</span><span class=\"ds-card-text\">Get the IRN and the QR code when you submit.</span></a>",
+      "css": ".ds-card { display: block; max-width: 22rem; padding: 14px 16px; border: 1px solid var(--ic-divider, #e6e6e2); border-radius: var(--ic-radius-lg, 8px); color: var(--ic-text-2, #57574f); font: 400 14px/1.55 var(--ic-font-body, Inter, sans-serif); text-decoration: none; } .ds-card-title { display: block; margin-bottom: 2px; color: var(--ic-accent, #0f6b5c); font-size: 15px; font-weight: 600; line-height: 24px; } .ds-card:hover, .ds-card:focus-visible { border-color: var(--ic-accent, #0f6b5c); outline: none; } .ds-card:hover .ds-card-title { text-decoration: underline; } .ds-card:active { border-color: var(--ic-accent-2, #0b5649); }"
+    },
+    {
+      "name": "Example panel",
+      "kind": "custom",
+      "refersTo": "example-panel",
+      "description": "A worked case on a quiet panel, with no border or icon.",
+      "html": "<div class=\"ds-example\"><p class=\"ds-example-label\">Example</p><p>Resilient Tech, in Gujarat, bills a customer in Karnataka for ₹1,00,000. The invoice has IGST of ₹18,000.</p></div>",
+      "css": ".ds-example { max-width: 33rem; padding: 14px 20px 18px; border: 1px solid transparent; border-radius: var(--ic-radius-lg, 8px); background: var(--ic-bg-soft, #f3f3f1); color: var(--ic-text-1, #1a1a19); font: 400 16px/28px var(--ic-font-body, Inter, sans-serif); } .ds-example p { margin: 0; } .ds-example-label { margin-bottom: 6px !important; font-size: 14px; font-weight: 600; line-height: 22px; }"
+    },
+    {
+      "name": "Step badge",
+      "kind": "custom",
+      "refersTo": "step-badge",
+      "description": "The number of a task step.",
+      "html": "<h3 class=\"ds-step\"><span class=\"ds-step-badge\">1</span>Select the customer</h3>",
+      "css": ".ds-step { display: flex; align-items: center; gap: 16px; margin: 0; color: var(--ic-text-1, #1a1a19); font: 600 18px/28px var(--ic-font-heading, Manrope, sans-serif); } .ds-step-badge { width: 28px; height: 28px; border-radius: var(--ic-radius-md, 6px); background: color-mix(in srgb, var(--ic-accent, #0f6b5c) 10%, var(--ic-bg, #fcfcfb)); color: var(--ic-accent, #0f6b5c); font: 600 14px/28px var(--ic-font-body, Inter, sans-serif); font-variant-numeric: tabular-nums; text-align: center; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "A topic link on blog posts.",
+      "html": "<a class=\"ds-chip\" href=\"#\">e-Invoice</a>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border: 1px solid var(--ic-divider, #e6e6e2); border-radius: var(--ic-radius-md, 6px); color: var(--ic-text-2, #57574f); font: 500 12px/22px var(--ic-font-body, Inter, sans-serif); text-decoration: none; } .ds-chip:hover { border-color: var(--ic-accent, #0f6b5c); color: var(--ic-accent, #0f6b5c); } .ds-chip:focus-visible { outline: 2px solid var(--ic-accent, #0f6b5c); outline-offset: 2px; } .ds-chip:active { color: var(--ic-accent-2, #0b5649); }"
+    },
+    {
+      "name": "Drawn screen with the ring",
+      "kind": "custom",
+      "refersTo": "screen",
+      "description": "A drawn product screen; the ring marks the field that changed.",
+      "html": "<div class=\"ds-screen\"><div class=\"ds-field\"><span class=\"ds-label\">Customer</span><span class=\"ds-value\">Rangoli Apparels Pvt Ltd</span></div><div class=\"ds-field ds-ring\"><span class=\"ds-label\">IRN</span><span class=\"ds-value ds-mono\">0866c53d22d7…cfe938c04d90</span></div></div>",
+      "css": ".ds-screen { display: grid; gap: 14px; max-width: 26rem; padding: 20px 22px; border: 1px solid var(--ic-divider, #e6e6e2); border-radius: var(--ic-radius-xl, 14px); background: var(--ic-bg, #fcfcfb); box-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.35); color: var(--ic-text-1, #1a1a19); font: 400 14px/20px var(--ic-font-body, Inter, sans-serif); } .ds-field { display: grid; gap: 4px; } .ds-label { color: var(--ic-text-2, #57574f); font-size: 13px; } .ds-value { white-space: nowrap; } .ds-mono { font-family: var(--ic-font-mono, monospace); font-size: 0.875em; } .ds-ring { border-radius: var(--ic-radius-md, 6px); outline: 2px solid var(--ic-accent, #0f6b5c); outline-offset: 3px; }"
+    },
+    {
+      "name": "Site footer",
+      "kind": "nav",
+      "refersTo": "site-footer",
+      "description": "The shared footer; each site passes its own groups of links.",
+      "html": "<footer class=\"ds-footer\"><p class=\"ds-footer-name\">India Compliance</p><nav class=\"ds-footer-groups\" aria-label=\"Footer\"><div><p class=\"ds-footer-title\">Product</p><a href=\"#\">Docs</a><a href=\"#\">Blog</a></div><div><p class=\"ds-footer-title\">Contact</p><a href=\"#\">hello@indiacompliance.app</a></div></nav></footer>",
+      "css": ".ds-footer { display: grid; gap: 24px; padding: 32px 24px; border-top: 1px solid var(--ic-divider, #e6e6e2); background: var(--ic-bg-alt, #f7f7f5); color: var(--ic-text-2, #57574f); font: 400 14px/22px var(--ic-font-body, Inter, sans-serif); } .ds-footer p { margin: 0; } .ds-footer-name { color: var(--ic-text-1, #1a1a19); font: 600 17px/24px var(--ic-font-heading, Manrope, sans-serif); } .ds-footer-groups { display: flex; gap: 32px; } .ds-footer-groups div { display: grid; gap: 6px; } .ds-footer-title { color: var(--ic-text-1, #1a1a19); font-weight: 600; } .ds-footer a { min-height: 24px; line-height: 24px; color: inherit; text-decoration: none; } .ds-footer a:hover { color: var(--ic-accent, #0f6b5c); text-decoration: underline; } .ds-footer a:focus-visible { outline: 2px solid var(--ic-accent, #0f6b5c); outline-offset: 2px; border-radius: var(--ic-radius-sm, 4px); } .ds-footer a:active { color: var(--ic-accent-2, #0b5649); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Ink on warm paper",
+    "overview": "The look is called Warm minimal. Warm off-white paper carries the page. Ink-black text and ink-black buttons do the work. One teal, the colour of the India Compliance stamp, marks links, state and the one thing that changed. Hairline dividers separate parts; shadows are rare and soft.\n\nThe docs and the website are one product, so they share one look. The docs are for reading: steady type, a measured column and familiar patterns. The website is for people new to India Compliance: it uses the same colours and fonts, with display sizes for headlines and more space between sections. The website persuades with scale, space and product moments, never with a second palette or new fonts.\n\nThe product is shown as it is. Drawn screens copy ERPNext closely, at its real size, with only the fields that matter. A teal ring shows the reader where to look. Motion is short and calm, and it only shows cause and result.",
+    "keyCharacteristics": [
+      "Warm neutrals with a slight yellow cast, never cool greys.",
+      "One accent: stamp teal (#0f6b5c light, #5ed1b9 dark).",
+      "Manrope for headings, Inter for text, JetBrains Mono for code and identifiers.",
+      "Flat surfaces with tonal layers and hairline dividers.",
+      "The teal ring as the one highlight and the one signature motion.",
+      "Light and dark on both sites, from the same tokens."
+    ],
+    "rules": [
+      {
+        "name": "The One Teal Rule",
+        "body": "Teal is the only accent on both sites. A second accent colour, a gradient or a coloured background band breaks the system.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Button Rule",
+        "body": "The main button is ink on paper (#1a1a19 with #fcfcfb text in light, #f0f0ee with #121211 text in dark). Teal stays for links and state, so a reader never mistakes a link for a button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Underline Rule",
+        "body": "Teal sits at 2.7:1 against ink in light and 1.6:1 in dark, below the 3:1 that colour alone needs. So a link in running text is always underlined (1px, offset 0.2em, 70% of the link colour; 2px on hover).",
+        "section": "colors"
+      },
+      {
+        "name": "The Same Fonts Rule",
+        "body": "Both sites use these three families and nothing else. Fonts are files served from the site itself; the content security policy blocks `data:` fonts.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Symbol Characters Rule",
+        "body": "A tick, an arrow or an icon is an SVG, never a symbol character. A symbol character makes the browser fetch another font subset.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Cards, callouts and panels have no shadow. A border or a tonal fill separates them.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** read every colour, font, corner and duration in new code from the `--ic-*` tokens in `shared/tokens.css`. The docs theme still has literal radii and durations; moving them to the tokens is a clean-up for later.",
+      "**Do** keep stamp teal (#0f6b5c light, #5ed1b9 dark) as the only accent, and the main button in ink.",
+      "**Do** underline links in running text.",
+      "**Do** keep targets at least 24px tall, and text readable at 375px wide.",
+      "**Do** design light and dark together, from the same tokens.",
+      "**Do** show the product with drawn ERPNext screens at real size, or a crop of one.",
+      "**Do** use `--ic-ease-out` and the `--ic-dur-*` durations for motion, and honour reduced motion.",
+      "**Do** keep a website page's first load at or under 150 KB compressed, fonts included: at most 100 KB of fonts and 25 KB of JavaScript, and at most 10 KB more for each moment. Aim for a Lighthouse mobile performance score of 95 or more, and a largest contentful paint under 2 seconds on a mid-range phone over 4G.",
+      "**Do** keep a docs page's first load at or under 300 KB compressed above the fold, with at most 100 KB of fonts and 100 KB of JavaScript. Screenshots load lazily, stay WebP, and carry their width and height.",
+      "**Do** preload the two fonts a page needs first, and give fallback fonts size adjustments so text does not jump when the web font arrives."
+    ],
+    "donts": [
+      "**Do not** add a second accent colour, a gradient or a new font to the website.",
+      "**Do not** draw a screen that does not look like ERPNext, or shrink its text below 12px.",
+      "**Do not** let a value wrap onto two lines in a moment, or shorten a name, amount, date or document number.",
+      "**Do not** use technical screen recordings or motion for its own sake on the website.",
+      "**Do not** use bounce or elastic easing.",
+      "**Do not** put a shadow on a card, callout or panel.",
+      "**Do not** use a symbol character for a tick, an arrow or an icon; use a Lucide SVG.",
+      "**Do not** show a real customer's GSTIN, PAN, name or invoice number. The repo is public."
+    ]
+  }
+}
