@@ -77,8 +77,11 @@ jobs:
           # Replace every credential in the crawler config with a placeholder before it leaves the runner.
           jq 'walk(
                 if type == "object" then with_entries(
-                  if (.key | test("^(apiKey|appId|applicationId|password|token|secret|authorization|headers|cookie)$"; "i")) and (.value | type) != "object" and (.value | type) != "array"
-                  then .value = "<\(.key) from the environment>" else . end)
+                  if (.key | test("^(apiKey|appId|applicationId|password|token|secret|authorization|cookie)$"; "i")) and (.value | type) != "object" and (.value | type) != "array"
+                  then .value = "<\(.key) from the environment>"
+                  # Every value of a header or login block may be a credential, whatever its name.
+                  elif (.key | test("^(headers|login)$"; "i")) then .value |= walk(if type == "string" then "<redacted>" else . end)
+                  else . end)
                 elif type == "string" then gsub("[0-9a-fA-F]{32}"; "<redacted>")
                 else . end)' raw/crawler.json > export/crawler.json
 
