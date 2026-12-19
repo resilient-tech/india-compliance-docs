@@ -51,13 +51,22 @@ const links = [...sidebar.matchAll(/VPSidebarItem level-1[^>]*>[\s\S]*?<a class=
     .map(([, href, label]) => ({ path: href.replace(/\.html$/, ''), label: text(label) }))
 if (!links.length) throw new Error('No sidebar links found in introduction.html; check the sidebar markup')
 const sections = []
+// A ## heading that cannot be the first hit, and why. The check fails on an entry whose heading is gone.
+const elsewhere = {
+    '/docs/gst-reports/miscellaneous_reports#sales': 'one word, and the Sales group and its pages rank first',
+    '/docs/gst-reports/miscellaneous_reports#job-work': 'the page "Job work and ITC-04" owns the topic',
+    '/docs/miscellaneous/transaction_validations#proper-gst-account': 'an error page ranks below "Check your GST accounts" on a docs page',
+    '/docs/miscellaneous/transaction_validations#hsn-code': 'an error page ranks below "Add an HSN/SAC code to each item" on a docs page',
+}
+const words = (value) => value.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 for (const { path, label } of links) {
     const html = await readPage(site, path)
     const lang = /<html[^>]*\slang="([^"]+)"/.exec(html)?.[1]
-    const title = text(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? '')
+    const [, titleId, titleHtml] = /<h1\b[^>]*?\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h1>/.exec(html) ?? []
+    const title = text(titleHtml ?? '')
     checks.push({ path, lang, kind: 'label', query: label, page: true })
     if (title && title !== label) checks.push({ path, lang, kind: 'title', query: title, page: true })
-    for (const [, id, inner] of html.matchAll(/<h2\b[^>]*?\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)) sections.push({ path, lang, kind: 'section', id, query: text(inner) })
+    for (const [, id, inner] of html.matchAll(/<h2\b[^>]*?\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)) sections.push({ path, lang, kind: 'section', id, query: text(inner), titleId, titleWords: new Set(words(`${title} ${label}`)) })
 }
 // "If something goes wrong" is on many pages, and only one of them can be the first hit.
 const pagesWith = Map.groupBy(sections, (section) => section.query.toLowerCase())
@@ -69,6 +78,11 @@ for (let i = 0; i < checks.length; i += 6) {
     await Promise.all(checks.slice(i, i + 6).map(async (check) => {
         check.hit = await topHit(check.query, check.lang)
         check.ok = check.page ? check.hit.split('#')[0] === check.path : check.hit === `${check.path}#${check.id}`
+        if (check.ok || check.kind !== 'section') return
+        // "Generate an e-Invoice" under the title "Generate and cancel an e-Invoice": the page's own title ranks first, on the same page.
+        check.underTitle = check.hit === `${check.path}#${check.titleId}` && words(check.query).every((word) => check.titleWords.has(word))
+        check.byDesign = elsewhere[`${check.path}#${check.id}`]
+        check.ok = check.underTitle || Boolean(check.byDesign)
     }))
 }
 
@@ -86,7 +100,13 @@ const pages = checks.filter((check) => check.page)
 const own = checks.filter((check) => check.kind === 'section')
 console.log(`\n${errors.filter((check) => check.ok).length} of ${errors.length} error searches land on their own heading.`)
 console.log(`${pages.filter((check) => check.ok).length} of ${pages.length} page searches land on their own page.`)
-console.log(`${own.filter((check) => check.ok).length} of ${own.length} section searches land on their own ## heading.`)
+const underTitle = own.filter((check) => check.underTitle)
+const byDesign = own.filter((check) => check.byDesign)
+console.log(`${own.filter((check) => check.ok && !check.underTitle && !check.byDesign).length} of ${own.length} section searches land on their own ## heading.`)
+if (underTitle.length) console.log(`${underTitle.length} land on the title of their own page, which has the same words: ${underTitle.map((check) => `"${check.query}"`).join(', ')}.`)
+for (const check of byDesign) console.log(`"${check.query}" goes to another page: ${check.byDesign}.`)
+const gone = Object.keys(elsewhere).filter((key) => !sections.some((section) => `${section.path}#${section.id}` === key))
+if (gone.length) console.log(`No ## heading has these anchors any more; remove them from \`elsewhere\`: ${gone.join(', ')}.`)
 console.log(`Not checked, as more than one page has them: ${shared.map(([, found]) => `"${found[0].query}" (${new Set(found.map((section) => section.path)).size} pages)`).join(', ')}.`)
 
 // Search shows each hit under its sidebar group, read at crawl time; a renamed group stays stale until the next crawl.
@@ -105,7 +125,7 @@ for (let p = 0; ; p++) {
 const stale = [...indexed].filter((name) => !groups.has(name))
 console.log(stale.length ? `Search shows groups the sidebar no longer has: ${stale.join(', ')}.` : 'Search groups match the sidebar.')
 
-if (failed.length || stale.length) {
+if (failed.length || stale.length || gone.length) {
     if (failed.length) console.log('A failing heading or page is missing from the index or ranks below another record. Recrawl first, then look at the text and at search/settings.json.')
     process.exit(1)
 }

@@ -357,5 +357,21 @@
         "synonyms": [
             "3074"
         ]
+    },
+    {
+        "objectID": "syn-cancel-eway-bill",
+        "type": "onewaysynonym",
+        "input": "eway bill cancel",
+        "synonyms": [
+            "cancel e-waybill"
+        ]
+    },
+    {
+        "objectID": "syn-cancel-e-way-bill",
+        "type": "onewaysynonym",
+        "input": "e way bill cancel",
+        "synonyms": [
+            "cancel e-waybill"
+        ]
     }
 ]
