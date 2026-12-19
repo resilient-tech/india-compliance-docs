@@ -20,7 +20,8 @@
         "search:check": "node scripts/check_search.mjs",
         "fonts": "node scripts/subset_fonts.mjs",
         "check:fonts": "node scripts/subset_fonts.mjs --check",
-        "check:weight": "node scripts/check_weight.mjs"
+        "check:weight": "node scripts/check_weight.mjs",
+        "posters": "node scripts/make_posters.mjs"
     },
     "keywords": [],
     "devDependencies": {
