@@ -18,7 +18,8 @@
         "docs:lint": "python3 scripts/lint_docs.py",
         "blog:cards": "node scripts/blog_cards.mjs",
         "search:check": "node scripts/check_search.mjs",
-        "fonts": "node scripts/subset_fonts.mjs"
+        "fonts": "node scripts/subset_fonts.mjs",
+        "check:weight": "node scripts/check_weight.mjs"
     },
     "keywords": [],
     "devDependencies": {
