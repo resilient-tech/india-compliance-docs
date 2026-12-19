@@ -473,9 +473,6 @@ html.dark .vp-doc picture.shot-light {
 /* ---------- Source line: <small> on the line under the sentence it supports ---------- */
 
 .vp-doc small {
-  /* The link takes the muted colour too. */
-  --vp-c-brand-1: currentcolor;
-
   display: block;
   margin-top: 6px;
   color: var(--vp-c-text-2);
@@ -731,9 +728,6 @@ html.dark .vp-doc picture.shot-light {
 
 .version-banner a {
   margin-left: 6px;
-  color: var(--vp-c-brand-1);
-  font-weight: 500;
-  text-decoration-line: underline;
 }
 
 /* ---------- Tables: a fade marks the edge a wide table still scrolls past ---------- */
