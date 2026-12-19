@@ -282,7 +282,10 @@ export default {
     // index.css opens the current page's sidebar group until this point, when VitePress opens it.
     onMounted(() => document.documentElement.classList.add('app-ready'))
     onMounted(() => {
-      if (location.hash) movedAnchor(location.pathname + location.hash).then((to) => to && location.replace(to))
+      if (!location.hash) return
+      const start = location.href
+      // The chunk can arrive late; a reader who has moved on must not be sent back.
+      movedAnchor(location.pathname + location.hash).then((to) => to && location.href === start && location.replace(to))
     })
     // Stop watching the last page's clips, so they can be freed.
     onContentUpdated(() => clipsInView?.disconnect())
@@ -297,7 +300,10 @@ export default {
       markLanded()
       // A hash typed in the address bar changes the page without the router; an old one goes to its new heading first.
       addEventListener('hashchange', async () => {
+        const start = location.href
         const to = await movedAnchor(location.pathname + location.hash)
+        // A reader who moved on while the chunk loaded stays where they are.
+        if (to && location.href !== start) return
         if (to) location.replace(to)
         else markLanded()
       })
