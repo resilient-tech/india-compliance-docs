@@ -4,7 +4,7 @@ import { defineConfig } from 'vitepress'
 import { blocks } from './blocks.mjs'
 import { loadBlog } from './blog/data.mjs'
 import { blogMarkdown } from './blog/markdown.mjs'
-import { atomFeed, blogPage, writeFeed } from './blog/meta.mjs'
+import { atomFeed, blogLastmod, blogPage, writeFeed } from './blog/meta.mjs'
 import { gitDates } from './git-dates.mjs'
 import { docsPage } from './head.mjs'
 import { hasCopy, serveLlms, writeLlms } from './llms.mjs'
@@ -72,7 +72,9 @@ export default defineConfig({
 
     sitemap: {
         hostname: 'https://docs.indiacompliance.app/',
-        lastmodDateOnly: false
+        lastmodDateOnly: false,
+        // Blog pages hide the git date, so their sitemap date comes from the posts.
+        transformItems: (items) => blogLastmod(items, loadBlog()),
     },
 
     markdown: {
