@@ -12,6 +12,8 @@ import { keepTerms } from './terms.mjs'
 const writerPages = ['docs/blocks.md', 'docs/glossary.md']
 // Notes for blog writers; never a page.
 const blogNotes = ['blog/_template.md', 'blog/README.md']
+// The design system gallery is for review: pull-request previews build it, the published site leaves it out.
+const reviewPages = process.env.CF_PAGES_BRANCH === 'main' ? ['design-system.md'] : []
 
 export default defineConfig({
     // VitePress filters search by this value, and Algolia records take it from each page when crawled.
@@ -56,7 +58,7 @@ export default defineConfig({
     og_url:"https://docs.indiacompliance.app/",
 
     lastUpdated: true,
-    srcExclude: process.env.NODE_ENV === 'production' ? [...writerPages, ...blogNotes] : blogNotes,
+    srcExclude: [...(process.env.NODE_ENV === 'production' ? writerPages : []), ...blogNotes, ...reviewPages],
     cleanUrls: "without-subfolders",
 
     // for specific page  meta(head) tags
@@ -82,7 +84,8 @@ export default defineConfig({
         }
 
         pageData.markdownCopy = hasCopy(siteConfig, pageData.relativePath, writerPages)
-        pageData.frontmatter.head = []
+        // A page keeps its own head tags, such as the design system page's noindex; the social tags below replace any from an earlier run.
+        pageData.frontmatter.head = (pageData.frontmatter.head ?? []).filter(([, attrs]) => !/^(og|twitter):/.test(attrs?.name ?? ''))
         pageData.frontmatter.head.push(
             ['meta',
                 {
