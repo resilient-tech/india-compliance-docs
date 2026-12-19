@@ -47,20 +47,26 @@ export default {
           c.width = Math.floor((columns[c.fieldname] * 900) / total);
         });
         report.render_datatable();
+        // Room for a row number with 2 digits.
+        const { datamanager, columnmanager } = report.datatable;
+        datamanager.updateColumn(0, { width: 44 });
+        columnmanager.setColumnHeaderWidth(0);
+        columnmanager.setColumnWidth(0);
         if (open) {
           report.datatable.rowmanager.setTreeDepth(0);
           open.forEach((row) => report.datatable.rowmanager.openSingleNode(row));
         }
-        // A filter is 1 width whatever it holds: widen the ones that cut their value.
+        // A filter is 1 width whatever it holds: widen the ones that cut their value, or the name an empty one shows.
         const pen = document.createElement("canvas").getContext("2d");
         document.querySelectorAll(".page-form .frappe-control :is(input, select)").forEach((filter) => {
           // The `font` shorthand comes back empty for this font, so build it from its parts.
           const { fontWeight, fontSize, fontFamily } = getComputedStyle(filter);
           pen.font = `${fontWeight} ${fontSize} ${fontFamily}`;
-          const text = filter.selectedOptions?.[0]?.text ?? filter.value;
+          const control = filter.closest(".frappe-control");
+          const label = frappe.query_report.get_filter(control.dataset.fieldname)?.df.label;
+          const text = filter.selectedOptions?.[0]?.text || filter.value || filter.placeholder || label || "";
           const cut = pen.measureText(text).width + (filter.selectedOptions ? 48 : 28) - filter.clientWidth;
           if (cut <= 0 || !filter.clientWidth) return;
-          const control = filter.closest(".frappe-control");
           const width = `${Math.ceil(control.offsetWidth + cut)}px`;
           Object.assign(control.style, { flex: "none", width, maxWidth: width });
         });
@@ -69,6 +75,11 @@ export default {
         // Version 16's table does not listen for the resize.
         report.datatable.style.setBodyStyle();
       }, [columns, open]);
+      // A long row of a tree ends in "...", not in the middle of a letter. A list filter shows its whole name.
+      await page.addStyleTag({
+        content: `.dt-tree-node > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+          .page-form .frappe-control[data-fieldtype="MultiSelectList"] { flex: none !important; width: 190px !important; max-width: none !important; }`,
+      });
       await d.wait(800);
       const last = Object.keys(columns).length;
       const count = await page.evaluate(() => frappe.query_report.data.length);
@@ -112,7 +123,7 @@ export default {
       "GST Advance Detail",
       { from_date: year[0], to_date: year[1], show_for_period: 1, show_summary: 1 },
       { payment_entry: 185, customer_name: 220, paid_amount: 130, gst_paid: 120, gst_allocated: 130 },
-      { ring: () => [inner(cell(4, 0)), inner(cell(5, 0))], phone: { width: 440, cols: { 2: 170, 4: 100, 5: 100 } } },
+      { ring: () => [inner(cell(4, 0)), inner(cell(5, 0))], phone: { width: 500, cols: { 2: 196, 4: 112, 5: 126 } } },
     );
 
     await report(
