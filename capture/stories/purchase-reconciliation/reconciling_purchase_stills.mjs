@@ -28,7 +28,7 @@ export default {
     const fitSummary = () =>
       page.evaluate(() => {
         const widths = {
-          match_status: 138, inward_supply_count: 108, purchase_count: 128, taxable_value_difference: 146,
+          match_status: 130, inward_supply_count: 104, purchase_count: 124, taxable_value_difference: 162,
           tax_difference: 148, action_taken: 136,
         };
         const dt = cur_frm.reconciliation_tabs.tabs.summary_tab.datatable.datatable;
@@ -45,8 +45,12 @@ export default {
       // Version 16 has no icon font, so the eye button has no size to click; the event still reaches it.
       await row("invoice_data", who).locator(".btn.eye").dispatchEvent("click");
       await compare("bill_no").waitFor();
+      // Each row's name on 1 line, such as ITC Claim Period (Books).
+      await page.addStyleTag({ content: ".modal-content table.table-bordered th { white-space: nowrap }" });
       await d.wait(800);
     };
+    // At 400 px the dialog's table runs past its edge, so a phone gets the whole dialog of the wide page.
+    const wholeDialog = { crop: true, width: 580, targets: [dialog] };
     // Let the toast of the last action go before the next still.
     const settle = () =>
       page.waitForFunction(() => !document.body.innerText.includes("Action applied successfully"), null, { timeout: 20000 });
@@ -80,19 +84,20 @@ export default {
     // Off the Generate button: a hovered button is grey.
     await page.mouse.move(0, 0);
     await d.wait(500);
-    await d.shot("match_summary", [head, cell("summary_data", 2).last()], { pad: 8 });
+    // At 400 px the summary cuts its columns, so this still has no phone copy; its crop made by hand stays.
+    await d.shot("match_summary", [head, cell("summary_data", 2).last()], { pad: 8, phone: false });
 
     await tab("Document View").click();
     await d.wait(600);
     await openDetail("Frappe");
-    await d.shot("exact_match", [head, dialog]);
+    await d.shot("exact_match", [head, dialog], { phone: wholeDialog });
     await button(dialog, "Accept").click();
     await d.wait(1500);
     await closeDialog().catch(() => {});
 
     await settle();
     await openDetail("Atulya");
-    await d.shot("mismatch", [head, dialog], { ring: [text(compare("cgst")), text(compare("taxable_value"))] });
+    await d.shot("mismatch", [head, dialog], { ring: [text(compare("cgst")), text(compare("taxable_value"))], phone: wholeDialog });
     await button(dialog, "Pending").click();
     await d.wait(1500);
     await closeDialog().catch(() => {});
@@ -104,7 +109,7 @@ export default {
     await page.mouse.move(0, 0);
     await d.wait(400);
     // Shown, never clicked: Copy would end the mismatch this still needs on the next run.
-    await d.shot("copy", [head, dialog], { ring: text(compare("bill_no")) });
+    await d.shot("copy", [head, dialog], { ring: text(compare("bill_no")), phone: wholeDialog });
     await closeDialog();
 
     await tab("Supplier View").click();
@@ -117,8 +122,16 @@ export default {
     await composer.locator('.frappe-control[data-fieldname="recipients"]').waitFor();
     // The click on the email icon scrolled the table to the right, over the supplier names.
     await page.locator('[data-fieldname="supplier_data"] .dt-scrollable').evaluate((table) => (table.scrollLeft = 0));
+    // Full screen, as a user does, so the subject and the title show in full. It is then 40 px narrower than the window.
+    await composer.getByRole("button", { name: "Full screen" }).click();
+    await page.setViewportSize({ width: 1000, height: 720 });
+    // Off the buttons: a hovered button is grey.
+    await page.mouse.move(5, 700);
     await d.wait(2000);
-    await d.shot("only_in_books_email", [head, composer]);
+    // A phone line holds no more than half the subject, so the phone still keeps the address and the message.
+    await d.shot("only_in_books_email", composer, {
+      phone: { css: ".email-composer-modal :is(.modal-title, .email-composer-subject-row) { display: none !important }" },
+    });
     await page.keyboard.press("Escape");
     await d.wait(800);
     await page.setViewportSize({ width: 1008, height: 1100 });
@@ -128,7 +141,7 @@ export default {
     await openDetail("Ishaara");
     await dialog.locator(".section-head", { hasText: "Link Filters" }).click();
     await d.wait(800);
-    await d.shot("only_in_2b", [head, dialog]);
+    await d.shot("only_in_2b", [head, dialog], { phone: wholeDialog });
     await closeDialog();
 
     const invoice = await page.evaluate(() =>
@@ -188,7 +201,7 @@ export default {
     await d.shot("credentials", [tabs, field("credentials")], {
       pad: 12,
       ring: text(field("credentials").locator('.grid-row[data-idx="2"]')),
-      phone: { pad: 4, width: 460, css: d.columns("credentials", { company: 110, service: 85, username: 120, password: 80 }) },
+      phone: { pad: 4, width: 540, css: d.columns("credentials", { company: 115, service: 155, username: 120, password: 88 }) },
     });
   },
 };
