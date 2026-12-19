@@ -1,17 +1,6 @@
 ---
-description: Download the invoices and credit notes that your suppliers reported in IMS, compare them with your books in ERPNext, then accept, reject or keep each one pending and upload your actions to the GST Portal.
-
-og_title: Accept or reject supplier invoices in IMS - India Compliance App
-og_url: https://docs.indiacompliance.app/docs/gst-reports/gst_ims
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Accept or reject supplier invoices in IMS - India Compliance App"
-    description: "Download the invoices and credit notes that your suppliers reported in IMS, compare them with your books in ERPNext, then accept, reject or keep each one pending and upload your actions to the GST Portal."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/gst-reports/gst_ims"
+title: Accept or reject IMS invoices in ERPNext
+description: Download the invoices that your suppliers reported in IMS and compare them with your books in ERPNext. Then accept, reject or keep each one pending.
 ---
 
 # Accept or reject supplier invoices in IMS

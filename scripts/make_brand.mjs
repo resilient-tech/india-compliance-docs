@@ -1,4 +1,4 @@
-// yarn brand: writes the favicon, app icon, header stamps and social cards into pages/public/ and website/.
+// yarn brand: writes the favicon, app icon, social cards into pages/public/ and website/.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -85,8 +85,6 @@ const apple = await shoot(tilePage(180, '#0f6b5c'), { width: 180, height: 180 })
 for (const dir of OUT) {
   const rel = path.relative(ROOT, dir)
   fs.writeFileSync(path.join(dir, 'favicon.svg'), TILE)
-  fs.writeFileSync(path.join(dir, 'stamp-ink.svg'), stamp('#1a1a19'))
-  fs.writeFileSync(path.join(dir, 'stamp-ink-dark.svg'), stamp('#f0f0ee'))
   fs.writeFileSync(path.join(dir, 'favicon.ico'), ico(icons))
   fs.writeFileSync(path.join(dir, 'apple-touch-icon.png'), apple)
   fs.writeFileSync(path.join(dir, 'social.png'), await shoot(card(SOCIAL[rel]), { width: 1200, height: 630 }))

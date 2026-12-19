@@ -71,13 +71,6 @@ html body:has(.DocSearch-Container) {
   user-select: auto;
 }
 
-.DocSearch-NoResults .DocSearch-Help a,
-.DocSearch-NoResults .ic-search-help a {
-  color: var(--vp-c-brand-1);
-  font-weight: 500;
-  text-decoration-line: underline;
-}
-
 /* ---------- Search: the first screen and the no-results screen (search.ts) ---------- */
 
 .ic-search-start {

@@ -86,10 +86,10 @@ export default {
     // Off the button, so the still shows it at rest. Get OTP is never clicked.
     await page.mouse.move(5, 400);
     await d.wait(600);
-    // The cess is 0 here, so the phone still leaves out that column and the other 3 fit.
+    // The phone still keeps IGST and CGST, each on 1 line; SGST equals CGST and the cess is 0.
     await d.shot("file", [visible(".page-head"), visible(".modal-dialog .modal-content")], {
       ring: liability,
-      phone: { css: ".modal-dialog table :is(td, th):nth-child(n + 5) { display: none }" },
+      phone: { width: 470, css: ".modal-dialog table :is(td, th):nth-child(n + 4) { display: none } .modal-dialog table :is(td, th) { white-space: nowrap }" },
     });
   },
 };

@@ -115,7 +115,7 @@ export default {
           phone: {
             css: [
               d.only("paid_amount", "taxes", "total_taxes_and_charges"),
-              d.columns("taxes", { account_head: 170, rate: 50, tax_amount: 120 }),
+              d.columns("taxes", { account_head: 168, rate: 70, tax_amount: 100 }),
             ].join("\n"),
           },
         });
@@ -129,7 +129,8 @@ export default {
         await d.shot("use_advance", [page.locator(".form-tabs-list:visible").first(), field("advances")], {
           pad: 8,
           ring: text(gridRow("advances", 1)),
-          phone: { css: d.columns("advances", { reference_name: 120, advance_amount: 120, allocated_amount: 100 }) },
+          // Wider, so the payment and the amounts fit on 1 line; the long headings take 2.
+          phone: { width: 460, css: d.columns("advances", { reference_name: 165, advance_amount: 115, allocated_amount: 115 }) },
         });
       });
 
@@ -169,7 +170,8 @@ export default {
           ring: [text(cell(0, 0), 8), text(cell(0, 6), 8)],
           // On a phone the filters fill the screen, so the still leaves them out.
           phone: {
-            css: `${d.noFilters}\n${d.reportColumns({ 1: 160, 5: 105, 6: 105 })}`,
+            width: 510,
+            css: `${d.noFilters}\n${d.reportColumns({ 1: 195, 5: 115, 6: 135 })}`,
             ring: [text(cell(0, 1), 8), text(cell(0, 6), 8)],
           },
         });
@@ -210,7 +212,11 @@ export default {
         await pane(".dt-row", "B2B Regular").waitFor({ state: "hidden" });
         await d.wait(600);
         const last = page.locator(".gst-return-tabs .tab-pane.active .dt-row:visible", { hasText: "Advances Adjusted" }).last();
-        await d.shot("gstr1", [visible(".gst-return-tabs .form-tabs-list"), last.locator(".dt-cell--col-6").first()], { pad: 4 });
+        // The phone still keeps each section and its taxable value.
+        await d.shot("gstr1", [visible(".gst-return-tabs .form-tabs-list"), last.locator(".dt-cell--col-6").first()], {
+          pad: 4,
+          phone: { width: 460, css: d.reportColumns({ 1: 260, 3: 135 }), targets: [visible(".gst-return-tabs .form-tabs-list"), last.locator(".dt-cell--col-3").first()] },
+        });
       });
     } finally {
       // Other pages read this site's year, so take the documents back.

@@ -1,6 +1,7 @@
 // yarn fonts: writes shared/fonts/ and the unicode-range of each Inter and JetBrains Mono face in shared/fonts.css,
 // cut to Basic Latin plus the characters in scripts/font-chars.txt, so a page downloads only glyphs the site uses.
-// yarn fonts --check: writes nothing, and exits 1 when the built pages use a character the list lacks that the fonts have a glyph for.
+// yarn fonts --check: writes nothing, and exits 1 when the built pages use a character the list lacks that the fonts have a glyph for,
+// or when a listed character is missing from the committed font file or unicode-range that should serve it.
 // yarn fonts --scan: first rebuilds font-chars.txt from the text of every page in pages/.vitepress/dist (run yarn docs:build before).
 import fs from 'node:fs'
 import path from 'node:path'
@@ -72,16 +73,61 @@ const unicodeRange = (points) => {
   return ranges.map(([from, to]) => (from === to ? `U+${hex(from)}` : `U+${hex(from)}-${hex(to)}`)).join(',')
 }
 
+// The faces in cut order; the first one whose source has a glyph for a character serves it.
+const faces = (sources) => [
+  ['inter-latin', sources.latin],
+  ['inter-rupee', sources.ext],
+  ['inter-symbols', sources.symbols],
+  ['jetbrains-mono-latin', sources.mono],
+]
+
+const rangeOf = (css, name) => {
+  const match = new RegExp(`url\\(\\./fonts/${name}\\.woff2\\)[^}]*?unicode-range: ([^;]+);`).exec(css)
+  if (!match) throw new Error(`No unicode-range for ${name} in shared/fonts.css`)
+  return match[1].split(',').map((part) => part.trim().replace('U+', '').split('-').map((hex) => parseInt(hex, 16))).map(([from, to = from]) => [from, to])
+}
+
 if (process.argv.includes('--check')) {
   const listed = new Set(fs.readFileSync(CHARS, 'utf8').replace(/\n+$/, ''))
-  const glyphs = new Set()
-  for (const source of [vitepress('inter-roman-latin.woff2'), vitepress('inter-roman-latin-ext.woff2'), vitepress('inter-roman-symbols.woff2'), fontsource('jetbrains-mono', 'jetbrains-mono-latin-wght-normal.woff2')]) {
-    for (const point of await covered(source)) glyphs.add(point)
+  const sources = {
+    latin: vitepress('inter-roman-latin.woff2'),
+    ext: vitepress('inter-roman-latin-ext.woff2'),
+    symbols: vitepress('inter-roman-symbols.woff2'),
+    mono: fontsource('jetbrains-mono', 'jetbrains-mono-latin-wght-normal.woff2'),
   }
+  const glyphs = new Set()
+  const byFace = new Map()
+  for (const [name, source] of faces(sources)) {
+    const points = await covered(source)
+    byFace.set(name, points)
+    for (const point of points) glyphs.add(point)
+  }
+  const code = (char) => `U+${char.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`
   const missing = [...scan(path.join(ROOT, 'pages/.vitepress/dist'))].filter((char) => !listed.has(char) && glyphs.has(char.codePointAt(0)))
-  for (const char of missing) console.log(`U+${char.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')} ${char} is on a page but not in scripts/font-chars.txt`)
+  for (const char of missing) console.log(`${code(char)} ${char} is on a page but not in scripts/font-chars.txt`)
   if (missing.length) console.log('Run yarn fonts --scan and commit the result, or the character falls back to a system font.')
-  process.exit(missing.length ? 1 : 0)
+
+  // The list is only an input: the fonts and the unicode-range are what readers download.
+  const css = fs.readFileSync(CSS, 'utf8')
+  const shipped = new Map()
+  for (const [name] of faces(sources)) {
+    shipped.set(name, { points: await covered(fs.readFileSync(path.join(OUT, `${name}.woff2`))), range: rangeOf(css, name) })
+  }
+  const unshipped = []
+  for (const char of listed) {
+    const point = char.codePointAt(0)
+    const [name] = faces(sources).find(([face]) => byFace.get(face).has(point)) ?? []
+    if (!name) continue
+    const { points, range } = shipped.get(name)
+    const inFile = points.has(point)
+    const inRange = range.some(([from, to]) => point >= from && point <= to)
+    if (!inFile || !inRange) {
+      unshipped.push(char)
+      console.log(`${code(char)} ${char} is in scripts/font-chars.txt but ${[!inFile && `not in shared/fonts/${name}.woff2`, !inRange && `outside the unicode-range of ${name} in shared/fonts.css`].filter(Boolean).join(' and ')}`)
+    }
+  }
+  if (unshipped.length) console.log('Run yarn fonts and commit the result.')
+  process.exit(missing.length || unshipped.length ? 1 : 0)
 }
 
 if (process.argv.includes('--scan')) fs.writeFileSync(CHARS, `${scan(path.join(ROOT, 'pages/.vitepress/dist'))}\n`)

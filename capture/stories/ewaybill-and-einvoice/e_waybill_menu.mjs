@@ -72,7 +72,8 @@ export default {
     await open(`e-waybill-log/${data.cancelled}`);
     await d.shot("log", [head, field("cancel_remark")]);
     const comment = visible(".timeline-item", "Vehicle Info has been updated");
-    await d.shot("log_comment", comment);
+    // At 400 px the comment's table puts "Vehicle No" on 2 lines.
+    await d.shot("log_comment", comment, { phone: { width: 460 } });
 
     for (const [shot, format] of [["print", "e-Waybill"], ["print_detailed", "e-Waybill Detailed"]]) {
       const query = new URLSearchParams({ doctype: "e-Waybill Log", name: data.ewaybill, format, no_letterhead: "1" });

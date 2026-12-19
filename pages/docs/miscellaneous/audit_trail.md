@@ -1,17 +1,6 @@
 ---
+title: Keep an audit trail in ERPNext
 description: Turn on the audit trail in ERPNext with India Compliance. It records who changed an accounting or stock document and when, and nobody can turn it off.
-
-og_title : Keep an audit trail - India Compliance App Documentation
-og_url : https://docs.indiacompliance.app/docs/miscellaneous/audit_trail
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Keep an audit trail - India Compliance App Documentation"
-    description: "Turn on the audit trail in ERPNext with India Compliance. It records who changed an accounting or stock document and when, and nobody can turn it off."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/miscellaneous/audit_trail"
 ---
 
 # Keep an audit trail

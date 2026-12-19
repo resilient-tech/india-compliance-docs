@@ -10,6 +10,7 @@ import NavScreenPages from './components/NavScreenPages.vue'
 import LayoutFooter from './components/LayoutFooter.vue'
 import CopyMarkdown from './components/CopyMarkdown.vue'
 import EmailPage from './components/EmailPage.vue'
+import Mark from '../../../shared/components/Mark.vue'
 import Term from './components/Term.vue'
 import VersionBanner from './components/VersionBanner.vue'
 import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
@@ -24,7 +25,6 @@ import './vitepress2.css';
 import './home.css';
 import './print.css';
 import './search.css';
-
 
 // An opened clip pauses off screen, so no part plays unseen; the reader plays it on from there.
 let clipsInView: IntersectionObserver | undefined
@@ -79,16 +79,30 @@ function preparePrint() {
 // DocSearch scrolls back to where it opened when it closes, so a hit on the same page lands at the old place; go to the hit again.
 function keepSearchHit() {
   let openedAt = ''
+  let chosen = ''
+  // A hit to the address the reader is already on changes no URL, so neither the router nor hashchange sees it.
+  const choose = (event: Event) => {
+    const hit = event.type === 'click'
+      ? (event.target as Element).closest?.('.DocSearch-Hit a')
+      : (event as KeyboardEvent).key === 'Enter' && document.querySelector('.DocSearch-Hit[aria-selected="true"] a')
+    if (hit instanceof HTMLAnchorElement) chosen = new URL(hit.href, location.href).href
+  }
+  addEventListener('click', choose, true)
+  addEventListener('keydown', choose, true)
   new MutationObserver(() => {
     const open = document.body.classList.contains('DocSearch--active')
     if (open) {
       openedAt ||= location.href
+      chosen = ''
       return
     }
-    const moved = openedAt && openedAt !== location.href
+    const again = chosen && chosen === location.href
+    const moved = (openedAt && openedAt !== location.href) || again
     openedAt = ''
+    chosen = ''
     const target = moved && location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
     if (!target) return
+    if (again) markLanded()
     requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }))
     // VitePress then gives focus back to the button that opened the search; on a phone the nav bar's is at the top of the page, so the page goes there.
     // The hit keeps the focus, as a link to a heading does, and the page stays on it.
@@ -280,6 +294,8 @@ export default {
     'doc-footer-before': () => [h(CopyMarkdown), h(EmailPage)],
     'not-found': () => h(NotFound),
     'layout-bottom': () => h(LayoutFooter),
+    // Inside the title link, so the stamp takes the name's colour, on hover too.
+    'nav-bar-title-before': () => h(Mark, { size: 15, class: 'nav-mark' }),
     'layout-top': () => h(LocalNavSearch),
     'sidebar-nav-before': () => h(SidebarTop),
     'nav-screen-content-after': () => h(NavScreenPages),
@@ -289,7 +305,10 @@ export default {
     // index.css opens the current page's sidebar group until this point, when VitePress opens it.
     onMounted(() => document.documentElement.classList.add('app-ready'))
     onMounted(() => {
-      if (location.hash) movedAnchor(location.pathname + location.hash).then((to) => to && location.replace(to))
+      if (!location.hash) return
+      const start = location.href
+      // The chunk can arrive late; a reader who has moved on must not be sent back.
+      movedAnchor(location.pathname + location.hash).then((to) => to && location.href === start && location.replace(to))
     })
     // Stop watching the last page's clips, so they can be freed.
     onContentUpdated(() => clipsInView?.disconnect())
@@ -305,7 +324,10 @@ export default {
       markLanded()
       // A hash typed in the address bar changes the page without the router; an old one goes to its new heading first.
       addEventListener('hashchange', async () => {
+        const start = location.href
         const to = await movedAnchor(location.pathname + location.hash)
+        // A reader who moved on while the chunk loaded stays where they are.
+        if (to && location.href !== start) return
         if (to) location.replace(to)
         else markLanded()
       })

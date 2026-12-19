@@ -6,11 +6,17 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 APEX = "https://indiacompliance.app"
 PAGES = ("/faq", "/privacy", "/terms")
-TEMPLATES = ("/assets/templates/header.html", "/assets/templates/footer.html")
+# Words a crawler that runs no JavaScript must find on each page: the nav, the footer, and the page's own text.
+IN_HTML = {
+    "/": (b'class="navbar-brand"', b'href="/privacy"'),
+    "/faq": (b'class="navbar-brand"', b'href="/privacy"', b"Is the app free?"),
+    "/terms": (b'class="navbar-brand"', b'href="/privacy"', b"Agreement to Terms"),
+    "/privacy": (b'class="navbar-brand"', b'href="/privacy"', b"What information do we collect?"),
+}
 MISSING = ("/no-such-page-check", "/assets/no-such-file.png")
 BUILD_FILES = ("/package.json", "/package-lock.json", "/yarn.lock", "/gulpfile.js", "/.gitignore")
 REFERRAL = b"referrer=99df7a8f"
@@ -67,8 +73,13 @@ def check_site(base, www=False):
     add("pages", not wrong, str(wrong))
     wrong = own_pages(p + ".html" for p in PAGES)
     add("old_html_urls", not wrong, str(wrong))
-    wrong = own_pages(TEMPLATES)
-    add("templates", not wrong, str(wrong))
+    missing = {}
+    for p, words in IN_HTML.items():
+        body = fetch(base + p)[2]
+        lost = [w.decode() for w in words if w not in body]
+        if lost:
+            missing[p] = lost
+    add("in_html", not missing, str(missing))
     codes = status_of(MISSING)
     add("not_found", all(c == 404 for c in codes.values()), str(codes))
 
@@ -92,7 +103,7 @@ def check_site(base, www=False):
             off[p] = link.group(1).decode() if link else "no canonical"
     add("canonical", not off, str(off))
 
-    status, _, faq = fetch(base + "/assets/js/faq.js")
+    status, _, faq = fetch(base + "/faq")
     stale = [w for w in ("ifetime", "unlimited validity") if w.encode() in faq]
     has_docs_line = b"Credits are valid for 12 months." in faq
     add("credit_validity", status == 200 and not stale and has_docs_line, f"status {status}, stale {stale}, docs line {has_docs_line}")
@@ -101,7 +112,15 @@ def check_site(base, www=False):
     kind = headers.get("content-type", "")
     image = re.search(rb'<meta[^>]*property="og:image"[^>]*content="([^"]*)"', home)
     shown = image.group(1).decode() if image else "no og:image"
-    add("mark", status == 200 and kind.startswith("image/svg+xml") and shown.endswith("/social.png"), f"favicon {status}, {kind}, og:image {shown}")
+    # The tag names the production host, so the image is fetched from the site being checked.
+    share_status, share_headers, _ = fetch(base + urlparse(shown).path) if image else (0, {}, b"")
+    share_kind = share_headers.get("content-type", "")
+    share_ok = share_status == 200 and share_kind.startswith("image/")
+    add(
+        "mark",
+        status == 200 and kind.startswith("image/svg+xml") and shown.endswith("/social.png") and share_ok,
+        f"favicon {status}, {kind}, og:image {shown}, image {share_status} {share_kind}",
+    )
 
     if www:
         status, headers, _ = fetch("https://www.indiacompliance.app/faq?utm_source=check", follow=False)

@@ -13,7 +13,11 @@ export default {
     await d.shot("setting", [
       page.locator(".form-tabs-list:visible").first(),
       page.locator(".form-section:visible", { has: field("enable_audit_trail") }).first(),
-    ], { pad: 0 });
+    ], {
+      pad: 0,
+      // The narrow page would break the notification's date at a hyphen.
+      phone: { css: "[data-fieldname=enable_audit_trail] .help-box :is(a, b, strong) { white-space: nowrap }" },
+    });
 
     await page.setViewportSize({ width: 1008, height: 1100 });
     await page.evaluate(() =>

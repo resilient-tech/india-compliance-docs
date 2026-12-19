@@ -1,21 +1,10 @@
 ---
-description: Prepare GSTR-1 from your sales in ERPNext with India Compliance. Compare it with your GST accounts, upload it to the GST Portal, and file it with an EVC OTP or a JSON file.
-
-og_title : Prepare and file GSTR-1 - India Compliance App
-og_url : https://docs.indiacompliance.app/docs/gst-reports/gstr1
+title: Prepare and file GSTR-1 from ERPNext
+description: Prepare GSTR-1 from your sales in ERPNext. Compare it with your GST accounts, upload it to the GST Portal, and file it with an EVC OTP or a JSON file.
 
 changes:
   - v: 16
     text: The legacy GSTR-1 report is removed.
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Prepare and file GSTR-1 - India Compliance App"
-    description: "Prepare GSTR-1 from your sales in ERPNext with India Compliance. Compare it with your GST accounts, upload it to the GST Portal, and file it with an EVC OTP or a JSON file."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/gst-reports/gstr1"
 ---
 
 # Prepare and file GSTR-1

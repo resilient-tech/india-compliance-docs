@@ -57,6 +57,8 @@ export default {
       await d.ready();
       // Without the arrows, the header holds its title and its buttons on one line of a still.
       await page.addStyleTag({ content: `${hideSandbox} .page-head .page-icon-group { display: none !important }` });
+      // Without the sidebar on the right, as after Menu > Toggle Sidebar, the customer's name fits on 1 line.
+      await page.evaluate(() => cur_frm.sidebar?.sidebar?.parent().hide());
       await d.wait(400);
     };
 
@@ -67,8 +69,12 @@ export default {
     // The menu item without its padding, so the ring clears the item below it.
     const { x, y, width, height } = await menuItem("Generate").boundingBox();
     const ring = { boundingBox: async () => ({ x, y: y + 5, width, height: height - 10 }) };
-    // The customer's name takes 2 lines, so the still ends with its field, above Posting Time.
-    await d.shot("generate", [head, menuItem("Mark as Generated"), field("posting_date")], { ring });
+    // A narrow page moves the e-Invoice button into a menu, so the phone still cuts the open menu out of this page.
+    const menu = page.locator(".es-menu:visible", { has: menuItem("Mark as Generated") }).first();
+    await d.shot("generate", [head, menuItem("Mark as Generated"), field("posting_date")], {
+      ring,
+      phone: { crop: true, targets: [button, menu], css: d.alone('.page-head .inner-group-button[data-label="e-Invoice"]', ".es-menu") },
+    });
 
     await page.evaluate(
       (docname) => frappe.xcall("india_compliance.gst_india.utils.e_invoice.generate_e_invoice", { docname, doctype: "Sales Invoice" }),
@@ -78,6 +84,9 @@ export default {
     await button.click();
     await menuItem("Cancel").click();
     await dialog.waitFor();
+    // The reason the page names.
+    await page.waitForFunction("window.cur_dialog?.display");
+    await page.evaluate(() => cur_dialog.set_value("reason", "Data Entry Mistake"));
     await d.wait(800);
     await d.shot("cancel", [head, dialog]);
   },

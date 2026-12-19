@@ -1,17 +1,6 @@
 ---
-description: "Reverse charge in India Compliance: when you pay the GST in place of your supplier, the accounts that India Compliance books it in, how you pay it with GSTR-3B, and where it shows in GSTR-1 and GSTR-3B."
-
-og_title : Reverse charge - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/configuration/reverse_charge
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Reverse charge - India Compliance Documentation"
-    description: "Reverse charge in India Compliance: when you pay the GST in place of your supplier, the accounts that India Compliance books it in, how you pay it with GSTR-3B, and where it shows in GSTR-1 and GSTR-3B."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/configuration/reverse_charge"
+title: Reverse charge in ERPNext
+description: "Under reverse charge, you pay the GST in place of your supplier. See when it applies, the accounts India Compliance uses in ERPNext and how to pay with GSTR-3B."
 ---
 
 # Reverse charge

@@ -14,7 +14,7 @@ The [India Compliance](https://github.com/resilient-tech/india-compliance) websi
 | `website/` | The website: static HTML, served as it is | [indiacompliance.app](https://indiacompliance.app/) |
 | `pages/` | The docs and the blog, built with VitePress | [docs.indiacompliance.app](https://docs.indiacompliance.app/) |
 | `capture/` | The kit that records the docs' screenshots and videos | |
-| `scripts/` | Checks for pull requests and deploys | |
+| `scripts/` | Checks for pull requests, deploys and the scheduled workflows in `.github/workflows/` | |
 | `search/` | The docs search setup in Algolia: [how it works](search/README.md) | |
 
 ## Run it on your computer
@@ -26,10 +26,10 @@ yarn install
 yarn docs:dev
 ```
 
-Website: it has no build step. Serve the folder over HTTP, because the header and footer load with JavaScript:
+Website: it has no build step. Serve the folder over HTTP, because the header and footer load with JavaScript. This script also answers `/faq` with `faq.html`, as Cloudflare does:
 
 ```bash
-python3 -m http.server 8080 --directory website
+python3 scripts/serve_website.py
 ```
 
 Then open http://localhost:8080.

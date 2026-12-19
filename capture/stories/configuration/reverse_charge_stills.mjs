@@ -100,7 +100,7 @@ export default {
         pad: 12,
         ring: [text(cell(first, 0), 9), text(cell(last, 4), 9)],
         // The phone still leaves out the date, so the account shows in full with its debit and credit.
-        phone: { width: 440, css: d.reportColumns({ 2: 200, 3: 100, 4: 100 }), ring: [text(cell(first, 2), 9), text(cell(last, 4), 9)] },
+        phone: { width: 540, css: d.reportColumns({ 2: 255, 3: 110, 4: 110 }), ring: [text(cell(first, 2), 9), text(cell(last, 4), 9)] },
       });
     });
 
@@ -114,10 +114,13 @@ export default {
       const form = field("gstr3b_form");
       await form.locator("table").first().waitFor();
       const row = (label) => form.locator("tr", { hasText: label }).first();
+      // Each heading of the form on 1 line, such as Integrated Tax.
+      await page.addStyleTag({ content: '[data-fieldname="gstr3b_form"] th { white-space: nowrap }' });
       await d.shot("gstr3b_rcm", [form.locator(".gstr3b-report > div").first(), form.locator("table").first()], {
         ring: text(row("Inward Supplies(liable to reverse charge)")),
         // No cess here, so the phone still leaves out that column, and is a little wider so the 3 taxes fit.
-        phone: { width: 460, css: gstr3bPhone(6) },
+        // The text names the taxable value and all 3 taxes, which fit a phone only with their headings on 2 lines.
+        phone: { width: 460, css: `${gstr3bPhone(6)}\n[data-fieldname="gstr3b_form"] th { white-space: normal !important }` },
       });
       await d.shot("gstr3b_itc", [form.locator("h5", { hasText: "Eligible ITC" }).first(), row("Net ITC Available")], {
         pad: 12,
