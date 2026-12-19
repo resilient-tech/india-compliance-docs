@@ -25,6 +25,7 @@ export default {
     await d.hold(1200);
 
     await d.step("Add 5% from 22 September 2025");
+    await d.focus(field("taxes"), { zoom: 1.5 });
     await d.click(field("taxes").locator(".grid-add-row"));
     await d.wait(400);
     await d.click(cell("taxes", 2, "item_tax_template"));
