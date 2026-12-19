@@ -439,10 +439,11 @@ function director(page, events, now, capture, still, crops, captureDark) {
             return was;
           }),
         );
+        await phone.before?.();
         // A phone's tab bar scrolls sideways: it shows the active tab, and a tab the edge would cut is left out.
         await page.evaluate(() => {
           for (const bar of document.querySelectorAll(".form-tabs-list .form-tabs")) {
-            bar.querySelector(".nav-link.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+            bar.querySelector(".nav-link.active")?.closest(".nav-item")?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
             const { left, right } = bar.getBoundingClientRect();
             for (const tab of bar.querySelectorAll(".nav-item")) {
               const r = tab.getBoundingClientRect();
@@ -450,7 +451,6 @@ function director(page, events, now, capture, still, crops, captureDark) {
             }
           }
         });
-        await phone.before?.();
         const cut = await frame(file, [].concat(phone.targets ?? targets), {
           pad: phone.pad ?? pad,
           ring: "ring" in phone ? phone.ring : ring,
