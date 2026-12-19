@@ -60,27 +60,42 @@ let crops
 // The img keeps the full screenshot, which desktop and print show.
 // A phone still cut from the full one carries where it sits, so a tap opens the full one there, and a badge says so.
 // Any other phone still is the page drawn narrow, near its real size, so a tap leaves it.
+// A name.dark.png beside it is the same screen in the desk's dark theme: it follows as a second picture, with its own
+// name.dark.phone.png, and the theme shows the one that matches the page. The dark crop has the light one's place.
 function phoneCrop(state) {
     for (const token of state.tokens) {
         const kids = token.children ?? []
         for (let i = kids.length - 1; i >= 0; i--) {
             const src = kids[i].type === 'image' && kids[i].attrGet('src')
-            if (!src || !/^\.\.?\/.*\.png$/i.test(src)) continue
+            if (!src || !/^\.\.?\/.*\.png$/i.test(src) || /\.dark\.png$/i.test(src)) continue
 
-            const crop = src.replace(/\.png$/i, '.phone.png')
-            const file = path.resolve(path.dirname(state.env.path), crop)
-            if (!fs.existsSync(file)) continue
+            const exists = (file) => fs.existsSync(path.resolve(path.dirname(state.env.path), file))
+            const darkSrc = src.replace(/\.png$/i, '.dark.png')
+            const dark = exists(darkSrc)
+            const phone = exists(src.replace(/\.png$/i, '.phone.png'))
+            if (!phone && !dark) continue
 
-            const size = pngSize(fs.readFileSync(file))
             crops ??= JSON.parse(fs.readFileSync(path.join(PAGES, '.vitepress/phone-crops.json'), 'utf8'))
-            const cut = crops[path.relative(PAGES, path.resolve(path.dirname(state.env.path), src)).split(path.sep).join('/')]
-            if (cut) kids[i].attrSet('data-crop', [cut.x, cut.y, cut.w, cut.h].join(','))
-            else kids[i].attrSet('data-phone-view', '')
+            const cut = phone ? crops[path.relative(PAGES, path.resolve(path.dirname(state.env.path), src)).split(path.sep).join('/')] : undefined
             const html = (content) => Object.assign(new state.Token('html_inline', '', 0), { content })
-            kids.splice(i, 1,
-                html(`<picture${cut ? ` class="phone-crop badge-${cut.badge}"` : ''}><source media="(max-width: 639px)" srcset="${crop}" width="${size.width}" height="${size.height}">`),
-                kids[i],
-                html('</picture>'))
+            const picture = (image, still, theme) => {
+                const crop = still.replace(/\.png$/i, '.phone.png')
+                const hasCrop = exists(crop)
+                const classes = [theme, hasCrop && cut && `phone-crop badge-${cut.badge}`].filter(Boolean).join(' ')
+                const open = `<picture${classes ? ` class="${classes}"` : ''}>`
+                if (!hasCrop) return [html(open), image, html('</picture>')]
+                const size = pngSize(fs.readFileSync(path.resolve(path.dirname(state.env.path), crop)))
+                if (cut) image.attrSet('data-crop', [cut.x, cut.y, cut.w, cut.h].join(','))
+                else image.attrSet('data-phone-view', '')
+                return [html(`${open}<source media="(max-width: 639px)" srcset="${crop}" width="${size.width}" height="${size.height}">`), image, html('</picture>')]
+            }
+            if (!dark) {
+                kids.splice(i, 1, ...picture(kids[i], src))
+                continue
+            }
+            const image = Object.assign(Object.create(Object.getPrototypeOf(kids[i])), kids[i], { attrs: kids[i].attrs.map(([k, v]) => [k, v]) })
+            image.attrSet('src', darkSrc)
+            kids.splice(i, 1, ...picture(kids[i], src, 'shot-light'), ...picture(image, darkSrc, 'shot-dark'))
         }
     }
 }

@@ -11,10 +11,12 @@ const STILL_WIDTH = 960;
 // A phone still is the whole page at this width, 800 px at 2x, and tall enough that a stacked form never scrolls.
 const PHONE_WIDTH = 400;
 const PHONE_HEIGHT = 2400;
+// The ring is docs green; a dark still takes the green VitePress uses on a dark page.
+const RING = { light: "#18794e", dark: "#3dd68c" };
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function record({ base, sid, dir, name, story, data }) {
+export async function record({ base, sid, dir, name, story, data, dark = false }) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(path.join(dir, "frames"), { recursive: true });
 
@@ -50,8 +52,10 @@ export async function record({ base, sid, dir, name, story, data }) {
     const cdp = await context.newCDPSession(page);
     // One capture at a time: overlapping captureScreenshot calls with different clips return tiled garbage.
     let queue = Promise.resolve();
-    const capture = (params) =>
-      (queue = queue.then(() => cdp.send("Page.captureScreenshot", params)));
+    // A dark still runs in the queue as a whole, so no video frame catches the page in the dark theme.
+    const alone = (work) => (queue = queue.then(work));
+    const shoot = (params) => cdp.send("Page.captureScreenshot", params);
+    const capture = (params) => alone(() => shoot(params));
     // A capture puts the old page size back when it ends, so a story's resize waits its turn too.
     const resize = page.setViewportSize.bind(page);
     page.setViewportSize = (size) => (queue = queue.then(() => resize(size)));
@@ -82,7 +86,7 @@ export async function record({ base, sid, dir, name, story, data }) {
     const still = (s) => path.join(dir, `${name}_${s}.png`);
     // Where each phone crop sits in its full still, in still pixels; --publish copies it to the docs.
     const crops = {};
-    const d = director(page, events, now, capture, still, crops);
+    const d = director(page, events, now, capture, still, crops, dark && ((params) => alone(() => inDark(page, () => shoot(params)))));
     await d.ready();
     await sleep(300);
     const start = now();
@@ -103,6 +107,47 @@ export async function record({ base, sid, dir, name, story, data }) {
   }
 }
 
+// Takes a screenshot with the desk in its dark theme, as the theme switcher sets it, then puts the theme back.
+// The theme changes only on this page, so the capture user's own setting stays as it is.
+async function inDark(page, shoot) {
+  const theme = (mode) =>
+    page.evaluate(
+      ([mode, ring]) =>
+        new Promise((done) => {
+          const root = document.documentElement;
+          // Without transitions the still shows the finished colours.
+          if (!document.getElementById("docs-no-transitions")) {
+            const s = Object.assign(document.createElement("style"), { id: "docs-no-transitions" });
+            s.textContent = "*, *::before, *::after { transition: none !important }";
+            document.head.append(s);
+          }
+          window.docsTheme ??= [root.getAttribute("data-theme-mode"), root.getAttribute("data-theme")];
+          const [mode0, theme0] = mode === "dark" ? ["dark", "dark"] : window.docsTheme;
+          mode0 ? root.setAttribute("data-theme-mode", mode0) : root.removeAttribute("data-theme-mode");
+          theme0 ? root.setAttribute("data-theme", theme0) : root.removeAttribute("data-theme");
+          const r = document.getElementById("docs-ring");
+          if (r) r.style.borderColor = ring;
+          // Two frames, so the new colours are painted before the screenshot.
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+              if (mode !== "dark") {
+                delete window.docsTheme;
+                document.getElementById("docs-no-transitions")?.remove();
+              }
+              done();
+            }),
+          );
+        }),
+      [mode, RING[mode]],
+    );
+  await theme("dark");
+  try {
+    return await shoot();
+  } finally {
+    await theme("light");
+  }
+}
+
 // The corner of a phone crop where the docs' enlarge badge crosses no ring: top right when it can.
 // The badge reaches 14 px into a crop shown 342 px wide, the docs column on a 390 px phone; 16 px leaves a gap.
 function badgeCorner({ width, height, ring }) {
@@ -117,7 +162,8 @@ function badgeCorner({ width, height, ring }) {
   return Object.keys(corners).find((c) => !crosses(corners[c])) ?? "tr";
 }
 
-function director(page, events, now, capture, still, crops) {
+// `captureDark` is set when the run takes dark stills too: each still is taken again in the desk's dark theme, the same rectangle.
+function director(page, events, now, capture, still, crops, captureDark) {
   let mouse = { x: VIEWPORT.width * 0.62, y: VIEWPORT.height * 0.55 };
   let zoomed = false;
   let ended = false;
@@ -157,7 +203,7 @@ function director(page, events, now, capture, still, crops) {
       const rh = Math.max(...rings.map((b) => b[1] + b[3])) - ry;
       drawn = [rx - 9 - x0, ry - 9 - y0, rw + 18, rh + 18];
       await page.evaluate(
-        ([x, y, w, h]) => {
+        ([x, y, w, h, ring]) => {
           const r = Object.assign(document.createElement("div"), { id: "docs-ring" });
           Object.assign(r.style, {
             position: "fixed",
@@ -165,23 +211,25 @@ function director(page, events, now, capture, still, crops) {
             top: `${y - 9}px`,
             width: `${w + 18}px`,
             height: `${h + 18}px`,
-            border: "3px solid #18794e",
+            border: `3px solid ${ring}`,
             borderRadius: "12px",
             zIndex: 9999,
             pointerEvents: "none",
           });
           document.body.append(r);
         },
-        [rx, ry, rw, rh],
+        [rx, ry, rw, rh, RING.light],
       );
     }
-    const { data } = await capture({
+    const params = {
       format: "png",
       clip: { x: x0, y: y0, width, height: y1 - y0, scale: DPR },
       // Paint below the first 720 px when a story made the page taller.
       captureBeyondViewport: true,
-    });
-    fs.writeFileSync(file, Buffer.from(data, "base64"));
+    };
+    fs.writeFileSync(file, Buffer.from((await capture(params)).data, "base64"));
+    // name_shot.dark.png and name_shot.dark.phone.png sit beside the light ones, so the docs find them.
+    if (captureDark) fs.writeFileSync(file.replace(/(\.phone)?\.png$/, ".dark$1.png"), Buffer.from((await captureDark(params)).data, "base64"));
     await page.evaluate(() => document.getElementById("docs-ring")?.remove());
     // The ring's outer edge is given from the still's top left.
     return { x: x0, y: y0, width, height: y1 - y0, ring: drawn };
@@ -409,6 +457,7 @@ function director(page, events, now, capture, still, crops) {
         }
       } catch (e) {
         fs.rmSync(file, { force: true });
+        fs.rmSync(file.replace(/\.phone\.png$/, ".dark.phone.png"), { force: true });
         console.warn(`no phone still for ${name}: ${e.message.split("\n")[0]}. Give the shot a phone option, or phone: false.`);
       } finally {
         await phone.after?.();

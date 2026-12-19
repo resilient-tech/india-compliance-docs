@@ -451,6 +451,17 @@
   display: contents;
 }
 
+/* A screenshot with a dark capture shows the one that matches the page; the other never loads, as it is lazy and has no box. */
+html:not(.dark) .vp-doc picture.shot-dark,
+html.dark .vp-doc picture.shot-light {
+  display: none;
+}
+
+/* A dark capture is dark already, so it shows as captured. */
+.dark .VPDoc .vp-doc picture.shot-dark > img {
+  filter: none;
+}
+
 .vp-doc figcaption {
   margin-top: 8px;
   color: var(--vp-c-text-2);

@@ -5,7 +5,7 @@ Record a docs video and its stills with one command. A saved story drives the br
 ## Record a video
 
 ```bash
-yarn capture <section>/<name> [--framed] [--publish] [--stills]
+yarn capture <section>/<name> [--framed] [--publish] [--stills] [--dark]
 ```
 
 Example: `yarn capture configuration/gst_on_sales_invoice` runs `capture/stories/configuration/gst_on_sales_invoice.mjs`. The command serves the story's site, logs in, records, renders and cleans up. A 30 s video takes 2 to 3 minutes.
@@ -18,6 +18,7 @@ Output lands in `capture/out/<section>/<name>/`:
 | `<name>.mp4` | The same video as H.264 at 720p, for phones that cannot play WebM |
 | `<name>_<shot>.png` | One still per `d.shot("<shot>", ...)` in the story |
 | `<name>_<shot>.phone.png` | The same still with the page 400 px wide, for phones, when the shot comes after `d.end()` |
+| `<name>_<shot>.dark.png`, `<name>_<shot>.dark.phone.png` | With `--dark`: the same stills in ERPNext's dark theme, which the docs show on a dark page |
 | `<name>_framed.webm` | With `--framed`: the video on a soft gradient, for the website hero or YouTube |
 | `frames/`, `timeline.json` | Raw recording; `capture/out/serve.log` holds the server log |
 
@@ -28,6 +29,8 @@ Output lands in `capture/out/<section>/<name>/`:
 ```
 
 The page plays it as a clip with controls, while it is on screen. A browser that cannot play the WebM plays the MP4 beside it. Publish a still only when the page uses it.
+
+**`--dark` takes every still a second time in ERPNext's dark theme, the same rectangle and ring, and leaves the user's theme as it was.** Once a story has dark stills in the docs, every run takes them without the flag.
 
 ## Set up once
 
@@ -140,7 +143,7 @@ A world is one company setup with its parties and items, on its own site: `captu
 - **Zoom** 1.5x to 1.8x onto the field in use, easing over 0.6 s. Hold once the result shows.
 - **Cursor** 52 px tall at 1080p, gliding in 0.35 to 0.9 s. Each click shows a green ripple for 0.5 s.
 - **Captions** one per step, at most 42 characters, naming the outcome: "Buyer is in Karnataka, so IGST 5% applies". Inter SemiBold, 40 px at 1080p, white on a dark pill, bottom centre.
-- **Ring** one 3 px line in docs green `#18794e`, 6 to 9 px outside its target, with no shadow. Ring what the reader would miss, and leave a lone primary button without one. The line must cross no text: for a table, ring whole rows, as the `text` helper in `gstr1_stills.mjs` does. For a framed still: `python capture/lib/render.py --frame-image in.png out.png`.
+- **Ring** one 3 px line in docs green `#18794e` (`#3dd68c` on a dark still), 6 to 9 px outside its target, with no shadow. Ring what the reader would miss, and leave a lone primary button without one. The line must cross no text: for a table, ring whole rows, as the `text` helper in `gstr1_stills.mjs` does. For a framed still: `python capture/lib/render.py --frame-image in.png out.png`.
 - **Length** 10 to 30 s per video, 2 to 4 s per step. Open on the screen the user starts from; end on the result.
 - **Video, never GIF.** The ffmpeg that `playwright-core` installs encodes the WebM, so every machine writes the same file. The 32 s sample is 4.3 MB.
 

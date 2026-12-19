@@ -1,4 +1,4 @@
-// yarn capture <section/name> [--framed] [--publish] [--stills] | yarn capture:setup [world] [--bench P] [--site S] [-- bench new-site args]
+// yarn capture <section/name> [--framed] [--publish] [--stills] [--dark] | yarn capture:setup [world] [--bench P] [--site S] [-- bench new-site args]
 // yarn capture:mp4 [--force]
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -146,7 +146,8 @@ async function mp4All(args) {
 // A phone still of the page drawn narrow loses any place an earlier crop of that name left.
 function publishCrops(section, files, cuts) {
   const crops = JSON.parse(fs.readFileSync(CROPS, "utf8"));
-  for (const f of files.filter((f) => f.endsWith(".phone.png"))) {
+  // A dark phone crop has the place of its light one.
+  for (const f of files.filter((f) => f.endsWith(".phone.png") && !f.endsWith(".dark.phone.png"))) {
     const still = `${assetsOf(section)}/${f.replace(/\.phone\.png$/, ".png")}`;
     if (cuts[f]) crops[still] = cuts[f];
     else delete crops[still];
@@ -157,7 +158,7 @@ function publishCrops(section, files, cuts) {
 
 async function capture(args) {
   const story = args.find((a) => !a.startsWith("--"));
-  if (!story) stop("usage: yarn capture <section/name> [--framed] [--publish] [--stills]");
+  if (!story) stop("usage: yarn capture <section/name> [--framed] [--publish] [--stills] [--dark]");
   const file = path.join(ROOT, "stories", `${story}.mjs`);
   if (!exists(file)) stop(`no story capture/stories/${story}.mjs`);
   const { default: s } = await import(pathToFileURL(file));
@@ -209,7 +210,12 @@ async function capture(args) {
     const name = path.basename(story);
     const section = path.dirname(story);
     const dir = path.join(OUT, section, name);
-    await record({ base, sid, dir, name, story: s, data });
+    const assets = path.join(PAGES, assetsOf(section));
+    // Once a story's stills have dark copies in the docs, every run takes them, so a new light still never sits beside an old dark one.
+    const dark =
+      args.includes("--dark") ||
+      (exists(assets) && fs.readdirSync(assets).some((f) => f.startsWith(`${name}_`) && f.endsWith(".dark.png")));
+    await record({ base, sid, dir, name, story: s, data, dark });
 
     // --stills renders no video, so --publish leaves the published video as it is.
     const renders = args.includes("--stills") ? [] : args.includes("--framed") ? [[], ["--framed"]] : [[]];
@@ -227,7 +233,6 @@ async function capture(args) {
     }
 
     if (args.includes("--publish")) {
-      const assets = path.join(PAGES, assetsOf(section));
       fs.mkdirSync(assets, { recursive: true });
       const files = fs
         .readdirSync(dir)
