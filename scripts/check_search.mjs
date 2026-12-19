@@ -93,7 +93,25 @@ for (const check of checks) {
 
 const failed = checks.filter((check) => !check.ok)
 console.log(`\n${checks.length - failed.length} of ${checks.length} searches land on their own heading.`)
-if (failed.length) {
-    console.log('A failing heading is missing from the index or ranks below another record. Recrawl first, then look at the heading text.')
+
+// Search shows each hit under its sidebar group, read at crawl time; a renamed group stays stale until the next crawl.
+const sidebar = built ? readFileSync(`${site}/docs/getting-started/introduction.html`, 'utf8') : await (await fetch(`${site}/docs/getting-started/introduction`)).text()
+const groups = new Set([...sidebar.matchAll(/<h2 class="text"[^>]*><bdi[^>]*>([^<]+)</g)].map(([, name]) => text(name)).concat('Blog'))
+const indexed = new Set()
+for (let p = 0; ; p++) {
+    const response = await fetch(`https://${algolia.appId}-dsn.algolia.net/1/indexes/${algolia.index}/query`, {
+        method: 'POST',
+        headers: { 'X-Algolia-Application-Id': algolia.appId, 'X-Algolia-API-Key': algolia.apiKey },
+        body: JSON.stringify({ query: '', hitsPerPage: 500, page: p, attributesToRetrieve: ['hierarchy.lvl0'], attributesToHighlight: [] }),
+    })
+    const { hits, nbPages } = await response.json()
+    hits.forEach((hit) => indexed.add(hit.hierarchy?.lvl0))
+    if (p + 1 >= nbPages) break
+}
+const stale = [...indexed].filter((name) => !groups.has(name))
+console.log(stale.length ? `Search shows groups the sidebar no longer has: ${stale.join(', ')}.` : 'Search groups match the sidebar.')
+
+if (failed.length || stale.length) {
+    if (failed.length) console.log('A failing heading is missing from the index or ranks below another record. Recrawl first, then look at the heading text.')
     process.exit(1)
 }
