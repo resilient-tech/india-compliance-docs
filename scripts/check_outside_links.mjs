@@ -12,8 +12,8 @@ if (!dist || !reportFile) {
 }
 
 const SITE = 'https://docs.indiacompliance.app'
-// Links every page carries, or the site itself, which turns away GitHub's runners.
-const SKIP = [/^https:\/\/docs\.indiacompliance\.app(\/|$)/, /^https:\/\/github\.com\/resilient-tech\/india-compliance-web\/edit\//]
+// The edit link every page carries, and our own sites: Cloudflare turns away GitHub's runners, and check_website.py checks the website.
+const SKIP = [/^https:\/\/((docs|www)\.)?indiacompliance\.app(\/|$)/, /^https:\/\/github\.com\/resilient-tech\/india-compliance-web\/edit\//]
 // These sites refuse or drop requests from data centres, so a refusal or no answer from them is not a broken link.
 const BLOCKS_BOTS = ['gst.gov.in', 'cbic.gov.in', 'cbic-gst.gov.in', 'gstcouncil.gov.in', 'incometaxindia.gov.in', 'egazette.gov.in', 'ewaybillgst.gov.in', 'nic.in']
 const REFUSED = new Set([401, 403, 429])
