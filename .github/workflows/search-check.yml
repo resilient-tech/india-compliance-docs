@@ -1,20 +1,75 @@
 name: Search check
 
-# The search index changes when the Algolia crawler runs, not when a pull request merges,
-# so this runs every night, and by hand after a recrawl. It reads the headings from a build of main,
-# because the live site turns away GitHub's runners.
+# Once a night, recrawl the site if a page changed on main since the last crawl, then check search.
+# It reads the headings from a build of main, because the live site turns away GitHub's runners.
 on:
   schedule:
-    # 02:00 IST.
-    - cron: "30 20 * * *"
+    # 00:00 IST, after the day's merges have deployed.
+    - cron: "30 18 * * *"
   workflow_dispatch:
+    inputs:
+      reindex:
+        description: Recrawl even if no page changed
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+env:
+  CRAWLER_ID: 0bbea2ca-6c48-4aeb-ac5b-9d4f9b562135
+  CRAWLER_API: https://crawler.algolia.com/api/1/crawlers
+
 jobs:
+  reindex:
+    name: Recrawl the site if a page changed since the last crawl
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CRAWLER_AUTH: ${{ secrets.ALGOLIA_CRAWLER_USER_ID }}:${{ secrets.ALGOLIA_CRAWLER_API_KEY }}
+      FORCE: ${{ inputs.reindex || false }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Decide
+        id: decide
+        run: |
+          if [ "$CRAWLER_AUTH" = ":" ]; then
+            echo "::error::Add the ALGOLIA_CRAWLER_USER_ID and ALGOLIA_CRAWLER_API_KEY secrets."
+            exit 1
+          fi
+          changed=$(git log -1 --format=%ct -- pages)
+          started=$(curl -sf -u "$CRAWLER_AUTH" "$CRAWLER_API/$CRAWLER_ID" | jq -r '.lastReindexStartedAt // empty')
+          started=$([ -n "$started" ] && date -d "$started" +%s || echo 0)
+          # A merge less than 30 minutes before the last crawl may not have deployed in time, so it counts as not crawled.
+          if [ "$FORCE" = "true" ] || [ "$changed" -gt $((started - 1800)) ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "Last page change $(date -d @"$changed"), last crawl $(date -d @"$started"): recrawling."
+          else
+            echo "No page changed since the last crawl."
+          fi
+
+      - name: Recrawl and wait
+        if: steps.decide.outputs.run == 'true'
+        run: |
+          curl -sf -u "$CRAWLER_AUTH" -X POST "$CRAWLER_API/$CRAWLER_ID/reindex" > /dev/null
+          sleep 60
+          for _ in $(seq 1 80); do
+            if [ "$(curl -sf -u "$CRAWLER_AUTH" "$CRAWLER_API/$CRAWLER_ID" | jq -r '.reindexing')" = "false" ]; then
+              echo "Crawl finished."
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::The crawl did not finish in 40 minutes."
+          exit 1
+
   search:
     name: Every error heading is the first search hit for its code and message
+    needs: reindex
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
