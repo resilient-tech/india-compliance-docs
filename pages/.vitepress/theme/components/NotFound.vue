@@ -113,11 +113,10 @@ const pages = [
   font-size: 17px;
   font-weight: 500;
   line-height: 24px;
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .not-found-pages a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration-line: underline;
 }
 </style>

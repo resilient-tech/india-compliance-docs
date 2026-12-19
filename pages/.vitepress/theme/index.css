@@ -188,10 +188,61 @@ p > picture > img {
   color: var(--vp-c-brand-1);
 }
 
+/* ---------- Links: underlined in running text, underlined on hover everywhere else ----------
+   Green sits at 2.7:1 against the black text in light and 1.6:1 in dark, under the 3:1 that colour alone needs, so the underline marks a link in text.
+   One underline for every link, so a rule elsewhere only turns the line on with text-decoration-line. */
+a,
+.vp-doc a,
+.custom-block a,
+.copy-markdown button {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  /* At 70% the line keeps 3:1 against the page in both themes. */
+  text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
+}
+
+a:hover,
+.vp-doc a:hover,
+.custom-block a:hover,
+.copy-markdown button:hover {
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
+}
+
+/* The hover reads from the thicker line, so the callout's link no longer fades. */
+.custom-block a:hover {
+  opacity: 1;
+}
+
+/* A link outside running text sits where only links sit: a nav, a list of pages, a card. It shows its line on hover. */
+.VPNavBarMenuLink:hover > span,
+.VPSidebarItem.is-link > .item > .link:hover .text,
+.VPDocAsideOutline .outline-link:hover,
+.VPDocFooter .edit-link-button:hover,
+.VPDocFooter .pager-link:hover .title,
+.vp-doc .cards > :is(ul, ol) > li:hover:not(:has(> a:not(:first-child):hover)) > a:first-child {
+  text-decoration-line: underline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  .vp-doc a,
+  .custom-block a {
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+}
+
+/* No visited colour: a reader comes back to the same pages, so it would mark most of them. */
+
 /* One focus ring for every control, in the brand colour instead of the browser's blue. */
 :focus-visible {
   outline: 2px solid var(--vp-c-brand-1);
   outline-offset: 2px;
+}
+
+/* A link's ring rounds its corners; a link with a shape of its own keeps its radius. */
+a:focus-visible {
+  border-radius: 4px;
 }
 
 /* A top nav link fills the bar's height, so the ring goes round its words instead. */
@@ -351,6 +402,7 @@ h4,
 
 .copy-markdown button:hover {
   color: var(--vp-c-brand-2);
+  text-decoration-line: underline;
 }
 
 .copy-markdown button::before {

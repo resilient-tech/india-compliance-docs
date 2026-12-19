@@ -615,7 +615,7 @@ html.dark .vp-doc picture.shot-light {
   /* 24px, so the title is a full target before the card around it counts. */
   line-height: 24px;
   font-weight: 600;
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 /* The whole card is the link. */
@@ -733,8 +733,7 @@ html.dark .vp-doc picture.shot-light {
   margin-left: 6px;
   color: var(--vp-c-brand-1);
   font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-line: underline;
 }
 
 /* ---------- Tables: a fade marks the edge a wide table still scrolls past ---------- */

@@ -72,8 +72,7 @@ html body:has(.DocSearch-Container) {
 .DocSearch-NoResults .DocSearch-Help a {
   color: var(--vp-c-brand-1);
   font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-line: underline;
 }
 
 /* ---------- Search: the first screen and the no-results screen (search.ts) ---------- */
@@ -139,7 +138,7 @@ html body:has(.DocSearch-Container) {
   font-size: 15px;
   font-weight: 500;
   line-height: 22px;
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .ic-search-link::before {
