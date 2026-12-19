@@ -7,7 +7,7 @@ import Gstr1Still from '../../../../shared/moments/Gstr1Still.vue'
 import Gstr2bStill from '../../../../shared/moments/Gstr2bStill.vue'
 import Gstr3bStill from '../../../../shared/moments/Gstr3bStill.vue'
 import Gstr9Still from '../../../../shared/moments/Gstr9Still.vue'
-import { type Day, indiaToday, lastFinancialYear, monthName, nextDue, todayOnRail } from '../composables/gstMonth'
+import { type Day, indiaToday, lastFinancialYear, monthName, nextDue, shownMonths, todayOnRail } from '../composables/gstMonth'
 
 // day: where the stop sits on the rail; 0 is every day, and the annual return sits below the month.
 const stops = [
@@ -21,25 +21,25 @@ const stops = [
     id: 'bill', day: 0, short: 'Daily', when: 'Daily', title: 'ITC on every bill',
     text: 'Each bill shows the input tax credit that you can claim. TDS is deducted when it applies.',
     link: { text: 'Purchase invoices', href: '/docs/configuration/purchase_transaction' },
-    label: 'Example Purchase Invoice with IGST, the ITC to claim and TDS deducted',
+    label: 'Example Purchase Invoice with IGST as the ITC to claim, and TDS deducted',
   },
   {
     id: 'gstr1', day: 11, short: '11', when: '11th', title: 'File GSTR-1',
     text: 'Prepared from your sales, then uploaded and filed with an OTP, without leaving ERPNext.',
     link: { text: 'GSTR-1', href: '/docs/gst-reports/gstr1' },
-    label: 'Example GSTR-1 for last month, generated, uploaded and filed',
+    label: 'Example filed GSTR-1 with its B2B and export invoices',
   },
   {
     id: 'gstr2b', day: 14, short: '14', when: '14th', title: 'Match with GSTR-2B',
     text: 'Match your purchases with GSTR-2B, and accept or reject supplier invoices in IMS.',
     link: { text: 'Reconcile purchases', href: '/docs/purchase-reconciliation/reconciling_purchase' },
-    label: 'Example match summary of purchases against GSTR-2B',
+    label: 'Example match summary against GSTR-2B: 2 bills match exactly and 1 is only in your books',
   },
   {
     id: 'gstr3b', day: 20, short: '20', when: '20th', title: 'Check GSTR-3B',
     text: 'Filled from your books. Check it against the GST Portal, then file it there.',
     link: { text: 'GSTR-3B', href: '/docs/gst-reports/gstr3b' },
-    label: 'Example GSTR-3B Details for last month, with the ITC of each bill in table 4 and the total',
+    label: 'Example GSTR-3B Details: the ITC of the 2 matched bills and of an import of services, and the total',
   },
   {
     id: 'gstr9', day: 99, short: 'Yearly', when: 'Once a year, by 31 December', title: 'Fill GSTR-9',
@@ -65,10 +65,12 @@ const copy = Object.fromEntries(stops.map((stop) => [stop.id, { title: whole(sto
 const activeId = ref(stops[0].id)
 const monthLong = ref('')
 const monthShort = ref('')
-// The example screens show the last month and the last financial year, so they never look out of date.
-const period = ref('November')
-const periodYear = ref(2026)
+// The example screens follow today, so they never look out of date: the last financial year, GSTR-1 for a month already filed,
+// and the match and GSTR-3B for a month whose GSTR-2B is out, so no screen runs ahead of the due tags.
 const financialYear = ref('2025-26')
+const filed = ref({ month: 11, year: 2026 })
+const matched = ref({ month: 11, year: 2026 })
+const checked = ref({ month: 11, year: 2026 })
 const today = ref<Day>()
 // The rail's end mark is the month's last day, so November ends at 30.
 const lastDay = computed(() => (today.value ? new Date(Date.UTC(today.value.year, today.value.month, 0)).getUTCDate() : 31))
@@ -101,13 +103,14 @@ let stopListening = () => {}
 onMounted(() => {
   const now = indiaToday()
   const { month, year } = now
-  const last = month === 1 ? [year - 1, 12] : [year, month - 1]
   monthLong.value = monthName(year, month)
   monthShort.value = monthName(year, month, 'short')
   today.value = now
-  period.value = monthName(last[0], last[1])
-  periodYear.value = last[0]
   financialYear.value = lastFinancialYear(now)
+  const shown = shownMonths(now)
+  filed.value = shown.filed
+  matched.value = shown.matched
+  checked.value = shown.checked
   due.value = nextDue(now)
 
   // The stop across the middle of the screen lights its date on the rail and on the phone strip; the band only says when to look.
@@ -231,9 +234,9 @@ function go(event: MouseEvent, id: string) {
         <figure class="screen" role="img" :aria-label="stop.label">
           <SaleStill v-if="stop.id === 'sale'" />
           <BillStill v-else-if="stop.id === 'bill'" />
-          <Gstr1Still v-else-if="stop.id === 'gstr1'" :month="period" :year="periodYear" />
-          <Gstr2bStill v-else-if="stop.id === 'gstr2b'" />
-          <Gstr3bStill v-else-if="stop.id === 'gstr3b'" :month="period" :year="periodYear" />
+          <Gstr1Still v-else-if="stop.id === 'gstr1'" :month="monthName(filed.year, filed.month)" :year="filed.year" />
+          <Gstr2bStill v-else-if="stop.id === 'gstr2b'" :month="matched.month" :year="matched.year" />
+          <Gstr3bStill v-else-if="stop.id === 'gstr3b'" :month="monthName(checked.year, checked.month)" :year="checked.year" />
           <Gstr9Still v-else :financial-year="financialYear" />
         </figure>
       </section>

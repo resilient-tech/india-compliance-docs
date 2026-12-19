@@ -177,8 +177,8 @@ function homeStills(minText) {
       problems.push(`${stop}: the screen holds no still moment`)
       continue
     }
-    const box = still.querySelector('.ic-moment-screen').getBoundingClientRect()
-    if (!box.width || !box.height || getComputedStyle(still).display === 'none') problems.push(`${stop}: the still does not show`)
+    const box = still.querySelector('.ic-moment-screen')?.getBoundingClientRect()
+    if (!box?.width || !box.height || getComputedStyle(still).display === 'none') problems.push(`${stop}: the still does not show`)
     for (const value of still.querySelectorAll('[data-value]')) {
       if (!value.checkVisibility({ checkVisibilityCSS: true })) continue
       // Zoom and transforms count, as in the layout check.

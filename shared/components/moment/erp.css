@@ -335,7 +335,7 @@
   white-space: nowrap;
 }
 
-/* ---------- Table: a form's child table, borders and header as ERPNext draws them ---------- */
+/* ---------- Table: a form's child table or a query report's grid, borders and header as ERPNext draws them ---------- */
 
 /* One grid for the whole table, so a column is as wide as its widest amount in every row. */
 .erp-table {
@@ -395,6 +395,49 @@
   /* An amount too long for its cell then runs out on the right, where the check can see it. */
   justify-content: safe flex-end;
   color: var(--erp-cell);
+}
+
+.erp-table-cell.is-center {
+  justify-content: center;
+}
+
+/* A Link column, such as Account Head, shows its cells in bold ink. */
+.erp-table-cell.is-link {
+  font-weight: 600;
+  color: var(--erp-text);
+}
+
+/* A query report's grid: 14px ink text with even-width figures, a 34px header, 33px rows, row numbers and a 19px title. */
+.erp-table-field.is-report > .erp-label {
+  margin-bottom: 12px;
+  font-size: 19px;
+  line-height: 28px;
+}
+
+.erp-table-field.is-report > .erp-table {
+  font-size: max(14px, 12px / var(--erp-zoom, 1));
+  font-variant-numeric: tabular-nums;
+}
+
+.erp-table-field.is-report .erp-table-row {
+  height: 33px;
+}
+
+.erp-table-field.is-report .erp-table-head {
+  height: 34px;
+}
+
+.erp-table-field.is-report .erp-table-cell {
+  color: var(--erp-text);
+}
+
+.erp-table-cell.is-number {
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.erp-table-row.is-total {
+  border-top: 2px solid var(--erp-div);
 }
 
 /* ---------- Dropdown menu ---------- */
@@ -680,6 +723,38 @@
   .ic-moment-canvas .erp-actions .erp-btn > .erp-menu {
     right: 0;
     left: auto;
+  }
+}
+
+/* From 400px a crop's header is one line, as ERPNext's is: doctype / title, then the pill, which wraps under a title too long to share it. */
+@container ic-moment (400px <= width < 86em) {
+  .ic-moment-canvas .erp-window:not(.is-stacked) .erp-head {
+    row-gap: 4px;
+    padding: 12px 16px;
+  }
+
+  .ic-moment-canvas .erp-window:not(.is-stacked) .erp-title {
+    display: block;
+  }
+
+  .ic-moment-canvas .erp-window:not(.is-stacked) .erp-doctype {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .ic-moment-canvas .erp-window:not(.is-stacked) .erp-sep {
+    display: inline;
+  }
+}
+
+/* A crop under 360px wide keeps only what fits: parts and table columns marked wide leave it. */
+@container ic-moment (width < 360px) {
+  .ic-moment-canvas [data-crop='wide'] {
+    display: none;
+  }
+
+  .ic-moment-canvas .erp-table {
+    grid-template-columns: var(--erp-table-cols-narrow, var(--erp-table-cols));
   }
 }
 

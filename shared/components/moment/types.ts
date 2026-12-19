@@ -21,3 +21,6 @@ export const ringTarget: InjectionKey<Ref<string | undefined>> = Symbol('ring ta
 
 // The menus and the dialog the script leaves open, so the markup shows them open.
 export const openParts: InjectionKey<Ref<{ menus: Set<string>; dialog: boolean }>> = Symbol('open parts')
+
+// A table column: its label, or the label with how ERPNext draws it; a wide column stays in a crop only from 360px.
+export type Column = string | { label: string; link?: boolean; required?: boolean; center?: boolean; wide?: boolean }
