@@ -1,0 +1,113 @@
+name: Algolia export
+
+# Save what is live in Algolia (crawler config, index settings, synonyms, rules) as a run artifact,
+# so the search setup can move into the repo. It also reports which calls the ALGOLIA_API_KEY may make.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APP_ID: RFULW5EJJD
+  INDEX: indiacompliance
+  CRAWLER_ID: 0bbea2ca-6c48-4aeb-ac5b-9d4f9b562135
+  CRAWLER_API: https://crawler.algolia.com/api/1/crawlers
+
+jobs:
+  export:
+    name: Export the live search setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CRAWLER_AUTH: ${{ secrets.CRAWLER_USER_ID }}:${{ secrets.CRAWLER_API_KEY }}
+      ALGOLIA_API_KEY: ${{ secrets.ALGOLIA_API_KEY }}
+      ALGOLIA_APP_ID_SECRET: ${{ secrets.ALGOLIA_APP_ID }}
+    steps:
+      - name: Export
+        run: |
+          mkdir -p export raw
+          status() { echo "$1 $2" | tee -a export/status.txt; }
+          algolia() {
+            # $1 name, $2 method, $3 url, $4 body (optional)
+            code=$(curl -s -o "raw/$1.json" -w '%{http_code}' -X "$2" "$3" \
+              -H "X-Algolia-Application-Id: $APP_ID" -H "X-Algolia-API-Key: $ALGOLIA_API_KEY" \
+              -H 'Content-Type: application/json' ${4:+--data "$4"}) || true
+            status "$1" "$code"
+          }
+
+          if [ "$ALGOLIA_APP_ID_SECRET" = "$APP_ID" ]; then status app-id-secret-matches yes; else status app-id-secret-matches no; fi
+
+          # The key's own permissions; drop its value from the answer.
+          algolia key GET "https://$APP_ID.algolia.net/1/keys/$ALGOLIA_API_KEY"
+          jq '{acl, indexes, referers, validity, maxQueriesPerIPPerHour, maxHitsPerQuery}' raw/key.json > export/key-permissions.json || true
+
+          algolia settings GET "https://$APP_ID-dsn.algolia.net/1/indexes/$INDEX/settings?getVersion=2"
+          cp raw/settings.json export/settings.json
+
+          echo '[]' > export/synonyms.json
+          for page in $(seq 0 20); do
+            algolia "synonyms-$page" POST "https://$APP_ID-dsn.algolia.net/1/indexes/$INDEX/synonyms/search" "{\"query\":\"\",\"page\":$page,\"hitsPerPage\":1000}"
+            jq -e '.hits' "raw/synonyms-$page.json" > /dev/null 2>&1 || break
+            jq -s '.[0] + [.[1].hits[] | del(._highlightResult)]' export/synonyms.json "raw/synonyms-$page.json" > raw/merged.json && mv raw/merged.json export/synonyms.json
+            [ "$(jq '.hits | length' "raw/synonyms-$page.json")" -lt 1000 ] && break
+          done
+          status synonyms-count "$(jq length export/synonyms.json)"
+
+          echo '[]' > export/rules.json
+          for page in $(seq 0 20); do
+            algolia "rules-$page" POST "https://$APP_ID-dsn.algolia.net/1/indexes/$INDEX/rules/search" "{\"query\":\"\",\"page\":$page,\"hitsPerPage\":1000}"
+            jq -e '.hits' "raw/rules-$page.json" > /dev/null 2>&1 || break
+            jq -s '.[0] + [.[1].hits[] | del(._highlightResult)]' export/rules.json "raw/rules-$page.json" > raw/merged.json && mv raw/merged.json export/rules.json
+            [ "$(jq '.nbPages' "raw/rules-$page.json")" -le $((page + 1)) ] && break
+          done
+          status rules-count "$(jq length export/rules.json)"
+
+          algolia indexes GET "https://$APP_ID-dsn.algolia.net/1/indexes"
+          jq '[.items[]? | {name, entries, primary, replicas, updatedAt}]' raw/indexes.json > export/indexes.json || true
+
+          # Analytics lives on a regional host; try each.
+          from=$(date -u -d '7 days ago' +%F); to=$(date -u +%F)
+          for host in analytics.algolia.com analytics.de.algolia.com analytics.us.algolia.com; do
+            algolia "analytics-$host" GET "https://$host/2/searches/noResults?index=$INDEX&startDate=$from&endDate=$to&limit=5"
+          done
+
+          code=$(curl -s -o raw/crawler.json -w '%{http_code}' -u "$CRAWLER_AUTH" "$CRAWLER_API/$CRAWLER_ID?withConfig=true") || true
+          status crawler "$code"
+          # Replace every credential in the crawler config with a placeholder before it leaves the runner.
+          jq 'walk(
+                if type == "object" then with_entries(
+                  if (.key | test("^(apiKey|appId|applicationId|password|token|secret|authorization|cookie)$"; "i")) and (.value | type) != "object" and (.value | type) != "array"
+                  then .value = "<\(.key) from the environment>"
+                  # Every value of a header or login block may be a credential, whatever its name.
+                  elif (.key | test("^(headers|login)$"; "i")) then .value |= walk(if type == "string" then "<redacted>" else . end)
+                  else . end)
+                elif type == "string" then gsub("[0-9a-fA-F]{32}"; "<redacted>")
+                else . end)' raw/crawler.json > export/crawler.json
+
+          # Error bodies say why a call was refused; none of them carries a key.
+          for file in raw/*.json; do
+            name=$(basename "$file" .json)
+            jq -e '.message // empty' "$file" > /dev/null 2>&1 && echo "$name: $(jq -r '.message' "$file")" >> export/errors.txt
+          done
+          true
+
+      - name: Fail if any key is left in the export
+        run: |
+          leaks=0
+          for value in "$ALGOLIA_API_KEY" "${CRAWLER_AUTH#*:}"; do
+            [ -n "$value" ] && grep -rlF -- "$value" export && leaks=1
+          done
+          # Any other 32-hex string looks like an Algolia key.
+          grep -rlE '[0-9a-fA-F]{32}' export && leaks=1
+          if [ "$leaks" = 1 ]; then
+            echo "::error::A file above holds something that looks like a key; the artifact was not uploaded."
+            exit 1
+          fi
+          echo "No key in the export."
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: algolia-export
+          path: export/
+          retention-days: 7
