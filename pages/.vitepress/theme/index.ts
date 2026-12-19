@@ -549,8 +549,12 @@ export default {
     onMounted(searchScreens)
     onMounted(() => {
       markLanded()
-      // A hash typed in the address bar changes the page without the router.
-      addEventListener('hashchange', () => markLanded())
+      // A hash typed in the address bar changes the page without the router; an old one goes to its new heading first.
+      addEventListener('hashchange', () => {
+        const to = movedAnchors[location.pathname + location.hash]
+        if (to) location.replace(to)
+        else markLanded()
+      })
     })
     onMounted(() => {
       addEventListener('click', openShot, { capture: true })
