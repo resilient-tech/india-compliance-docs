@@ -15,7 +15,13 @@ India Compliance has 5 GST treatments: Nil-Rated, Exempt, Non-GST, Zero-Rated an
 
 This table summarises the GST treatments:
 
-![GST Treatments](../assets/gst_treatments.png)
+| GST treatment | Meaning | Input tax credit | Examples |
+|---|---|---|---|
+| Nil-Rated | GST at 0% | Not available | Unpacked grains |
+| Exempt | No GST, by a notification under the GST Act | Not available | Education |
+| Non-GST | Outside the scope of GST | Not available | Petrol, alcohol for drinking |
+| Zero-Rated | Exports and supplies to an SEZ | Available | Any item that you export |
+| Taxable | GST at more than 0% | Available | Electronics, stationery |
 
 ### Nil-rated
 

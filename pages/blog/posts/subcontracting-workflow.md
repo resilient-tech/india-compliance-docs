@@ -29,15 +29,64 @@ The principal must file Form GST ITC-04 every quarter. It must include the detai
 
 - **Goods sent to job worker (Table-4)**
 
-Enter details such as the GSTIN, the challan number and the tax amount. All of these details are in the challans.
+Enter details such as the GSTIN, the challan number and the tax rates. All of these details are in the challans.
 
-![ITC-04 Table-4](../assets/itc_04_table_4.png)
+For example, a furniture maker, XYZ, sends 50 unfinished wooden chairs to Subcontractor-A to stain and finish. Both are in Gujarat, so the challan shows central tax and state tax at 9% each. Table-4 of the ITC-04 of XYZ has this row:
+
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Column</th><th>Heading on the form</th><th>Entry</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>GSTIN / State in case of unregistered job worker</td><td>24AAKFS0000P1ZB</td></tr>
+<tr><td>2</td><td>Challan No.</td><td>MAT-STE-2024-00012</td></tr>
+<tr><td>3</td><td>Challan date</td><td>5 Aug 2024</td></tr>
+<tr><td>4</td><td>Description of goods</td><td>Unfinished wooden chair</td></tr>
+<tr><td>5</td><td>UQC</td><td>NOS</td></tr>
+<tr><td>6</td><td>Quantity</td><td>50</td></tr>
+<tr><td>7</td><td>Taxable value</td><td>₹1,50,000</td></tr>
+<tr><td>8</td><td>Type of goods (Inputs/capital goods)</td><td>Inputs</td></tr>
+<tr><td>9</td><td>Rate of tax (%): Central tax</td><td>9</td></tr>
+<tr><td>10</td><td>Rate of tax (%): State/UT tax</td><td>9</td></tr>
+<tr><td>11</td><td>Rate of tax (%): Integrated tax</td><td>0</td></tr>
+<tr><td>12</td><td>Rate of tax (%): Cess</td><td>0</td></tr>
+</tbody>
+</table>
+</div>
 
 - **Goods received back from the job worker (Table-5)**
 
-Enter the details of the goods received back. The principal can receive the goods. The first job worker can also send them directly from their place of business to another job worker. Enter the details of the original challans and of the new challans.
+Table-5 has 3 parts:
 
-![ITC-04 Table-5](../assets/itc_04_table_5.png)
+- **5A:** the goods come back from the job worker that you sent them to.
+- **5B:** the goods come back from another job worker. For example, the first job worker sends them to a second job worker, and the second job worker sends them back to you.
+- **5C:** you sell the goods directly from the premises of the job worker. Enter your invoice in place of the challan of the job worker.
+
+Each part links the goods to the original challan, and gives the nature of the job work and any losses and wastes. If the job worker issues a new challan for the goods, also enter its number and date.
+
+When Subcontractor-A sends the 50 chairs back, Table-5A has this row:
+
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Column</th><th>Heading on the form</th><th>Entry</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>GSTIN / State of job worker if unregistered</td><td>24AAKFS0000P1ZB</td></tr>
+<tr><td>2</td><td>Challan No. issued by job worker under which goods have been received back</td><td>SA/JW/031</td></tr>
+<tr><td>3</td><td>Date of challan issued by job worker under which goods have been received back</td><td>28 Aug 2024</td></tr>
+<tr><td>4</td><td>Description of goods</td><td>Stained wooden chair</td></tr>
+<tr><td>5</td><td>UQC</td><td>NOS</td></tr>
+<tr><td>6</td><td>Quantity</td><td>50</td></tr>
+<tr><td>7</td><td>Original challan No. under which goods have been sent for job work</td><td>MAT-STE-2024-00012</td></tr>
+<tr><td>8</td><td>Original challan date under which goods have been sent for job work</td><td>5 Aug 2024</td></tr>
+<tr><td>9</td><td>Nature of job work done by job worker</td><td>Staining and finishing</td></tr>
+<tr><td>10</td><td>Losses &amp; wastes: UQC</td><td>NOS</td></tr>
+<tr><td>11</td><td>Losses &amp; wastes: Quantity</td><td>0</td></tr>
+</tbody>
+</table>
+</div>
 
 To see how ERPNext reports ITC-04 with India Compliance, read the [GST Job Work Stock Movement report](/docs/gst-reports/miscellaneous_reports#gst-job-work-stock-movement-report).
 
