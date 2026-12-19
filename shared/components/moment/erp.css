@@ -692,6 +692,114 @@
   }
 }
 
+/* ---------- Player: what an animated moment changes as it plays ---------- */
+
+/* The player sets a state at once, to jump to a step or start again; nothing animates while it does. */
+.ic-moment[data-instant] *,
+.ic-moment[data-instant] *::after {
+  transition: none !important;
+}
+
+.ic-moment-canvas {
+  transition: opacity 300ms var(--ic-ease-out);
+}
+
+.ic-moment-canvas[data-fade] {
+  opacity: 0;
+}
+
+.ic-moment-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 8;
+  box-sizing: border-box;
+  border: 2px solid var(--ic-accent);
+  border-radius: var(--ic-radius-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: translate var(--ic-dur-ring) var(--ic-ease-out), width var(--ic-dur-ring) var(--ic-ease-out), height var(--ic-dur-ring) var(--ic-ease-out), opacity 180ms var(--ic-ease-out);
+}
+
+.ic-moment-ring[data-snap] {
+  transition: opacity 180ms var(--ic-ease-out);
+}
+
+.ic-moment-ring[data-shown],
+.ic-moment-cursor[data-shown] {
+  opacity: 1;
+}
+
+/* The cursor glides like a hand: it gathers speed, then settles. */
+.ic-moment-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 9;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  pointer-events: none;
+  transition: translate 700ms cubic-bezier(0.45, 0, 0.2, 1), opacity 250ms var(--ic-ease-out);
+}
+
+.ic-moment-cursor svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35));
+  transition: scale var(--ic-dur-feedback) var(--ic-ease-out);
+}
+
+.ic-moment-cursor[data-down] svg {
+  scale: 0.86;
+}
+
+.ic-moment-canvas .erp-btn {
+  transition: scale var(--ic-dur-feedback) var(--ic-ease-out), background-color var(--ic-dur-feedback) var(--ic-ease-out);
+}
+
+.ic-moment-canvas .erp-btn[data-pressed] {
+  scale: 0.95;
+}
+
+.ic-moment-canvas .erp-btn:not(.is-primary)[data-pressed] {
+  background: var(--erp-btn-hover);
+}
+
+.erp-value[data-typing]::after {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  margin-left: 1px;
+  vertical-align: -3px;
+  background: currentColor;
+  animation: erp-caret 0.9s steps(1) infinite;
+}
+
+@keyframes erp-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* A part that arrives fades in, then its values show from left to right. */
+.ic-moment-canvas [data-reveal] {
+  transition: opacity 350ms var(--ic-ease-out);
+}
+
+.ic-moment-canvas [data-reveal] [data-value] {
+  transition: clip-path 550ms var(--ic-ease-out) 120ms;
+}
+
+.ic-moment-canvas [data-reveal='out'] {
+  opacity: 0;
+}
+
+.ic-moment-canvas [data-reveal='out'] [data-value] {
+  clip-path: inset(0 100% 0 0);
+}
+
 /* A part that swaps holds each of its looks in one cell; the markup shows the last, the end state. */
 .erp-swap {
   display: inline-grid;
@@ -736,30 +844,12 @@
   gap: 10px;
 }
 
-.ic-moment-ring {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 8;
-  border: 2px solid var(--ic-accent);
-  border-radius: var(--ic-radius-md);
-  pointer-events: none;
+.ic-moment .ic-moment-steps > li {
+  transition: color 200ms var(--ic-ease-out);
 }
 
-.ic-moment-cursor {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 9;
-  width: 22px;
-  height: 22px;
-  pointer-events: none;
-}
-
-.ic-moment-cursor svg {
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35));
+.ic-moment[data-playing] .ic-moment-steps > li {
+  cursor: pointer;
 }
 
 .ic-moment-pause {
@@ -781,7 +871,19 @@
   height: 14px;
 }
 
+.ic-moment[data-playing='true'] .ic-moment-play-icon,
+.ic-moment:not([data-playing='true']) .ic-moment-pause-icon {
+  display: none;
+}
+
 /* The pause button does nothing until the player runs the moment. */
 .ic-moment:not([data-playing]) .ic-moment-pause {
   display: none;
+}
+
+/* With less motion there is no cursor; the player changes each step with a fade. */
+@media (prefers-reduced-motion: reduce) {
+  .ic-moment-cursor {
+    display: none;
+  }
 }

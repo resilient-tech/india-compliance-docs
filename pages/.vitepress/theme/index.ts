@@ -247,6 +247,23 @@ function closeShot() {
   if (location.href === pageHref) history.replaceState({ ...(pageState as object), scrollPosition: scrollY }, '')
 }
 
+// The step player is its own chunk: it loads on a page with an animated moment and starts again when the page changes.
+let moments: Element[] = []
+let stopMoments: (() => void) | undefined
+
+function playMoments() {
+  const found = [...document.querySelectorAll('[data-moment][data-mode="animated"]')]
+  // Content updates fire more than once per page; the same moments keep playing.
+  if (found.length === moments.length && found.every((moment, i) => moment === moments[i])) return
+  stopMoments?.()
+  stopMoments = undefined
+  moments = found
+  if (!found.length) return
+  import('../../../shared/components/moment/player.js').then(({ startMoments }) => {
+    if (moments === found) stopMoments = startMoments()
+  })
+}
+
 // The tables of moved anchors load when an address has a #fragment; no other address can be in them.
 async function movedAnchor(href: string) {
   if (!href.includes('#')) return undefined
@@ -273,6 +290,7 @@ export default {
     })
     // Stop watching the last page's clips, so they can be freed.
     onContentUpdated(() => clipsInView?.disconnect())
+    onContentUpdated(() => inBrowser && playMoments())
     onMounted(() => document.addEventListener('click', openClip))
     onMounted(() => {
       addEventListener('beforeprint', preparePrint)

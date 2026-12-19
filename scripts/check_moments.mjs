@@ -1,7 +1,8 @@
-// node scripts/check_moments.mjs <baseURL> [--pages /design-system,/]
-// Loads each page at 375, 768, 1280 and 1440 wide, in light and dark, and checks every drawn ERPNext screen ([data-moment]):
-// no text in it wraps onto a second line, no value is cut off, and no text renders below 12px,
-// measured from the rendered boxes so a scaled screen counts as it shows.
+// node scripts/check_moments.mjs <baseURL> [--pages /design-system,/] [--part layout|behaviour]
+// Layout: loads each page at 375, 768, 1280 and 1440 wide, in light and dark, and checks every drawn ERPNext screen ([data-moment]):
+// no text in it wraps onto a second line, no value is cut off, and no text renders below 12px, measured from the rendered boxes
+// so a scaled screen counts as it shows. An animated moment is checked at the end of each of its steps.
+// Behaviour: plays the moments on /design-system and checks the step player against seven cases, (a) to (g) below.
 // Exits 1 with one line per failure.
 import fs from 'node:fs'
 import { chromium } from 'playwright-core'
@@ -10,16 +11,26 @@ import core from 'playwright-core/lib/coreBundle'
 const WIDTHS = [375, 768, 1280, 1440]
 const THEMES = ['light', 'dark']
 const MIN_TEXT = 12
+// The first moment, and the same moment as a crop twice side by side, light and dark, on /design-system.
+const FIRST = 'e-invoice-on-submit'
+const PAIR = ['e-invoice-on-submit-crop', 'e-invoice-on-submit-crop-dark']
+const ANIMATED = '[data-moment][data-mode="animated"]'
+const IRN = 'd08b1f0a908d9187567130829fd2b0e65137c7eb01fc3fb0fb005c95f96d09ad'
+const EWAYBILL = '231045218890'
 
 if (!fs.existsSync(core.registry.registry.findExecutable('chromium-headless-shell').executablePath())) {
   throw new Error('Chromium missing: run npx playwright-core install chromium')
 }
 
 const args = process.argv.slice(2)
-const at = args.indexOf('--pages')
-const pages = at === -1 ? ['/design-system'] : args.splice(at, 2)[1].split(',')
+const option = (name) => {
+  const at = args.indexOf(name)
+  return at === -1 ? undefined : args.splice(at, 2)[1]
+}
+const pages = (option('--pages') ?? '/design-system').split(',')
+const part = option('--part')
 const [baseURL] = args
-if (!baseURL) throw new Error('Usage: node scripts/check_moments.mjs <baseURL> [--pages /design-system,/]')
+if (!baseURL) throw new Error('Usage: node scripts/check_moments.mjs <baseURL> [--pages /design-system,/] [--part layout|behaviour]')
 
 // Runs in the page: returns one line per problem.
 function inspect(minText) {
@@ -100,20 +111,30 @@ function inspect(minText) {
   return problems
 }
 
+// Runs in the page: clicks step n of every animated moment, which pauses it on that step's end state.
+function showStep(n) {
+  for (const moment of document.querySelectorAll('[data-moment][data-mode="animated"]')) moment.querySelector(`.ic-moment-steps > li[data-step="${n}"]`)?.click()
+}
+
 const browser = await chromium.launch()
 let failures = 0
 const fail = (line) => {
   failures++
   console.log(`FAIL ${line}`)
 }
-try {
+const pass = (line) => console.log(`ok   ${line}`)
+
+async function layout() {
   for (const route of pages) {
     for (const theme of THEMES) {
       for (const width of WIDTHS) {
         const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme })
         await context.addInitScript((value) => localStorage.setItem('vitepress-theme-appearance', value), theme)
         const page = await context.newPage()
-        const response = await page.goto(new URL(route, baseURL).href, { waitUntil: 'load' })
+        // The debug hook says when the player has started.
+        const url = new URL(route, baseURL)
+        url.search = 'moment-debug'
+        const response = await page.goto(url.href, { waitUntil: 'load' })
         const where = `${route} ${width} ${theme}`
         if (!response || response.status() >= 400) {
           fail(`${where}: the page answered ${response ? response.status() : 'no response'}`)
@@ -123,13 +144,360 @@ try {
         await page.evaluate(() => document.fonts.ready)
         const dark = await page.evaluate(() => document.documentElement.classList.contains('dark'))
         if (dark !== (theme === 'dark')) fail(`${where}: the page did not switch to ${theme}`)
-        const problems = await page.evaluate(inspect, MIN_TEXT)
+        const steps = await page.evaluate((selector) => Math.max(0, ...[...document.querySelectorAll(selector)].map((m) => m.querySelectorAll('.ic-moment-steps > li').length)), ANIMATED)
+        let problems = []
+        if (!steps) problems = await page.evaluate(inspect, MIN_TEXT)
+        else if (!(await page.waitForFunction(() => window.__momentDebug, null, { timeout: 5000 }).catch(() => null))) problems = ['the step player did not start']
+        else {
+          for (let n = 1; n <= steps; n++) {
+            await page.evaluate(showStep, n)
+            problems.push(...(await page.evaluate(inspect, MIN_TEXT)).map((problem) => `step ${n}: ${problem}`))
+          }
+        }
         problems.forEach((problem) => fail(`${where}: ${problem}`))
-        if (!problems.length) console.log(`ok   ${where}`)
+        if (!problems.length) pass(where)
         await context.close()
       }
     }
   }
+}
+
+// ---------- Behaviour: the step player on /design-system ----------
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+async function open(options = {}, search = '') {
+  const { route, ...contextOptions } = options
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light', ...contextOptions })
+  await context.addInitScript(() => localStorage.setItem('vitepress-theme-appearance', 'light'))
+  if (route) await context.route(...route)
+  const page = await context.newPage()
+  const response = await page.goto(new URL(`/design-system${search}`, baseURL).href, { waitUntil: 'load' })
+  if (!response || response.status() >= 400) throw new Error(`/design-system answered ${response ? response.status() : 'no response'}`)
+  return { context, page }
+}
+
+// Runs in the page: puts a moment in the middle of the screen.
+function centre(id) {
+  const moment = document.querySelector(`[data-moment="${id}"]`)
+  if (!moment) return false
+  moment.scrollIntoView({ block: 'center' })
+  return true
+}
+
+// Runs in the page: the ring's box against the box of the part it names, both as drawn.
+// The ring sits 3px out from its target and is 2px wide, so each edge is 5px out at the screen's zoom.
+function ringFit(id) {
+  const moment = document.querySelector(`[data-moment="${id}"]`)
+  const ring = moment?.querySelector('[data-moment-ring]')
+  if (!ring || !ring.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return null
+  const target = moment.querySelector(`[data-k="${ring.dataset.target}"]`)
+  if (!target) return { k: ring.dataset.target, error: 'names no part' }
+  // A target in a dialog or menu that is closing has moved away on purpose; the ring leaves it for the next one.
+  if (target.closest('.erp-dialog-layer:not([data-open]), .erp-menu:not([data-open])')) return null
+  const zoom = parseFloat(getComputedStyle(moment.querySelector('.ic-moment-canvas')).zoom) || 1
+  const r = ring.getBoundingClientRect()
+  const t = target.getBoundingClientRect()
+  const gap = 5 * zoom
+  const contains = r.left <= t.left + 2 && r.top <= t.top + 2 && r.right >= t.right - 2 && r.bottom >= t.bottom - 2
+  const off = Math.max(Math.abs(r.left - (t.left - gap)), Math.abs(r.top - (t.top - gap)), Math.abs(r.right - (t.right + gap)), Math.abs(r.bottom - (t.bottom + gap)))
+  return { k: ring.dataset.target, contains, off: Number(off.toFixed(2)), box: [r.x, r.y, r.width, r.height].map((n) => n.toFixed(1)).join(',') }
+}
+
+// The ring once it has stood still for two looks 150ms apart.
+async function settledRing(page, id, timeout) {
+  const start = Date.now()
+  let last = null
+  while (Date.now() - start < timeout) {
+    const fit = await page.evaluate(ringFit, id)
+    if (fit && last && fit.box === last.box && fit.k === last.k) return fit
+    last = fit
+    await sleep(150)
+  }
+  return null
+}
+
+// Runs in the page: waits for the ring to move, then in the same frame presses pause (and watches the ring for a second) or turns dark on.
+async function whenRingMoves([id, action]) {
+  const moment = document.querySelector(`[data-moment="${id}"]`)
+  const ring = moment?.querySelector('[data-moment-ring]')
+  if (!ring) return { error: 'the moment has no ring' }
+  const box = () => Object.values(ring.getBoundingClientRect().toJSON()).map((n) => n.toFixed(2)).join(',')
+  const frame = () => new Promise(requestAnimationFrame)
+  let last = box()
+  const start = performance.now()
+  for (;;) {
+    await frame()
+    const now = box()
+    if (now !== last && ring.checkVisibility({ checkOpacity: true })) break
+    last = now
+    if (performance.now() - start > 20000) return { error: 'the ring never moved in 20s' }
+  }
+  if (action === 'dark') {
+    document.documentElement.classList.add('dark')
+    return {}
+  }
+  const pause = moment.querySelector('[data-moment-pause]')
+  pause.click()
+  const state = moment.dataset.playing
+  const label = pause.getAttribute('aria-label')
+  const still = box()
+  let moved = 0
+  const paused = performance.now()
+  while (performance.now() - paused < 1000) {
+    await frame()
+    if (box() !== still) moved++
+  }
+  return { state, label, moved }
+}
+
+const cases = {
+  // (a) Two animated moments in view: at most one plays, and one does.
+  async a() {
+    const { context, page } = await open()
+    try {
+      if (!(await page.evaluate(centre, PAIR[0]))) return 'the crop pair is not on the page'
+      await sleep(1500)
+      const inView = await page.evaluate((ids) => ids.filter((id) => {
+        const r = document.querySelector(`[data-moment="${id}"] .ic-moment-screen`)?.getBoundingClientRect()
+        return r && r.top >= 0 && r.bottom <= innerHeight
+      }).length, PAIR)
+      if (inView < 2) return `only ${inView} of the crop pair is wholly in view at 1280x900`
+      const playing = () => page.evaluate((selector) => [...document.querySelectorAll(selector)].filter((m) => m.dataset.playing === 'true').map((m) => m.dataset.moment), ANIMATED)
+      for (let look = 0; look < 10; look++) {
+        const now = await playing()
+        if (now.length > 1) return `${now.join(' and ')} play at once`
+        if (!now.length) return 'no moment plays'
+        await sleep(200)
+      }
+      // And all down the page, wherever it stops.
+      const height = await page.evaluate(() => document.documentElement.scrollHeight)
+      for (let y = 0; y < height; y += 450) {
+        await page.evaluate((top) => scrollTo(0, top), y)
+        await sleep(400)
+        const now = await playing()
+        if (now.length > 1) return `${now.join(' and ')} play at once with the page scrolled to ${y}px`
+      }
+      return null
+    } finally {
+      await context.close()
+    }
+  },
+
+  // (b) The pause button sets data-playing="false", and the ring, caught moving, stops for a second.
+  async b() {
+    const { context, page } = await open()
+    try {
+      await page.evaluate(centre, FIRST)
+      const result = await page.evaluate(whenRingMoves, [FIRST, 'pause'])
+      if (result.error) return result.error
+      if (result.state !== 'false') return `after pause, data-playing is ${result.state}`
+      if (result.label !== 'Play') return `after pause, the button is labelled ${result.label}`
+      if (result.moved) return `the ring moved in ${result.moved} frames of the second after pause`
+      return null
+    } finally {
+      await context.close()
+    }
+  },
+
+  // (c) With reduced motion, no cursor shows, and the ring moves only while it is hidden.
+  async c() {
+    const { context, page } = await open({ reducedMotion: 'reduce' })
+    try {
+      await page.evaluate(centre, FIRST)
+      const result = await page.evaluate(async (id) => {
+        const moment = document.querySelector(`[data-moment="${id}"]`)
+        const ring = moment?.querySelector('[data-moment-ring]')
+        const cursor = moment?.querySelector('[data-moment-cursor]')
+        if (!ring || !cursor) return { error: 'the moment has no ring or cursor' }
+        const shows = (el) => el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
+        const box = () => Object.values(ring.getBoundingClientRect().toJSON()).map((n) => n.toFixed(2)).join(',')
+        const frame = () => new Promise(requestAnimationFrame)
+        const steps = new Set()
+        let cursorFrames = 0
+        let jumps = 0
+        let ringFrames = 0
+        let playing = false
+        let last = null
+        const start = performance.now()
+        while (performance.now() - start < 9000) {
+          await frame()
+          playing ||= moment.dataset.playing === 'true'
+          steps.add(moment.querySelector('.ic-moment-steps > li[aria-current]')?.dataset.step)
+          if (shows(cursor)) cursorFrames++
+          const now = shows(ring) ? box() : null
+          if (now) ringFrames++
+          if (now && last && now !== last) jumps++
+          last = now
+        }
+        return { playing, steps: steps.size, cursorFrames, jumps, ringFrames }
+      }, FIRST)
+      if (result.error) return result.error
+      if (!result.playing) return 'the moment never played'
+      if (result.cursorFrames) return `the cursor showed in ${result.cursorFrames} frames`
+      if (result.jumps) return `the ring moved while visible ${result.jumps} times`
+      if (!result.ringFrames) return 'the ring never showed'
+      if (result.steps < 2) return 'the steps never changed in 9s'
+      return null
+    } finally {
+      await context.close()
+    }
+  },
+
+  // (d) Without scripts, the first moment shows its end state: the IRN, the e-Waybill number and the submitted invoice, no dialog.
+  // ERPNext hides e-Waybill Status once the e-Waybill number is set, so the status that shows is the invoice's own, Unpaid.
+  async d() {
+    const { context, page } = await open({ javaScriptEnabled: false })
+    try {
+      const text = await page.evaluate((id) => {
+        const screen = document.querySelector(`[data-moment="${id}"] .ic-moment-screen`)
+        if (!screen) return null
+        const parts = []
+        const walker = document.createTreeWalker(screen, NodeFilter.SHOW_TEXT)
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (node.textContent.trim() && node.parentElement.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) parts.push(node.textContent.trim())
+        }
+        return parts.join(' | ')
+      }, FIRST)
+      if (text === null) return `no ${FIRST} moment on the page`
+      const short = `${IRN.slice(0, 12)}…${IRN.slice(-12)}`
+      const missing = [[IRN, 'the IRN'], [EWAYBILL, 'the e-Waybill number'], ['Unpaid', 'the status Unpaid']].filter(([needle]) => !text.includes(needle) && !(needle === IRN && text.includes(short)))
+      if (missing.length) return `without scripts it does not show ${missing.map(([, what]) => what).join(', ')}: ${text}`
+      const extra = ['Draft', 'Not Saved', 'Permanently Submit', 'Confirm'].filter((needle) => text.includes(needle))
+      if (extra.length) return `without scripts it shows ${extra.join(', ')}, which are not the end state`
+      return null
+    } finally {
+      await context.close()
+    }
+  },
+
+  // (e) With Inter late by 1.5s, once it loads the ring frames its target within 2px, every time it settles.
+  async e() {
+    const late = async (route) => {
+      await sleep(1500)
+      await route.continue()
+    }
+    const { context, page } = await open({ route: [/inter-latin[^/]*\.woff2/, late] })
+    try {
+      await page.evaluate(centre, FIRST)
+      const loaded = await page.waitForFunction(() => [...document.fonts].some((face) => face.family.replace(/"/g, '') === 'Inter' && face.status === 'loaded'), null, { timeout: 10000 }).catch(() => null)
+      if (!loaded) return 'Inter never loaded'
+      await page.evaluate(() => document.fonts.ready)
+      const seen = new Set()
+      const start = Date.now()
+      while (Date.now() - start < 16000) {
+        const fit = await settledRing(page, FIRST, 4000)
+        if (fit) {
+          if (fit.error) return `the ring's target ${fit.k} ${fit.error}`
+          if (!fit.contains || fit.off > 2) return `after Inter loaded, the ring is ${fit.off}px off ${fit.k}`
+          seen.add(fit.k)
+        }
+        await sleep(300)
+      }
+      if (seen.size < 2) return `the ring settled on ${seen.size} target in 16s`
+      return null
+    } finally {
+      await context.close()
+    }
+  },
+
+  // (f) Hidden for 3s and back: nothing from before the hide runs, and the moment plays from the start of the step it was on.
+  async f() {
+    const { context, page } = await open({}, '?moment-debug')
+    try {
+      await page.evaluate(centre, FIRST)
+      if (!(await page.waitForFunction(() => window.__momentDebug, null, { timeout: 5000 }).catch(() => null))) return 'no window.__momentDebug with ?moment-debug'
+      // The confirm dialog opens in step 2.
+      const dialog = (id) => document.querySelector(`[data-moment="${id}"] .erp-dialog-layer[data-open]`)
+      if (!(await page.waitForFunction(dialog, FIRST, { timeout: 20000 }).catch(() => null))) return 'the dialog never opened'
+      const before = await page.evaluate((id) => {
+        const moment = document.querySelector(`[data-moment="${id}"]`)
+        window.__hide = (hidden) => {
+          Object.defineProperty(document, 'visibilityState', { value: hidden ? 'hidden' : 'visible', configurable: true })
+          Object.defineProperty(document, 'hidden', { value: hidden, configurable: true })
+          document.dispatchEvent(new Event('visibilitychange'))
+        }
+        window.__hide(true)
+        return {
+          step: moment.querySelector('.ic-moment-steps > li[aria-current]')?.dataset.step,
+          html: moment.querySelector('.ic-moment-canvas').outerHTML,
+          timers: window.__momentDebug.timers(),
+          playing: window.__momentDebug.playing(),
+        }
+      }, FIRST)
+      if (before.timers) return `${before.timers} timers left once hidden`
+      if (before.playing) return `${before.playing} still plays once hidden`
+      await sleep(3000)
+      const hidden = await page.evaluate((id) => ({
+        html: document.querySelector(`[data-moment="${id}"] .ic-moment-canvas`).outerHTML,
+        timers: window.__momentDebug.timers(),
+      }), FIRST)
+      if (hidden.timers) return `${hidden.timers} timers after 3s hidden`
+      if (hidden.html !== before.html) return 'the screen changed while the page was hidden'
+      await page.evaluate(() => window.__hide(false))
+      await sleep(500)
+      const after = await page.evaluate((id) => {
+        const moment = document.querySelector(`[data-moment="${id}"]`)
+        return {
+          step: moment.querySelector('.ic-moment-steps > li[aria-current]')?.dataset.step,
+          dialog: !!moment.querySelector('.erp-dialog-layer[data-open]'),
+          vehicle: moment.querySelector('[data-k="vehicle"] [data-value]')?.textContent.trim(),
+          playing: window.__momentDebug.playing(),
+          timers: window.__momentDebug.timers(),
+        }
+      }, FIRST)
+      if (after.playing !== FIRST) return `back in view, playing() is ${after.playing}`
+      if (after.step !== before.step) return `hidden on step ${before.step}, back on step ${after.step}`
+      if (after.dialog || after.vehicle !== 'GJ05BX4821') return 'back in view, the screen is not at the start of step 2'
+      if (!after.timers) return 'back in view, nothing is scheduled'
+      if (!(await page.waitForFunction(dialog, FIRST, { timeout: 5000 }).catch(() => null))) return 'step 2 did not play again'
+      return null
+    } finally {
+      await context.close()
+    }
+  },
+
+  // (g) Dark turned on mid-play: once the action ends, the ring is on its target and the window wears ERPNext's dark colours.
+  async g() {
+    const { context, page } = await open()
+    try {
+      await page.evaluate(centre, FIRST)
+      const moved = await page.evaluate(whenRingMoves, [FIRST, 'dark'])
+      if (moved.error) return moved.error
+      await sleep(700)
+      const fit = await settledRing(page, FIRST, 5000)
+      if (!fit) return 'the ring did not settle after dark turned on'
+      if (fit.error) return `the ring's target ${fit.k} ${fit.error}`
+      if (!fit.contains || fit.off > 2) return `in dark the ring is ${fit.off}px off ${fit.k}`
+      const colours = await page.evaluate((id) => {
+        const win = document.querySelector(`[data-moment="${id}"] .erp-window`)
+        const probe = document.createElement('div')
+        probe.style.color = getComputedStyle(win).getPropertyValue('--erp-bg')
+        document.body.append(probe)
+        const expected = getComputedStyle(probe).color
+        probe.remove()
+        return { expected, actual: getComputedStyle(win).backgroundColor, dark: document.documentElement.classList.contains('dark') }
+      }, FIRST)
+      if (!colours.dark) return 'html lost its dark class'
+      if (colours.actual !== colours.expected || colours.expected !== 'rgb(23, 23, 23)') return `in dark the window is ${colours.actual}, --erp-bg is ${colours.expected}`
+      return null
+    } finally {
+      await context.close()
+    }
+  },
+}
+
+async function behaviour() {
+  for (const [key, run] of Object.entries(cases)) {
+    const problem = await run().catch((error) => error.message.split('\n')[0])
+    if (problem) fail(`behaviour (${key}): ${problem}`)
+    else pass(`behaviour (${key})`)
+  }
+}
+
+try {
+  if (part !== 'behaviour') await layout()
+  if (part !== 'layout') await behaviour()
 } finally {
   await browser.close()
 }
