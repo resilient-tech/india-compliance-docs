@@ -675,14 +675,6 @@
   }
 }
 
-/* On a touch screen the What's new filters and the blog's topics are 44px tall, as a thumb is wider than a pointer. */
-@media (pointer: coarse) {
-  .vp-doc .blog-filter :is(a, button) {
-    min-height: 44px;
-    border-radius: 22px;
-  }
-}
-
 .vp-doc .blog-filter-count {
   color: var(--vp-c-text-2);
   font-variant-numeric: tabular-nums;

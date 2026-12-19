@@ -57,7 +57,7 @@ function openClip(event: MouseEvent) {
 }
 
 // A table wider than the column scrolls, and a keyboard scrolls it only from a Tab stop, which needs a name to say what it holds.
-// A table that fits gets neither. A docs table scrolls itself and stays a table; a blog table scrolls in a wrapper, which becomes a region.
+// VitePress makes every table a stop, which keeps wide tables reachable without JavaScript; here a table that fits loses it. A docs table scrolls itself and stays a table; a blog table scrolls in a wrapper, which becomes a region.
 const scrollBoxes = '.vp-doc table:not(.blog-table > table), .vp-doc .blog-table'
 let scrollWatch: ResizeObserver | undefined
 
@@ -91,6 +91,8 @@ function watchScrollBoxes() {
     }
   })
   scrollWatch.disconnect()
+  // A blog table scrolls in its wrapper, so the table itself is never the stop.
+  document.querySelectorAll('.vp-doc .blog-table > table[tabindex]').forEach((table) => table.removeAttribute('tabindex'))
   const boxes = [...document.querySelectorAll<HTMLElement>(scrollBoxes)]
   for (const box of boxes) {
     scrollWatch.observe(box)

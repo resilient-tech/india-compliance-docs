@@ -239,7 +239,7 @@ Corners are gently rounded. Five tokens cover new work; the docs theme still has
 - **Large** (8px; `--ic-radius-lg`): screenshots, cards, callouts, example panels, the main button and the search box.
 - **Extra large** (14px; `--ic-radius-xl`): a drawn product screen.
 - **Pill** (999px; `--ic-radius-pill`): the version banner and filter buttons. Round controls use 50%.
-- **One-offs in the docs theme:** 2px on the outline's active marker and on a heading that search lands on; 3px on a clip's length badge. 16px on the 32px filter buttons (22px where a touch screen makes them 44px) and 22px on the 44px controls of the screenshot viewer are pills written as half the height. Moving them to the tokens is a clean-up for later.
+- **One-offs in the docs theme:** 2px on the outline's active marker and on a heading that search lands on; 3px on a clip's length badge. 16px on the 32px filter buttons and 22px on the 44px controls of the screenshot viewer are pills written as half the height. Moving them to the tokens is a clean-up for later.
 
 Borders are 1px hairlines. The focus ring and the ring on screens are 2px outlines.
 
@@ -292,7 +292,7 @@ Each site keeps its own header. The docs keep VitePress's top bar, which carries
 
 ### Footer
 
-`shared/components/SiteFooter.vue`. Each site passes its own groups of links. Paper alt background, a hairline above, Inter 14px in ink muted, the name in Manrope 600 at 17px. Every link is at least 24px tall, 8px apart, and 44px tall on a touch screen. On a phone the email addresses take a full row, so they never break.
+`shared/components/SiteFooter.vue`. Each site passes its own groups of links. Paper alt background, a hairline above, Inter 14px in ink muted, the name in Manrope 600 at 17px. Every link is at least 24px tall, and 8px apart. On a phone the email addresses take a full row, so they never break.
 
 ### Icons
 

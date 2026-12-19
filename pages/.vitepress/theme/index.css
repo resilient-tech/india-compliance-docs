@@ -304,30 +304,8 @@ html:not(.app-ready) .VPSidebarItem.collapsed.level-0.has-active {
   padding-bottom: 1.5rem;
 }
 
-/* A thumb is wider than a pointer: on a touch screen each sidebar row, its caret and the menu's GitHub link are 44px. */
+/* On a touch screen the appearance switch keeps its look; a clear frame around it takes a 44px tap. */
 @media (pointer: coarse) {
-  .VPSidebarItem > .item {
-    align-items: center;
-    min-height: 44px;
-  }
-
-  .VPSidebarItem > .item > .link {
-    min-height: 44px;
-  }
-
-  /* The caret's icon stays where it was; the wider box reaches into the sidebar's padding. */
-  .VPSidebarItem > .item > .caret {
-    width: 44px;
-    height: 44px;
-    margin-inline-end: -13px;
-  }
-
-  .VPNavScreen .social-links .VPSocialLink {
-    width: 44px;
-    height: 44px;
-  }
-
-  /* The switch keeps its look; a clear frame around it takes the tap. */
   .VPSwitch::before {
     content: "";
     position: absolute;

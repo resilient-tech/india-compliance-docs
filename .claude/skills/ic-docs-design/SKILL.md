@@ -28,9 +28,7 @@ brief of each surface that was designed.
    the footer too. Colour alone cannot mark a link (WCAG 1.4.1).
 4. **Every target is big enough, and apart.** At 390 px, every link and
    button is at least 24 px, and two targets next to each other have 8 px
-   between them. On a touch screen (`pointer: coarse`), menu, sidebar and
-   filter rows and the footer's links are 44 px, because a thumb is wider
-   than a pointer. A link inside a sentence keeps the height of its line.
+   between them. A link inside a sentence keeps the height of its line.
 5. **Dark mode is a first mode.** Check each change in dark mode, with the dark
    screenshots on the page. A reader can switch at any time, and the page
    swaps its screenshots with the theme.
@@ -48,7 +46,7 @@ brief of each surface that was designed.
   is new in this pull request fails until the next crawl: name it in the pull
   request.
 - Text contrast is AA (4.5:1, 3:1 for large text) in light and dark.
-- Tap targets measure as in principle 4 at 390 px, with touch on.
+- Tap targets measure as in principle 4 at 390 px.
 - No text measures under 12 px.
 - Dark mode shows the dark screenshots, and nothing turns white.
 - With reduced motion on, nothing moves.

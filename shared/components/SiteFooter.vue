@@ -161,15 +161,6 @@ watch(() => route.path, () => nextTick(align))
   overflow-wrap: anywhere;
 }
 
-/* On a touch screen a link in the footer's lists is 44px tall, as a thumb is wider than a pointer. */
-@media (pointer: coarse) {
-  .site-footer ul a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-}
-
 .site-footer a:hover {
   color: var(--ic-accent);
 }
