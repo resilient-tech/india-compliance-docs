@@ -516,7 +516,7 @@
       "**Do** design light and dark together, from the same tokens.",
       "**Do** show the product with drawn ERPNext screens at real size, or a crop of one.",
       "**Do** use `--ic-ease-out` and the `--ic-dur-*` durations for motion, and honour reduced motion.",
-      "**Do** keep a website page's first load at or under 150 KB compressed, fonts included: at most 100 KB of fonts and 25 KB of JavaScript, and at most 10 KB more for each moment. Aim for a Lighthouse mobile performance score of 95 or more, and a largest contentful paint under 2 seconds on a mid-range phone over 4G.",
+      "**Do** keep a website page's first load at or under 150 KB compressed, fonts included: at most 100 KB of fonts and 25 KB of JavaScript. Moments count inside the 150 KB, and each moment is at most 10 KB. Aim for a Lighthouse mobile performance score of 95 or more, and a largest contentful paint under 2 seconds on a mid-range phone over 4G.",
       "**Do** keep a docs page's first load at or under 300 KB compressed above the fold, with at most 100 KB of fonts and 100 KB of JavaScript. Screenshots load lazily, stay WebP, and carry their width and height.",
       "**Do** preload the two fonts a page needs first, and give fallback fonts size adjustments so text does not jump when the web font arrives."
     ],
