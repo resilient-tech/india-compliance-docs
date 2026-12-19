@@ -884,11 +884,9 @@
 }
 
 /* The message is the strongest line of the entry, because the reader matches it against the screen.
-   It is set in the body face, as the app shows it, and the rule at its left marks it as quoted. */
+   It is set in the body face, as the app shows it. */
 .vp-doc section.error-entry > h3 {
   margin: 0 0 12px;
-  padding: 1px 0 1px 14px;
-  border-left: 3px solid var(--vp-c-brand-1);
   color: var(--vp-c-text-1);
   font-family: var(--vp-font-family-base);
   font-size: 17px;
@@ -896,18 +894,6 @@
   line-height: 26px;
   letter-spacing: 0;
   overflow-wrap: anywhere;
-}
-
-/* On a task page the message is an accordion title, with the same rule after the arrow. */
-.vp-doc details.error-entry > summary > .error-message {
-  padding: 1px 0 1px 12px;
-  border-left: 3px solid var(--vp-c-brand-1);
-}
-
-/* Level with the first line, left of the rule. */
-.vp-doc section.error-entry > h3 > .header-anchor {
-  top: 1px;
-  margin-left: calc(-0.87em - 3px);
 }
 
 /* The portal's code, so a reader who searched by code finds it at a glance. */
@@ -958,14 +944,7 @@
   }
 }
 
-/* A symptom is the reader's own words, so it is a plain heading with no quote rule. */
+/* A symptom is the reader's own words, so it is set as a heading, not as the app's message. */
 .vp-doc section.error-entry.symptom > h3 {
-  padding: 0;
-  border: 0;
   font-family: var(--vp-font-family-heading);
-}
-
-.vp-doc section.error-entry.symptom > h3 > .header-anchor {
-  top: 0;
-  margin-left: -0.87em;
 }
