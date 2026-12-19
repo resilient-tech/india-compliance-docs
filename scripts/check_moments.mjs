@@ -5,6 +5,7 @@
 // Behaviour: plays the moments on /design-system and checks the step player against the cases (a) to (i) below.
 // Exits 1 with one line per failure.
 import fs from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 import core from 'playwright-core/lib/coreBundle'
 
@@ -167,12 +168,12 @@ async function layout() {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 async function open(options = {}, search = '') {
-  const { route, ...contextOptions } = options
+  const { route, waitUntil = 'load', ...contextOptions } = options
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light', ...contextOptions })
   await context.addInitScript(() => localStorage.setItem('vitepress-theme-appearance', 'light'))
   if (route) await context.route(...route)
   const page = await context.newPage()
-  const response = await page.goto(new URL(`/design-system${search}`, baseURL).href, { waitUntil: 'load' })
+  const response = await page.goto(new URL(`/design-system${search}`, baseURL).href, { waitUntil })
   if (!response || response.status() >= 400) throw new Error(`/design-system answered ${response ? response.status() : 'no response'}`)
   return { context, page }
 }
@@ -217,7 +218,40 @@ async function settledRing(page, id, timeout) {
   return null
 }
 
-// Runs in the page: waits for the ring to move, then in the same frame presses pause (and watches the ring for a second) or turns dark on.
+// Runs in the page: waits until the vehicle number is partly typed, or the ring is partway through a move,
+// presses pause in that frame, then watches the typed text and the ring's box for a second.
+async function pauseWhen([id, when]) {
+  const moment = document.querySelector(`[data-moment="${id}"]`)
+  const ring = moment?.querySelector('[data-moment-ring]')
+  const value = moment?.querySelector('[data-k="vehicle"] [data-value]')
+  if (!ring || !value) return { error: 'the moment has no ring or no vehicle number' }
+  const frame = () => new Promise(requestAnimationFrame)
+  // A move lasts 600ms and slows to its end, so early in it the ring still has a long way to go.
+  const caught = when === 'typing'
+    ? () => value.hasAttribute('data-typing') && value.textContent.length >= 3 && value.textContent.length <= 7
+    : () => ring.getAnimations().some((animation) => animation.transitionProperty === 'translate' && animation.currentTime > 80 && animation.currentTime < 300)
+  const start = performance.now()
+  while (!caught()) {
+    await frame()
+    if (performance.now() - start > 20000) return { error: `in 20s the moment was never caught ${when === 'typing' ? 'typing' : 'with the ring moving'}` }
+  }
+  const typed = value.textContent
+  const before = ring.getBoundingClientRect()
+  const pause = moment.querySelector('[data-moment-pause]')
+  pause.click()
+  const result = { state: moment.dataset.playing, label: pause.getAttribute('aria-label'), typed, changed: null, drift: 0 }
+  const paused = performance.now()
+  while (performance.now() - paused < 1000) {
+    if (value.textContent !== typed) result.changed ??= value.textContent
+    const now = ring.getBoundingClientRect()
+    result.drift = Math.max(result.drift, ...['left', 'top', 'right', 'bottom'].map((side) => Math.abs(now[side] - before[side])))
+    await frame()
+  }
+  result.drift = Number(result.drift.toFixed(2))
+  return result
+}
+
+// Runs in the page: waits for the ring to move, then in the same frame turns dark on.
 async function whenRingMoves([id, action]) {
   const moment = document.querySelector(`[data-moment="${id}"]`)
   const ring = moment?.querySelector('[data-moment-ring]')
@@ -233,22 +267,8 @@ async function whenRingMoves([id, action]) {
     last = now
     if (performance.now() - start > 20000) return { error: 'the ring never moved in 20s' }
   }
-  if (action === 'dark') {
-    document.documentElement.classList.add('dark')
-    return {}
-  }
-  const pause = moment.querySelector('[data-moment-pause]')
-  pause.click()
-  const state = moment.dataset.playing
-  const label = pause.getAttribute('aria-label')
-  const still = box()
-  let moved = 0
-  const paused = performance.now()
-  while (performance.now() - paused < 1000) {
-    await frame()
-    if (box() !== still) moved++
-  }
-  return { state, label, moved }
+  if (action === 'dark') document.documentElement.classList.add('dark')
+  return {}
 }
 
 const cases = {
@@ -284,16 +304,23 @@ const cases = {
     }
   },
 
-  // (b) The pause button sets data-playing="false", and the ring, caught moving, stops for a second.
+  // (b) Pause sets data-playing="false" and keeps the frame: caught typing, the part typed stays; caught moving, the ring stays within 2px for a second.
+  // Play then starts the step again from its start.
   async b() {
     const { context, page } = await open()
     try {
       await page.evaluate(centre, FIRST)
-      const result = await page.evaluate(whenRingMoves, [FIRST, 'pause'])
-      if (result.error) return result.error
-      if (result.state !== 'false') return `after pause, data-playing is ${result.state}`
-      if (result.label !== 'Play') return `after pause, the button is labelled ${result.label}`
-      if (result.moved) return `the ring moved in ${result.moved} frames of the second after pause`
+      const typing = await page.evaluate(pauseWhen, [FIRST, 'typing'])
+      if (typing.error) return typing.error
+      if (typing.state !== 'false') return `after pause, data-playing is ${typing.state}`
+      if (typing.label !== 'Play') return `after pause, the button is labelled ${typing.label}`
+      if (typing.changed !== null) return `paused on "${typing.typed}", the vehicle number became "${typing.changed}"`
+      await page.click(`[data-moment="${FIRST}"] [data-moment-pause]`)
+      const restarted = (id) => document.querySelector(`[data-moment="${id}"] [data-k="vehicle"] [data-value]`)?.textContent === ''
+      if (!(await page.waitForFunction(restarted, FIRST, { timeout: 2000 }).catch(() => null))) return 'after Play, step 1 did not start again from its start'
+      const moving = await page.evaluate(pauseWhen, [FIRST, 'travel'])
+      if (moving.error) return moving.error
+      if (moving.drift > 2) return `paused while the ring moved, it went on ${moving.drift}px in the next second`
       return null
     } finally {
       await context.close()
@@ -375,17 +402,29 @@ const cases = {
     }
   },
 
-  // (e) With Inter late by 1.5s, once it loads the ring frames its target within 2px, every time it settles.
+  // (e) Inter arrives while the moment plays, with the ring on a button sized by its text: once Inter loads, the ring frames its target within 2px, every time it settles.
   async e() {
+    let release
+    const held = new Promise((resolve) => (release = resolve))
+    // Inter's fallback has Inter's metrics, so Inter itself moves Submit under 1px; a wider face in its place moves it enough to show a ring left behind.
     const late = async (route) => {
-      await sleep(1500)
-      await route.continue()
+      await held
+      await route.fulfill({ path: fileURLToPath(new URL('../shared/fonts/jetbrains-mono-latin.woff2', import.meta.url)), contentType: 'font/woff2' }).catch(() => {})
     }
-    const { context, page } = await open({ route: [/inter-latin[^/]*\.woff2/, late] })
+    // The load event waits for fonts, so the page is taken as soon as its HTML is in.
+    const { context, page } = await open({ route: [/inter-latin[^/]*\.woff2/, late], waitUntil: 'domcontentloaded' })
     try {
       await page.evaluate(centre, FIRST)
-      const loaded = await page.waitForFunction(() => [...document.fonts].some((face) => face.family.replace(/"/g, '') === 'Inter' && face.status === 'loaded'), null, { timeout: 10000 }).catch(() => null)
-      if (!loaded) return 'Inter never loaded'
+      // The Inter face for plain Latin text; document.fonts.check() already says true while it loads.
+      const interIn = () => [...document.fonts].some((face) => face.family.replace(/"/g, '') === 'Inter' && /U\+20-7E/i.test(face.unicodeRange) && face.status === 'loaded')
+      if (!(await page.waitForFunction((id) => document.querySelector(`[data-moment="${id}"]`)?.dataset.playing === 'true', FIRST, { timeout: 10000 }).catch(() => null))) return 'the moment never played'
+      if (await page.evaluate(interIn)) return 'Inter was in before the moment played, so this proves nothing'
+      // Submit is as wide as its text, so a ring measured before the late face is off once it is in.
+      const onSubmit = (id) => document.querySelector(`[data-moment="${id}"] [data-moment-ring][data-shown]`)?.dataset.target === 'submit'
+      if (!(await page.waitForFunction(onSubmit, FIRST, { timeout: 15000 }).catch(() => null))) return 'the ring never framed Submit'
+      if (await page.evaluate(interIn)) return 'Inter was in before the ring framed Submit, so this proves nothing'
+      release()
+      if (!(await page.waitForFunction(interIn, null, { timeout: 10000 }).catch(() => null))) return 'Inter never loaded'
       await page.evaluate(() => document.fonts.ready)
       const seen = new Set()
       const start = Date.now()
@@ -401,6 +440,7 @@ const cases = {
       if (seen.size < 2) return `the ring settled on ${seen.size} target in 16s`
       return null
     } finally {
+      release()
       await context.close()
     }
   },
@@ -532,17 +572,38 @@ cases.h = async () => {
   }
 }
 
-// (i) A moment the reader played, then paused, gives up its claim: with a sliver of it still on screen, a moment wholly in view plays.
+// (i) A paused moment hands over at once, with no scroll: with the crop pair wholly in view, pausing the one that plays plays the other;
+// and a moment played from a sliver of it while another is wholly in view, then paused, hands back to that one.
 cases.i = async () => {
-  const { context, page } = await open({ viewport: { width: 1280, height: 1500 } })
+  const playing = (page) => page.evaluate((selector) => [...document.querySelectorAll(selector)].filter((m) => m.dataset.playing === 'true').map((m) => m.dataset.moment), ANIMATED)
+  // A click from the page itself, so nothing scrolls the button into view; a scroll would let the player choose again anyway.
+  const press = (page, id) => page.evaluate((moment) => {
+    const before = scrollY
+    document.querySelector(`[data-moment="${moment}"] [data-moment-pause]`).click()
+    return scrollY === before
+  }, id)
+  const isPlaying = (id) => document.querySelector(`[data-moment="${id}"]`)?.dataset.playing === 'true'
+
+  let { context, page } = await open()
+  try {
+    await page.evaluate(centre, PAIR[0])
+    if (!(await page.waitForFunction((ids) => ids.some((id) => document.querySelector(`[data-moment="${id}"]`)?.dataset.playing === 'true'), PAIR, { timeout: 8000 }).catch(() => null))) return 'neither of the crop pair plays'
+    const [first] = await playing(page)
+    const other = PAIR.find((id) => id !== first)
+    if (!(await press(page, first))) return 'pressing pause scrolled the page'
+    await sleep(1000)
+    const now = await playing(page)
+    if (now.includes(first)) return `the paused ${first} plays again`
+    if (!now.includes(other)) return `with the crop pair in view, pausing ${first} leaves ${now.length ? now.join(' and ') : 'nothing'} playing, not ${other}`
+  } finally {
+    await context.close()
+  }
+
+  ;({ context, page } = await open({ viewport: { width: 1280, height: 1500 } }))
   try {
     await page.evaluate(centre, FIRST)
-    const pause = `[data-moment="${FIRST}"] [data-moment-pause]`
-    if (!(await page.waitForFunction((id) => document.querySelector(`[data-moment="${id}"]`)?.dataset.playing === 'true', FIRST, { timeout: 8000 }).catch(() => null))) return 'the moment never played'
-    await page.click(pause)
-    await page.click(pause)
-    if ((await page.getAttribute(`[data-moment="${FIRST}"]`, 'data-playing')) !== 'true') return 'Play did not play the moment'
-    await page.click(pause)
+    if (!(await page.waitForFunction(isPlaying, FIRST, { timeout: 8000 }).catch(() => null))) return 'the moment never played'
+    await press(page, FIRST)
     const sliver = await page.evaluate(([id, pair]) => {
       const first = document.querySelector(`[data-moment="${id}"] .ic-moment-screen`)
       const last = document.querySelector(`[data-moment="${pair}"] .ic-moment-screen`)
@@ -552,9 +613,18 @@ cases.i = async () => {
     }, [FIRST, PAIR[1]])
     if (!sliver) return 'the setup left none of the paused moment on screen, so it proves nothing'
     await sleep(1500)
-    const playing = await page.evaluate((selector) => [...document.querySelectorAll(selector)].filter((m) => m.dataset.playing === 'true').map((m) => m.dataset.moment), ANIMATED)
-    if (!playing.length) return `with ${sliver.toFixed(0)}px of the paused moment on screen, no other moment plays`
-    if (playing.includes(FIRST)) return 'the paused moment plays again'
+    let now = await playing(page)
+    if (now.includes(FIRST)) return 'the paused moment plays again after a scroll'
+    if (!now.length) return `with ${sliver.toFixed(0)}px of the paused moment on screen, no other moment plays`
+    if (!(await press(page, FIRST))) return 'pressing play scrolled the page'
+    await sleep(500)
+    now = await playing(page)
+    if (now.join() !== FIRST) return `Play on ${sliver.toFixed(0)}px of ${FIRST} leaves ${now.length ? now.join(' and ') : 'nothing'} playing`
+    if (!(await press(page, FIRST))) return 'pressing pause scrolled the page'
+    await sleep(1000)
+    now = await playing(page)
+    if (now.includes(FIRST)) return 'the paused moment plays again'
+    if (!now.length) return 'paused again, the moment hands over to none of the crop pair until a scroll'
     return null
   } finally {
     await context.close()
