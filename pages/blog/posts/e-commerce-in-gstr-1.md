@@ -28,7 +28,7 @@ Table 14 has 2 categories:
 
 To record sales through e-commerce operators, tick **Enable Sales through E-commerce Operators** in **GST Settings**.
 
-![Enable Sales through E-commerce Operators ticked on the General tab of GST Settings](../assets/e_commerce_in_gstr_1_settings.png)
+![Enable Sales through E-commerce Operators ticked on the General tab of GST Settings](../assets/e_commerce_in_gstr_1_settings.webp)
 
 ### Create transactions
 
@@ -36,7 +36,7 @@ Create Sales Transactions as usual.
 
 On the **More Info** tab, in the **GST Details** section, enter the GSTIN of the e-commerce operator in **E-commerce GSTIN**. India Compliance then sets the **E-commerce Supply Type** by itself, based on reverse charge.
 
-![E-commerce Supply Type set to Liable to collect tax u/s 52(TCS) in the GST Details of a Sales Invoice](../assets/e_commerce_in_gstr_1_supply_type.png)
+![E-commerce Supply Type set to Liable to collect tax u/s 52(TCS) in the GST Details of a Sales Invoice](../assets/e_commerce_in_gstr_1_supply_type.webp)
 
 The E-commerce Supply Type is one of:
 
@@ -51,7 +51,7 @@ If you enabled e-Invoice, you do not usually generate an e-Invoice for e-commerc
 
 To see the summary of your e-commerce transactions, generate **GSTR-1** for the month. They show on the **Books** tab under **Supplies made through E-commerce Operators**.
 
-![Books tab of GSTR-1 with the sales through an e-commerce operator under Supplies made through E-commerce Operators](../assets/e_commerce_in_gstr_1_gstr1.png)
+![Books tab of GSTR-1 with the sales through an e-commerce operator under Supplies made through E-commerce Operators](../assets/e_commerce_in_gstr_1_gstr1.webp)
 
 You can also download Excel and JSON files to fill in your GSTR-1 return.
 

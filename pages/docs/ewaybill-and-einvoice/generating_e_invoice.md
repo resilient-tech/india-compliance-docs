@@ -40,7 +40,7 @@ If the invoice has no IRN after you submit it, generate the e-Invoice from the m
 1. Open the submitted Sales Invoice.
 2. Click **e-Invoice > Generate**.
 
-![e-Invoice menu of a Sales Invoice that has no IRN, with Generate at the top](./assets/e_invoice_menu_generate.png)
+![e-Invoice menu of a Sales Invoice that has no IRN, with Generate at the top](./assets/e_invoice_menu_generate.webp)
 
 If the menu has no **Generate**, click **e-Invoice > Applicability Status**. It shows why this invoice does not get an e-Invoice.
 
@@ -62,7 +62,7 @@ You can cancel an e-Invoice within 24 hours of generating it.
 2. Select the **Reason**. If you select **Others**, enter a **Remark** too.
 3. Click **Cancel IRN**.
 
-![Cancel e-Invoice dialog with the IRN and the reason Data Entry Mistake](./assets/e_invoice_menu_cancel.png)
+![Cancel e-Invoice dialog with the IRN and the reason Data Entry Mistake](./assets/e_invoice_menu_cancel.webp)
 
 If the invoice has an e-Waybill too, the button is **Cancel IRN, e-Waybill**. India Compliance then cancels both.
 
@@ -72,7 +72,7 @@ To cancel many invoices together, let India Compliance cancel the e-Invoice of e
 
 In **GST Settings**, tick **Automatically Cancel e-Invoice on Invoice Cancellation**. In **Default Reason for e-Invoice Cancellation**, select the reason that India Compliance sends to the e-Invoice portal.
 
-![e-Invoice section of GST Settings with Automatically Cancel e-Invoice on Invoice Cancellation ticked and the reason Duplicate](./assets/e_invoice_list_cancel_settings.png)
+![e-Invoice section of GST Settings with Automatically Cancel e-Invoice on Invoice Cancellation ticked and the reason Duplicate](./assets/e_invoice_list_cancel_settings.webp)
 
 Then select the invoices in the **Sales Invoice** list, and click **Actions > Cancel**. India Compliance cancels the e-Invoice of each invoice, and the e-Waybill if there is one.
 

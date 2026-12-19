@@ -24,7 +24,9 @@ looks like it came from the same camera.**
 5. **The camera follows the work.** Focus on the field in use, hold on the
    result, pull back before the next step.
 6. **Same size everywhere.** The kit fixes the video and still sizes; keep
-   them. Crop a still so that no word is cut at an edge.
+   them. Crop a still so that no word is cut at an edge. Stills are lossless
+   WebP, a third of a PNG's size: the kit writes them, and
+   `node scripts/to_webp.mjs` converts a PNG made another way.
 7. **Ring what the reader would miss:** a status, a row among rows, a number to
    compare, a grey button among others. One green line, no shadow, and it
    crosses no text. A lone primary button gets no ring: it is the only black

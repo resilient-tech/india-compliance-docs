@@ -24,7 +24,7 @@ Every rupee that you expect back from the government is a receivable. Create one
 
 In India Compliance, set them in the **Output Refund** row on the **Accounts** tab of **GST Settings**. India Compliance then validates them for sales transactions that need a refund.
 
-![Output Refund row on the Accounts tab of GST Settings, with the CGST, SGST and IGST Refund Receivable accounts](../assets/gst_refund_accounting_settings.png)
+![Output Refund row on the Accounts tab of GST Settings, with the CGST, SGST and IGST Refund Receivable accounts](../assets/gst_refund_accounting_settings.webp)
 
 ## Refund against a specific sales invoice
 
@@ -47,7 +47,7 @@ Resilient Tech makes an export sale of ₹60,000 with 18% IGST.
 The customer owes only ₹60,000. The ₹10,800 IGST is a receivable from the government.
 :::
 
-![Export invoice with Output Tax IGST at 18% and IGST Refund Receivable at -18%, so the grand total stays at the net amount of £500](../assets/gst_refund_accounting_invoice.png "The invoice is in pounds: £500 at ₹120 is ₹60,000, and IGST of £90 is ₹10,800.")
+![Export invoice with Output Tax IGST at 18% and IGST Refund Receivable at -18%, so the grand total stays at the net amount of £500](../assets/gst_refund_accounting_invoice.webp "The invoice is in pounds: £500 at ₹120 is ₹60,000, and IGST of £90 is ₹10,800.")
 
 Output IGST still shows as a liability. You set it off in the normal GSTR-3B cycle, against credit or cash. This works exactly like a domestic sale.
 
@@ -60,7 +60,7 @@ The GST Portal processes the refund and credits your bank. Book the receipt agai
 | Bank | 10,800 | |
 | IGST Refund Receivable | | 10,800 |
 
-![Bank Entry for the refund: Current Account debited and IGST Refund Receivable credited with ₹10,800](../assets/gst_refund_accounting_received.png)
+![Bank Entry for the refund: Current Account debited and IGST Refund Receivable credited with ₹10,800](../assets/gst_refund_accounting_received.webp)
 
 ::: tip
 Keep a separate register of refund applications: date applied, ARN, amount and status. The balance of IGST Refund Receivable must equal the total of the pending ARNs at any time. If it does not, you missed an entry, or the GST Portal delayed a refund.
@@ -88,7 +88,7 @@ Resilient Tech claims ₹50,000 of accumulated IGST credit as a refund.
 | GST Credit Ledger | | 50,000 |
 :::
 
-![Journal Entry on the day of filing: IGST Refund Receivable debited and Input Tax IGST credited with ₹50,000](../assets/gst_refund_accounting_claimed.png "In ERPNext, Input Tax IGST is the account for the IGST in your GST Credit Ledger.")
+![Journal Entry on the day of filing: IGST Refund Receivable debited and Input Tax IGST credited with ₹50,000](../assets/gst_refund_accounting_claimed.webp "In ERPNext, Input Tax IGST is the account for the IGST in your GST Credit Ledger.")
 
 After this entry, your GST Credit Ledger still matches the GST Portal. The ₹50,000 shows as pending recovery from the government.
 

@@ -34,7 +34,7 @@ India Compliance can get the <Term>IRN</Term> and the <Term>e-Waybill</Term> fro
 
 Open **GST Settings**. If **Enable API Features** is off, tick it and click **Save**. The **Credentials** tab then shows.
 
-![Enable API Features ticked, with the Credentials tab next to Purchase Reconciliation](./assets/gst_settings_stills_api.png)
+![Enable API Features ticked, with the Credentials tab next to Purchase Reconciliation](./assets/gst_settings_stills_api.webp)
 
 ### Create an API user on the e-Waybill portal
 
@@ -52,7 +52,7 @@ You cannot use your portal login for the API. Create a separate API user on the 
 
 On the **Credentials** tab, add a row for your company and its GSTIN. Select **e-Waybill / e-Invoice** as the **Service**, and enter the username and password of the API user. Then click **Save**.
 
-![Credentials row for the GSTIN of Resilient Tech with the service e-Waybill / e-Invoice](./assets/e_invoice_setup_credentials.png)
+![Credentials row for the GSTIN of Resilient Tech with the service e-Waybill / e-Invoice](./assets/e_invoice_setup_credentials.webp)
 
 If you have more than one GSTIN, add a row for each GSTIN.
 
@@ -67,7 +67,7 @@ If the total turnover of your PAN crossed ₹5 crore in any financial year since
 2. In **e-Invoice Applicable From**, enter the first posting date that needs an e-Invoice.
 3. Click **Save**.
 
-![e-Invoice settings with Enable e-Invoicing ticked and e-Invoice Applicable From set to 1 Apr 2026](./assets/gst_settings_stills_e_invoice.png)
+![e-Invoice settings with Enable e-Invoicing ticked and e-Invoice Applicable From set to 1 Apr 2026](./assets/gst_settings_stills_e_invoice.webp)
 
 From that date, India Compliance gets the IRN of each Sales Invoice that you submit, if all of these are true:
 
@@ -102,7 +102,7 @@ To choose how the e-Invoice shows these items, select a value in **Nil / Exempte
 | Subcontracting and Material Transfer | You send goods to a job worker or get them back, or you make a Material Transfer or a Material Issue. See [e-Waybill for job work](./generating_e_waybill#e-waybill-for-subcontracting-inward) |
 | Asset Movement | You move an asset to another location, version 16 onwards. See [e-Waybill for an asset movement](./generating_e_waybill#e-waybill-for-asset-movement) |
 
-![e-Waybill settings with a tick box for each document](./assets/e_waybill_setup_documents.png)
+![e-Waybill settings with a tick box for each document](./assets/e_waybill_setup_documents.webp)
 
 ### When an e-Waybill is due {#when-an-e-waybill-is-due}
 
@@ -124,7 +124,7 @@ To change the amount, enter it in **Default Threshold Value for e-Waybill Genera
 
 If your state has its own amount for sales inside the state, add a row for the state in **e-Waybill Threshold for Intrastate**. If these sales need no e-Waybill, untick **Intrastate Applicable** in that row. All other sales use the default amount.
 
-![Default Threshold Value for e-Waybill Generation at ₹50,000, above the table for sales inside a state](./assets/e_waybill_setup_threshold.png)
+![Default Threshold Value for e-Waybill Generation at ₹50,000, above the table for sales inside a state](./assets/e_waybill_setup_threshold.webp)
 
 ## Choose what happens on submit and cancel {#additional-api-specific-settings}
 

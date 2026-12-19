@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { chromium } from "playwright-core";
+import { toWebpAll } from "./webp.mjs";
 
 const VIEWPORT = { width: 1280, height: 720 };
 const DPR = 2;
@@ -105,6 +106,9 @@ export async function record({ base, sid, dir, name, story, data, dark = false }
   } finally {
     await browser.close();
   }
+  // Chromium captures PNG; each still is kept as a lossless WebP with the same pixels, about a third of the size.
+  const { failed } = await toWebpAll(fs.readdirSync(dir).filter((f) => f.endsWith(".png")).map((f) => path.join(dir, f)));
+  if (failed.length) throw new Error(`stills left as PNG: ${failed.join("; ")}`);
 }
 
 // Takes a screenshot with the desk in its dark theme, as the theme switcher sets it, then puts the theme back.
@@ -447,7 +451,7 @@ function director(page, events, now, capture, still, crops, captureDark) {
           const atY = mark[1] - full.y - (moved[1] - cut.y);
           // Only the part inside the full still, so the docs never scroll the viewer past its edge.
           const [x, y] = [Math.max(0, atX), Math.max(0, atY)];
-          crops[path.basename(file)] = {
+          crops[path.basename(file).replace(/\.png$/, ".webp")] = {
             x: Math.round(x * DPR),
             y: Math.round(y * DPR),
             w: Math.round((Math.min(atX + cut.width, full.width) - x) * DPR),

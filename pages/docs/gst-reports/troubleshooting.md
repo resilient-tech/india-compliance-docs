@@ -106,7 +106,7 @@ If the message is about API credits or the connection to the GSP, see [Fix e-Inv
 
 **Fix:** correct the invoices and click **Recompute** on the **Books** tab. Then click **Upload** again.
 
-![Upload Errors tab with error RT028, GSTIN is invalid, on invoice SINV-26-00002](./assets/gstr1_stills_errors.png)
+![Upload Errors tab with error RT028, GSTIN is invalid, on invoice SINV-26-00002](./assets/gstr1_stills_errors.webp)
 
 ### Summary for the following categories has not matched. Please sync with GSTIN.
 

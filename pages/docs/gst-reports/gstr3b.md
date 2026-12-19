@@ -37,7 +37,7 @@ If you file every month, the due date is the 20th of the next month. If you file
 
 Open **GSTR-3B** from the **GST India** workspace and click **Add GSTR 3B Report**. In **Month or Quarter**, select the month to file.
 
-![New GSTR-3B with November selected in Month or Quarter](./assets/gstr3b_stills_new.png)
+![New GSTR-3B with November selected in Month or Quarter](./assets/gstr3b_stills_new.webp)
 
 - If you file every quarter, select the quarter, for example **Oct - Dec**.
 - If you have more than one GSTIN, select the **Company GSTIN** too. Each GSTIN has its own GSTR-3B.
@@ -46,7 +46,7 @@ Open **GSTR-3B** from the **GST India** workspace and click **Add GSTR 3B Report
 
 Click **Generate**. India Compliance fills the tables of GSTR-3B from the submitted documents of the period.
 
-![Table 3.1 for November 2026 with ₹1,60,000 in row (a) and ₹45,000 in row (d)](./assets/gstr3b_stills_generated.png)
+![Table 3.1 for November 2026 with ₹1,60,000 in row (a) and ₹45,000 in row (d)](./assets/gstr3b_stills_generated.webp)
 
 If the period has thousands of invoices, tick **Enqueue Report** before you click **Generate**. The page loads again when GSTR-3B is ready.
 
@@ -54,7 +54,7 @@ If the period has thousands of invoices, tick **Enqueue Report** before you clic
 
 Compare Table 3.1 with your sales, and Table 4 with the <Term>ITC</Term> on your bills.
 
-![Table 4 with IGST ₹8,100 for import of services, ₹4,500 for all other ITC and net ITC of ₹12,600](./assets/gstr3b_stills_import.png)
+![Table 4 with IGST ₹8,100 for import of services, ₹4,500 for all other ITC and net ITC of ₹12,600](./assets/gstr3b_stills_import.webp)
 
 ::: example
 Resilient Tech has 2 invoices and 3 bills in November:
@@ -86,7 +86,7 @@ Open the GSTR-3B of the period on the GST Portal. The GST Portal takes your sale
 
 Click **Download**, then click **JSON**, **Excel** or **PDF**. The Excel file is the GSTR-3B offline utility of the GST Portal, with your amounts in it.
 
-![Download menu of the GSTR-3B for November with JSON, Excel and PDF](./assets/gstr3b_stills_download.png)
+![Download menu of the GSTR-3B for November with JSON, Excel and PDF](./assets/gstr3b_stills_download.webp)
 
 ### File on the GST Portal
 
@@ -143,6 +143,6 @@ This table shows where you find other documents in GSTR-3B:
 
 Open the **GSTR-3B Details** report. Select the same period and **Filter By** as in your GSTR-3B. In **Sub Section**, select the table: 4 or 5. The report shows each bill in that table. For Table 4, **Eligibility for ITC** shows the row of the bill.
 
-![GSTR-3B Details with the bills for ₹4,500 and ₹8,100, and the total IGST of ₹12,600](./assets/gstr3b_details.png)
+![GSTR-3B Details with the bills for ₹4,500 and ₹8,100, and the total IGST of ₹12,600](./assets/gstr3b_details.webp)
 
 For the sales in Table 3.1, check [GSTR-1](./gstr1).

@@ -43,7 +43,7 @@ Resilient Tech is in Gujarat:
 | Bill of ₹25,000 from Frappe Technologies Pvt Ltd in Maharashtra | Input GST Out-state | IGST ₹4,500 |
 :::
 
-![Output GST In-state template with output CGST and SGST at 9% each](./assets/how_gst_is_applied_tax_templates.png)
+![Output GST In-state template with output CGST and SGST at 9% each](./assets/how_gst_is_applied_tax_templates.webp)
 
 The template changes in 2 cases:
 
@@ -69,7 +69,7 @@ The rate comes from the item tax template of the item, or of its item group. If 
 
 India Compliance creates item tax templates for 5%, 12%, 18% and 28%. It also creates one each for nil-rated, exempted and non-GST supplies. To set the rate of an item, open its **Tax** tab and add a template in the **Taxes** table.
 
-![Tax tab of the ERPNext Implementation item, with GST 18% in the Taxes table](./assets/how_gst_is_applied_item_taxes.png)
+![Tax tab of the ERPNext Implementation item, with GST 18% in the Taxes table](./assets/how_gst_is_applied_item_taxes.webp)
 
 The template also decides where the item goes in GSTR-1:
 
@@ -86,14 +86,14 @@ The template also decides where the item goes in GSTR-1:
 2. Click **Fetch GST Accounts**. India Compliance adds your GST accounts, with half the rate for CGST and SGST and the full rate for IGST.
 3. Click **Save**. Then add the template in the **Taxes** table of each item.
 
-![Item tax template with CGST and SGST at 9% and IGST at 18%](./assets/how_gst_is_applied_fetch_gst_accounts.png)
+![Item tax template with CGST and SGST at 9% and IGST at 18%](./assets/how_gst_is_applied_fetch_gst_accounts.webp)
 
 ### Change the rate of an HSN code {#rate-change}
 
 1. Open the code in **GST HSN Code**. In the **Taxes** table, select the new item tax template. Click **Save**.
 2. Click **Update Taxes for Items**, then click **Yes**. India Compliance replaces the taxes of all the items that have this code.
 
-![GST HSN Code 998314 with GST 18% in the Taxes table](./assets/how_gst_is_applied_hsn_code.png)
+![GST HSN Code 998314 with GST 18% in the Taxes table](./assets/how_gst_is_applied_hsn_code.webp)
 
 ### Mark an item without ITC {#ineligible-itc}
 
@@ -107,7 +107,7 @@ A new company has 4 rows on the **Accounts** tab of **GST Settings**:
 - **Output:** the GST that you charge on sales.
 - **Purchase Reverse Charge** and **Sales Reverse Charge:** the GST under [reverse charge](./reverse_charge#accounts).
 
-![Accounts tab of GST Settings with the Input, Output and reverse charge rows of Resilient Tech](./assets/how_gst_is_applied_accounts.png)
+![Accounts tab of GST Settings with the Input, Output and reverse charge rows of Resilient Tech](./assets/how_gst_is_applied_accounts.webp)
 
 India Compliance finds the GST in each transaction from these accounts. It uses them to check your invoices, to calculate the taxable value and the ITC, and to prepare your returns.
 

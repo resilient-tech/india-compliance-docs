@@ -47,7 +47,7 @@ In **Taxes and Charges Template**, select the GST template for the state of the 
 ::: example
 On 6 Aug 2026, Aarav Textiles sends 1,000 m of grey cotton fabric at ₹90 to Shreeji Dyeing Works, in Surat. The challan is for ₹90,000, with CGST of ₹2,250 and SGST of ₹2,250 at 5%.
 
-![Taxes section of the Stock Entry with Output GST In-state selected, CGST and SGST of ₹2,250 each, and a Grand Total of ₹94,500](./assets/job_work_stills_challan.png)
+![Taxes section of the Stock Entry with Output GST In-state selected, CGST and SGST of ₹2,250 each, and a Grand Total of ₹94,500](./assets/job_work_stills_challan.webp)
 :::
 
 If the goods are worth more than ₹50,000, generate an [e-Waybill for job work](../ewaybill-and-einvoice/generating_e_waybill#e-waybill-for-subcontracting-inward) from the Stock Entry. If the job worker is in another state, you must generate it at any value.
@@ -62,7 +62,7 @@ On the **Other Info** tab, click **Fetch Original Document Reference**. India Co
 ::: example
 On 20 Aug 2026, the 1,000 m come back dyed, with challan SDW/0214 from Shreeji Dyeing Works.
 
-![Original Document References of the Subcontracting Receipt with the Stock Entry that sent the fabric](./assets/job_work_stills_references.png)
+![Original Document References of the Subcontracting Receipt with the Stock Entry that sent the fabric](./assets/job_work_stills_references.webp)
 :::
 
 ### Check the ITC-04 report
@@ -71,9 +71,9 @@ Open **GST Job Work Stock Movement**. It opens on the last half-year. If you fil
 
 Select each list in **Invoice Category**, and compare it with your challans.
 
-![Sent for Job Work (Table 4) with Grey Cotton Fabric, a taxable value of ₹90,000 and CGST of ₹2,250](./assets/job_work_stills_table_4.png)
+![Sent for Job Work (Table 4) with Grey Cotton Fabric, a taxable value of ₹90,000 and CGST of ₹2,250](./assets/job_work_stills_table_4.webp)
 
-![Received back from Job Worker (Table 5A) with challan SDW/0214 for Dyed Cotton Fabric, against the Stock Entry that sent the fabric](./assets/job_work_stills_table_5a.png)
+![Received back from Job Worker (Table 5A) with challan SDW/0214 for Dyed Cotton Fabric, against the Stock Entry that sent the fabric](./assets/job_work_stills_table_5a.webp)
 
 ### Upload the file on the GST Portal
 

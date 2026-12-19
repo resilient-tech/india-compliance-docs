@@ -35,7 +35,7 @@ Complete the [GST Returns API setup](../purchase-reconciliation/purchase_reconci
 
 Open **GST Invoice Management System** and select your **Company GSTIN**. In **GSTR-3B Period**, select the month of the <Term>GSTR-3B</Term> that you will file next. Then click **Download Invoices**.
 
-![GSTR-3B Period with 072026 selected, and the Download Invoices button next to Export](./assets/gst_ims_stills_download.png)
+![GSTR-3B Period with 072026 selected, and the Download Invoices button next to Export](./assets/gst_ims_stills_download.webp)
 
 The list includes the invoices that you kept pending in earlier months. To open your last download again, click **Show Invoices**.
 
@@ -43,7 +43,7 @@ The list includes the invoices that you kept pending in earlier months. To open 
 
 Open the **Document View** tab. Click the eye icon on a row.
 
-![Document View with the 4 documents of July, their Match Status and the eye icon on each row](./assets/gst_ims_stills_list.png)
+![Document View with the 4 documents of July, their Match Status and the eye icon on each row](./assets/gst_ims_stills_list.webp)
 
 **Match Status** compares the document with your submitted Purchase Invoices:
 
@@ -57,7 +57,7 @@ Open the **Document View** tab. Click the eye icon on a row.
 
 Compare the document of the supplier under **2A / 2B** with your books under **Purchase**. Then click **Accept**, **Reject** or **Pending**.
 
-![Detail view of invoice FT/26-27/0298 from Frappe Technologies, with the same amounts under 2A / 2B and Purchase](./assets/gst_ims_stills_accept.png)
+![Detail view of invoice FT/26-27/0298 from Frappe Technologies, with the same amounts under 2A / 2B and Purchase](./assets/gst_ims_stills_accept.webp)
 
 ::: example
 Resilient Tech has 4 documents for July 2026:
@@ -79,7 +79,7 @@ If you downloaded the list some days ago, click **Download Invoices** again. Ind
 
 Click **Upload Invoices**. Wait for the message "Uploaded Invoices Successfully".
 
-![2 documents Accepted, 1 Pending and 1 Rejected, with Upload Invoices at the top right](./assets/gst_ims_stills_upload.png)
+![2 documents Accepted, 1 Pending and 1 Rejected, with Upload Invoices at the top right](./assets/gst_ims_stills_upload.webp)
 
 - If you upload on or after the 14th, [regenerate GSTR-2B](./gstr3b#regenerate) to include your actions.
 - If the GSTR-3B of the month before is not filed, file it first. Then generate GSTR-2B in IMS on the GST Portal.
@@ -110,7 +110,7 @@ If you are not sure, keep the invoice pending. After you file the GSTR-3B, you c
 ::: example
 Fulwari Furnishings entered the wrong GSTIN, so Resilient Tech rejects its invoice.
 
-![Detail view of the invoice from Fulwari Furnishings for ₹40,000, with nothing under Purchase](./assets/gst_ims_stills_reject.png)
+![Detail view of the invoice from Fulwari Furnishings for ₹40,000, with nothing under Purchase](./assets/gst_ims_stills_reject.webp)
 :::
 
 Tell the supplier too, so that they correct the GSTIN in their next GSTR-1.
@@ -143,7 +143,7 @@ If the tax on a credit note differs from your debit note by more than ₹1, **De
 2. In **Remarks**, enter the reason. The GST Portal needs it if you reduce less than the full tax.
 3. Click **Confirm & Apply**.
 
-![Declare ITC Reduction for the credit note from Rangrez Design Studio, with 1080 in Declared IGST and a remark](./assets/gst_ims_stills_credit_note.png "B is the tax in your books. S is the tax that the supplier reported.")
+![Declare ITC Reduction for the credit note from Rangrez Design Studio, with 1080 in Declared IGST and a remark](./assets/gst_ims_stills_credit_note.webp "B is the tax in your books. S is the tax that the supplier reported.")
 
 ::: warning Enter the amount yourself
 On a credit note, do not click **Use books value (all)** or **Use supplier value (all)**. Both buttons save 0, so the GST Portal does not reduce the ITC that you claimed.

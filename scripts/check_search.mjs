@@ -1,61 +1,30 @@
 #!/usr/bin/env node
-// Fail when the docs search does not send an error's code or message to its own entry.
-// For every ### on the error pages of the live site, it asks Algolia, as the search box does,
-// for the code ("2150") and for the message text, and checks that the first hit is that heading.
+// Fail when the docs search does not send a reader to the right place. It asks Algolia, as the search box does:
+// - for every ### on the error pages, the code ("2150") and the message text must find that heading first;
+// - for every page in the sidebar, its sidebar label and its title must find that page first.
 // The index changes only when the crawler runs, so a heading added since then fails until the next crawl.
 //
 // Run: node scripts/check_search.mjs [site or built folder]   (default https://docs.indiacompliance.app)
 // CI passes the built site, pages/.vitepress/dist, because the live site turns away GitHub's runners.
+// To try settings on a copy of the index, set SEARCH_INDEX to the copy and SEARCH_API_KEY to a key that may search it.
 
-import { existsSync, readFileSync } from 'node:fs'
+import { errorPages, headings, readPage, splitCode, text } from './error_headings.mjs'
 
 const site = (process.argv[2] ?? 'https://docs.indiacompliance.app').replace(/\/$/, '')
-const built = existsSync(site)
-const pages = [
-    '/docs/ewaybill-and-einvoice/troubleshooting',
-    '/docs/gst-reports/troubleshooting',
-    '/docs/miscellaneous/transaction_validations',
-]
 
 // The public search-only key from pages/.vitepress/config.mjs.
-const algolia = { appId: 'RFULW5EJJD', apiKey: '1037e3c97bcd3fc44e18ce6ddcac5965', index: 'indiacompliance' }
-
-const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
-
-function text(html) {
-    return html
-        .replace(/<a class="header-anchor"[\s\S]*?<\/a>/g, '')
-        .replace(/<[^>]+>/g, '')
-        .replace(/&(#x?[0-9a-f]+|\w+);/gi, (whole, name) => {
-            if (name[0] !== '#') return entities[name.toLowerCase()] ?? whole
-            return String.fromCodePoint(name[1].toLowerCase() === 'x' ? parseInt(name.slice(2), 16) : Number(name.slice(1)))
-        })
-        .replace(/[​­]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim()
-}
-
-async function headings(path) {
-    let html
-    if (built) html = readFileSync(`${site}${path}.html`, 'utf8')
-    else {
-        const response = await fetch(site + path)
-        if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`)
-        html = await response.text()
-    }
-    // The search filters by the page language, as VitePress does.
-    const lang = /<html[^>]*\slang="([^"]+)"/.exec(html)?.[1]
-    const found = [...html.matchAll(/<h3\b[^>]*?\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h3>/g)].map(([, id, inner]) => ({ path, id, title: text(inner) }))
-    // A page that moved, or markup the pattern no longer reads, would otherwise pass with nothing checked.
-    if (!found.length) throw new Error(`${path}: no ### headings found; check the page address and its markup`)
-    return { lang, found }
+const algolia = {
+    appId: 'RFULW5EJJD',
+    apiKey: process.env.SEARCH_API_KEY || '1037e3c97bcd3fc44e18ce6ddcac5965',
+    index: process.env.SEARCH_INDEX || 'indiacompliance',
 }
 
 async function topHit(query, lang) {
     const response = await fetch(`https://${algolia.appId}-dsn.algolia.net/1/indexes/${algolia.index}/query`, {
         method: 'POST',
         headers: { 'X-Algolia-Application-Id': algolia.appId, 'X-Algolia-API-Key': algolia.apiKey },
-        body: JSON.stringify({ query, hitsPerPage: 1, facetFilters: lang ? [`lang:${lang}`] : [], attributesToRetrieve: ['url'], attributesToHighlight: [] }),
+        // analytics: false keeps these checks out of the searches the weekly report counts.
+        body: JSON.stringify({ query, hitsPerPage: 1, facetFilters: lang ? [`lang:${lang}`] : [], attributesToRetrieve: ['url'], attributesToHighlight: [], analytics: false }),
     })
     if (!response.ok) throw new Error(`Algolia: HTTP ${response.status} for "${query}"`)
     const url = (await response.json()).hits[0]?.url
@@ -65,21 +34,34 @@ async function topHit(query, lang) {
 }
 
 const checks = []
-for (const path of pages) {
-    const { lang, found } = await headings(path)
+for (const path of errorPages) {
+    const { lang, found } = await headings(site, path)
     for (const heading of found) {
         // "2150: Duplicate IRN" is searched as "2150" and as "Duplicate IRN".
-        const coded = /^(\d{3,5}):\s*(.+)$/.exec(heading.title)
-        if (coded) checks.push({ ...heading, lang, kind: 'code', query: coded[1] })
-        checks.push({ ...heading, lang, kind: 'message', query: coded ? coded[2] : heading.title })
+        const coded = splitCode(heading.title)
+        if (coded) checks.push({ ...heading, lang, kind: 'code', query: coded.code })
+        checks.push({ ...heading, lang, kind: 'message', query: coded ? coded.message : heading.title })
     }
+}
+
+// Every page in the sidebar is searched by its sidebar label and by its title; any heading on the page counts.
+const sidebar = await readPage(site, '/docs/getting-started/introduction')
+const links = [...sidebar.matchAll(/VPSidebarItem level-1[^>]*>[\s\S]*?<a class="VPLink link link" href="([^"#]+)"[^>]*>[\s\S]*?<bdi[^>]*>([^<]+)<\/bdi>/g)]
+    .map(([, href, label]) => ({ path: href.replace(/\.html$/, ''), label: text(label) }))
+if (!links.length) throw new Error('No sidebar links found in introduction.html; check the sidebar markup')
+for (const { path, label } of links) {
+    const html = await readPage(site, path)
+    const lang = /<html[^>]*\slang="([^"]+)"/.exec(html)?.[1]
+    const title = text(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? '')
+    checks.push({ path, lang, kind: 'label', query: label, page: true })
+    if (title && title !== label) checks.push({ path, lang, kind: 'title', query: title, page: true })
 }
 
 // A few at a time, well inside the search key's rate limit.
 for (let i = 0; i < checks.length; i += 6) {
     await Promise.all(checks.slice(i, i + 6).map(async (check) => {
         check.hit = await topHit(check.query, check.lang)
-        check.ok = check.hit === `${check.path}#${check.id}`
+        check.ok = check.page ? check.hit.split('#')[0] === check.path : check.hit === `${check.path}#${check.id}`
     }))
 }
 
@@ -92,17 +74,19 @@ for (const check of checks) {
 }
 
 const failed = checks.filter((check) => !check.ok)
-console.log(`\n${checks.length - failed.length} of ${checks.length} searches land on their own heading.`)
+const errors = checks.filter((check) => !check.page)
+const pages = checks.filter((check) => check.page)
+console.log(`\n${errors.filter((check) => check.ok).length} of ${errors.length} error searches land on their own heading.`)
+console.log(`${pages.filter((check) => check.ok).length} of ${pages.length} page searches land on their own page.`)
 
 // Search shows each hit under its sidebar group, read at crawl time; a renamed group stays stale until the next crawl.
-const sidebar = built ? readFileSync(`${site}/docs/getting-started/introduction.html`, 'utf8') : await (await fetch(`${site}/docs/getting-started/introduction`)).text()
 const groups = new Set([...sidebar.matchAll(/<h2 class="text"[^>]*><bdi[^>]*>([^<]+)</g)].map(([, name]) => text(name)).concat('Blog'))
 const indexed = new Set()
 for (let p = 0; ; p++) {
     const response = await fetch(`https://${algolia.appId}-dsn.algolia.net/1/indexes/${algolia.index}/query`, {
         method: 'POST',
         headers: { 'X-Algolia-Application-Id': algolia.appId, 'X-Algolia-API-Key': algolia.apiKey },
-        body: JSON.stringify({ query: '', hitsPerPage: 500, page: p, attributesToRetrieve: ['hierarchy.lvl0'], attributesToHighlight: [] }),
+        body: JSON.stringify({ query: '', hitsPerPage: 500, page: p, attributesToRetrieve: ['hierarchy.lvl0'], attributesToHighlight: [], analytics: false }),
     })
     const { hits, nbPages } = await response.json()
     hits.forEach((hit) => indexed.add(hit.hierarchy?.lvl0))
@@ -112,6 +96,6 @@ const stale = [...indexed].filter((name) => !groups.has(name))
 console.log(stale.length ? `Search shows groups the sidebar no longer has: ${stale.join(', ')}.` : 'Search groups match the sidebar.')
 
 if (failed.length || stale.length) {
-    if (failed.length) console.log('A failing heading is missing from the index or ranks below another record. Recrawl first, then look at the heading text.')
+    if (failed.length) console.log('A failing heading or page is missing from the index or ranks below another record. Recrawl first, then look at the text and at search/settings.json.')
     process.exit(1)
 }

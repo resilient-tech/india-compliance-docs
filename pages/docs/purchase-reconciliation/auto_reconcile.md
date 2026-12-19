@@ -34,7 +34,7 @@ India Compliance downloads <Term>GSTR-2A</Term> and <Term>GSTR-2B</Term> on the 
 3. Under **Auto Reconciliation Days**, tick only the days that you need.
 4. Click **Save**.
 
-![Purchase Reconciliation tab with Enable Auto Reconciliation, a period of 2 months, and Tuesday ticked](./assets/reconciling_purchase_stills_auto_days.png)
+![Purchase Reconciliation tab with Enable Auto Reconciliation, a period of 2 months, and Tuesday ticked](./assets/reconciling_purchase_stills_auto_days.webp)
 
 On each of these days, India Compliance downloads at 2 AM and compares at 4 AM. Each download uses [API credits](../getting-started/india_compliance_account#credits).
 
@@ -52,7 +52,7 @@ A login lasts about 6 hours, and the download starts at 2 AM. Do this step after
 2. In **Period**, select **Last Month**. Then click **Download All**.
 3. Enter the OTP for each GSTIN. The GST Portal sends it to the registered mobile number and email of the GSTIN.
 
-![Download Data from GSTN dialog with All in Company GSTIN and Last Month in Period](./assets/reconciling_purchase_stills_download_all.png)
+![Download Data from GSTN dialog with All in Company GSTIN and Last Month in Period](./assets/reconciling_purchase_stills_download_all.webp)
 
 If the login of a GSTIN ends before 2 AM, India Compliance does not download for that GSTIN. It compares only the months that you already have.
 

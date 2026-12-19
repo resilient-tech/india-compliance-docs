@@ -115,7 +115,7 @@ e-invoice portal. You need this when <the rule that matters, in plain words>.
 
 In **<Screen>**, click **<Button>**. <What you see.>
 
-![<What the still proves>](./assets/<story>_<shot>.png)
+![<What the still proves>](./assets/<story>_<shot>.webp)
 
 If <a case that changes this step>, <what to do here>.
 

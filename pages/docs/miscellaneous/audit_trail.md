@@ -31,7 +31,7 @@ After you save this setting, nobody can turn off the audit trail.
 2. On the **Invoice and Billing** tab, tick **Enable Audit Trail**.
 3. Click **Save**.
 
-![Enable Audit Trail on the Invoice and Billing tab of Accounts Settings](./assets/audit_trail_setting.png)
+![Enable Audit Trail on the Invoice and Billing tab of Accounts Settings](./assets/audit_trail_setting.webp)
 
 If you set up a new site, you can tick **Enable Audit Trail** in the setup wizard instead.
 
@@ -54,7 +54,7 @@ India Compliance then makes 2 changes:
 3. In **Select Day**, select the period.
 4. To see only 1 type of document, select it in **DocType**.
 
-![Audit Trail report of Sales Invoices with the time of the last change, the party, the amount and the users](./assets/audit_trail_report.png)
+![Audit Trail report of Sales Invoices with the time of the last change, the party, the amount and the users](./assets/audit_trail_report.webp)
 
 If you select a **User** in the **Detailed** report, it shows only the documents that this user created. To count the changes of 1 user, use **Summary by User**.
 
