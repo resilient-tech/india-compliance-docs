@@ -81,7 +81,7 @@ for (let i = 0; i < checks.length; i += 6) {
         if (check.ok || check.kind !== 'section') return
         // "Generate an e-Invoice" under the title "Generate and cancel an e-Invoice": the page's own title ranks first, on the same page.
         check.underTitle = check.hit === `${check.path}#${check.titleId}` && words(check.query).every((word) => check.titleWords.has(word))
-        check.byDesign = elsewhere[`${check.path}#${check.id}`]
+        check.byDesign = check.hit && elsewhere[`${check.path}#${check.id}`]
         check.ok = check.underTitle || Boolean(check.byDesign)
     }))
 }
