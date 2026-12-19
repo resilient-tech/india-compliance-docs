@@ -615,6 +615,11 @@ html.dark .vp-doc picture.shot-light {
   text-decoration-line: none;
 }
 
+/* The title darkens with the card, but not while the pointer is on the second link. */
+.vp-doc .cards > :is(ul, ol) > li:hover:not(:has(> a:not(:first-child):hover)) > a:first-child {
+  color: var(--vp-c-brand-2);
+}
+
 /* The whole card is the link. */
 .vp-doc .cards > :is(ul, ol) > li > a:first-child::after {
   content: "";
