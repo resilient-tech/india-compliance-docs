@@ -20,6 +20,8 @@ function walk(dir) {
 }
 
 export const stillPngs = () => walk(PAGES).filter((f) => /\.png$/i.test(f) && f.split(path.sep).includes("assets"));
+// Only a name the reference rewrite can find is converted; a space or bracket would leave the page naming a deleted PNG.
+const SAFE_NAME = /^[\w.-]+\.png$/i;
 
 // A reference to a PNG that is gone, with a WebP of the same name in its place, now names the WebP.
 // A path resolves from the file it is in, or from pages/, as phone-crops.json keys do.
@@ -46,7 +48,9 @@ export function rewriteReferences() {
 async function main() {
   const missing = webpTools();
   if (missing) throw new Error(missing);
-  const { done, failed } = await toWebpAll(stillPngs());
+  const [pngs, odd] = stillPngs().reduce((sides, f) => (sides[SAFE_NAME.test(path.basename(f)) ? 0 : 1].push(f), sides), [[], []]);
+  const { done, failed } = await toWebpAll(pngs);
+  failed.push(...odd.map((f) => `${f}: rename it with letters, digits, _, . and - only, then run this again`));
   for (const r of done.sort((a, b) => a.png.localeCompare(b.png))) {
     console.log(`${path.relative(PAGES, r.webp)}  ${kb(r.before)} -> ${kb(r.after)}`);
   }
