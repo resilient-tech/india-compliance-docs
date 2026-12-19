@@ -69,7 +69,7 @@ The invoice from Frappe has â‚¹4,500 in your input IGST account. Its total is â‚
 
 If you find a wrong address after you submit, see [Change the address on a submitted invoice](../miscellaneous/transaction_validations#wrong-address-on-submitted-invoice).
 
-If GST does not cover the purchase, such as goods that never enter India, see [Out of Scope of GST](./out_of_scope_of_gst). If you import goods, see [Import goods with a Bill of Entry](./import_and_bill_of_entry).
+If GST does not cover the purchase, such as goods that never enter India, see [Out of scope of GST](./out_of_scope_of_gst). If you import goods, see [Import goods with a Bill of Entry](./import_and_bill_of_entry).
 
 If you return goods, or the supplier sends a credit note, see [Credit notes and debit notes](./credit_and_debit_notes#purchase-return).
 

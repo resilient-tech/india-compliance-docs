@@ -253,7 +253,7 @@ If the reader must do the tasks in order, write a numbered list. The cards then 
 
 - [Installation](/docs/getting-started/installation)
   Add India Compliance to your site.
-- [Out of Scope of GST](/docs/configuration/out_of_scope_of_gst)
+- [Out of scope of GST](/docs/configuration/out_of_scope_of_gst)
   Remove a transaction from GST and from your returns.
 
 :::
@@ -263,7 +263,7 @@ If the reader must do the tasks in order, write a numbered list. The cards then 
 
 - [Installation](/docs/getting-started/installation)
   Add India Compliance to your site.
-- [Out of Scope of GST](/docs/configuration/out_of_scope_of_gst)
+- [Out of scope of GST](/docs/configuration/out_of_scope_of_gst)
   Remove a transaction from GST and from your returns.
 
 :::
@@ -309,6 +309,6 @@ changes:
 ---
 ```
 
-For an example of `unreleased`, see [Out of Scope of GST](/docs/configuration/out_of_scope_of_gst). For an example of `changes`, see [GSTR-1](/docs/gst-reports/gstr1).
+For an example of `unreleased`, see [Out of scope of GST](/docs/configuration/out_of_scope_of_gst). For an example of `changes`, see [GSTR-1](/docs/gst-reports/gstr1).
 
-Also write the change in the text of the page. If it changes 1 step, write it next to that step: "Asset Movement (version 16 onwards)". If it changes the whole page, write it below the opening paragraph: "From version 16, this page is **GSTR-1**." Do not write where a screen is or how it looks on each version. Readers can find any screen from the search bar.
+Also write the change in the text of the page. If it changes 1 step, write it next to that step: "Asset Movement (version 16 onwards)". If it changes the whole page, write it below the opening paragraph: "Version 16 renames **GSTR-1 Beta** to **GSTR-1** and removes the legacy GSTR-1 report." Do not write where a screen is or how it looks on each version. Readers can find any screen from the search bar.

@@ -233,6 +233,13 @@ function clipSeconds(state, src) {
 const amount = /^[-−]?(?:(?:IGST|CGST|SGST|cess)\s+[-−]?)?₹|^[-−]?[\d,.]+\s?%?$|^[\d,.]+ [a-z]{1,2}$/i
 const figures = /₹|%|\d[,.]\d/
 
+// Each amount in a cell stays on one line: "IGST ₹14,400", "(£500 at ₹120)". The cell breaks only between amounts.
+function keepAmountsWhole(inline) {
+    for (const child of inline.children ?? []) {
+        if (child.type === 'text') child.content = child.content.split(/(?<=[,+]) | (?=\()/).map((part) => part.replace(/ /g, '\u00a0')).join(' ')
+    }
+}
+
 // On a phone a table becomes one card per row when it has 4 columns, or 3 with a cell over 40 characters.
 // A table where most columns are amounts keeps its columns, so the reader can compare down them.
 // Each cell takes its label from its header; the roles keep it a table for a screen reader once CSS stacks it.
@@ -250,7 +257,10 @@ function tableCards(state) {
             if (t.type !== 'td_open') return
             rows.at(-1).push(text(table[i + 1]))
             // Figures line up only in an amount; in text, Inter's tabular hyphen spreads "e-Invoice" and "GSTR-1".
-            if (amount.test(rows.at(-1).at(-1))) t.attrJoin('class', 'num')
+            if (amount.test(rows.at(-1).at(-1))) {
+                t.attrJoin('class', 'num')
+                keepAmountsWhole(table[i + 1])
+            }
         })
         const amountColumns = heads.flatMap((_, c) => (rows.filter((row) => amount.test(row[c] ?? '')).length * 2 >= rows.length ? [c] : []))
         // A column of amounts is set right, header included, so the figures line up down it.
