@@ -15,6 +15,7 @@ The [India Compliance](https://github.com/resilient-tech/india-compliance) websi
 | `pages/` | The docs and the blog, built with VitePress | [docs.indiacompliance.app](https://docs.indiacompliance.app/) |
 | `capture/` | The kit that records the docs' screenshots and videos | |
 | `scripts/` | Checks for pull requests and deploys | |
+| `search/` | The docs search setup in Algolia: [how it works](search/README.md) | |
 
 ## Run it on your computer
 
@@ -68,12 +69,14 @@ pages
 └── docs
     └── <section>         e.g. configuration, gst-reports
         ├── *.md
-        └── assets/*.png, *.webm
+        └── assets/*.webp, *.webm
 ```
 
 1. Create the page in the section it belongs to:
    `pages/docs/<section>/<page>.md`.
 2. Put its images and videos in that section's `assets/` folder.
+   Stills are lossless WebP. The capture kit writes them; for a PNG made another way, run
+   `node scripts/to_webp.mjs`, which converts it and points the page at the WebP.
 3. Add it to the sidebar in `pages/.vitepress/config.mjs`:
 
    ```js

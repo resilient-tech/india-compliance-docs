@@ -40,4 +40,4 @@ Start with the first paragraph. The theme shows the title, date, author and desc
 
 Put the images in `pages/blog/assets/`. Write the caption as the image title:
 
-![The credit note with its GST rows](../assets/your-image.png "The credit note reverses the output GST of the invoice")
+![The credit note with its GST rows](../assets/your-image.webp "The credit note reverses the output GST of the invoice")

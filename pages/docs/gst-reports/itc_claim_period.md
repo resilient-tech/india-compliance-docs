@@ -42,7 +42,7 @@ If the GSTR-3B of a month is filed, India Compliance does not move a bill out of
 
 On a Purchase Invoice, open the **More Info** tab. Under **GST Details**, select the month in **ITC Claim Period**. Then click **Save**, or **Update** on a submitted bill. In the list, months with a filed GSTR-3B have a **Filed** label.
 
-![Bill from Frappe Technologies Pvt Ltd with ITC Claim Period 112026 under GST Details](./assets/gstr3b_stills_claim_period.png)
+![Bill from Frappe Technologies Pvt Ltd with ITC Claim Period 112026 under GST Details](./assets/gstr3b_stills_claim_period.webp)
 
 To claim the ITC later, select **Deferred**. The bill then stays out of GSTR-3B.
 
@@ -54,7 +54,7 @@ Anand Facility Services files GSTR-1 every quarter. Resilient Tech gets a bill f
 
 1. Enter the bill in November. In **ITC Claim Period**, select **Deferred**. The GSTR-3B of November then leaves it out.
 
-   ![Bill from Anand Facility Services with ITC Claim Period set to Deferred](./assets/gstr3b_stills_deferred.png)
+   ![Bill from Anand Facility Services with ITC Claim Period set to Deferred](./assets/gstr3b_stills_deferred.webp)
 
 2. In January, download the GSTR-2B of December and [reconcile your bills](../purchase-reconciliation/reconciling_purchase). The match changes the claim period to `122026`.
 3. Generate the GSTR-3B of December. The ₹1,800 shows in 4(A)(5).

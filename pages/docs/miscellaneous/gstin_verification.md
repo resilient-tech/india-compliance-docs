@@ -36,7 +36,7 @@ Do this before the first transaction with a new party. If the GSTIN is wrong, yo
 
 Open the customer, the supplier or the address. The status shows under **GSTIN / UIN**, with the time of the last check. To get the current status, click the refresh icon next to the time.
 
-![GSTIN of Malnad Silkweave Pvt Ltd with the status Active and the time of the last check](./assets/gstin_verification_status.png)
+![GSTIN of Malnad Silkweave Pvt Ltd with the status Active and the time of the last check](./assets/gstin_verification_status.webp)
 
 ## Check the status on an invoice {#check-the-status-on-an-invoice}
 
@@ -50,7 +50,7 @@ If you tick **Refresh and Validate GSTIN Status in Transactions** in **GST Setti
 
 If the GSTIN is cancelled, see [Party GSTIN … is cancelled on …](./transaction_validations#party-gstin-is-cancelled-on) for the fix.
 
-![Address & Contact tab of the bill with the status Cancelled under Supplier GSTIN](./assets/gstin_status_status.png)
+![Address & Contact tab of the bill with the status Cancelled under Supplier GSTIN](./assets/gstin_status_status.webp)
 
 Each check of the GST Portal uses 1 API credit. To check less often, see [Check GSTINs less often](../getting-started/india_compliance_account#check-gstins-less-often).
 

@@ -33,17 +33,17 @@ If one office gets the bills for services that your other GSTINs use, that offic
 
 [Record the bill](./purchase_transaction#purchase-invoice) as a Purchase Invoice. On the **Address & Contact** tab, select the ISD address in **Select Billing Address**. Then submit the invoice.
 
-![Select Billing Address of the bill set to the ISD Office, with its GSTIN](./assets/input_service_distribution_stills_address.png)
+![Select Billing Address of the bill set to the ISD Office, with its GSTIN](./assets/input_service_distribution_stills_address.webp)
 
 India Compliance ticks **Is ISD Applicable** on the **Details** tab.
 
-![Submitted Purchase Invoice from Kesariya Adworks Pvt Ltd with Is ISD Applicable ticked](./assets/input_service_distribution_stills_applicable.png)
+![Submitted Purchase Invoice from Kesariya Adworks Pvt Ltd with Is ISD Applicable ticked](./assets/input_service_distribution_stills_applicable.webp)
 
 ### Open the list of branches
 
 On the submitted Purchase Invoice, click **Create > ISD Distribution Invoices**. The dialog lists the other addresses of your company.
 
-![Dialog with the tax of the bill at the top and the 4 other addresses of Aarav Textiles in the list](./assets/input_service_distribution_stills_branches.png)
+![Dialog with the tax of the bill at the top and the 4 other addresses of Aarav Textiles in the list](./assets/input_service_distribution_stills_branches.webp)
 
 Check the **Posting Date**. It cannot be before the date of the bill.
 
@@ -51,13 +51,13 @@ Check the **Posting Date**. It cannot be before the date of the bill.
 
 Tick the rows of the other addresses. Then click **Delete row**.
 
-![List of addresses with the row of Panipat ticked](./assets/input_service_distribution_stills_delete.png)
+![List of addresses with the row of Panipat ticked](./assets/input_service_distribution_stills_delete.webp)
 
 ### Enter the turnover of each branch
 
 In **Turnover Amount (Prev. Yr.)**, enter the turnover of the branch in the previous financial year. India Compliance calculates the **Distribution Ratio (%)** from it. A branch with a turnover of 0 gets no invoice.
 
-![Turnover of 3 branches, with ratios of 30%, 20% and 50%](./assets/input_service_distribution_stills_turnover.png)
+![Turnover of 3 branches, with ratios of 30%, 20% and 50%](./assets/input_service_distribution_stills_turnover.webp)
 
 ::: example
 The ISD office is in Gujarat. A branch in the same state gets CGST and SGST. A branch in another state gets the same amount as IGST.
@@ -78,7 +78,7 @@ India Compliance saves the turnover. It fills the amount the next time.
 
 Click **Create ISD Distribution Invoices**. Then click **View Invoices**. You get 1 draft for each branch.
 
-![List of ISD Distribution Invoices with 3 drafts](./assets/input_service_distribution_stills_drafts.png)
+![List of ISD Distribution Invoices with 3 drafts](./assets/input_service_distribution_stills_drafts.webp)
 
 If the bill also has items that are ineligible for ITC, you get a second draft for them. The law requires you to distribute this ITC separately.
 
@@ -93,7 +93,7 @@ Open the draft and check these parts:
 | **Total Expense** | The cost that moves to the branch. If you want to distribute only the ITC, clear **Distribute Expense with ISD Credit** in **GST Settings**. |
 | **ISD Provisional Amount** | The amount that stays in the provisional account until the branch records its invoice |
 
-![Draft for Bhiwandi with IGST of ₹5,400 for the branch, and CGST and SGST of ₹2,700 each from the ISD](./assets/input_service_distribution_stills_draft.png)
+![Draft for Bhiwandi with IGST of ₹5,400 for the branch, and CGST and SGST of ₹2,700 each from the ISD](./assets/input_service_distribution_stills_draft.webp)
 
 Then submit the draft. India Compliance creates and submits an ISD Recipient Invoice for the branch.
 
@@ -103,7 +103,7 @@ Then submit the draft. India Compliance creates and submits an ISD Recipient Inv
 The **Connections** tab shows the ISD Recipient Invoice of the branch. The ITC is in Table 4(A)(4) of the GSTR-3B of the branch.
 :::
 
-![Connections tab of the submitted invoice with 1 ISD Recipient Invoice](./assets/input_service_distribution_stills_connections.png)
+![Connections tab of the submitted invoice with 1 ISD Recipient Invoice](./assets/input_service_distribution_stills_connections.webp)
 
 To check all distributions of the month for your GSTR-6, open the [ISD Invoice Register](../gst-reports/miscellaneous_reports#isd-invoice-register-report).
 
@@ -122,7 +122,7 @@ Use this to create the invoice of 1 branch yourself.
 
 5. Check **Source Invoices** and **Taxes**.
 
-   ![ISD Distribution Invoice for Bhiwandi with a ratio of 60% and IGST of ₹4,320](./assets/input_service_distribution_stills_direct.png)
+   ![ISD Distribution Invoice for Bhiwandi with a ratio of 60% and IGST of ₹4,320](./assets/input_service_distribution_stills_direct.webp)
 
 6. Click **Save**, then click **Submit**.
 
@@ -149,12 +149,12 @@ First, create a Supplier for the ISD office and tick **Is Internal Supplier**. A
 4. In **External ISD Invoice Number**, enter the number on the invoice from the ISD office.
 5. In **Source Invoices**, add a row for each item. Open the row. Enter the **Distributed Expense** and the GST, for example **Distributed IGST**. India Compliance fills **Taxes** from these rows.
 
-   ![Open row with a Distributed Expense of ₹10,000 and a Distributed IGST of ₹1,800](./assets/input_service_distribution_stills_external_row.png)
+   ![Open row with a Distributed Expense of ₹10,000 and a Distributed IGST of ₹1,800](./assets/input_service_distribution_stills_external_row.webp)
 
 6. On the **Address** tab, check the address of the ISD office in **Select Party Address (Distributor)**.
 7. Click **Save**, then click **Submit**.
 
-![ISD Recipient Invoice for Tiruppur with the external number ISD/26-27/0041 and IGST of ₹1,800](./assets/input_service_distribution_stills_external.png)
+![ISD Recipient Invoice for Tiruppur with the external number ISD/26-27/0041 and IGST of ₹1,800](./assets/input_service_distribution_stills_external.webp)
 
 ## Reverse a distribution {#credit-notes}
 

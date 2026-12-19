@@ -1,0 +1,361 @@
+[
+    {
+        "objectID": "syn-gstin",
+        "type": "synonym",
+        "synonyms": [
+            "gstin",
+            "goods and services tax identification number"
+        ]
+    },
+    {
+        "objectID": "syn-itc",
+        "type": "synonym",
+        "synonyms": [
+            "itc",
+            "input credit"
+        ]
+    },
+    {
+        "objectID": "syn-rcm",
+        "type": "synonym",
+        "synonyms": [
+            "rcm",
+            "reverse charge"
+        ]
+    },
+    {
+        "objectID": "syn-hsn",
+        "type": "synonym",
+        "synonyms": [
+            "hsn",
+            "harmonized system of nomenclature"
+        ]
+    },
+    {
+        "objectID": "syn-sac",
+        "type": "synonym",
+        "synonyms": [
+            "sac",
+            "services accounting code"
+        ]
+    },
+    {
+        "objectID": "syn-hsn-sac",
+        "type": "synonym",
+        "synonyms": [
+            "hsn",
+            "sac"
+        ]
+    },
+    {
+        "objectID": "syn-e-invoice",
+        "type": "synonym",
+        "synonyms": [
+            "e-invoice",
+            "e invoice",
+            "einvoice",
+            "einv"
+        ]
+    },
+    {
+        "objectID": "syn-eway-bill",
+        "type": "synonym",
+        "synonyms": [
+            "e-waybill",
+            "e waybill",
+            "eway bill",
+            "e-way bill",
+            "e way bill",
+            "eway",
+            "ewaybill",
+            "ewb"
+        ]
+    },
+    {
+        "objectID": "syn-eco",
+        "type": "synonym",
+        "synonyms": [
+            "eco",
+            "e-commerce operator",
+            "ecommerce operator"
+        ]
+    },
+    {
+        "objectID": "syn-gstr-1",
+        "type": "synonym",
+        "synonyms": [
+            "gstr-1",
+            "gstr 1",
+            "gstr1",
+            "r1"
+        ]
+    },
+    {
+        "objectID": "syn-gstr-2a",
+        "type": "synonym",
+        "synonyms": [
+            "gstr-2a",
+            "gstr 2a",
+            "gstr2a",
+            "2a"
+        ]
+    },
+    {
+        "objectID": "syn-gstr-2b",
+        "type": "synonym",
+        "synonyms": [
+            "gstr-2b",
+            "gstr 2b",
+            "gstr2b",
+            "2b"
+        ]
+    },
+    {
+        "objectID": "syn-gstr-3b",
+        "type": "synonym",
+        "synonyms": [
+            "gstr-3b",
+            "gstr 3b",
+            "gstr3b",
+            "3b"
+        ]
+    },
+    {
+        "objectID": "syn-gstr-9",
+        "type": "synonym",
+        "synonyms": [
+            "gstr-9",
+            "gstr 9",
+            "gstr9",
+            "annual return"
+        ]
+    },
+    {
+        "objectID": "syn-price",
+        "type": "onewaysynonym",
+        "input": "price",
+        "synonyms": [
+            "credits",
+            "api credits"
+        ]
+    },
+    {
+        "objectID": "syn-pricing",
+        "type": "onewaysynonym",
+        "input": "pricing",
+        "synonyms": [
+            "credits",
+            "api credits"
+        ]
+    },
+    {
+        "objectID": "syn-verify",
+        "type": "onewaysynonym",
+        "input": "verify",
+        "synonyms": [
+            "check",
+            "validate"
+        ]
+    },
+    {
+        "objectID": "syn-verification",
+        "type": "onewaysynonym",
+        "input": "verification",
+        "synonyms": [
+            "check",
+            "validate"
+        ]
+    },
+    {
+        "objectID": "syn-code-1017-1",
+        "type": "onewaysynonym",
+        "input": "incorrect user id",
+        "synonyms": [
+            "1017"
+        ]
+    },
+    {
+        "objectID": "syn-code-1017-2",
+        "type": "onewaysynonym",
+        "input": "user does not exists",
+        "synonyms": [
+            "1017"
+        ]
+    },
+    {
+        "objectID": "syn-code-1017-3",
+        "type": "onewaysynonym",
+        "input": "user does not exist",
+        "synonyms": [
+            "1017"
+        ]
+    },
+    {
+        "objectID": "syn-code-1017-4",
+        "type": "onewaysynonym",
+        "input": "invalid user id",
+        "synonyms": [
+            "1017"
+        ]
+    },
+    {
+        "objectID": "syn-code-1018-1",
+        "type": "onewaysynonym",
+        "input": "client id is not mapped",
+        "synonyms": [
+            "1018"
+        ]
+    },
+    {
+        "objectID": "syn-code-1018-2",
+        "type": "onewaysynonym",
+        "input": "client id not mapped",
+        "synonyms": [
+            "1018"
+        ]
+    },
+    {
+        "objectID": "syn-code-1019-2",
+        "type": "onewaysynonym",
+        "input": "wrong password",
+        "synonyms": [
+            "1019"
+        ]
+    },
+    {
+        "objectID": "syn-code-1019-3",
+        "type": "onewaysynonym",
+        "input": "invalid password",
+        "synonyms": [
+            "1019"
+        ]
+    },
+    {
+        "objectID": "syn-code-2150-2",
+        "type": "onewaysynonym",
+        "input": "irn already generated",
+        "synonyms": [
+            "2150"
+        ]
+    },
+    {
+        "objectID": "syn-code-2150-3",
+        "type": "onewaysynonym",
+        "input": "irn already exists",
+        "synonyms": [
+            "2150"
+        ]
+    },
+    {
+        "objectID": "syn-code-2150-4",
+        "type": "onewaysynonym",
+        "input": "duplicate e-invoice",
+        "synonyms": [
+            "2150"
+        ]
+    },
+    {
+        "objectID": "syn-code-2273-1",
+        "type": "onewaysynonym",
+        "input": "pin code 999999",
+        "synonyms": [
+            "2273"
+        ]
+    },
+    {
+        "objectID": "syn-code-2273-2",
+        "type": "onewaysynonym",
+        "input": "dispatch from pin code",
+        "synonyms": [
+            "2273"
+        ]
+    },
+    {
+        "objectID": "syn-code-2300-1",
+        "type": "onewaysynonym",
+        "input": "supplier gstin should be of type regular",
+        "synonyms": [
+            "2300"
+        ]
+    },
+    {
+        "objectID": "syn-code-2300-2",
+        "type": "onewaysynonym",
+        "input": "supplier gstin type",
+        "synonyms": [
+            "2300"
+        ]
+    },
+    {
+        "objectID": "syn-code-3026-1",
+        "type": "onewaysynonym",
+        "input": "e-invoice options are not enabled",
+        "synonyms": [
+            "3026"
+        ]
+    },
+    {
+        "objectID": "syn-code-3026-2",
+        "type": "onewaysynonym",
+        "input": "e-invoice options not enabled",
+        "synonyms": [
+            "3026"
+        ]
+    },
+    {
+        "objectID": "syn-code-3026-3",
+        "type": "onewaysynonym",
+        "input": "e-invoice not enabled for gstin",
+        "synonyms": [
+            "3026"
+        ]
+    },
+    {
+        "objectID": "syn-code-3028-2",
+        "type": "onewaysynonym",
+        "input": "invalid gstin",
+        "synonyms": [
+            "3028"
+        ]
+    },
+    {
+        "objectID": "syn-code-3029-1",
+        "type": "onewaysynonym",
+        "input": "gstin is inactive",
+        "synonyms": [
+            "3029"
+        ]
+    },
+    {
+        "objectID": "syn-code-3029-2",
+        "type": "onewaysynonym",
+        "input": "gstin inactive",
+        "synonyms": [
+            "3029"
+        ]
+    },
+    {
+        "objectID": "syn-code-3029-3",
+        "type": "onewaysynonym",
+        "input": "inactive gstin",
+        "synonyms": [
+            "3029"
+        ]
+    },
+    {
+        "objectID": "syn-code-3074-1",
+        "type": "onewaysynonym",
+        "input": "later than de-registration date",
+        "synonyms": [
+            "3074"
+        ]
+    },
+    {
+        "objectID": "syn-code-3074-2",
+        "type": "onewaysynonym",
+        "input": "de-registration date",
+        "synonyms": [
+            "3074"
+        ]
+    }
+]

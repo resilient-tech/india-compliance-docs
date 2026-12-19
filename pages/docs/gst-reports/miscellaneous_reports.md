@@ -59,7 +59,7 @@ Select **Overview** in **Summary By**.
 ::: example
 In October, Resilient Tech has 2 invoices of ₹2,00,000 in total to registered customers, 1 export of ₹60,000 (£500 at ₹120) and 1 credit note of ₹20,000.
 
-![GST Sales Register for October 2026 with 2 B2B invoices of ₹2,00,000, 1 export of ₹60,000 and 1 credit note of ₹20,000](./assets/miscellaneous_reports_sales_register.png)
+![GST Sales Register for October 2026 with 2 B2B invoices of ₹2,00,000, 1 export of ₹60,000 and 1 credit note of ₹20,000](./assets/miscellaneous_reports_sales_register.webp)
 :::
 
 - To see the invoices in 1 table of GSTR-1, select **Summary by Item** in **Summary By**. Then select the table in **Invoice Category**.
@@ -72,7 +72,7 @@ This report shows the e-Invoice status of each invoice. Check it every week, to 
 ::: example
 In May, the e-Invoice for Malnad Silkweave Pvt Ltd is generated. The e-Invoice of ₹1,18,000 for Tanvi Agro Foods LLP failed.
 
-![e-Invoice Summary for May 2026 with the invoice to Malnad Silkweave Pvt Ltd Generated and the invoice to Tanvi Agro Foods LLP Failed](./assets/miscellaneous_reports_e_invoice.png)
+![e-Invoice Summary for May 2026 with the invoice to Malnad Silkweave Pvt Ltd Generated and the invoice to Tanvi Agro Foods LLP Failed](./assets/miscellaneous_reports_e_invoice.webp)
 :::
 
 - If the status is **Failed**, [find the error and its fix](../ewaybill-and-einvoice/troubleshooting).
@@ -84,7 +84,7 @@ This report shows your sales by HSN code and GST rate, for the dates that you se
 
 To send the table to your consultant, click **Download JSON**.
 
-![HSN summary of November 2026 sales with ₹60,000 under 998313 and ₹1,00,000 under 998314, both B2B](./assets/miscellaneous_reports_hsn_outward.png)
+![HSN summary of November 2026 sales with ₹60,000 under 998313 and ₹1,00,000 under 998314, both B2B](./assets/miscellaneous_reports_hsn_outward.webp)
 
 For sales from May 2025, GSTR-1 needs B2B and B2C sales in separate HSN tables. To separate them, tick **Bifurcate HSN Summary**. It is not ticked when the report opens.
 <small>Source: [Creation of Outward Supplies Return in GSTR-1, GST Portal](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm)</small>
@@ -96,7 +96,7 @@ If you paid GST on an advance from a customer, your later invoices use that GST.
 ::: example
 In May, Malnad Silkweave Pvt Ltd paid an advance of ₹1,18,000, with IGST of ₹18,000 in it. The first invoice used ₹9,000, so ₹9,000 is left.
 
-![GST Advance Detail with the ₹1,18,000 advance from Malnad Silkweave Pvt Ltd, GST paid of ₹18,000 and GST allocated of ₹9,000](./assets/miscellaneous_reports_advances.png)
+![GST Advance Detail with the ₹1,18,000 advance from Malnad Silkweave Pvt Ltd, GST paid of ₹18,000 and GST allocated of ₹9,000](./assets/miscellaneous_reports_advances.webp)
 :::
 
 To see the advances of a past month, tick **Show For Period** and set **From Date**. If it is not ticked, the report shows only the advances that have an amount left today. **To Date** does not change this.
@@ -122,7 +122,7 @@ Select **Overview** in **Summary By**.
 ::: example
 The net ITC of Resilient Tech for November is ₹12,600, the same as in [its GSTR-3B](./gstr3b).
 
-![GST Purchase Register for November 2026 with IGST of ₹8,100 on import of service, ₹4,500 on all other ITC and ₹12,600 net](./assets/miscellaneous_reports_purchase_register.png)
+![GST Purchase Register for November 2026 with IGST of ₹8,100 on import of service, ₹4,500 on all other ITC and ₹12,600 net](./assets/miscellaneous_reports_purchase_register.webp)
 :::
 
 - To see the bills in an amount, select **Summary by Invoice** in **Summary By**.
@@ -132,7 +132,7 @@ The net ITC of Resilient Tech for November is ₹12,600, the same as in [its GST
 
 This report shows where your ITC comes from: suppliers in India, reverse charge, imports or your <Term>ISD</Term>. It also separates inputs, capital goods and services. GSTR-9 and auditors ask for this split.
 
-![Summary of ITC Availed for May 2026 with CGST and SGST of ₹4,700 each on input services and IGST of ₹16,200 on import of goods](./assets/miscellaneous_reports_itc_availed.png)
+![Summary of ITC Availed for May 2026 with CGST and SGST of ₹4,700 each on input services and IGST of ₹16,200 on import of goods](./assets/miscellaneous_reports_itc_availed.webp)
 
 The amounts are the GST on your bills, before any reversal.
 
@@ -144,7 +144,7 @@ In May, the input services have ₹9,000 of GST on office rent and ₹400 on a t
 
 This report shows your purchases by HSN code and GST rate. Use it for the full year when you prepare GSTR-9, or when an auditor asks what you bought.
 
-![HSN summary of May 2026 purchases with HSN 85183000 at ₹60,000 and IGST of ₹10,800](./assets/miscellaneous_reports_hsn_inward.png)
+![HSN summary of May 2026 purchases with HSN 85183000 at ₹60,000 and IGST of ₹10,800](./assets/miscellaneous_reports_hsn_inward.webp)
 
 The value of an import comes from its Bill of Entry, so it includes the customs duty.
 
@@ -158,7 +158,7 @@ This report shows the ITC on each expense account, and how much of it you can cl
 
 Select **Purchase** in **Voucher Type**. The report opens with **Sales**.
 
-![GST Account-wise Summary for May 2026 with ₹9,000 of eligible ITC on office rent, and ₹400 on entertainment expenses that is not eligible](./assets/miscellaneous_reports_account_wise.png)
+![GST Account-wise Summary for May 2026 with ₹9,000 of eligible ITC on office rent, and ₹400 on entertainment expenses that is not eligible](./assets/miscellaneous_reports_account_wise.webp)
 
 If you reversed ITC with a Journal Entry, the report does not subtract it. Subtract it from the eligible ITC yourself. To find the amount, select **Sales** in **Voucher Type** and look for **Ineligible ITC from Journal Entry**.
 
@@ -169,7 +169,7 @@ This report shows what customs charged on each import, and whether you recorded 
 ::: example
 In May, Resilient Tech paid Bill of Entry 4417205, for headsets. Bill of Entry 4483912, for webcams, has no Journal Entry yet, so ₹8,400 is still due.
 
-![Bill of Entry Summary for May 2026 with a payment Journal Entry for BOE 4417205 and none for BOE 4483912](./assets/miscellaneous_reports_bill_of_entry.png)
+![Bill of Entry Summary for May 2026 with a payment Journal Entry for BOE 4417205 and none for BOE 4483912](./assets/miscellaneous_reports_bill_of_entry.webp)
 :::
 
 The report uses the date of the Bill of Entry, not the date of the supplier's bill. If an import has no Bill of Entry yet, the report does not show it. To record an import and pay customs, see [Import goods with a Bill of Entry](../configuration/import_and_bill_of_entry).
@@ -201,7 +201,7 @@ Tick **Show Summary**. The report then shows the balance on the **To Date**, wit
 ::: example
 On 31 May, Resilient Tech owes ₹9,000: CGST ₹4,500 and SGST ₹4,500. Each is the output tax of ₹9,000, less the input tax of ₹4,500.
 
-![GST Balance summary on 31 May 2026 with a total of minus ₹9,000 for the GSTIN of Resilient Tech](./assets/miscellaneous_reports_balance.png)
+![GST Balance summary on 31 May 2026 with a total of minus ₹9,000 for the GSTIN of Resilient Tech](./assets/miscellaneous_reports_balance.webp)
 :::
 
 To see the opening balance, the entries and the closing balance of each GST account for a month, untick **Show Summary**.
@@ -222,7 +222,7 @@ This report shows your sales or purchases at each GST rate. Use it to check the 
 
 Select **Sales Invoice** or **Purchase Invoice** in **Voucher Type**.
 
-![GST Tax Rate-wise Summary of May 2026 purchases with ₹81,000 at 0%, ₹8,000 at 5% and ₹1,50,000 at 18%](./assets/miscellaneous_reports_tax_rate.png)
+![GST Tax Rate-wise Summary of May 2026 purchases with ₹81,000 at 0%, ₹8,000 at 5% and ₹1,50,000 at 18%](./assets/miscellaneous_reports_tax_rate.webp)
 
 - The report counts each import 2 times. When you add the rows, subtract your import bills from the row for 0%. Here, the ₹81,000 at 0% is on the bills of the supplier in Singapore, for $900 at ₹90 to the dollar. The row for 18% has the same goods again, from their Bills of Entry.
 - The total does not include reverse charge. To see it, select **Sales Reverse Charge** or **Purchase Reverse Charge** in **Voucher Type**.
@@ -238,7 +238,7 @@ Select one of the 2 lists in **Invoice Category**.
 ::: example
 In May, Resilient Tech sent 200 T-shirts to Palash Prints LLP for printing, and 180 came back.
 
-![Goods received back from Palash Prints LLP in May 2026: 150 T-shirts against challan MAT-STE-00002, and 30 with no original challan](./assets/miscellaneous_reports_job_work.png)
+![Goods received back from Palash Prints LLP in May 2026: 150 T-shirts against challan MAT-STE-00002, and 30 with no original challan](./assets/miscellaneous_reports_job_work.webp)
 :::
 
 If a receipt has no **Original Challan No**, like the 30 T-shirts here, the ITC-04 file leaves it out. To send goods, get them back with their challan and file ITC-04, see [Job work and ITC-04](../configuration/job_work).
@@ -254,7 +254,7 @@ Every quarter, select **Cancelled** in **Status**.
 ::: example
 The GSTIN of Utkarsh Stationers LLP was cancelled on 31 Aug 2026.
 
-![GSTIN Status filtered to Cancelled, with Utkarsh Stationers LLP, cancelled on 31 Aug 2026](./assets/miscellaneous_reports_gstin_status.png)
+![GSTIN Status filtered to Cancelled, with Utkarsh Stationers LLP, cancelled on 31 Aug 2026](./assets/miscellaneous_reports_gstin_status.webp)
 :::
 
 **Last Updated** shows how old the status is. To get the current status from the GST Portal, click **Update** on the row.
@@ -265,7 +265,7 @@ This report shows what used your API requests. Use it if your credits finish soo
 
 In **Report by**, select **Linked Document**, **Date** or **Endpoint**. An endpoint is a type of request.
 
-![India Compliance API Usage by linked document, with 1 request for each Sales Invoice](./assets/miscellaneous_reports_api_usage.png)
+![India Compliance API Usage by linked document, with 1 request for each Sales Invoice](./assets/miscellaneous_reports_api_usage.webp)
 
 - The report does not include the requests of the **To** date. In **To**, select the day after the last day that you want to see. Today's requests show tomorrow.
 - ERPNext deletes this log after 90 days, so an earlier **From** date adds nothing. To keep the log longer, change **Log Settings**.

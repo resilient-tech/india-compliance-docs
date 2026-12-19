@@ -1,0 +1,58 @@
+name: Search push
+
+# After a merge that changes the search setup, the glossary or an error page, push search/ to Algolia:
+# index settings, synonyms (hand-kept and generated) and the crawler config. See search/README.md.
+on:
+  push:
+    branches: [main]
+    paths:
+      - search/**
+      - pages/.vitepress/theme/glossary.json
+      - pages/docs/ewaybill-and-einvoice/troubleshooting.md
+      - pages/docs/gst-reports/troubleshooting.md
+      - pages/docs/miscellaneous/transaction_validations.md
+      - scripts/build_synonyms.mjs
+      - scripts/error_headings.mjs
+      - scripts/push_search.mjs
+      - .github/workflows/search-push.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Two merges close together push one after the other, so the later setup wins.
+concurrency:
+  group: search-push
+  cancel-in-progress: false
+
+jobs:
+  push:
+    name: Push the search setup to Algolia
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The build reads page dates from git.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+
+      # Run the Yarn 1 that package.json pins; Yarn 4 rejects the lockfile.
+      - run: corepack enable
+
+      - run: yarn install --frozen-lockfile
+
+      # The error-code synonyms come from the built error pages.
+      - run: yarn docs:build
+
+      - name: Push
+        env:
+          ALGOLIA_API_KEY: ${{ secrets.ALGOLIA_API_KEY }}
+          CRAWLER_USER_ID: ${{ secrets.CRAWLER_USER_ID }}
+          CRAWLER_API_KEY: ${{ secrets.CRAWLER_API_KEY }}
+        run: node scripts/push_search.mjs pages/.vitepress/dist

@@ -175,18 +175,18 @@ An image is plain Markdown. If you add a caption in quotes, the image becomes a 
 A `.webm` file from the capture kit becomes a clip. The clip shows a frame from a third of the way in, with a play button and the length of the clip. When the reader clicks it, the clip plays from the start, with controls. If the device of the reader is set to less motion, the clip plays once and does not loop.
 
 ```md
-![API section of GST Settings with Use API in Sandbox Mode? ticked](./assets/sandbox_on.png "The demo site for these pictures uses sandbox mode.")
+![API section of GST Settings with Use API in Sandbox Mode? ticked](./assets/sandbox_on.webp "The demo site for these pictures uses sandbox mode.")
 
 ![IGST at 18% on a Sales Invoice to a customer in Karnataka](./assets/gst_on_service_invoice.webm)
 ```
 
-![API section of GST Settings with Use API in Sandbox Mode? ticked](./developer-guide/assets/sandbox_on.png "The demo site for these pictures uses sandbox mode.")
+![API section of GST Settings with Use API in Sandbox Mode? ticked](./developer-guide/assets/sandbox_on.webp "The demo site for these pictures uses sandbox mode.")
 
 ![IGST at 18% on a Sales Invoice to a customer in Karnataka](./configuration/assets/gst_on_service_invoice.webm)
 
 The text in square brackets is for a reader who cannot see the image. Write what the image proves, for example "Taxes table showing IGST at 18%".
 
-A full screenshot is too small to read on a phone. To fix this, put a phone copy beside it, with `.phone.png` in place of `.png`. Phones show the phone copy, and a tap on it enlarges the phone copy. Other screens show the full screenshot. The text in square brackets must be true for both.
+A full screenshot is too small to read on a phone. To fix this, put a phone copy beside it, with `.phone.webp` in place of `.webp`. Phones show the phone copy, and a tap on it enlarges the phone copy. Other screens show the full screenshot. The text in square brackets must be true for both.
 
 The capture kit writes the phone copy for you: it takes the same part of the screen again with ERPNext 400 px wide, where the form's columns are under each other. For a screenshot that the kit does not take, crop the part that the step names.
 

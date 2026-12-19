@@ -119,21 +119,31 @@ def og_url_error(u):
         return f"{f}: og_url is {m.group(1)}, page is served at {u}"
 
 
-def png_size(path):
-    with open(path, "rb") as f:
-        return struct.unpack(">II", f.read(24)[16:24])
+def image_size(path):
+    """Width and height of a PNG, or of a WebP from its first chunk: VP8X, VP8L (lossless) or VP8 (lossy)."""
+    head = Path(path).read_bytes()[:30]
+    if head[:4] != b"RIFF":
+        return struct.unpack(">II", head[16:24])
+    chunk = head[12:16]
+    if chunk == b"VP8X":
+        return 1 + int.from_bytes(head[24:27], "little"), 1 + int.from_bytes(head[27:30], "little")
+    if chunk == b"VP8L":
+        bits = int.from_bytes(head[21:25], "little")
+        return 1 + (bits & 0x3FFF), 1 + ((bits >> 14) & 0x3FFF)
+    return tuple(n & 0x3FFF for n in struct.unpack("<HH", head[26:30]))
 
 
 def crop_errors():
     """Each phone crop has its still and phone still, a badge corner, and a rectangle inside the still."""
     errors = []
     for still, cut in json.loads(Path(CROPS).read_text(encoding="utf8")).items():
-        full, phone = Path(ROOT, still), Path(ROOT, still[:-4] + ".phone.png")
+        full = Path(ROOT, still)
+        phone = full.with_suffix(".phone" + full.suffix)
         missing = [str(f) for f in (full, phone) if not f.is_file()]
         if missing:
             errors.append(f"{CROPS}: {still} has no {' or '.join(missing)}")
             continue
-        width, height = png_size(full)
+        width, height = image_size(full)
         x, y, w, h = (cut.get(k) for k in "xywh")
         if not all(isinstance(n, int) for n in (x, y, w, h)) or x < 0 or y < 0 or w < 1 or h < 1 or x + w > width or y + h > height:
             errors.append(f"{CROPS}: {still} crop {[x, y, w, h]} is not inside its {width}x{height} still")

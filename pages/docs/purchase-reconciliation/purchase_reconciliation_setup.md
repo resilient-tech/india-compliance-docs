@@ -37,7 +37,7 @@ India Compliance uses the GST Returns API to send data to the GST Portal and to 
 5. In **Duration**, select **30 days**.
 6. Click **Confirm**.
 
-![GST Portal with My Profile in the user menu and Manage API Access under Quick Links](./assets/enable_api_access.png)
+![GST Portal with My Profile in the user menu and Manage API Access under Quick Links](./assets/enable_api_access.webp)
 
 ### Select the GSP and the ASP {#gsp-asp}
 
@@ -53,7 +53,7 @@ The GST Portal gives API access only to the companies that you select. Resilient
 
 2. Click **Select**. The GSP and the ASP then show in **GSP/ASP Access History Table**.
 
-![Manage API Access with Adaequare Info Pvt Ltd as the GSP, Resilient Tech as the ASP and a duration of 30 days](./assets/select_gsp_asp.png)
+![Manage API Access with Adaequare Info Pvt Ltd as the GSP, Resilient Tech as the ASP and a duration of 30 days](./assets/select_gsp_asp.webp)
 
 ::: warning API access ends after 30 days
 After 30 days, do steps 1 and 2 again.
@@ -74,7 +74,7 @@ After 30 days, do steps 1 and 2 again.
 
 3. Click **Save**.
 
-![Credentials tab with a Returns row for Resilient Tech, which has its own username and an empty password](./assets/reconciling_purchase_stills_credentials.png)
+![Credentials tab with a Returns row for Resilient Tech, which has its own username and an empty password](./assets/reconciling_purchase_stills_credentials.webp)
 
 Do not use your e-Invoice and e-Waybill username here. You do not have to create a new user for the GST Returns API.
 
