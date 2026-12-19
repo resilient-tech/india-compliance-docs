@@ -2,6 +2,7 @@
 date: 2024-09-25
 title: Subcontracting workflow in ERPNext with India Compliance
 authors: [ninad-parikh]
+updated: 2026-12-19
 description: Follow the subcontracting documents in ERPNext from Purchase Order to Subcontracting Receipt, and report job work in ITC-04.
 topics: [subcontracting]
 related_docs:
@@ -73,7 +74,7 @@ A Stock Entry records the transfer of goods from your warehouse to the supplier.
 
 Use a Subcontracting Receipt to receive items from your supplier. In **Supplier Warehouse**, select the warehouse that supplies the raw materials. In **Accepted Warehouse**, select the warehouse that receives the finished goods. The receipt works as a backflush for subcontracting. It adjusts the stock of both the raw materials and the finished products automatically.
 
-In **Doc References**, link the receipt with the **Stock Entries** and the **Subcontracting Returns**. This records all the information that ITC-04 reporting needs.
+In **References**, link the receipt with the **Stock Entries** and the **Subcontracting Returns**. This records all the information that ITC-04 reporting needs.
 
 To enable e-Waybill generation for subcontracting in ERPNext with India Compliance, read the [e-Waybill settings](/docs/ewaybill-and-einvoice/gst_settings#e-waybill-settings).
 
@@ -86,18 +87,18 @@ If the finished goods come back from the supplier and need rework, send them bac
 - From the **Subcontracting Receipt**, generate **Subcontract Returns** for the finished goods that you send to the supplier.
   ITC-04 reporting includes this transaction in Table-4.
 
-![Subcontract Returns](../assets/subcontract_returns.png)
+![Subcontract Return in the Create menu of a submitted Subcontracting Receipt](../assets/subcontracting_workflow_subcontract_return.png)
 
 - If you also need to send raw materials back to the supplier with the finished goods, create a stock entry return from the subcontracting order.
-- In the **Doc References** section of the stock entry return, link the stock entry that it returns. ITC-04 reporting uses this link as the Original Challan Reference in Table-4.
+- On the **Additional Costs** tab of the stock entry return, in **References**, link the stock entry that it returns. ITC-04 reporting uses this link as the Original Challan Reference in Table-4.
 
-![Original Document References of a stock entry return, linked to the stock entry it returns](../assets/stock_entry_doc_references.png)
+![Original Document References of a stock entry return, linked to the stock entry it returns](../assets/subcontracting_workflow_stock_entry_references.png)
 
 - Receive the returned goods through the subcontracting receipt. This completes the cycle.
-- In **Doc References**, link the stock entries and subcontracting returns of the subcontracting receipt.
+- In **References** on the **Other Info** tab, link the stock entries and subcontracting returns of the subcontracting receipt.
   ITC-04 reporting includes this transaction in Table-5.
 
-![Original Document References of a Subcontracting Receipt, linked to the subcontracting return and the stock entry](../assets/subcontracting_receipt_doc_references.png)
+![Original Document References of a Subcontracting Receipt, linked to the subcontract return and the stock entry](../assets/subcontracting_workflow_receipt_references.png)
 
 ### Multilevel subcontracting process
 
@@ -127,7 +128,7 @@ If the job worker does not use all the raw materials that you sent, the job work
 
 - The first steps for sending goods to the subcontractor stay the same.
 
-- Create a Stock Entry Return to receive the unused raw materials. Under **Doc References**, link it to the original stock entry. ITC-04 reporting uses that stock entry as the original challan in Table-5.
+- Create a Stock Entry Return to receive the unused raw materials. Under **References**, link it to the original stock entry. ITC-04 reporting uses that stock entry as the original challan in Table-5.
 
 - Receive the finished goods through the Subcontracting Receipt. This completes the cycle. ITC-04 reporting includes this transaction in Table-5.
 

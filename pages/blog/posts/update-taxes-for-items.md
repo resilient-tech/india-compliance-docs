@@ -12,12 +12,7 @@ On **22 September 2025**, the Government of India changed the GST rates of many 
 
 This post shows you how, in 4 steps.
 
-<div style="max-width: 700px; margin: 0 auto;">
-  <video controls autoplay loop muted style="width: 100%; height: auto; border-radius: 8px;">
-    <source src="../assets/update_taxes_for_items.mp4" type="video/mp4">
-    Your browser does not support the video tag. You can <a href="../assets/update_taxes_for_items.mp4">download the video here</a>.
-  </video>
-</div>
+![Polyester yarn moved from GST 12% to 5% from 22 September 2025 on its GST HSN Code, then Update Taxes for Items](../assets/update_taxes_for_items.webm)
 
 ## What the feature does
 
