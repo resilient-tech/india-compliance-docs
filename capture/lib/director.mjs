@@ -80,7 +80,9 @@ export async function record({ base, sid, dir, name, story, data }) {
     })();
 
     const still = (s) => path.join(dir, `${name}_${s}.png`);
-    const d = director(page, events, now, capture, still);
+    // Where each phone crop sits in its full still, in still pixels; --publish copies it to the docs.
+    const crops = {};
+    const d = director(page, events, now, capture, still, crops);
     await d.ready();
     await sleep(300);
     const start = now();
@@ -89,6 +91,7 @@ export async function record({ base, sid, dir, name, story, data }) {
     } finally {
       capturing = false;
       await loop;
+      fs.writeFileSync(path.join(dir, "crops.json"), JSON.stringify(crops));
     }
     fs.writeFileSync(
       path.join(dir, "timeline.json"),
@@ -100,7 +103,21 @@ export async function record({ base, sid, dir, name, story, data }) {
   }
 }
 
-function director(page, events, now, capture, still) {
+// The corner of a phone crop where the docs' enlarge badge crosses no ring: top right when it can.
+// The badge reaches 14 px into a crop shown 342 px wide, the docs column on a 390 px phone; 16 px leaves a gap.
+function badgeCorner({ width, height, ring }) {
+  if (!ring) return "tr";
+  const size = (16 * width) / Math.min(342, width);
+  const [rx, ry, rw, rh] = ring;
+  const corners = { tr: [width - size, 0], tl: [0, 0], br: [width - size, height - size], bl: [0, height - size] };
+  // The 3 px line crosses the square when the square meets the ring's box without sitting wholly inside the line.
+  const crosses = ([x, y]) =>
+    x < rx + rw && x + size > rx && y < ry + rh && y + size > ry &&
+    !(x >= rx + 3 && x + size <= rx + rw - 3 && y >= ry + 3 && y + size <= ry + rh - 3);
+  return Object.keys(corners).find((c) => !crosses(corners[c])) ?? "tr";
+}
+
+function director(page, events, now, capture, still, crops) {
   let mouse = { x: VIEWPORT.width * 0.62, y: VIEWPORT.height * 0.55 };
   let zoomed = false;
   let ended = false;
@@ -132,11 +149,13 @@ function director(page, events, now, capture, still) {
     // A story can make the page taller for a still of a long form.
     const y1 = Math.min(view.height, Math.max(...boxes.map((b) => b[1] + b[3])) + pad);
     await page.evaluate(() => document.activeElement?.blur());
+    let drawn = null;
     if (ring) {
       const rings = await Promise.all([].concat(ring).map(box));
       const [rx, ry] = [Math.min(...rings.map((b) => b[0])), Math.min(...rings.map((b) => b[1]))];
       const rw = Math.max(...rings.map((b) => b[0] + b[2])) - rx;
       const rh = Math.max(...rings.map((b) => b[1] + b[3])) - ry;
+      drawn = [rx - 9 - x0, ry - 9 - y0, rw + 18, rh + 18];
       await page.evaluate(
         ([x, y, w, h]) => {
           const r = Object.assign(document.createElement("div"), { id: "docs-ring" });
@@ -164,6 +183,8 @@ function director(page, events, now, capture, still) {
     });
     fs.writeFileSync(file, Buffer.from(data, "base64"));
     await page.evaluate(() => document.getElementById("docs-ring")?.remove());
+    // The ring's outer edge is given from the still's top left.
+    return { x: x0, y: y0, width, height: y1 - y0, ring: drawn };
   };
 
   const d = {
@@ -327,9 +348,14 @@ function director(page, events, now, capture, still) {
     // `phone: { css }` styles the page for the phone still only, for example with d.columns().
     // `phone: { crop: true }` keeps the page as it is and cuts PHONE_WIDTH around the targets, for a menu or dialog that a narrow page would move.
     async shot(name, targets, { pad = 20, ring, top = 150, phone = {} } = {}) {
-      await frame(still(name), [].concat(targets), { pad, ring, top, width: STILL_WIDTH, edge: VIEWPORT.width });
+      const full = await frame(still(name), [].concat(targets), { pad, ring, top, width: STILL_WIDTH, edge: VIEWPORT.width });
       // The resize would show in the video, so a still taken before d.end() gets no phone copy.
       if (!phone || !ended) return;
+      // The first target places a phone crop in the full still, as the page may scroll between the two.
+      // It is held, not found again, so phone CSS that hides it from a :visible selector still leaves its place readable.
+      const anchor = phone.crop && (await locate([].concat(targets)[0]).elementHandle());
+      const place = () => anchor.evaluate((el) => [el.getBoundingClientRect().x, el.getBoundingClientRect().y]);
+      const mark = phone.crop && (await place());
       const file = still(name).replace(/\.png$/, ".phone.png");
       const size = page.viewportSize();
       let tables = [];
@@ -354,7 +380,7 @@ function director(page, events, now, capture, still) {
           }),
         );
         await phone.before?.();
-        await frame(file, [].concat(phone.targets ?? targets), {
+        const cut = await frame(file, [].concat(phone.targets ?? targets), {
           pad: phone.pad ?? pad,
           ring: "ring" in phone ? phone.ring : ring,
           top: phone.top ?? top,
@@ -362,6 +388,25 @@ function director(page, events, now, capture, still) {
           edge: page.viewportSize().width,
           whole: !phone.crop,
         });
+        if (phone.crop) {
+          // A mark that left the page leaves no place, and the still stays: the docs then treat it as a mobile view.
+          const moved = await place().catch(() => null);
+          if (!moved) {
+            console.warn(`no place for the phone crop of ${name}: its first target left the page. Add its line to phone-crops.json by hand.`);
+            return;
+          }
+          const atX = mark[0] - full.x - (moved[0] - cut.x);
+          const atY = mark[1] - full.y - (moved[1] - cut.y);
+          // Only the part inside the full still, so the docs never scroll the viewer past its edge.
+          const [x, y] = [Math.max(0, atX), Math.max(0, atY)];
+          crops[path.basename(file)] = {
+            x: Math.round(x * DPR),
+            y: Math.round(y * DPR),
+            w: Math.round((Math.min(atX + cut.width, full.width) - x) * DPR),
+            h: Math.round((Math.min(atY + cut.height, full.height) - y) * DPR),
+            badge: badgeCorner(cut),
+          };
+        }
       } catch (e) {
         fs.rmSync(file, { force: true });
         console.warn(`no phone still for ${name}: ${e.message.split("\n")[0]}. Give the shot a phone option, or phone: false.`);

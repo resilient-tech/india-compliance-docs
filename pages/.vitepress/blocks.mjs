@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import container from 'markdown-it-container'
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
 
@@ -51,8 +52,14 @@ function imageSize(state) {
     }
 }
 
-// A full screenshot is too small to read on a phone, so a name.phone.png beside it, cropped to what the step names, shows there instead.
-// The img keeps the full screenshot, which desktop, print and the phone's tap-to-enlarge show.
+// The pages folder, which phone-crops.json keys its stills from.
+const PAGES = fileURLToPath(new URL('..', import.meta.url))
+let crops
+
+// A full screenshot is too small to read on a phone, so a name.phone.png beside it shows there instead.
+// The img keeps the full screenshot, which desktop and print show.
+// A phone still cut from the full one carries where it sits, so a tap opens the full one there, and a badge says so.
+// Any other phone still is the page drawn narrow, near its real size, so a tap leaves it.
 function phoneCrop(state) {
     for (const token of state.tokens) {
         const kids = token.children ?? []
@@ -65,9 +72,13 @@ function phoneCrop(state) {
             if (!fs.existsSync(file)) continue
 
             const size = pngSize(fs.readFileSync(file))
+            crops ??= JSON.parse(fs.readFileSync(path.join(PAGES, '.vitepress/phone-crops.json'), 'utf8'))
+            const cut = crops[path.relative(PAGES, path.resolve(path.dirname(state.env.path), src)).split(path.sep).join('/')]
+            if (cut) kids[i].attrSet('data-crop', [cut.x, cut.y, cut.w, cut.h].join(','))
+            else kids[i].attrSet('data-phone-view', '')
             const html = (content) => Object.assign(new state.Token('html_inline', '', 0), { content })
             kids.splice(i, 1,
-                html(`<picture><source media="(max-width: 639px)" srcset="${crop}" width="${size.width}" height="${size.height}">`),
+                html(`<picture${cut ? ` class="phone-crop badge-${cut.badge}"` : ''}><source media="(max-width: 639px)" srcset="${crop}" width="${size.width}" height="${size.height}">`),
                 kids[i],
                 html('</picture>'))
         }
