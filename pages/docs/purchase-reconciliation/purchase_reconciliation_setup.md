@@ -75,7 +75,7 @@ The setup is complete. The first time you use the GST Returns API, India Complia
 
 - [Prepare and file GSTR-1](../gst-reports/gstr1). Tick **Enable GSTR-1 API Features** in **GST Settings** first.
 - [Reconcile purchases with GSTR-2B](./reconciling_purchase).
-- [Reconcile purchases automatically](./auto_reconcile) on the days that you select.
+- [Reconcile purchases automatically](./reconciling_purchase#reconcile-automatically-on-fixed-days) on the days that you select.
 - [Accept or reject supplier invoices in IMS](../gst-reports/gst_ims).
 - [Prepare GSTR-3B](../gst-reports/gstr3b).
 

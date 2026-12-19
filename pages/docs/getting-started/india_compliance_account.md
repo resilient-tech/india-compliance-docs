@@ -198,7 +198,7 @@ If **Refresh and Validate GSTIN Status in Transactions** is ticked, India Compli
 
 ### Turn off Auto Reconciliation
 
-On the days that you select, [Auto Reconciliation](../purchase-reconciliation/auto_reconcile) downloads the months of GSTR-2A and GSTR-2B that you do not have yet. If you do not need it, untick **Enable Auto Reconciliation** on the **Purchase Reconciliation** tab.
+On the days that you select, [Auto Reconciliation](../purchase-reconciliation/reconciling_purchase#reconcile-automatically-on-fixed-days) downloads the months of GSTR-2A and GSTR-2B that you do not have yet. If you do not need it, untick **Enable Auto Reconciliation** on the **Purchase Reconciliation** tab.
 
 ## How long credits last
 
