@@ -1,0 +1,68 @@
+/* The website and the docs read their colours, type, corners and motion from here; DESIGN.md says how to use them. */
+
+/* Warm minimal: warm neutrals carry the page, black buttons, and one teal-green for links and state. */
+:root {
+  /* Manrope gives headings their shape; Inter, which VitePress ships, keeps long pages easy to read. */
+  --ic-font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --ic-font-heading: 'Manrope Variable', 'Inter', ui-sans-serif, sans-serif;
+  --ic-font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  --ic-bg: #fcfcfb;
+  --ic-bg-alt: #f7f7f5;
+  --ic-bg-soft: #f3f3f1;
+  --ic-bg-elv: #ffffff;
+  --ic-text-1: #1a1a19;
+  --ic-text-2: #57574f;
+  --ic-text-3: #6e6e66;
+  --ic-divider: #e6e6e2;
+  --ic-border: #d9d9d4;
+  --ic-gutter: #e6e6e2;
+  --ic-neutral-soft: #ededea;
+
+  --ic-accent: #0f6b5c;
+  --ic-accent-2: #0b5649;
+  --ic-accent-3: #128a76;
+  --ic-accent-soft: rgb(15 107 92 / 0.1);
+
+  /* Ink on paper: the main button is the text colour; green stays for links and state. */
+  --ic-button-bg: #1a1a19;
+  --ic-button-hover-bg: #3a3a37;
+  --ic-button-text: #fcfcfb;
+
+  --ic-radius-sm: 4px;
+  --ic-radius-md: 6px;
+  --ic-radius-lg: 8px;
+  --ic-radius-xl: 14px;
+  --ic-radius-pill: 999px;
+
+  /* Exits are faster than entrances, and nothing bounces. */
+  --ic-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ic-dur-feedback: 120ms;
+  --ic-dur-menu: 200ms;
+  --ic-dur-dialog-in: 320ms;
+  --ic-dur-dialog-out: 200ms;
+  --ic-dur-ring: 600ms;
+}
+
+.dark {
+  --ic-bg: #121211;
+  --ic-bg-alt: #0f0f0e;
+  --ic-bg-soft: #1b1b1a;
+  --ic-bg-elv: #171716;
+  --ic-text-1: #f0f0ee;
+  --ic-text-2: #a8a8a2;
+  --ic-text-3: #8e8e88;
+  --ic-divider: #2a2a28;
+  --ic-border: #3a3a37;
+  --ic-gutter: #0f0f0e;
+  --ic-neutral-soft: #242422;
+
+  --ic-accent: #5ed1b9;
+  --ic-accent-2: #8ee0cf;
+  --ic-accent-3: #3fbfa5;
+  --ic-accent-soft: rgb(94 209 185 / 0.14);
+
+  --ic-button-bg: #f0f0ee;
+  --ic-button-hover-bg: #d6d6d2;
+  --ic-button-text: #121211;
+}
