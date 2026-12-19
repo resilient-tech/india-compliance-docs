@@ -153,8 +153,6 @@ export default defineConfig({
     },
 
     themeConfig: {
-        logo: { light: '/stamp-ink.svg', dark: '/stamp-ink-dark.svg', alt: '' },
-
         // The versions that get new features. The docs describe the first one.
         versions: [16, 15],
 

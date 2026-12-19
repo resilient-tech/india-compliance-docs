@@ -10,6 +10,7 @@ import NavScreenPages from './components/NavScreenPages.vue'
 import LayoutFooter from './components/LayoutFooter.vue'
 import CopyMarkdown from './components/CopyMarkdown.vue'
 import EmailPage from './components/EmailPage.vue'
+import Mark from '../../../shared/components/Mark.vue'
 import Term from './components/Term.vue'
 import VersionBanner from './components/VersionBanner.vue'
 import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
@@ -260,6 +261,8 @@ export default {
     'doc-footer-before': () => [h(CopyMarkdown), h(EmailPage)],
     'not-found': () => h(NotFound),
     'layout-bottom': () => h(LayoutFooter),
+    // Inside the title link, so the stamp takes the name's colour, on hover too.
+    'nav-bar-title-before': () => h(Mark, { size: 15, class: 'nav-mark' }),
     'layout-top': () => h(LocalNavSearch),
     'sidebar-nav-before': () => h(SidebarTop),
     'nav-screen-content-after': () => h(NavScreenPages),

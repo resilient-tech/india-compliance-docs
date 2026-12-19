@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vitepress'
+import Mark from './Mark.vue'
 
 withDefaults(
   defineProps<{
@@ -35,7 +36,7 @@ watch(() => route.path, () => nextTick(align))
   <footer ref="footer" class="site-footer">
     <div class="site-footer-inner">
       <div class="site-footer-brand">
-        <p class="site-footer-name"><a href="https://indiacompliance.app/">India Compliance</a></p>
+        <p class="site-footer-name"><a href="https://indiacompliance.app/"><Mark :size="16" />India Compliance</a></p>
         <p>GST for ERPNext, made by <a href="https://www.resilient.tech/">Resilient Tech</a>.</p>
       </div>
       <nav class="site-footer-groups" aria-label="Footer">
@@ -176,6 +177,9 @@ watch(() => route.path, () => nextTick(align))
 }
 
 .site-footer-name a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
   font-weight: 600;
 }
 

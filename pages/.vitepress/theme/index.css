@@ -188,6 +188,12 @@ p > picture > img {
   color: var(--vp-c-brand-1);
 }
 
+/* The title row centres its items, so the stamp is moved up until its base bar sits on the name's baseline. */
+.VPNavBarTitle .nav-mark {
+  margin-inline-end: 8px;
+  transform: translateY(-1.5px);
+}
+
 /* ---------- Links: underlined in running text, underlined on hover everywhere else ----------
    Green sits at 2.7:1 against the black text in light and 1.6:1 in dark, under the 3:1 that colour alone needs, so the underline marks a link in text.
    One underline for every link, so a rule elsewhere only turns the line on with text-decoration-line. */
