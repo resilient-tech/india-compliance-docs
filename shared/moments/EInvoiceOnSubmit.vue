@@ -9,10 +9,11 @@ import type { Action, Step } from '../components/moment/types'
 withDefaults(defineProps<{ id?: string; mode?: 'animated' | 'still'; crop?: boolean }>(), { id: 'e-invoice-on-submit', mode: 'animated' })
 
 // Submit asks for the IRN with the transport details, and by road the vehicle number completes them, so the e-Waybill comes back too.
+// Product names keep a non-breaking hyphen, so e‑Invoice never breaks across lines.
 const steps: Step[] = [
-  { text: 'Add the vehicle number', note: 'The e-Waybill needs it for goods by road' },
-  { text: 'Submit the invoice', note: 'India Compliance sends it to the e-Invoice portal' },
-  { text: 'The IRN and e-Waybill land on the invoice', note: 'The e-Waybill comes with the e-Invoice' },
+  { text: 'Add the vehicle number', note: 'The e‑Waybill needs it for goods by road' },
+  { text: 'Submit the invoice', note: 'India Compliance sends it to the e‑Invoice portal' },
+  { text: 'The IRN and e‑Waybill land on the invoice', note: 'The e‑Waybill comes with the e‑Invoice' },
 ]
 
 // Made up for the demo: 64 random hex characters, as long as a real IRN.
@@ -28,13 +29,16 @@ const script: Action[] = [
   { do: 'type', into: 'vehicle', text: 'GJ05BX4821' },
   { do: 'swap', k: 'status' },
   { do: 'swap', k: 'actions' },
-  { do: 'wait', ms: 400 },
+  { do: 'wait', ms: 900 },
+  { do: 'step', n: 2 },
   { do: 'cursor', to: 'save' },
+  { do: 'ring', to: 'save', snap: true },
   { do: 'click', on: 'save' },
   { do: 'swap', k: 'status' },
   { do: 'swap', k: 'actions' },
-  { do: 'wait', ms: 1100 },
-  { do: 'step', n: 2 },
+  // Save turns into Submit under the cursor, so the ring stays on the button there.
+  { do: 'ring', to: 'submit', snap: true },
+  { do: 'wait', ms: 600 },
   { do: 'cursor', to: 'submit' },
   { do: 'click', on: 'submit' },
   { do: 'dialog', open: true },
@@ -42,6 +46,8 @@ const script: Action[] = [
   { do: 'cursor', to: 'yes' },
   { do: 'ring', to: 'yes', snap: true },
   { do: 'click', on: 'yes' },
+  // The ring holds on Yes long enough to read as the cause before it travels.
+  { do: 'wait', ms: 150 },
   { do: 'step', n: 3 },
   { do: 'dialog', open: false },
   { do: 'swap', k: 'status' },

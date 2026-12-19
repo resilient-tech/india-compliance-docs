@@ -2,7 +2,7 @@
 // Layout: loads each page at 375, 768, 1280 and 1440 wide, in light and dark, and checks every drawn ERPNext screen ([data-moment]):
 // no text in it wraps onto a second line, no value is cut off, and no text renders below 12px, measured from the rendered boxes
 // so a scaled screen counts as it shows. An animated moment is checked at the end of each of its steps.
-// Behaviour: plays the moments on /design-system and checks the step player against seven cases, (a) to (g) below.
+// Behaviour: plays the moments on /design-system and checks the step player against the cases (a) to (i) below.
 // Exits 1 with one line per failure.
 import fs from 'node:fs'
 import { chromium } from 'playwright-core'
@@ -193,8 +193,8 @@ function ringFit(id) {
   if (!ring || !ring.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return null
   const target = moment.querySelector(`[data-k="${ring.dataset.target}"]`)
   if (!target) return { k: ring.dataset.target, error: 'names no part' }
-  // A target in a dialog or menu that is closing has moved away on purpose; the ring leaves it for the next one.
-  if (target.closest('.erp-dialog-layer:not([data-open]), .erp-menu:not([data-open])')) return null
+  // A target that is hiding, or in a dialog or menu that is closing, has moved away on purpose; the ring leaves it for the next one.
+  if (!target.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) || target.closest('.erp-dialog-layer:not([data-open]), .erp-menu:not([data-open])')) return null
   const zoom = parseFloat(getComputedStyle(moment.querySelector('.ic-moment-canvas')).zoom) || 1
   const r = ring.getBoundingClientRect()
   const t = target.getBoundingClientRect()
@@ -300,7 +300,7 @@ const cases = {
     }
   },
 
-  // (c) With reduced motion, no cursor shows, and the ring moves only while it is hidden.
+  // (c) With reduced motion, no cursor shows, the ring moves only while it is hidden, and the form never fades out.
   async c() {
     const { context, page } = await open({ reducedMotion: 'reduce' })
     try {
@@ -309,6 +309,7 @@ const cases = {
         const moment = document.querySelector(`[data-moment="${id}"]`)
         const ring = moment?.querySelector('[data-moment-ring]')
         const cursor = moment?.querySelector('[data-moment-cursor]')
+        const canvas = moment?.querySelector('.ic-moment-canvas')
         if (!ring || !cursor) return { error: 'the moment has no ring or cursor' }
         const shows = (el) => el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
         const box = () => Object.values(ring.getBoundingClientRect().toJSON()).map((n) => n.toFixed(2)).join(',')
@@ -319,10 +320,12 @@ const cases = {
         let ringFrames = 0
         let playing = false
         let last = null
+        let faded = 1
         const start = performance.now()
         while (performance.now() - start < 9000) {
           await frame()
           playing ||= moment.dataset.playing === 'true'
+          if (playing) faded = Math.min(faded, parseFloat(getComputedStyle(canvas).opacity))
           steps.add(moment.querySelector('.ic-moment-steps > li[aria-current]')?.dataset.step)
           if (shows(cursor)) cursorFrames++
           const now = shows(ring) ? box() : null
@@ -330,7 +333,7 @@ const cases = {
           if (now && last && now !== last) jumps++
           last = now
         }
-        return { playing, steps: steps.size, cursorFrames, jumps, ringFrames }
+        return { playing, steps: steps.size, cursorFrames, jumps, ringFrames, faded }
       }, FIRST)
       if (result.error) return result.error
       if (!result.playing) return 'the moment never played'
@@ -338,6 +341,7 @@ const cases = {
       if (result.jumps) return `the ring moved while visible ${result.jumps} times`
       if (!result.ringFrames) return 'the ring never showed'
       if (result.steps < 2) return 'the steps never changed in 9s'
+      if (result.faded < 0.99) return `the whole form faded to ${result.faded.toFixed(2)} between steps`
       return null
     } finally {
       await context.close()
@@ -485,6 +489,76 @@ const cases = {
       await context.close()
     }
   },
+}
+
+// (h) A step jumps by keyboard: Tab reaches each step's button with a visible focus ring, and Enter or Space shows that step's end state.
+cases.h = async () => {
+  const { context, page } = await open()
+  try {
+    await page.evaluate(centre, FIRST)
+    if (!(await page.waitForFunction((id) => document.querySelector(`[data-moment="${id}"]`)?.dataset.playing === 'true', FIRST, { timeout: 8000 }).catch(() => null))) return 'the moment never played'
+    const step = (n) => `[data-moment="${FIRST}"] li[data-step="${n}"] .ic-moment-step`
+    if (!(await page.$(step(1)))) return 'the steps have no buttons'
+    await page.focus(step(1))
+    await page.keyboard.press('Tab')
+    const state = () => page.evaluate(([id, selector]) => {
+      const moment = document.querySelector(`[data-moment="${id}"]`)
+      const button = document.querySelector(selector)
+      const focus = getComputedStyle(button)
+      return {
+        focused: document.activeElement === button,
+        ring: focus.outlineStyle !== 'none' && parseFloat(focus.outlineWidth) >= 2,
+        playing: moment.dataset.playing,
+        step: moment.querySelector('.ic-moment-steps > li[aria-current]')?.dataset.step,
+        dialog: !!moment.querySelector('.erp-dialog-layer[data-open]'),
+        vehicle: moment.querySelector('[data-k="vehicle"] [data-value]')?.textContent.trim(),
+      }
+    }, [FIRST, selector])
+    let selector = step(2)
+    let now = await state()
+    if (!now.focused) return 'Tab from step 1 does not reach step 2'
+    if (!now.ring) return 'a focused step shows no focus ring'
+    await page.keyboard.press('Enter')
+    now = await state()
+    if (now.playing !== 'false' || now.step !== '2' || !now.dialog) return `Enter on step 2 shows step ${now.step}, playing ${now.playing}, dialog ${now.dialog}`
+    await page.keyboard.press('Shift+Tab')
+    selector = step(1)
+    await page.keyboard.press('Space')
+    now = await state()
+    if (!now.focused || now.step !== '1' || now.dialog || now.vehicle !== 'GJ05BX4821') return `Space on step 1 shows step ${now.step}, dialog ${now.dialog}, vehicle ${now.vehicle}`
+    return null
+  } finally {
+    await context.close()
+  }
+}
+
+// (i) A moment the reader played, then paused, gives up its claim: with a sliver of it still on screen, a moment wholly in view plays.
+cases.i = async () => {
+  const { context, page } = await open({ viewport: { width: 1280, height: 1500 } })
+  try {
+    await page.evaluate(centre, FIRST)
+    const pause = `[data-moment="${FIRST}"] [data-moment-pause]`
+    if (!(await page.waitForFunction((id) => document.querySelector(`[data-moment="${id}"]`)?.dataset.playing === 'true', FIRST, { timeout: 8000 }).catch(() => null))) return 'the moment never played'
+    await page.click(pause)
+    await page.click(pause)
+    if ((await page.getAttribute(`[data-moment="${FIRST}"]`, 'data-playing')) !== 'true') return 'Play did not play the moment'
+    await page.click(pause)
+    const sliver = await page.evaluate(([id, pair]) => {
+      const first = document.querySelector(`[data-moment="${id}"] .ic-moment-screen`)
+      const last = document.querySelector(`[data-moment="${pair}"] .ic-moment-screen`)
+      scrollTo(0, scrollY + last.getBoundingClientRect().bottom - innerHeight + 8)
+      const r = first.getBoundingClientRect()
+      return Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0))
+    }, [FIRST, PAIR[1]])
+    if (!sliver) return 'the setup left none of the paused moment on screen, so it proves nothing'
+    await sleep(1500)
+    const playing = await page.evaluate((selector) => [...document.querySelectorAll(selector)].filter((m) => m.dataset.playing === 'true').map((m) => m.dataset.moment), ANIMATED)
+    if (!playing.length) return `with ${sliver.toFixed(0)}px of the paused moment on screen, no other moment plays`
+    if (playing.includes(FIRST)) return 'the paused moment plays again'
+    return null
+  } finally {
+    await context.close()
+  }
 }
 
 async function behaviour() {

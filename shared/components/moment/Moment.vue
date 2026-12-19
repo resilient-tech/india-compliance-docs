@@ -39,6 +39,7 @@ provide(
 // The player reads the script from the page; an escaped < keeps it from closing the script element.
 const json = computed(() => props.script && JSON.stringify(props.script).replace(/</g, '\\u003c'))
 // A template drops a <script> tag, so this one is made by a render function.
+// Each step of an animated moment is a button that shows its end state; it stays disabled until the player runs.
 const ScriptJson = () => h('script', { type: 'application/json', 'data-moment-script': '', innerHTML: json.value })
 </script>
 
@@ -46,7 +47,10 @@ const ScriptJson = () => h('script', { type: 'application/json', 'data-moment-sc
   <div class="ic-moment" :class="{ 'is-crop': crop }" :data-moment="id" :data-mode="mode" :style="{ '--moment-w': `${width}px` }">
     <ol class="ic-moment-steps" role="list">
       <li v-for="(step, i) in steps" :key="i" :data-step="i + 1" :aria-current="i === steps.length - 1 ? 'step' : undefined">
-        <span>{{ step.text }}<small v-if="step.note">{{ step.note }}</small></span>
+        <button v-if="mode === 'animated'" type="button" class="ic-moment-step" disabled>
+          <span>{{ step.text }}<small v-if="step.note">{{ step.note }}</small></span>
+        </button>
+        <span v-else>{{ step.text }}<small v-if="step.note">{{ step.note }}</small></span>
       </li>
     </ol>
     <div class="ic-moment-screen" aria-hidden="true">

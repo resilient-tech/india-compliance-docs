@@ -461,7 +461,7 @@
 .ic-moment .ic-moment-steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 8px 24px;
+  gap: 4px 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -474,9 +474,12 @@
   gap: 12px;
   align-items: center;
   margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--ic-radius-lg);
   font: 400 14px/22px var(--ic-font-body);
   color: var(--ic-text-2);
   counter-increment: ic-step;
+  transition: color 200ms var(--ic-ease-out), background-color 200ms var(--ic-ease-out);
 }
 
 .ic-moment .ic-moment-steps > li::before {
@@ -490,10 +493,43 @@
   font-weight: 600;
   color: var(--ic-accent);
   background: color-mix(in srgb, var(--ic-accent) 10%, var(--ic-bg));
+  transition: color 200ms var(--ic-ease-out), background-color 200ms var(--ic-ease-out);
 }
 
+/* The step the screen shows: its row tinted and its number filled, so it reads at a glance. */
 .ic-moment .ic-moment-steps > li[aria-current] {
   color: var(--ic-text-1);
+  background: var(--ic-bg-soft);
+}
+
+.ic-moment .ic-moment-steps > li[aria-current]::before {
+  color: var(--ic-bg);
+  background: var(--ic-accent);
+}
+
+.ic-moment .ic-moment-step {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ic-radius-sm);
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+}
+
+.ic-moment .ic-moment-step:enabled {
+  cursor: pointer;
+}
+
+.ic-moment .ic-moment-step:focus-visible {
+  outline: 2px solid var(--ic-accent);
+  outline-offset: 2px;
+}
+
+.ic-moment .ic-moment-steps > li:has(> .ic-moment-step:enabled) {
+  cursor: pointer;
 }
 
 .ic-moment .ic-moment-steps small {
@@ -646,10 +682,11 @@
   scale: 0.98;
 }
 
+/* The layer asks only for the dialog's room, so a window taller than the dialog keeps its own height. */
 .ic-moment-canvas .erp-dialog-layer {
   z-index: 6;
   align-content: start;
-  padding-top: 56px;
+  padding: 40px 16px 16px;
   transition: opacity var(--ic-dur-dialog-out) var(--ic-ease-out), visibility 0s var(--ic-dur-dialog-out);
 }
 
@@ -675,12 +712,15 @@
   scale: 0.985;
 }
 
-/* The form behind an open dialog blurs, so the eye goes to the dialog. */
+/* The window is as tall as its form; only under an open dialog that needs more room does it grow to fill the screen. */
 .ic-moment-canvas > .erp-window {
+  align-self: start;
   transition: filter var(--ic-dur-dialog-out) var(--ic-ease-out);
 }
 
+/* The form behind an open dialog blurs, so the eye goes to the dialog. */
 .ic-moment-canvas:has(> .erp-dialog-layer[data-open]) > .erp-window {
+  align-self: stretch;
   filter: blur(1.5px);
   transition-duration: var(--ic-dur-dialog-in);
 }
@@ -688,7 +728,7 @@
 /* A crop is as narrow as a phone, so its dialog takes the whole width, as ERPNext's does there. */
 @container ic-moment (width < 86em) {
   .ic-moment-canvas .erp-dialog-layer {
-    padding: 24px 0;
+    padding: 24px 0 16px;
   }
 }
 
@@ -789,6 +829,7 @@
 }
 
 .ic-moment-canvas [data-reveal] [data-value] {
+  clip-path: inset(0);
   transition: clip-path 550ms var(--ic-ease-out) 120ms;
 }
 
@@ -807,9 +848,10 @@
   justify-items: start;
 }
 
+/* A crossfade with no slide, so the ring can frame a look the moment it shows. */
 .erp-swap > * {
   grid-area: 1 / 1;
-  transition: opacity 200ms var(--ic-ease-out), translate 200ms var(--ic-ease-out), visibility 0s;
+  transition: opacity 200ms var(--ic-ease-out), visibility 0s;
 }
 
 .erp-swap > :not(:last-child),
@@ -817,21 +859,12 @@
 .erp-swap > [data-swap='next'] {
   visibility: hidden;
   opacity: 0;
-  transition-delay: 0s, 0s, 200ms;
-}
-
-.erp-swap > [data-swap='past'] {
-  translate: 0 -4px;
-}
-
-.erp-swap > [data-swap='next'] {
-  translate: 0 4px;
+  transition-delay: 0s, 200ms;
 }
 
 .erp-swap > [data-swap='now'] {
   visibility: visible;
   opacity: 1;
-  translate: none;
   transition-delay: 0s;
 }
 
@@ -842,14 +875,6 @@
 .erp-btns {
   display: flex;
   gap: 10px;
-}
-
-.ic-moment .ic-moment-steps > li {
-  transition: color 200ms var(--ic-ease-out);
-}
-
-.ic-moment[data-playing] .ic-moment-steps > li {
-  cursor: pointer;
 }
 
 .ic-moment-pause {
@@ -881,9 +906,16 @@
   display: none;
 }
 
-/* With less motion there is no cursor; the player changes each step with a fade. */
+/* With less motion there is no cursor, and a part that changes only fades; nothing slides, travels or blurs in. */
 @media (prefers-reduced-motion: reduce) {
   .ic-moment-cursor {
     display: none;
+  }
+
+  .ic-moment-canvas *,
+  .ic-moment-canvas *::after {
+    transition-property: opacity, visibility !important;
+    transition-duration: 200ms !important;
+    transition-delay: 0s !important;
   }
 }

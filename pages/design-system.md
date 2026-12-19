@@ -159,7 +159,7 @@ A screen at ERPNext's real width of 1000px, with only the fields that matter. Th
 <ErpField label="Grand Total" value="₹ 3,15,000.00" kind="readonly" data-crop />
 <ErpField label="IRN" :value="irn" kind="readonly" wide identifier data-crop />
 <ErpField label="e-Waybill No." value="231045218890" kind="readonly" k="ewb-no" data-crop />
-<ErpField label="Vehicle No" value="GJ05BX4821" kind="readonly" />
+<ErpField label="Vehicle No" value="GJ05BX4821" />
 <ErpTable label="Sales Taxes and Charges" :columns="taxColumns" :rows="taxRows" />
 <ErpTable label="Sales Taxes and Charges" :columns="['Account Head', 'Amount']" :rows="[['Output Tax IGST - ATPL', '₹ 15,000.00']]" data-crop="only" />
 </ErpWindow>

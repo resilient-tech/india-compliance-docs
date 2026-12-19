@@ -6,7 +6,8 @@ const PRESS_MS = 120
 const TYPE_MS = 70
 const RING_MS = 600
 const FADE_MS = 300
-// With less motion, each step's end state stays this long before the next fades in.
+// With less motion, the parts that change fade over this time (erp.css), and each step's end state stays HOLD_MS.
+const GENTLE_MS = 200
 const HOLD_MS = 3000
 // The moment most in view plays once this much of it, or of the screen, shows.
 const IN_VIEW = 0.6
@@ -35,6 +36,7 @@ export function startMoments(root = document) {
   )
   const resized = new ResizeObserver((entries) => entries.forEach((entry) => remeasure(moments.find((m) => m.screen === entry.target))))
   for (const m of moments) {
+    m.buttons.forEach((button) => (button.disabled = false))
     scored.observe(m.screen)
     resized.observe(m.screen)
     listen(m.pause, 'click', () => togglePause(m))
@@ -83,7 +85,9 @@ export function startMoments(root = document) {
 
   function togglePause(m) {
     if (isPlaying(m)) {
+      // A paused moment gives up its claim, so another in view can play.
       m.userPaused = true
+      m.pinned = false
       halt(m)
       return
     }
@@ -95,6 +99,7 @@ export function startMoments(root = document) {
   // A step clicked in the list pauses the moment on that step's end state; play goes on from the next step.
   function showStep(m, n) {
     m.userPaused = true
+    m.pinned = false
     cancel(m)
     takeOver(m)
     jump(m, stepEnd(m, n))
@@ -128,7 +133,7 @@ export function startMoments(root = document) {
     }
   }
 
-  // With less motion: each step's end state in turn, changed with a fade, and the ring moves only while it is hidden.
+  // With less motion: each step's end state in turn; the form stays, the parts that change fade, and the ring moves only while hidden.
   async function playGently(m, token) {
     let n = stepAt(m, m.resume)
     // Play pressed on a step's end state goes on to the next step.
@@ -137,14 +142,8 @@ export function startMoments(root = document) {
       const end = stepEnd(m, n)
       if (m.shown !== end) {
         m.ring.removeAttribute('data-shown')
-        m.canvas.setAttribute('data-fade', '')
-        await sleep(m, FADE_MS, token)
-        jump(m, end)
-        const ringed = m.ring.hasAttribute('data-shown')
-        m.ring.removeAttribute('data-shown')
-        m.canvas.removeAttribute('data-fade')
-        await sleep(m, FADE_MS, token)
-        if (ringed) m.ring.setAttribute('data-shown', '')
+        await sleep(m, GENTLE_MS, token)
+        settle(m, end)
       }
       m.at = end - 1
       await sleep(m, HOLD_MS, token)
@@ -181,6 +180,7 @@ export function startMoments(root = document) {
       m.canvas.removeAttribute('data-fade')
       m.ring.hidden = true
       m.cursor.hidden = true
+      m.buttons.forEach((button) => (button.disabled = true))
       m.el.removeAttribute('data-playing')
       m.items.forEach((item, i) => (i === m.items.length - 1 ? item.setAttribute('aria-current', 'step') : item.removeAttribute('aria-current')))
     }
@@ -208,6 +208,7 @@ function prepare(el) {
     pause: el.querySelector('[data-moment-pause]'),
     list: el.querySelector('.ic-moment-steps'),
     items: [...el.querySelectorAll('.ic-moment-steps > li[data-step]')],
+    buttons: [...el.querySelectorAll('.ic-moment-steps .ic-moment-step')],
     starts: [],
     typed: new Map(),
     swaps: new Map(),
@@ -390,6 +391,16 @@ function jump(m, i) {
   for (let j = 0; j < i; j++) apply(m, m.script[j])
   void m.el.offsetWidth
   m.el.removeAttribute('data-instant')
+  m.at = i - 1
+  m.shown = i
+}
+
+// Moves to the state after action i with transitions on, so with less motion each part that changes fades and the rest stays.
+function settle(m, i) {
+  if (m.shown === null || m.shown > i) {
+    reset(m)
+    for (let j = 0; j < i; j++) apply(m, m.script[j])
+  } else for (let j = m.shown; j < i; j++) apply(m, m.script[j])
   m.at = i - 1
   m.shown = i
 }

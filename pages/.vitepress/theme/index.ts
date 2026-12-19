@@ -259,9 +259,12 @@ function playMoments() {
   stopMoments = undefined
   moments = found
   if (!found.length) return
-  import('../../../shared/components/moment/player.js').then(({ startMoments }) => {
-    if (moments === found) stopMoments = startMoments()
-  })
+  // A chunk gone after a deploy leaves each moment on its end state, which the markup already shows.
+  import('../../../shared/components/moment/player.js')
+    .then(({ startMoments }) => {
+      if (moments === found) stopMoments = startMoments()
+    })
+    .catch(() => {})
 }
 
 // The tables of moved anchors load when an address has a #fragment; no other address can be in them.
