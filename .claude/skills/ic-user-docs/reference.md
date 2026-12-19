@@ -178,6 +178,11 @@ One row per setting, each with a "when" in the reader's words.
 ### Troubleshooting
 
 ```markdown
+---
+pageClass: error-list
+outline: 2
+---
+
 # Fix <area> errors
 
 ## <When it happens: "Generating an e-Waybill">
@@ -197,7 +202,9 @@ or code marks. The page sets every message in one plain heading style, so a
 mark reads as decoration. A message with a code from a portal is `NNNN: message`: the
 page shows the code as a chip, and search finds the heading by the code alone.
 Find the code that shows the message first: list an error only where the reader
-can meet it.
+can meet it. `pageClass: error-list` gives the page its error style and code
+chips. Add a new error page to `errorPages` in `scripts/error_headings.mjs`, so
+the search check and the code synonyms cover it.
 
 An error has 1 full entry, on the error page of its area. A task page keeps a short accordion for it: the message, a 1-line fix and a link to the full entry.
 If the area has no error page, the accordion is the full entry.

@@ -16,7 +16,9 @@ brief of each surface that was designed.
 1. **Use the impeccable skill.** A docs page is its Read mode: restraint, and
    patterns the reader knows. A redesign (the home page, the navigation, a new
    look for a block) gets its critique before the merge, and you fix what it
-   finds. The owner asks for that critique on every redesign.
+   finds. The owner asks for that critique on every redesign. The skill is not
+   in this repo: get it from impeccable.style (github.com/pbakaus/impeccable).
+   Without it, the list under "Before the merge" is the least you check.
 2. **Ink links in text, plain links in navigation.** A link in running text
    has the body colour at weight 500 and a 1 px green underline. Navigation and
    lists of links (sidebar, top nav, outline, pager, card titles) have no
