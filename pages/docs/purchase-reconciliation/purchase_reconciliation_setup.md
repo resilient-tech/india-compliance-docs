@@ -28,7 +28,7 @@ India Compliance uses the GST Returns API to send data to the GST Portal and to 
 
 :::: steps
 
-### Turn on API access on the GST Portal {#configuration-on-gst-portal}
+### Turn on API access on the GST Portal
 
 1. Log in to the [GST Portal](https://www.gst.gov.in/).
 2. Click your name at the top right, then click **My Profile**.
@@ -59,7 +59,7 @@ The GST Portal gives API access only to the companies that you select. Resilient
 After 30 days, do steps 1 and 2 again.
 :::
 
-### Add your GST Portal username in GST Settings {#update-credentials-in-erp}
+### Add your GST Portal username in GST Settings
 
 1. In ERPNext, open **GST Settings**. On the **General** tab, tick **Enable API Features**.
 2. Open the **Credentials** tab and add a row with these values:
@@ -97,7 +97,7 @@ The setup is complete. The first time you use the GST Returns API, India Complia
 ::: details API access is not available or user expiry Duration is less than or equal to auth token expiry duration
 **Why:** API access is off for the GSTIN, or its **Duration** is over. This message also shows if the **Returns** row has your e-Invoice username.
 
-**Fix:** do [steps 1 and 2](#configuration-on-gst-portal) again. Then check the **Username** in the **Returns** row. See [Fix GST returns errors](../gst-reports/troubleshooting#api-access-is-not-available-or-user-expiry-duration-is-less-than-or-equal-to-auth-token-expiry-duration).
+**Fix:** do [steps 1 and 2](#turn-on-api-access-on-the-gst-portal) again. Then check the **Username** in the **Returns** row. See [Fix GST returns errors](../gst-reports/troubleshooting#api-access-is-not-available-or-user-expiry-duration-is-less-than-or-equal-to-auth-token-expiry-duration).
 :::
 
 ::: details Sandbox mode not supported for Returns API

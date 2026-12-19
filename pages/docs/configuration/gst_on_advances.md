@@ -23,7 +23,7 @@ If a customer pays you in advance for a service, you pay GST on the advance when
 Tanvi Agro Foods LLP pays Resilient Tech ₹1,18,000 in advance for support at 18% GST. The GST is part of the ₹1,18,000. So the advance is ₹1,00,000 and the GST is ₹18,000.
 :::
 
-## Record the advance {#advance-payment-receipt}
+## Record the advance
 
 1. On a new **Payment Entry**, select **Receive** in **Payment Type**. Then select the customer.
 2. Under **GST Details**, check the **Place of Supply**.
@@ -35,7 +35,7 @@ Tanvi Agro Foods LLP pays Resilient Tech ₹1,18,000 in advance for support at 1
 
 If you want to enter the full ₹1,18,000 in **Paid Amount**, tick **Considered In Paid Amount** in each tax row.
 
-## Use the advance in the invoice {#supply-of-services}
+## Use the advance in the invoice
 
 ::: example
 Later, Resilient Tech bills the customer ₹60,000 plus ₹10,800 of GST.
@@ -56,13 +56,13 @@ This entry is in the ledger of the Payment Entry. Its date is the date of the in
 
 ![General Ledger of the Payment Entry with CGST and SGST of ₹5,400 each debited on the date of the Sales Invoice](./assets/other_transaction_ledger.webp)
 
-## Check the advance in GSTR-1 {#gstr-1-report}
+## Check the advance in GSTR-1
 
 [GSTR-1](../gst-reports/gstr1) has the advance in **Advances Received** for the month of the payment. For the month of the invoice, it has the part that you used in **Advances Adjusted**.
 
 ![Books tab of GSTR-1 for December 2026 with Advances Received of ₹1,00,000 and Advances Adjusted of -₹60,000](./assets/other_transaction_gstr1.webp "Resilient Tech received the advance and billed the customer in the same month.")
 
-## See the advances that you did not use yet {#gst-advance-detail-report}
+## See the advances that you did not use yet
 
 Open the **GST Advance Detail** report. Compare **GST Paid** with **GST Allocated**. The difference is the GST that you can still take off your next invoices. For this advance it is ₹7,200. To see 1 row for each Payment Entry, tick **Show Summary**.
 

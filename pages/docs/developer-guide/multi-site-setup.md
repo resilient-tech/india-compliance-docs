@@ -19,19 +19,19 @@ structured_data:
 You can use the same India Compliance Account on any number of sites and for any number of GSTINs. An account has only 1 billing GSTIN.
 
 - If you have a few sites, [log in on each site](#log-in-on-each-site).
-- If you host the sites of many clients, [set the API secret for all sites](#global-config).
+- If you host the sites of many clients, [set the API secret for all sites](#set-the-api-secret-for-all-sites).
 
 ## Log in on each site
 
 On each site, open **India Compliance Account** and log in with the same email.
 
-## Set the API secret for all sites {#global-config}
+## Set the API secret for all sites
 
 ::: steps
 
 ### Create the account
 
-On the first site, [create an India Compliance Account](../getting-started/india_compliance_account#account-creation).
+On the first site, [create an India Compliance Account](../getting-started/india_compliance_account#open-your-account).
 
 ### Get the API secret
 

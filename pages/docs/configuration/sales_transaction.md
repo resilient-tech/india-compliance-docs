@@ -24,7 +24,7 @@ Select a customer and an item on a Sales Invoice. India Compliance then adds the
 
 - Complete the [GST setup](./gst_setup).
 
-## Make the invoice {#sales-invoice}
+## Make the invoice
 
 ::: steps
 
@@ -59,9 +59,9 @@ Click **Save**, then click **Submit**.
 The invoice to Malnad Silkweave Pvt Ltd has IGST of ₹18,000. Its total is ₹1,18,000.
 :::
 
-If a message stops you, find it in [Fix GST errors on invoices](../miscellaneous/transaction_validations). If you find a wrong address after you submit, see [Change the address on a submitted invoice](../miscellaneous/transaction_validations#wrong-address-on-submitted-invoice).
+If a message stops you, find it in [Fix GST errors on invoices](../miscellaneous/transaction_validations). If you find a wrong address after you submit, see [Change the address on a submitted invoice](../miscellaneous/transaction_validations#a-submitted-invoice-has-the-address-of-the-wrong-office).
 
-## Print the tax invoice {#printing-gst-tax-invoice}
+## Print the tax invoice
 
 1. On the invoice, click the printer icon.
 2. In **Print Format**, select **GST Tax Invoice**.
@@ -69,15 +69,15 @@ If a message stops you, find it in [Fix GST errors on invoices](../miscellaneous
 
 ![GST Tax Invoice from Resilient Tech to Malnad Silkweave Pvt Ltd with both GSTINs, the SAC 998314, IGST of ₹18,000 and the total in words](./assets/sales_transaction_stills_print.webp)
 
-Your address prints in the letter head at the top. If it is missing, select a **Letter Head** in the print view. To add your bank details or a UPI QR code, [fill in the print options](./gst_setup#print-format).
+Your address prints in the letter head at the top. If it is missing, select a **Letter Head** in the print view. To add your bank details or a UPI QR code, [fill in the print options](./gst_setup#add-your-bank-details-to-the-printed-invoice).
 
-## See the GST of one item {#gst-details}
+## See the GST of one item
 
 Save the invoice, then open the row of the item. The **GST Details** section shows the rate and the amount of each type of GST.
 
 ![GST Details section of ERPNext Implementation with IGST of ₹18,000 at 18%](./assets/gst_on_service_invoice_item.webp)
 
-## Other kinds of sale {#e-commerce-sales-transaction-through-e-commerce-operators}
+## Other kinds of sale
 
 - If the customer is abroad or is an SEZ unit, see [Export or sell to an SEZ unit](./exports_and_sez).
 - If you sell through an e-commerce operator, see [how to report e-commerce sales in GSTR-1](/blog/posts/e-commerce-in-gstr-1.md).

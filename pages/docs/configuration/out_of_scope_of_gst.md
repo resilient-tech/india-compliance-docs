@@ -25,7 +25,7 @@ For example, GST does not cover goods that go from one foreign country to anothe
 
 ![Ticking Out of Scope of GST on a Sales Invoice removes its IGST, and the reason shows after the save](./assets/out_of_scope_of_gst.webm)
 
-## Mark a transaction as out of scope {#when-to-tick-it-yourself}
+## Mark a transaction as out of scope
 
 ::: example
 Resilient Tech buys 10 barcode scanners from Lumenport Devices Pte Ltd in Singapore. It sells them to Harbourline Logistics Ltd in London for £200, or ₹24,000 at ₹120 to the pound. The scanners go directly from Singapore to London.
@@ -41,7 +41,7 @@ Resilient Tech buys 10 barcode scanners from Lumenport Devices Pte Ltd in Singap
 The Sales Invoice has no IGST, so its total changes from £236 to £200, or ₹24,000. GSTR-1 does not show it as an export. The Purchase Invoice needs no Bill of Entry, and you claim no ITC on it.
 :::
 
-## When India Compliance ticks it for you {#when-it-is-ticked-for-you}
+## When India Compliance ticks it for you
 
 India Compliance ticks it on these Sales Invoices and Purchase Invoices:
 

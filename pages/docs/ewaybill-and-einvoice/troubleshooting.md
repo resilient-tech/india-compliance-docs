@@ -37,7 +37,7 @@ Codes on this page: [1017](#_1017-incorrect-user-id-user-does-not-exists), [1018
 
 **Why:** the **Credentials** tab in **GST Settings** has no row for this GSTIN with the service **e-Waybill / e-Invoice**. For an e-Waybill, the message names the e-Waybill API. When you save **GST Settings** with no row for this service, the message is "Please set credentials for e-Waybill / e-Invoice to use API features".
 
-**Fix:** [add the row](./gst_settings#adding-gsp) with the username and password of your API user.
+**Fix:** [add the row](./gst_settings#add-the-api-user-in-gst-settings) with the username and password of your API user.
 
 ### Your India Compliance API credits have exhausted
 
@@ -83,13 +83,13 @@ These codes come from the e-Invoice portal. Most of them show after "Error gener
 
 **Why:** the username on the **Credentials** tab of **GST Settings** is not an API user. Your portal login does not work here.
 
-**Fix:** find your API user on the portal, or [create one](./gst_settings#gsp-credentials). Then enter its username and password on the **Credentials** tab.
+**Fix:** find your API user on the portal, or [create one](./gst_settings#connect-to-the-portals). Then enter its username and password on the **Credentials** tab.
 
 ### 1018: Client Id is not mapped to this user
 
 **Why:** the API user belongs to another GSP, so the portal does not accept it from India Compliance.
 
-**Fix:** [create an API user](./gst_settings#gsp-credentials) with **Adaequare Info Private Limited** as the GSP. Then enter it on the **Credentials** tab.
+**Fix:** [create an API user](./gst_settings#connect-to-the-portals) with **Adaequare Info Private Limited** as the GSP. Then enter it on the **Credentials** tab.
 
 ### 1019: Incorrect Password
 
@@ -265,13 +265,13 @@ For "e-Waybill auto-generation failed with error", do the same and click **e-Way
 
 ## Changing a submitted invoice
 
-To correct the address on a submitted invoice with no e-Invoice or e-Waybill, see [Change the address on a submitted invoice](../miscellaneous/transaction_validations#wrong-address-on-submitted-invoice).
+To correct the address on a submitted invoice with no e-Invoice or e-Waybill, see [Change the address on a submitted invoice](../miscellaneous/transaction_validations#a-submitted-invoice-has-the-address-of-the-wrong-office).
 
 ### Cannot change the Place of Supply or address after the e-Waybill or e-Invoice has been generated. Cancel it first.
 
 **Why:** the portal has the place of supply and the addresses from the time when you generated the e-Invoice or e-Waybill.
 
-**Fix:** if the invoice has only an e-Waybill, [cancel the e-Waybill](./generating_e_waybill#cancel-e-waybill). Then change the address and generate a new e-Waybill. If it has an e-Invoice, cancel the invoice and amend it within 24 hours of the e-Invoice. The e-Invoice portal does not accept the same invoice number again after you cancel its e-Invoice. After 24 hours, keep the invoice and see [After 24 hours](./generating_e_invoice#cancel-after-24-hours).
+**Fix:** if the invoice has only an e-Waybill, [cancel the e-Waybill](./generating_e_waybill#cancel-e-waybill). Then change the address and generate a new e-Waybill. If it has an e-Invoice, cancel the invoice and amend it within 24 hours of the e-Invoice. The e-Invoice portal does not accept the same invoice number again after you cancel its e-Invoice. After 24 hours, keep the invoice and see [After 24 hours](./generating_e_invoice#after-24-hours).
 <small>Source: [Error code 2278, e-Invoice Portal](https://einvoice1.gst.gov.in/others/geterrorcodes/INV)</small>
 
 ### Cannot change transporter details after the e-Waybill has been generated without updating the portal.
@@ -286,7 +286,7 @@ To correct the address on a submitted invoice with no e-Invoice or e-Waybill, se
 
 **Why:** you can cancel an e-Invoice only within 24 hours of its acknowledgement, and this e-Invoice is older.
 
-**Fix:** click **Create > Return / Credit Note** on the invoice, and [create a credit note](../configuration/credit_and_debit_notes#sales-credit-note).
+**Fix:** click **Create > Return / Credit Note** on the invoice, and [create a credit note](../configuration/credit_and_debit_notes#give-a-credit-note-to-a-customer).
 
 If you cancel the invoice instead, the IRN stays active. When you [upload GSTR-1](../gst-reports/gstr1#upload-gstr-1), India Compliance deletes the invoice from GSTR-1 on the GST Portal, because a cancelled invoice is not in your books. If you [file GSTR-1 with a JSON file](../gst-reports/gstr1#file-with-json), delete the invoice from GSTR-1 on the GST Portal yourself.
 
@@ -294,7 +294,7 @@ If you cancel the invoice instead, the IRN stays active. When you [upload GSTR-1
 
 **Why:** **Restrict Cancellation if e-Invoice not Cancellable** is on in **GST Settings**, and the 24 hours to cancel the e-Invoice are over.
 
-**Fix:** click **Create > Return / Credit Note** on the invoice, and [create a credit note](../configuration/credit_and_debit_notes#sales-credit-note).
+**Fix:** click **Create > Return / Credit Note** on the invoice, and [create a credit note](../configuration/credit_and_debit_notes#give-a-credit-note-to-a-customer).
 
 ### e-Waybill can be cancelled only within 24 Hours of its generation
 

@@ -28,7 +28,7 @@ Do this every month, after GSTR-2B comes on the 14th and before you file <Term k
 - Complete the [GST Returns API setup](./purchase_reconciliation_setup).
 - Submit the purchase invoices of the month. Enter the supplier's bill number in **Supplier Invoice No**.
 
-## Reconcile a month {#reconciliation}
+## Reconcile a month
 
 ::: steps
 
@@ -65,11 +65,11 @@ Find the status of each row in this table. Then do what the last column says.
 
 | Status | What it means | Example | What to do |
 | --- | --- | --- | --- |
-| **Exact Match** | The bill number, the GSTINs and all the amounts are the same. | Cloud hosting from Frappe, ₹25,000 | [Accept it](#when-the-bill-matches) |
-| **Suggested Match** | The bill number is almost the same, or an amount differs by ₹1 or less. | Brochure design from Rangrez Design Studio, ₹15,000 | [Correct the bill number](#copy-details-from-gstr2a-2b), then accept it |
-| **Mismatch** | An amount, the bill number, a GSTIN, the place of supply or the reverse charge is different. | Office rent from Atulya Spaces, ₹60,000 | [Find the error](#when-the-amounts-differ) |
-| **Only in Books** | The supplier did not report the bill. | Housekeeping from Rudra Facility Services, ₹18,000 | [Write to the supplier](#only-in-books) |
-| **Only in 2A/2B** | You have no purchase invoice for the bill. | Conference passes from Ishaara Events, ₹20,000 | [Create or link the purchase invoice](#only-in-2a-2b) |
+| **Exact Match** | The bill number, the GSTINs and all the amounts are the same. | Cloud hosting from Frappe, ₹25,000 | [Accept it](#accept-the-bills-that-match) |
+| **Suggested Match** | The bill number is almost the same, or an amount differs by ₹1 or less. | Brochure design from Rangrez Design Studio, ₹15,000 | [Correct the bill number](#correct-the-bill-number-or-date), then accept it |
+| **Mismatch** | An amount, the bill number, a GSTIN, the place of supply or the reverse charge is different. | Office rent from Atulya Spaces, ₹60,000 | [Find the error](#find-the-error-in-a-mismatch) |
+| **Only in Books** | The supplier did not report the bill. | Housekeeping from Rudra Facility Services, ₹18,000 | [Write to the supplier](#ask-the-supplier-to-report-a-bill) |
+| **Only in 2A/2B** | You have no purchase invoice for the bill. | Conference passes from Ishaara Events, ₹20,000 | [Create or link the purchase invoice](#create-or-link-a-missing-purchase-invoice) |
 
 India Compliance saves every match and action. The next time you click **Generate**, you continue from there.
 
@@ -77,7 +77,7 @@ India Compliance saves every match and action. The next time you click **Generat
 
 To download and compare on fixed days of the week, [turn on auto reconciliation](./auto_reconcile).
 
-## Accept the bills that match {#when-the-bill-matches}
+## Accept the bills that match
 
 1. In **Match Summary**, tick **Exact Match**.
 2. Click **Actions > Accept**.
@@ -90,7 +90,7 @@ For a **Suggested Match**, compare the 2 sides before you accept it.
 
 You can claim the ITC if **ITC Availability** is **Yes** for the bill in **Document View**.
 
-## Correct the bill number or date {#copy-details-from-gstr2a-2b}
+## Correct the bill number or date
 
 If only the bill number or the bill date is wrong in your purchase invoice, copy the supplier's value from GSTR-2B.
 
@@ -107,7 +107,7 @@ Resilient Tech entered the bill number of Rangrez Design Studio as 318. GSTR-2B 
 
 To correct many rows, tick them and click **Actions > Copy Data**. Then click **Apply**.
 
-## Find the error in a mismatch {#when-the-amounts-differ}
+## Find the error in a mismatch
 
 In **Document View**, click the eye icon on the row. India Compliance marks the values that are different.
 
@@ -122,7 +122,7 @@ Atulya Spaces increased the office rent to ₹60,000 from September. Resilient T
 
 Until the supplier corrects the bill, claim only the ITC that GSTR-2B shows.
 
-## Ask the supplier to report a bill {#only-in-books}
+## Ask the supplier to report a bill
 
 **Only in Books** means that your supplier did not report the bill in GSTR-1. It is not in your GSTR-2B, so you cannot claim the ITC yet.
 
@@ -143,7 +143,7 @@ If the bill will never come in GSTR-2B, click the eye icon on the row and click 
 
 To download the Excel file without an email, click the download icon on the supplier's row. To download all the rows on the screen, click **Export**. To export the whole GSTR-2B in the layout of the GST Portal's Excel file, see [Export GSTR-2A or GSTR-2B to Excel](../gst-reports/gst_return_export).
 
-## Create or link a missing purchase invoice {#only-in-2a-2b}
+## Create or link a missing purchase invoice
 
 **Only in 2A/2B** means that a supplier reported a bill, but you have no purchase invoice for it.
 
@@ -162,7 +162,7 @@ In **Document View**, click the eye icon on the row. Then do 1 of these:
 
 After you create or link the purchase invoice, the status of the row is **Manual Match**. Click the eye icon on the row again. Then click **Accept**.
 
-## Which documents the tool compares {#understaning-which-documents-shall-be-considered-for-reconciliation}
+## Which documents the tool compares
 
 - The bills in GSTR-2B for each month in **Period**.
 - The purchase invoices that you posted in **Period**.
@@ -181,13 +181,13 @@ After you create or link the purchase invoice, the status of the row is **Manual
 ::: details Accept applies only to matched rows. Rows with one side missing were skipped.
 **Why:** you ticked a row that is **Only in Books** or **Only in 2A/2B**. India Compliance accepts a row only if it has a bill and a purchase invoice.
 
-**Fix:** [link or create the purchase invoice](#only-in-2a-2b), then accept the row. See [Fix GST returns errors](../gst-reports/troubleshooting#accept-applies-only-to-matched-rows-rows-with-one-side-missing-were-skipped).
+**Fix:** [link or create the purchase invoice](#create-or-link-a-missing-purchase-invoice), then accept the row. See [Fix GST returns errors](../gst-reports/troubleshooting#accept-applies-only-to-matched-rows-rows-with-one-side-missing-were-skipped).
 :::
 
 ::: details Pending does not apply to Only in Books rows. They were skipped.
 **Why:** **Pending** is for a bill that is in GSTR-2B. This bill is not there.
 
-**Fix:** do not select an action. [Write to the supplier](#only-in-books). See [Fix GST returns errors](../gst-reports/troubleshooting#pending-does-not-apply-to-only-in-books-rows-they-were-skipped).
+**Fix:** do not select an action. [Write to the supplier](#ask-the-supplier-to-report-a-bill). See [Fix GST returns errors](../gst-reports/troubleshooting#pending-does-not-apply-to-only-in-books-rows-they-were-skipped).
 :::
 
 For other messages, see [Fix GST returns errors](../gst-reports/troubleshooting).

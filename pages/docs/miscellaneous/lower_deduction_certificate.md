@@ -21,11 +21,11 @@ A supplier can get a certificate from the Income Tax Department for TDS at a low
 While the certificate is valid, you must deduct TDS at its rate. If it is a nil certificate, do not deduct TDS.
 <small>Source: [Section 395, Income Tax Department](https://www.incometaxindia.gov.in/w/section-395-6)</small>
 
-## Before you begin {#prerequisites}
+## Before you begin
 
-- [Set up the supplier](../configuration/tds_configuration#apply-tds-to-a-supplier) with a **PAN** and a **Tax Withholding Category**.
+- [Set up the supplier](../configuration/tds_configuration#set-up-the-supplier) with a **PAN** and a **Tax Withholding Category**.
 
-## Record the certificate {#how-to-create-a-lower-deduction-certificate}
+## Record the certificate
 
 1. Open a new **Lower Deduction Certificate**.
 2. Select the same **Tax Withholding Category** as on the Supplier. If it is different, India Compliance does not use the certificate.
@@ -38,9 +38,9 @@ While the certificate is valid, you must deduct TDS at its rate. If it is a nil 
 This is the certificate of Chirag Chauhan, a contractor with a normal rate of 1%. It allows 0.5% on a total of ₹1,00,000, from 20 Aug 2026 to 31 Mar 2027.
 :::
 
-## Enter the bills {#using-lower-deduction-certificate}
+## Enter the bills
 
-[Enter each bill](../configuration/tds_configuration#tds-in-a-purchase-invoice) as a Purchase Invoice. India Compliance finds the certificate by the PAN of the supplier.
+[Enter each bill](../configuration/tds_configuration#enter-a-bill) as a Purchase Invoice. India Compliance finds the certificate by the PAN of the supplier.
 
 ::: example
 | Bill | Amount | At 0.5% | At 1% | TDS | You pay |
@@ -49,7 +49,7 @@ This is the certificate of Chirag Chauhan, a contractor with a normal rate of 1%
 | 31 Aug 2026 | ₹80,000 | ₹60,000 | ₹20,000 | ₹500 | ₹79,500 |
 :::
 
-### If the bill is within the limit {#use-in-purchase-invoice}
+### If the bill is within the limit
 
 India Compliance deducts TDS at the rate of the certificate. On the 1st bill, the TDS is ₹200. At the normal rate, it would be ₹400. After this bill, ₹60,000 of the limit is left.
 
@@ -58,7 +58,7 @@ India Compliance deducts TDS at the rate of the certificate. On the 1st bill, th
 - The **Posting Date** of the bill that deducts the TDS decides the rate. Chirag Chauhan's bills before 20 Aug 2026 keep the rate of 1%.
 - If 2 suppliers have the same PAN, they share the certificate and its limit.
 
-### If the bill is more than the limit left {#when-the-limit-runs-out}
+### If the bill is more than the limit left
 
 India Compliance divides the bill into 2 parts. On the 2nd bill, the TDS is 0.5% of ₹60,000, which is ₹300, and 1% of ₹20,000, which is ₹200.
 

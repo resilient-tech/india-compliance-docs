@@ -50,7 +50,7 @@ On 6 Aug 2026, Aarav Textiles sends 1,000 m of grey cotton fabric at ₹90 to Sh
 ![Taxes section of the Stock Entry with Output GST In-state selected, CGST and SGST of ₹2,250 each, and a Grand Total of ₹94,500](./assets/job_work_stills_challan.webp)
 :::
 
-If the goods are worth more than ₹50,000, generate an [e-Waybill for job work](../ewaybill-and-einvoice/generating_e_waybill#e-waybill-for-subcontracting-inward) from the Stock Entry. If the job worker is in another state, you must generate it at any value.
+If the goods are worth more than ₹50,000, generate an [e-Waybill for job work](../ewaybill-and-einvoice/generating_e_waybill#e-waybill-for-job-work) from the Stock Entry. If the job worker is in another state, you must generate it at any value.
 <small>Source: [Rule 138 of the CGST Rules, CBIC](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter16/rule138_v1.00.html)</small>
 
 ### Receive the finished goods
@@ -85,7 +85,7 @@ Click **Export JSON**. The file has both lists. On the GST Portal, open **Servic
 The GST Portal shows the challan of 6 Aug 2026 in Table 4 and challan SDW/0214 in Table 5A.
 :::
 
-## If goods come back without processing {#return-of-components}
+## If goods come back without processing
 
 On the Subcontracting Order, click **Create > Return of Components**. On the Stock Entry, click **Fetch Original Document Reference**, then submit it. India Compliance does not save the Stock Entry without it.
 

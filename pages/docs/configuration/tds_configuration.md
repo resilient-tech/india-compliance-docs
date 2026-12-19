@@ -27,13 +27,13 @@ You must deduct TDS from a contractor resident in India if 1 bill is more than �
 
 ![Entering Chirag Chauhan's ₹95,000 bill, and TDS of ₹1,200 filling in on save](./assets/tds_configuration.webm "The example on this page is Chirag Chauhan, an individual contractor who wires the new office of Resilient Tech.")
 
-## Set up the supplier {#apply-tds-to-a-supplier}
+## Set up the supplier
 
 Do this one time for each supplier.
 
 ::: steps
 
-### Find the category {#tax-withholding-categories}
+### Find the category
 
 Open the **Tax Withholding Category** list. The name of each category shows the type of payment and the type of supplier. For a contractor, use one of these:
 
@@ -59,7 +59,7 @@ Open the **Tax** tab of the Supplier. Enter the **PAN** and select the **Tax Wit
 
 :::
 
-## Enter a bill {#tds-in-a-purchase-invoice}
+## Enter a bill
 
 :::: steps
 
@@ -104,7 +104,7 @@ Click **Submit**. India Compliance counts only submitted bills in the total of t
 
 ::::
 
-## Check the TDS of the month {#reports}
+## Check the TDS of the month
 
 1. Open **Tax Withholding Details-India** and select the dates of the month. It shows the TDS on each bill, with the section and the PAN for your TDS return.
 
@@ -128,7 +128,7 @@ Click **Submit**. India Compliance counts only submitted bills in the total of t
 **Fix:** open the category. Under **Accounts**, add the company and its **TDS Payable** account.
 :::
 
-## Change the TDS account {#tds-payable-account}
+## Change the TDS account
 
 India Compliance creates a **TDS Payable** account for your company and sets it on each category. The TDS stays in this account until you deposit it.
 

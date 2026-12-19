@@ -25,17 +25,17 @@ Customs charges the IGST on the value of the goods plus the customs duty. You ca
 
 ## Before you begin
 
-- Tick **Enable SEZ / Overseas Transactions** in [GST Settings](./gst_setup#general-settings).
+- Tick **Enable SEZ / Overseas Transactions** in [GST Settings](./gst_setup#turn-on-the-gst-settings-that-you-need).
 - Add the supplier with [its address](./gst_setup#customers-and-suppliers) abroad. India Compliance sets its **GST Category** to **Overseas**.
 - Give each item that you import its [HSN code](./gst_setup#hsn-codes).
 
-## Record the import {#bill-of-entry}
+## Record the import
 
 :::: steps
 
 ### Record the bill of the supplier
 
-[Record the bill](./purchase_transaction#purchase-invoice) as a Purchase Invoice, with the goods and their price. A supplier abroad does not charge GST, so India Compliance adds no taxes. When you save, India Compliance ticks **Is BOE Applicable**. Then submit the invoice.
+[Record the bill](./purchase_transaction#record-the-bill) as a Purchase Invoice, with the goods and their price. A supplier abroad does not charge GST, so India Compliance adds no taxes. When you save, India Compliance ticks **Is BOE Applicable**. Then submit the invoice.
 
 ![Purchase Invoice from Lumenport Devices Pte Ltd with Is BOE Applicable ticked](./assets/import_and_bill_of_entry_stills_bill.webp)
 
@@ -94,7 +94,7 @@ Customs sends each Bill of Entry to the GST Portal. The GST Portal fills 4(A)(1)
 <small>Source: [GSTR-2B FAQs, GST Portal](https://tutorial.gst.gov.in/userguide/returns/FAQ_gstr2b.htm)</small>
 
 ::: example
-In January 2026, Resilient Tech has 2 Bills of Entry: IGST of ₹11,664 on the headsets, and ₹17,820 on the [label printers](#landed-cost-voucher). So 4(A)(1) of its GSTR-3B shows ₹29,484.
+In January 2026, Resilient Tech has 2 Bills of Entry: IGST of ₹11,664 on the headsets, and ₹17,820 on the [label printers](#add-the-customs-duty-to-the-value-of-your-stock). So 4(A)(1) of its GSTR-3B shows ₹29,484.
 
 ![Table 4 of GSTR-3B for January 2026 with IGST of ₹29,484 in Import of goods](./assets/import_and_bill_of_entry_stills_gstr3b.webp)
 :::
@@ -112,12 +112,12 @@ When you buy goods from a unit in a Special Economic Zone (SEZ), customs clears 
 
 <small>Source: [GSTR-2B FAQs, GST Portal](https://tutorial.gst.gov.in/userguide/returns/FAQ_gstr2b.htm)</small>
 
-## Add the customs duty to the value of your stock {#landed-cost-voucher}
+## Add the customs duty to the value of your stock
 
 If you keep the goods in stock, the customs duty is part of their cost. A Landed Cost Voucher adds it to the value of the stock. India Compliance creates the voucher from the Bill of Entry.
 
 1. Record the bill with **Update Stock** ticked. If a Purchase Receipt brings the goods into stock, create the bill from the receipt, or the receipt from the bill.
-2. [Create and submit the Bill of Entry](#bill-of-entry).
+2. [Create and submit the Bill of Entry](#record-the-import).
 3. On the submitted Bill of Entry, click **Create > Landed Cost Voucher**. India Compliance fills the items and the customs duty.
 4. Submit the Landed Cost Voucher.
 
@@ -129,7 +129,7 @@ In January 2026, Resilient Tech also imports 10 label printers at USD 100 each, 
 The voucher moves the ₹9,000 out of **Customs Duty Expense** and into the value of the stock. Each printer now costs ₹9,900.
 :::
 
-If you cannot claim the IGST on the goods, the voucher adds the IGST too. See [Record ITC that you cannot claim](./purchase_transaction#itc-ineligibility).
+If you cannot claim the IGST on the goods, the voucher adds the IGST too. See [Record ITC that you cannot claim](./purchase_transaction#record-itc-that-you-cannot-claim).
 
 ## If something goes wrong
 

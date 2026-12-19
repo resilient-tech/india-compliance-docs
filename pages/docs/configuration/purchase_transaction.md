@@ -24,7 +24,7 @@ When a supplier bills you, record the bill as a Purchase Invoice. India Complian
 
 - Add the supplier [with its GSTIN and address](./gst_setup#customers-and-suppliers).
 
-## Record the bill {#purchase-invoice}
+## Record the bill
 
 ::: steps
 
@@ -67,13 +67,13 @@ Click **Save**, then click **Submit**.
 The invoice from Frappe has ₹4,500 in your input IGST account. Its total is ₹29,500.
 :::
 
-If you find a wrong address after you submit, see [Change the address on a submitted invoice](../miscellaneous/transaction_validations#wrong-address-on-submitted-invoice).
+If you find a wrong address after you submit, see [Change the address on a submitted invoice](../miscellaneous/transaction_validations#a-submitted-invoice-has-the-address-of-the-wrong-office).
 
 If GST does not cover the purchase, such as goods that never enter India, see [Out of scope of GST](./out_of_scope_of_gst). If you import goods, see [Import goods with a Bill of Entry](./import_and_bill_of_entry).
 
-If you return goods, or the supplier sends a credit note, see [Credit notes and debit notes](./credit_and_debit_notes#purchase-return).
+If you return goods, or the supplier sends a credit note, see [Credit notes and debit notes](./credit_and_debit_notes#return-goods-to-a-supplier).
 
-## Buy an asset {#gst-asset-purchase}
+## Buy an asset
 
 1. Create an **Asset Category**, for example Computers.
 2. Create an item for the asset. Tick **Is Fixed Asset** and select the **Asset Category**.
@@ -86,13 +86,13 @@ If you return goods, or the supplier sends a credit note, see [Credit notes and 
 
 If you ticked **Auto create assets on purchase**, ERPNext creates the Asset when you submit. If not, create the Asset yourself.
 
-## Record an expense {#gst-expense}
+## Record an expense
 
 Use this for rent, internet, stationery and other day-to-day costs.
 
 1. Create an item for the expense. Clear **Maintain Stock**.
 2. On the **Accounting** tab of the item, under **Item Defaults**, select the **Default Expense Account**.
-3. [Record the bill](#purchase-invoice) with this item.
+3. [Record the bill](#record-the-bill) with this item.
 4. Open the row of the item. Check the account in **Expense Head**.
 
    ![Row of the item Office Rent on a Purchase Invoice with the Expense Head Office Rent - RT](./assets/purchase_transaction_stills_expense.webp)
@@ -110,7 +110,7 @@ A client abroad pays Resilient Tech USD 1,000. Aranya Bank Ltd converts it at �
 
 1. Add the bank as a supplier [with its GSTIN and address](./gst_setup#customers-and-suppliers).
 2. Create an item for the service, such as Forex Conversion Charges, with the SAC 997157. In its **Default Expense Account**, select **Bank Charges**.
-3. [Record the bill](#purchase-invoice) with the number and the date of the GST invoice of the bank. In the row of the item, enter the value in **Rate**: 900.
+3. [Record the bill](#record-the-bill) with the number and the date of the GST invoice of the bank. In the row of the item, enter the value in **Rate**: 900.
 
    ![Items table of the bill from Aranya Bank Ltd with Forex Conversion Charges at ₹900](./assets/purchase_transaction_stills_forex_item.webp)
 
@@ -139,7 +139,7 @@ A lawyer bills Resilient Tech ₹10,000.
 
    ![Tax tab of the Supplier Meera Trivedi with Reverse Charge Applicable ticked](./assets/purchase_transaction_stills_supplier.webp)
 
-2. [Record the bill](#purchase-invoice). India Compliance ticks **Is Reverse Charge** on the invoice. If only 1 bill of the supplier is under reverse charge, tick it yourself on that invoice.
+2. [Record the bill](#record-the-bill). India Compliance ticks **Is Reverse Charge** on the invoice. If only 1 bill of the supplier is under reverse charge, tick it yourself on that invoice.
 3. Check the GST rows. The first 2 rows add the GST to your input accounts. The last 2 rows deduct the same amount, and book it as the GST that you owe.
 
    ![Purchase Taxes and Charges with CGST and SGST of ₹900 each added in the input accounts and deducted in the RCM accounts, a total of ₹10,000](./assets/purchase_transaction_stills_reverse_charge.webp)
@@ -148,15 +148,15 @@ A lawyer bills Resilient Tech ₹10,000.
 
 For the entry that India Compliance books, how you pay this GST and where it shows in your returns, see [Reverse charge](./reverse_charge).
 
-If you pay the GST on bills from unregistered suppliers, India Compliance can tick **Is Reverse Charge** for you. Turn on **Enable Reverse Charge for Purchase from Unregistered Supplier** in [GST Settings](./gst_setup#general-settings). It applies to a bill above the **Invoice Value Threshold for Reverse Charge**, ₹5,000 by default.
+If you pay the GST on bills from unregistered suppliers, India Compliance can tick **Is Reverse Charge** for you. Turn on **Enable Reverse Charge for Purchase from Unregistered Supplier** in [GST Settings](./gst_setup#turn-on-the-gst-settings-that-you-need). It applies to a bill above the **Invoice Value Threshold for Reverse Charge**, ₹5,000 by default.
 
-### Use your own reverse charge accounts {#add-reverse-charge-accounts-in-gst-settings}
+### Use your own reverse charge accounts
 
 A new company already has its reverse charge accounts. To use other accounts, open the **Accounts** tab of **GST Settings**. Change the accounts in the **Purchase Reverse Charge** row.
 
 ![GST Settings Accounts tab with the 3 accounts in the Purchase Reverse Charge row](./assets/purchase_transaction_stills_accounts.webp)
 
-### Use your own reverse charge template {#making-purchase-invoices-liable-to-reverse-charge}
+### Use your own reverse charge template
 
 1. Create a **Tax Category**, for example Reverse Charge.
 2. Create a **Purchase Taxes and Charges Template** and select this **Tax Category**. Add a row for each input account, with **Add** in **Add or Deduct**. Add a row for each reverse charge account at the same rate, with **Deduct**.
@@ -165,17 +165,17 @@ A new company already has its reverse charge accounts. To use other accounts, op
 
 3. On the Supplier, select the **Tax Category** on the **Tax** tab. Keep **Reverse Charge Applicable** ticked.
 
-## Record ITC that you cannot claim {#itc-ineligibility}
+## Record ITC that you cannot claim
 
 If you cannot claim the ITC on a purchase, the GST is a cost. It goes out of your input accounts.
 
-### Find your case {#what-are-the-cases-where-itc-is-ineligible-how-are-these-cases-handled-in-india-compliance}
+### Find your case
 
 | Why you cannot claim the ITC | What to do | Row in GSTR-3B |
 | --- | --- | --- |
-| The law blocks ITC on the item, such as a team lunch | [Mark the item](#configurations) | Table 4(B)(1) |
-| You used the purchase for exempt sales or for personal use | [Reverse the ITC](./other_transaction#reversal-of-input-tax-credit) with a Journal Entry | Table 4(B)(1) |
-| You can claim it again later, such as a bill that you did not pay in 180 days | [Reverse the ITC](./other_transaction#reversal-of-input-tax-credit) with a Journal Entry | Table 4(B)(2) |
+| The law blocks ITC on the item, such as a team lunch | [Mark the item](#mark-the-item) | Table 4(B)(1) |
+| You used the purchase for exempt sales or for personal use | [Reverse the ITC](./other_transaction#reverse-itc) with a Journal Entry | Table 4(B)(1) |
+| You can claim it again later, such as a bill that you did not pay in 180 days | [Reverse the ITC](./other_transaction#reverse-itc) with a Journal Entry | Table 4(B)(2) |
 | The place of supply is not the state of your GSTIN, such as a hotel stay in Mumbai for a company in Gujarat | Set the **Place of Supply** of the Purchase Invoice to the state of the hotel | Table 4(D)(2) |
 
 <small>Source: [Circular 170/02/2022-GST, CBIC](https://cbic-gst.gov.in/pdf/Circular-170-02-2022-GST.pdf)</small>
@@ -184,13 +184,13 @@ In the last case, you cannot claim the ITC on any item of the invoice. India Com
 
 ![Table 4 of GSTR-3B on the GST Portal, with rows 4(B)(1), 4(B)(2) and 4(D)(2) for this ITC](./assets/cases_for_itc_reversal_gstr_3b.webp)
 
-### Mark the item {#configurations}
+### Mark the item
 
 1. On the **Tax** tab of the item, tick **Is Ineligible for Input Tax Credit**.
 
    ![Tax tab of the item Team Lunch with Is Ineligible for Input Tax Credit ticked](./assets/purchase_transaction_stills_blocked_item.webp)
 
-2. [Record the bill](#purchase-invoice). The row of the item has the same tick, under **Description**. If the rule is different for this bill, change the tick in the row.
+2. [Record the bill](#record-the-bill). The row of the item has the same tick, under **Description**. If the rule is different for this bill, change the tick in the row.
 
    ![Row of Team Lunch on a Purchase Invoice with Is Ineligible for Input Tax Credit ticked](./assets/purchase_transaction_stills_blocked_row.webp)
 
@@ -198,7 +198,7 @@ In the last case, you cannot claim the ITC on any item of the invoice. India Com
 
    ![Reason for Ineligibility with the value Ineligible As Per Section 17(5)](./assets/purchase_transaction_stills_reason.webp)
 
-### See where the GST goes {#which-accounts-are-affected-in-case-of-itc-reversal-is-done-automatically}
+### See where the GST goes
 
 | Item | Account that takes the GST |
 | --- | --- |
@@ -214,7 +214,7 @@ For stock and assets, the documents that you record decide where this happens:
 | A Purchase Receipt, then a Purchase Invoice | The Purchase Receipt | The Purchase Invoice |
 | An import with a Bill of Entry | A Landed Cost Voucher | The Bill of Entry |
 
-For an [import](./import_and_bill_of_entry#landed-cost-voucher), open the Bill of Entry and click **Create > Landed Cost Voucher**. India Compliance fills the customs duty and the GST that you cannot claim.
+For an [import](./import_and_bill_of_entry#add-the-customs-duty-to-the-value-of-your-stock), open the Bill of Entry and click **Create > Landed Cost Voucher**. India Compliance fills the customs duty and the GST that you cannot claim.
 
 ![Landed Cost Voucher for imported earbuds with ₹4,000 in Customs Duty Expense and ₹7,920 in GST Expense](./assets/purchase_transaction_stills_landed_cost.webp)
 

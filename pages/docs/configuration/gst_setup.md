@@ -30,7 +30,7 @@ If the field is empty, enter your GSTIN. India Compliance fills in **PAN** and *
 
 ![Company with its GSTIN, and the PAN and GST Category from that GSTIN](./assets/gst_setup_company.webp)
 
-### Add the address of your company {#company-gstin-and-address}
+### Add the address of your company
 
 Each transaction takes your GSTIN and your state from this address.
 
@@ -65,7 +65,7 @@ If a customer or a supplier has no GSTIN, leave **GSTIN / UIN** empty. The addre
 
 To check a GSTIN on the GST Portal, see [GSTIN verification](../miscellaneous/gstin_verification).
 
-### Turn on the GST Settings that you need {#general-settings}
+### Turn on the GST Settings that you need
 
 Open **GST Settings**. On the **General** tab, tick the settings for your business. If no row applies to you, change nothing.
 
@@ -112,12 +112,12 @@ The **Sales Taxes and Charges** table shows CGST and SGST. Resilient Tech bills 
 :::
 
 ::: details The invoice has no GST
-**Why:** the address of your company has no GSTIN, or [GST does not apply to the sale](./how_gst_is_applied#no-gst).
+**Why:** the address of your company has no GSTIN, or [GST does not apply to the sale](./how_gst_is_applied#transactions-without-gst).
 
-**Fix:** check [the address of your company](#company-gstin-and-address). If its GSTIN is correct, see [GST errors on invoices](../miscellaneous/transaction_validations).
+**Fix:** check [the address of your company](#add-the-address-of-your-company). If its GSTIN is correct, see [GST errors on invoices](../miscellaneous/transaction_validations).
 :::
 
-## Add your bank details to the printed invoice {#print-format}
+## Add your bank details to the printed invoice
 
 This is optional. The **GST Tax Invoice** print format prints what you add on the **Print Options** tab of the company.
 

@@ -21,17 +21,17 @@ If one office gets the bills for services that your other GSTINs use, that offic
 
 ![The ISD address goes on a bill, then 3 branches get a share of its ITC by turnover](./assets/input_service_distribution.webm "In this example, Aarav Textiles Pvt Ltd gets a bill of ₹1,00,000 for advertising. The GST on it is CGST ₹9,000 and SGST ₹9,000.")
 
-## Before you begin {#setting-up}
+## Before you begin
 
 - Add an address with the GSTIN of the ISD to your company. In **GST Category**, select **Input Service Distributor**.
 
-## Distribute a bill to your branches {#distribution-from-purchase-invoice}
+## Distribute a bill to your branches
 
 :::: steps
 
 ### Record the bill on the ISD address
 
-[Record the bill](./purchase_transaction#purchase-invoice) as a Purchase Invoice. On the **Address & Contact** tab, select the ISD address in **Select Billing Address**. Then submit the invoice.
+[Record the bill](./purchase_transaction#record-the-bill) as a Purchase Invoice. On the **Address & Contact** tab, select the ISD address in **Select Billing Address**. Then submit the invoice.
 
 ![Select Billing Address of the bill set to the ISD Office, with its GSTIN](./assets/input_service_distribution_stills_address.webp)
 
@@ -105,9 +105,9 @@ The **Connections** tab shows the ISD Recipient Invoice of the branch. The ITC i
 
 ![Connections tab of the submitted invoice with 1 ISD Recipient Invoice](./assets/input_service_distribution_stills_connections.webp)
 
-To check all distributions of the month for your GSTR-6, open the [ISD Invoice Register](../gst-reports/miscellaneous_reports#isd-invoice-register-report).
+To check all distributions of the month for your GSTR-6, open the [ISD Invoice Register](../gst-reports/miscellaneous_reports#isd-invoice-register).
 
-## Distribute a bill to 1 branch {#direct-invoice-creation}
+## Distribute a bill to 1 branch
 
 Use this to create the invoice of 1 branch yourself.
 
@@ -128,7 +128,7 @@ Use this to create the invoice of 1 branch yourself.
 
 If the item is ineligible for ITC, tick **Is Ineligible for Input Tax Credit**. India Compliance then fills only the ineligible items of the bill.
 
-## Distribute to a branch that is another company in ERPNext {#multi-company}
+## Distribute to a branch that is another company in ERPNext
 
 For this, the branch needs an internal Customer or an internal Supplier that represents its company.
 
@@ -137,7 +137,7 @@ For this, the branch needs an internal Customer or an internal Supplier that rep
 3. On the submitted invoice, click **Create > ISD Recipient Invoice**.
 4. Check the values and submit.
 
-## Record ITC from an ISD outside this ERPNext {#external-company}
+## Record ITC from an ISD outside this ERPNext
 
 Use this if your branch is in this ERPNext but your ISD office is not.
 
@@ -156,14 +156,14 @@ First, create a Supplier for the ISD office and tick **Is Internal Supplier**. A
 
 ![ISD Recipient Invoice for Tiruppur with the external number ISD/26-27/0041 and IGST of ₹1,800](./assets/input_service_distribution_stills_external.webp)
 
-## Reverse a distribution {#credit-notes}
+## Reverse a distribution
 
 1. Open the submitted ISD Distribution Invoice.
 2. Click **Create > Credit Note**. Then submit the credit note.
 
 India Compliance creates the credit note of the branch in the same way as its first invoice. If it did not create the first one for you, open the submitted credit note and click **Create > ISD Recipient Invoice**.
 
-If the ISD office is outside this ERPNext, [record its credit note](#external-company) as an ISD Recipient Invoice. Tick **Is Credit Note**, and enter the amounts with a minus sign.
+If the ISD office is outside this ERPNext, [record its credit note](#record-itc-from-an-isd-outside-this-erpnext) as an ISD Recipient Invoice. Tick **Is Credit Note**, and enter the amounts with a minus sign.
 
 ## If something goes wrong
 

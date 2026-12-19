@@ -26,31 +26,31 @@ From version 16, the reports **GST Sales Register Beta** and **GST Purchase Regi
 
 | You want to see | Open |
 | --- | --- |
-| Your sales in the tables of GSTR-1 | [GST Sales Register](#gst-sales-register-report) |
+| Your sales in the tables of GSTR-1 | [GST Sales Register](#gst-sales-register) |
 | The invoices without an e-Invoice | [e-Invoice Summary](#e-invoice-summary) |
 | The GST on advances that is not used yet | [GST Advance Detail](#gst-advance-detail) |
-| Your ITC for the month | [GST Purchase Register](#gst-purchase-register-report) |
-| The bills in your GSTR-3B | [GSTR-3B Details](./gstr3b#gstr-3b-details-report) |
+| Your ITC for the month | [GST Purchase Register](#gst-purchase-register) |
+| The bills in your GSTR-3B | [GSTR-3B Details](./gstr3b#find-the-bills-in-an-amount) |
 | Your ITC on goods and on services | [Summary of ITC Availed](#summary-of-itc-availed) |
 | Your ITC for each expense account | [GST Account-wise Summary](#gst-account-wise-summary) |
 | What customs charged on your imports | [Bill of Entry Summary](#bill-of-entry-summary) |
-| The ITC that your ISD distributed | [ISD Invoice Register](#isd-invoice-register-report) |
-| The GST that you owe | [GST Balance](#gst-balance-report) |
+| The ITC that your ISD distributed | [ISD Invoice Register](#isd-invoice-register) |
+| The GST that you owe | [GST Balance](#gst-balance) |
 | Your sales or purchases at each GST rate | [GST Tax Rate-wise Summary](#gst-tax-rate-wise-summary) |
 | Your sales by HSN code | [HSN-wise-summary of outward supplies](#hsn-wise-summary-of-outward-supplies) |
 | Your purchases by HSN code | [HSN-wise-summary of inward supplies](#hsn-wise-summary-of-inward-supplies) |
-| The goods that went to a job worker and came back | [GST Job Work Stock Movement](#gst-job-work-stock-movement-report) |
+| The goods that went to a job worker and came back | [GST Job Work Stock Movement](#gst-job-work-stock-movement) |
 | The customers and suppliers with a cancelled GSTIN | [GSTIN Status](#gstin-status) |
 | What used your API credits | [India Compliance API Usage](#india-compliance-api-usage) |
 | The figures for each row of GSTR-9 | [GSTR-9](./gstr9) |
-| The TDS that you deducted | [TDS reports](../configuration/tds_configuration#reports) |
-| Who changed an entry | [Audit Trail](../miscellaneous/audit_trail#audit-trail-report) |
+| The TDS that you deducted | [TDS reports](../configuration/tds_configuration#check-the-tds-of-the-month) |
+| Who changed an entry | [Audit Trail](../miscellaneous/audit_trail#see-who-changed-a-document) |
 
 The pictures on this page show the reports of 1 company, Resilient Tech.
 
 ## Sales
 
-### GST Sales Register {#gst-sales-register-report}
+### GST Sales Register
 
 This report shows your sales in the tables of <Term k="gstr-1">GSTR-1</Term>. Use it before you file GSTR-1.
 
@@ -67,7 +67,7 @@ In October, Resilient Tech has 2 invoices of ₹2,00,000 in total to registered 
 
 ### e-Invoice Summary
 
-This report shows the e-Invoice status of each invoice. Check it every week, to find an invoice without an <Term>IRN</Term> before the [30-day limit](../ewaybill-and-einvoice/gst_settings#e-invoice-settings).
+This report shows the e-Invoice status of each invoice. Check it every week, to find an invoice without an <Term>IRN</Term> before the [30-day limit](../ewaybill-and-einvoice/gst_settings#turn-on-e-invoicing).
 
 ::: example
 In May, the e-Invoice for Malnad Silkweave Pvt Ltd is generated. The e-Invoice of ₹1,18,000 for Tanvi Agro Foods LLP failed.
@@ -113,7 +113,7 @@ Resilient Tech posted a housekeeping bill of ₹10,000 in November and deferred 
 
 To see all the bills that you posted in a month, select **Posting Date** in **Filter By**. GST Account-wise Summary always uses the posting date.
 
-### GST Purchase Register {#gst-purchase-register-report}
+### GST Purchase Register
 
 This report shows your ITC in the rows of Table 4 of <Term k="gstr-3b">GSTR-3B</Term>. Compare the 2 before you file GSTR-3B.
 
@@ -174,7 +174,7 @@ In May, Resilient Tech paid Bill of Entry 4417205, for headsets. Bill of Entry 4
 
 The report uses the date of the Bill of Entry, not the date of the supplier's bill. If an import has no Bill of Entry yet, the report does not show it. To record an import and pay customs, see [Import goods with a Bill of Entry](../configuration/import_and_bill_of_entry).
 
-### ISD Invoice Register {#isd-invoice-register-report}
+### ISD Invoice Register
 
 If your head office gets bills for services that all branches use, this report follows the ITC from those bills to each branch. Use it for GSTR-6.
 
@@ -192,7 +192,7 @@ To set up and record distributions, see [Input Service Distributor](../configura
 
 ## Balances and rates
 
-### GST Balance {#gst-balance-report}
+### GST Balance
 
 This report shows the GST that you owe for each GSTIN, from your GST accounts. Check it before you pay.
 
@@ -229,7 +229,7 @@ Select **Sales Invoice** or **Purchase Invoice** in **Voucher Type**.
 
 ## Job work
 
-### GST Job Work Stock Movement {#gst-job-work-stock-movement-report}
+### GST Job Work Stock Movement
 
 This report shows the goods that you sent to a job worker and the goods that came back. Use it to file ITC-04.
 

@@ -13,9 +13,9 @@ structured_data:
       "@id": "https://docs.indiacompliance.app/docs/getting-started/installation"
 ---
 
-# Install India Compliance {#installation}
+# Install India Compliance
 
-India Compliance is an app for ERPNext. The fastest way to try it is a new site on Frappe Cloud. If you host ERPNext on your own server, [install it with Bench](#manual) or [with Docker](#docker).
+India Compliance is an app for ERPNext. The fastest way to try it is a new site on Frappe Cloud. If you host ERPNext on your own server, [install it with Bench](#on-your-own-server) or [with Docker](#docker).
 
 ## On Frappe Cloud {#frappe-cloud}
 
@@ -35,7 +35,7 @@ For a site that you have already:
 
 If your site is on a private bench group, add India Compliance to the bench group first. See [Installing an app, Frappe Cloud](https://docs.frappe.io/cloud/installing-an-app).
 
-## On your own server {#manual}
+## On your own server
 
 You need a [Frappe site](https://docs.frappe.io/framework/user/en/installation) with ERPNext.
 
