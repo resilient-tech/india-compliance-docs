@@ -168,8 +168,10 @@ function figure(state) {
             // The length shows on the thumbnail, as a video site shows it; the brackets are for a screen reader.
             const length = seconds ? ` <span class="clip-length"><span class="clip-length-sr">(</span>${Math.floor(Math.round(seconds) / 60)}:${String(Math.round(seconds) % 60).padStart(2, '0')}<span class="clip-length-sr">)</span></span>` : ''
             const poster = seconds ? (seconds / 3).toFixed(1) : '0.001'
+            // A clip with a poster file loads nothing before play; one without shows the frame of its #t= source instead.
+            const posterFile = clipPoster(state, src)
             // Every clip waits for its play button, so it never starts while the reader is still on the text above it.
-            kids[0] = html(`<video aria-label="${label}" muted loop playsinline preload="metadata">${clipSources(state, src, poster)}</video>`
+            kids[0] = html(`<video aria-label="${label}" muted loop playsinline ${posterFile ? `preload="none" poster="${posterFile}"` : 'preload="metadata"'}>${clipSources(state, src, posterFile ? null : poster)}</video>`
                 + `<button type="button" class="clip-play"${captionId ? ` aria-describedby="${captionId}"` : ''}><span class="clip-play-label">Play the recording</span>${length}</button>`)
             tokens[i - 1].attrSet('class', isLead ? 'clip clip-lead' : 'clip')
             lead = false
@@ -186,14 +188,24 @@ function clipSources(state, src, at = '0.001') {
     const mp4 = src.replace(/\.webm$/, '.mp4')
     const hasMp4 = mp4 !== src && fs.existsSync(path.resolve(path.dirname(state.env.path), mp4))
     return [src, ...(hasMp4 ? [mp4] : [])]
-        .map((file) => `<source src="${file}#t=${at}" type="video/${file.endsWith('.mp4') ? 'mp4' : 'webm'}">`)
+        .map((file) => `<source src="${file}${at ? `#t=${at}` : ''}" type="video/${file.endsWith('.mp4') ? 'mp4' : 'webm'}">`)
         .join('')
 }
 
-// The length of a WebM clip in seconds, from the Duration in its Segment Info; null when the file has none.
+// yarn posters writes this still beside each WebM.
+function clipPoster(state, src) {
+    const poster = src.replace(/\.webm$/, '.poster.webp')
+    return poster !== src && fs.existsSync(path.resolve(path.dirname(state.env.path), poster)) ? poster : null
+}
+
 function clipSeconds(state, src) {
     const file = path.resolve(path.dirname(state.env.path), src)
-    if (!/\.webm$/i.test(src) || !fs.existsSync(file)) return null
+    return /\.webm$/i.test(src) ? webmSeconds(file) : null
+}
+
+// The length of a WebM clip in seconds, from the Duration in its Segment Info; null when the file has none.
+export function webmSeconds(file) {
+    if (!fs.existsSync(file)) return null
     const webm = fs.readFileSync(file)
     // An EBML size: its leading zero bits say how many bytes follow the first.
     const size = (at) => {

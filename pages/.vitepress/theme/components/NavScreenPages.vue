@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // On a phone the top bar's Menu is the one way to another page: on a docs page it lists the docs pages below the site links.
 import { inject, nextTick, onMounted, useTemplateRef } from 'vue'
-import { useLayout } from 'vitepress/theme'
+import { useLayout } from 'vitepress/theme-without-fonts'
 import { navInjectionKey } from 'vitepress/dist/client/theme-default/composables/nav.js'
 import VPSidebarGroup from 'vitepress/dist/client/theme-default/components/VPSidebarGroup.vue'
 

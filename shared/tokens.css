@@ -3,8 +3,8 @@
 /* Warm minimal: warm neutrals carry the page, black buttons, and one teal-green for links and state. */
 :root {
   /* Manrope gives headings their shape; Inter, which VitePress ships, keeps long pages easy to read. */
-  --ic-font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --ic-font-heading: 'Manrope Variable', 'Inter', ui-sans-serif, sans-serif;
+  --ic-font-body: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --ic-font-heading: 'Manrope Variable', 'Manrope Fallback', 'Inter', ui-sans-serif, sans-serif;
   --ic-font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
 
   --ic-bg: #fcfcfb;
