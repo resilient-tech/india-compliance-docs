@@ -34,16 +34,16 @@ export function blocks(md) {
 }
 
 // A picture's size holds its place while it loads, so a link to a heading below it lands on the heading.
-// PNG for the capture kit's stills, JPG for the blog's screenshots.
+// WebP for the capture kit's stills, PNG for one not converted yet, JPG for the blog's screenshots.
 function imageSize(state) {
     for (const image of state.tokens.flatMap((token) => token.children ?? [])) {
         const src = image.type === 'image' && image.attrGet('src')
-        if (!src || !/^\.\.?\/.*\.(png|jpe?g)$/i.test(src)) continue
+        if (!src || !/^\.\.?\/.*\.(webp|png|jpe?g)$/i.test(src)) continue
 
         const file = path.resolve(path.dirname(state.env.path), src)
         if (!fs.existsSync(file)) continue
 
-        const size = /\.png$/i.test(src) ? pngSize(fs.readFileSync(file)) : jpegSize(fs.readFileSync(file))
+        const size = imageSizeOf(file)
         if (!size) continue
         image.attrSet('width', String(size.width))
         image.attrSet('height', String(size.height))
@@ -56,40 +56,42 @@ function imageSize(state) {
 const PAGES = fileURLToPath(new URL('..', import.meta.url))
 let crops
 
-// A full screenshot is too small to read on a phone, so a name.phone.png beside it shows there instead.
+// A full screenshot is too small to read on a phone, so a name.phone.webp beside it shows there instead.
 // The img keeps the full screenshot, which desktop and print show.
 // A phone still cut from the full one carries where it sits, so a tap opens the full one there, and a badge says so.
 // Any other phone still is the page drawn narrow, near its real size, so a tap leaves it.
-// A name.dark.png beside it is the same screen in the desk's dark theme: it follows as a second picture, with its own
-// name.dark.phone.png, and the theme shows the one that matches the page. The dark crop has the light one's place.
+// A name.dark.webp beside it is the same screen in the desk's dark theme: it follows as a second picture, with its own
+// name.dark.phone.webp, and the theme shows the one that matches the page. The dark crop has the light one's place.
+// A sibling still in PNG counts too, so a branch whose stills scripts/to_webp.mjs has not converted yet still builds.
 function phoneCrop(state) {
     for (const token of state.tokens) {
         const kids = token.children ?? []
         for (let i = kids.length - 1; i >= 0; i--) {
             const src = kids[i].type === 'image' && kids[i].attrGet('src')
-            if (!src || !/^\.\.?\/.*\.png$/i.test(src) || /\.dark\.png$/i.test(src)) continue
+            if (!src || !/^\.\.?\/.*\.(webp|png)$/i.test(src) || /\.dark\.(webp|png)$/i.test(src)) continue
 
-            const exists = (file) => fs.existsSync(path.resolve(path.dirname(state.env.path), file))
-            const darkSrc = src.replace(/\.png$/i, '.dark.png')
-            const dark = exists(darkSrc)
-            const phone = exists(src.replace(/\.png$/i, '.phone.png'))
-            if (!phone && !dark) continue
+            const file = (name) => path.resolve(path.dirname(state.env.path), name)
+            // The sibling of a still with this suffix in either format, WebP first; undefined when there is none.
+            const sibling = (still, suffix) => ['webp', 'png'].map((ext) => still.replace(STILL, `${suffix}.${ext}`)).find((name) => fs.existsSync(file(name)))
+            const darkSrc = sibling(src, '.dark')
+            const phone = sibling(src, '.phone')
+            if (!phone && !darkSrc) continue
 
             crops ??= JSON.parse(fs.readFileSync(path.join(PAGES, '.vitepress/phone-crops.json'), 'utf8'))
-            const cut = phone ? crops[path.relative(PAGES, path.resolve(path.dirname(state.env.path), src)).split(path.sep).join('/')] : undefined
+            const key = path.relative(PAGES, file(src)).split(path.sep).join('/')
+            const cut = phone ? crops[key.replace(STILL, '.webp')] ?? crops[key.replace(STILL, '.png')] : undefined
             const html = (content) => Object.assign(new state.Token('html_inline', '', 0), { content })
             const picture = (image, still, theme) => {
-                const crop = still.replace(/\.png$/i, '.phone.png')
-                const hasCrop = exists(crop)
-                const classes = [theme, hasCrop && cut && `phone-crop badge-${cut.badge}`].filter(Boolean).join(' ')
+                const crop = sibling(still, '.phone')
+                const classes = [theme, crop && cut && `phone-crop badge-${cut.badge}`].filter(Boolean).join(' ')
                 const open = `<picture${classes ? ` class="${classes}"` : ''}>`
-                if (!hasCrop) return [html(open), image, html('</picture>')]
-                const size = pngSize(fs.readFileSync(path.resolve(path.dirname(state.env.path), crop)))
+                if (!crop) return [html(open), image, html('</picture>')]
+                const size = imageSizeOf(file(crop))
                 if (cut) image.attrSet('data-crop', [cut.x, cut.y, cut.w, cut.h].join(','))
                 else image.attrSet('data-phone-view', '')
                 return [html(`${open}<source media="(max-width: 639px)" srcset="${crop}" width="${size.width}" height="${size.height}">`), image, html('</picture>')]
             }
-            if (!dark) {
+            if (!darkSrc) {
                 kids.splice(i, 1, ...picture(kids[i], src))
                 continue
             }
@@ -100,8 +102,28 @@ function phoneCrop(state) {
     }
 }
 
+// A still of the capture kit, by its extension.
+const STILL = /\.(webp|png)$/i
+
+function imageSizeOf(file) {
+    const data = fs.readFileSync(file)
+    if (/\.webp$/i.test(file)) return webpSize(data)
+    return /\.png$/i.test(file) ? pngSize(data) : jpegSize(data)
+}
+
 function pngSize(png) {
     return { width: png.readUInt32BE(16), height: png.readUInt32BE(20) }
+}
+
+// A WebP holds its size in its first chunk: VP8X for one with a colour profile, VP8L when lossless, VP8 when lossy.
+function webpSize(webp) {
+    const chunk = webp.toString('latin1', 12, 16)
+    if (chunk === 'VP8X') return { width: 1 + webp.readUIntLE(24, 3), height: 1 + webp.readUIntLE(27, 3) }
+    if (chunk === 'VP8L') {
+        const bits = webp.readUInt32LE(21)
+        return { width: 1 + (bits & 0x3fff), height: 1 + ((bits >> 14) & 0x3fff) }
+    }
+    if (chunk === 'VP8 ') return { width: webp.readUInt16LE(26) & 0x3fff, height: webp.readUInt16LE(28) & 0x3fff }
 }
 
 // The size is in the first start-of-frame marker; every other segment says how long it is.

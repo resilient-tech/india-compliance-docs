@@ -20,6 +20,7 @@ RULES = [
     (r"^::: *\w+ +legal basis", "Legal basis box: write the rule in plain words, then a <small> source line"),
     (r"\bchecked \d{1,2} \w+ \d{4}", "checked date: cut it, git has it"),
     (r"!\[[^\]]*\]\([^)]*\.gif\b", "GIF embed: record a video with the capture kit"),
+    (r"assets/[^)\s\"']*\.png\b", "PNG still: run node scripts/to_webp.mjs"),
     (r"!\[\s*\]\(", "empty alt text: say what the image proves"),
     (r"!\[[a-z0-9]+([_-][a-z0-9]+)+\]\(", "alt text is a file name: say what the image proves"),
     (r"\[\s*(click here|here)\s*\]\(", "link text names the destination, not 'here'"),
@@ -30,6 +31,21 @@ RULES = [
 def git(*args):
     # Only fixed git subcommands reach this, never text from a page.
     return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout  # nosec B603
+
+
+def new_files():
+    """Files under pages/ that origin/main does not have."""
+    added = git("diff", "--name-only", "--diff-filter=A", "origin/main", "--", "pages").splitlines()
+    return added + git("ls-files", "--others", "--exclude-standard", "--", "pages").splitlines()
+
+
+def png_stills(files):
+    """A still in an assets/ folder is a lossless WebP. A PNG outside one stays: public/ files are fetched by name."""
+    return [
+        f"{name}: a still is WebP: run node scripts/to_webp.mjs"
+        for name in files
+        if re.search(r"(^|/)assets/.*\.png$", name, re.IGNORECASE) and not name.startswith("pages/.vitepress/")
+    ]
 
 
 def changed():
@@ -65,8 +81,8 @@ def body(path):
             yield number, line
 
 
-def main(pages):
-    problems = [
+def main(pages, files=()):
+    problems = png_stills(files) + [
         f"{page}:{number}: {message}"
         for page, lines in pages.items()
         for number, line in body(page)
@@ -83,13 +99,17 @@ def demo():
     sample.write_text(
         "---\ntitle: a — b\n---\n# Ok\n![a_b](x.gif)\n[here](./y) is seamless — really\n"
         "::: info Legal basis\nIt isn't new. Checked 15 Dec 2026.\n:::\n"
+        "![x](./assets/a.png)\n"
         "```\n— in code\n```\n````md\n```\n— in a nested fence\n```\n````\n~~~\n— in tildes\n~~~\n"
     )
     try:
         found = [line for _, line in body(sample)]
         assert not [line for line in found if line.startswith(("title", "— in"))], "frontmatter and code are skipped"
         hits = {m for _, line in body(sample) for p, m in RULES if re.search(p, line, re.IGNORECASE)}
-        assert len(hits) == 8, hits
+        assert len(hits) == 9, hits
+        assert png_stills(["pages/docs/a/assets/b.dark.png", "pages/public/blog/cards/c.png"]) == [
+            "pages/docs/a/assets/b.dark.png: a still is WebP: run node scripts/to_webp.mjs"
+        ]
     finally:
         sample.unlink()
     print("demo ok")
@@ -98,4 +118,4 @@ def demo():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--demo"]:
         sys.exit(demo())
-    sys.exit(main(dict.fromkeys(sys.argv[1:]) or changed()))
+    sys.exit(main(dict.fromkeys(sys.argv[1:])) if sys.argv[1:] else main(changed(), new_files()))
