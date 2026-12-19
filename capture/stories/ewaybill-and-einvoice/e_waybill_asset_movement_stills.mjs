@@ -18,6 +18,15 @@ export default {
     await page.addStyleTag({ content: hide });
     await page.waitForFunction(() => cur_frm?.doc?.docstatus === 1);
 
+    // As a user drags the columns, the asset and the locations show in full; the employee columns are empty, so they go.
+    await page.evaluate(() => {
+      const { wrapper } = cur_frm.fields_dict.assets.grid;
+      const widths = { asset: 200, source_location: 170, target_location: 210, from_employee: 0, to_employee: 0 };
+      for (const [name, width] of Object.entries(widths)) {
+        const css = width ? { width, flex: `0 0 ${width}px` } : { display: "none" };
+        wrapper.find(`.grid-static-col[data-fieldname="${name}"]`).css(css);
+      }
+    });
     // A submitted form hides the empty Taxes section, so the totals sit right under the assets.
     await d.scrollTo(section("assets"), 120);
     await d.wait(400);
