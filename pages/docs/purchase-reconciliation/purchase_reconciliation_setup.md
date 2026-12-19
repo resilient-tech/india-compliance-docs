@@ -1,18 +1,5 @@
 ---
 description: Set up the GST Returns API for GSTR-1, IMS and purchase reconciliation in ERPNext. Turn on API access on the GST Portal, then add your GST Portal username in GST Settings.
-
-og_title : Set up the GST Returns API - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/purchase-reconciliation/purchase_reconciliation_setup
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Set up the GST Returns API - India Compliance Documentation"
-    description: "Set up the GST Returns API for GSTR-1, IMS and purchase reconciliation in ERPNext. Turn on API access on the GST Portal, then add your GST Portal username in GST Settings."
-
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/purchase-reconciliation/purchase_reconciliation_setup"
 ---
 
 # Set up the GST Returns API

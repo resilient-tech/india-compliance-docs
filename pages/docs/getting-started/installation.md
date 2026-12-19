@@ -1,16 +1,5 @@
 ---
 description: "Install India Compliance on Frappe Cloud, on your own server with Bench, or in a Docker image."
-og_title : Install India Compliance
-og_url : https://docs.indiacompliance.app/docs/getting-started/installation
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "HowTo"
-    name: "Install India Compliance"
-    description: "Install India Compliance on Frappe Cloud, on your own server with Bench, or in a Docker image."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/getting-started/installation"
 ---
 
 # Install India Compliance

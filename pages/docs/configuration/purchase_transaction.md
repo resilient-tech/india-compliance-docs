@@ -1,17 +1,5 @@
 ---
 description: Record a supplier's GST bill as a Purchase Invoice in ERPNext. India Compliance adds the GST, handles reverse charge and the GST that a bank charges on foreign currency, and reverses the ITC that you cannot claim.
-
-og_title : Record a GST purchase - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/configuration/purchase_transaction
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Record a GST purchase - India Compliance Documentation"
-    description: "Record a supplier's GST bill as a Purchase Invoice in ERPNext. India Compliance adds the GST, handles reverse charge and the GST that a bank charges on foreign currency, and reverses the ITC that you cannot claim."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/configuration/purchase_transaction"
 ---
 
 # Record a GST purchase

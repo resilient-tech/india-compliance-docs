@@ -1,17 +1,5 @@
 ---
 description: Migrate an Indian company from ERPNext version 13. Install India Compliance, then check your GST accounts, parties, addresses and e-Invoice settings.
-
-og_title : Migrate from ERPNext version 13 - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/developer-guide/migrating-from-v13
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Migrate from ERPNext version 13 - India Compliance Documentation"
-    description: "Migrate an Indian company from ERPNext version 13. Install India Compliance, then check your GST accounts, parties, addresses and e-Invoice settings."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/developer-guide/migrating-from-v13"
 ---
 
 # Migrate from ERPNext version 13

@@ -1,17 +1,5 @@
 ---
 description: Prepare GSTR-3B from your sales and purchases in ERPNext with India Compliance. Check each amount, compare it with the GST Portal, and file it there.
-
-og_title : Prepare and file GSTR-3B - India Compliance App
-og_url : https://docs.indiacompliance.app/docs/gst-reports/gstr3b
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Prepare and file GSTR-3B - India Compliance App"
-    description: "Prepare GSTR-3B from your sales and purchases in ERPNext with India Compliance. Check each amount, compare it with the GST Portal, and file it there."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/gst-reports/gstr3b"
 ---
 
 # Prepare and file GSTR-3B {#gstr-3b}

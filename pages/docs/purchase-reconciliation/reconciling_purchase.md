@@ -1,17 +1,5 @@
 ---
 description: Compare your purchase invoices in ERPNext with GSTR-2B every month. Accept the bills that match, correct the ones that do not, and ask the supplier to report a missing bill.
-
-og_title : Reconcile purchases with GSTR-2B - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/purchase-reconciliation/reconciling_purchase
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Reconcile purchases with GSTR-2B - India Compliance Documentation"
-    description: "Compare your purchase invoices in ERPNext with GSTR-2B every month. Accept the bills that match, correct the ones that do not, and ask the supplier to report a missing bill."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/purchase-reconciliation/reconciling_purchase"
 ---
 
 # Reconcile purchases with GSTR-2B

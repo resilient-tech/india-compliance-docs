@@ -1,22 +1,9 @@
 ---
-
 description: Generate an e-Waybill from ERPNext with India Compliance. Update its vehicle or transporter, extend, print or cancel it, generate e-Waybills in bulk or with a JSON file, and cover goods sent for job work.
-
-og_title : Generate an e-Waybill - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/ewaybill-and-einvoice/generating_e_waybill
 
 changes:
   - v: 16
     text: e-Waybill for Subcontracting Inward and for Asset Movement.
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Generate an e-Waybill - India Compliance Documentation"
-    description: "Generate an e-Waybill from ERPNext with India Compliance. Update its vehicle or transporter, extend, print or cancel it, generate e-Waybills in bulk or with a JSON file, and cover goods sent for job work."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/ewaybill-and-einvoice/generating_e_waybill"
 ---
 
 # Generate an e-Waybill {#e-waybill}
