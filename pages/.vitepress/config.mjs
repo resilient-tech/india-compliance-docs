@@ -41,6 +41,9 @@ export default defineConfig({
         ['meta', { name: 'twitter:image:width', content: '1200' }],
         ['meta', { name: 'twitter:image:height', content: '675' }],
 
+        // A sidebar group opens and closes only with JavaScript; without it, every group stays open.
+        ['noscript', {}, '<style>.VPSidebarItem.collapsed > .items { display: block !important } .VPSidebarItem > .item > .caret { display: none }</style>'],
+
     ],
 
 
