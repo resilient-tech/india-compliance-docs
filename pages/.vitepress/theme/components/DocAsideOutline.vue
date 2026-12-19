@@ -3,7 +3,7 @@
 // VitePress waited until the heading reached the nav bar, so the outline marked the last section while the reader read the next one.
 import { onMounted, onUnmounted, onUpdated, useTemplateRef } from 'vue'
 import { useData } from 'vitepress'
-import { useLayout } from 'vitepress/theme'
+import { useLayout } from 'vitepress/theme-without-fonts'
 import { useMediaQuery } from '@vueuse/core'
 import { throttleAndDebounce } from 'vitepress/dist/client/theme-default/support/utils.js'
 import VPDocOutlineItem from 'vitepress/dist/client/theme-default/components/VPDocOutlineItem.vue'
