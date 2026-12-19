@@ -40,6 +40,8 @@ export default {
 
     // --- Still: the month's summary ---
     await page.setViewportSize({ width: 1008, height: 1100 });
+    // Every column of the summary in one still, the cess included, as a user drags the section column narrower.
+    await page.addStyleTag({ content: d.reportColumns({ 0: 150, 1: 110, 2: 140, 3: 115, 4: 110, 5: 110, 6: 90 }) });
     await d.wait(800);
     // On a phone the section table keeps the section, its documents and their value, and the filters keep the GSTIN, the return and the months.
     await d.shot("summary", [page.locator(".page-head:visible").first(), field("summary_html")], {
