@@ -91,13 +91,16 @@ async function stills(d) {
   await page.getByRole("menuitem", { name: "ISD Distribution Invoices" }).click();
   await row("Haryana").waitFor();
   await d.wait(1000);
-  // On a phone the dialog shows each branch by its address and state.
-  const branches = d.columns("distribution_table", { address: 200, gst_state: 140 });
-  await d.shot("branches", visible(".modal-dialog .modal-content"), { pad: 0, phone: { css: branches } });
+  // On a phone the dialog shows each branch by its address and state, each on 1 line.
+  const branches = d.columns("distribution_table", { address: 255, gst_state: 120 });
+  // The bill's 4 pairs of label and value sit 2 to a line, as wide as a phone allows.
+  const pairs = `.modal.show table.table-condensed tr { display: grid; grid-template-columns: 200px 1fr }
+    .modal.show table.table-condensed :is(th, td) { white-space: nowrap }`;
+  await d.shot("branches", visible(".modal-dialog .modal-content"), { pad: 0, phone: { width: 490, css: [branches, pairs].join("\n") } });
 
   await row("Haryana").locator(".grid-row-check").click();
   await d.wait(400);
-  await d.shot("delete", table, { pad: 12, ring: inner(row("Haryana")), phone: { css: branches } });
+  await d.shot("delete", table, { pad: 12, ring: inner(row("Haryana")), phone: { width: 440, css: branches } });
   await visible(".modal-dialog .grid-remove-rows").click();
   await row("Haryana").waitFor({ state: "detached" });
   for (const [state, turnover] of [["Tamil Nadu", "20000000"], ["Maharashtra", "30000000"], ["Gujarat", "50000000"]]) {
@@ -110,7 +113,8 @@ async function stills(d) {
   await d.wait(500);
   await d.shot("turnover", [table, visible('.modal-dialog [data-fieldname="total_turnover"]')], {
     pad: 10,
-    phone: { css: d.columns("distribution_table", { address: 125, turnover_amount: 125, distribution_ratio: 90 }) },
+    // Wider, so each address and amount fits on 1 line; the long headings take 2.
+    phone: { width: 550, css: d.columns("distribution_table", { address: 255, turnover_amount: 140, distribution_ratio: 90 }) },
   });
 
   await button("Create ISD Distribution Invoices").click();
@@ -121,7 +125,8 @@ async function stills(d) {
   // Off the rows: a hovered one is grey.
   await page.mouse.move(500, 900);
   await d.wait(1200);
-  await d.shot("drafts", [head, visible(".frappe-list .list-row-container:last-child")]);
+  // A small pad on a phone, so the page sizes under the list stay out.
+  await d.shot("drafts", [head, visible(".frappe-list .list-row-container:last-child")], { phone: { pad: 6 } });
 
   await page.evaluate(async () => {
     const filters = { party_address: "Bhiwandi Branch-Billing", docstatus: 0 };
