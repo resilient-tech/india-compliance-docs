@@ -26,7 +26,7 @@ const jobs = [
   },
   {
     title: 'GST returns from the same books',
-    text: 'GSTR‑1, GSTR‑3B and GSTR‑9 come from the invoices and bills you posted. File GSTR‑1 without leaving ERPNext.',
+    text: 'GSTR‑1 and GSTR‑3B come from the invoices and bills you posted, and the same reports fill GSTR‑9. File GSTR‑1 without leaving ERPNext.',
     href: `${DOCS}/docs/gst-reports/gstr1`,
     link: 'File GSTR‑1 from ERPNext',
   },
