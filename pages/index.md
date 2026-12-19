@@ -52,10 +52,10 @@ Not covered yet: TCS, Form 26Q and filing GSTR-6.
 
 ## Start in four steps
 
-1. [Install India Compliance](/docs/getting-started/installation)
+1. [Install](/docs/getting-started/installation)
 2. [Set up GST](/docs/configuration/gst_setup)
-3. [Make your first sale](/docs/configuration/sales_transaction)
-4. [Connect to the GST Portal](/docs/purchase-reconciliation/purchase_reconciliation_setup)
+3. [Make a sale](/docs/configuration/sales_transaction)
+4. [Link GST Portal](/docs/purchase-reconciliation/purchase_reconciliation_setup)
 
 </section>
 
