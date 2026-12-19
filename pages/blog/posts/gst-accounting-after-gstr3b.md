@@ -102,8 +102,9 @@ ERPNext posts this entry when you submit a purchase invoice.
 
 | Account | Debit (₹) | Credit (₹) |
 |---|---|---|
+| Purchase | 1,000 | |
 | Input GST | 100 | |
-| Creditor (Supplier) | | 100 |
+| Creditor (Supplier) | | 1,100 |
 
 ### 2. Output GST on sale
 
@@ -111,7 +112,8 @@ ERPNext posts this entry when you submit a sales invoice.
 
 | Account | Debit (₹) | Credit (₹) |
 |---|---|---|
-| Debtor (Customer) | 200 | |
+| Debtor (Customer) | 2,200 | |
+| Sales | | 2,000 |
 | Output GST | | 200 |
 
 ### 3. Cash deposited with the government
@@ -179,15 +181,17 @@ After you post all entries, your GST Cash Ledger and GST Credit Ledger balances 
 
 ## Reverse charge (RCM)
 
-If you have RCM purchases, post 2 more entries.
+If you have RCM purchases, your books get 3 more entries. In this example, Resilient Tech also buys a service worth ₹500 under reverse charge, from a supplier in the same state. The GST is ₹50: CGST ₹25 and SGST ₹25.
 
 ### RCM on purchase
 
-You get the input credit. You also take on the liability to pay the tax directly.
+ERPNext posts this entry when you submit the purchase invoice. The supplier does not charge the GST, so you owe the supplier ₹500 and the government ₹50.
 
 | Account | Debit (₹) | Credit (₹) |
 |---|---|---|
+| Purchase | 500 | |
 | Input GST | 50 | |
+| Creditor (Supplier) | | 500 |
 | RCM Payable | | 50 |
 
 ### RCM liability set-off
@@ -212,6 +216,17 @@ In ERPNext, post this entry with 1 line for each tax. Pay each tax from the cash
 Your total cash deposit must cover both the regular liability and the RCM. In this example, the bank payment is ₹200 (₹150 regular + ₹50 RCM), not ₹150.
 :::
 
+### RCM input credit claimed in GSTR-3B
+
+You can claim the input credit on RCM only after you pay the tax in cash. Claim it in the same GSTR-3B, in Table 4(A)(3).
+
+| Account | Debit (₹) | Credit (₹) |
+|---|---|---|
+| GST Credit Ledger | 50 | |
+| Input GST | | 50 |
+
+In ERPNext, post this entry with 1 line for each tax: ₹25 from Input CGST to CGST Credit, and ₹25 from Input SGST to SGST Credit. In this example, the ₹50 stays in the GST Credit Ledger.
+
 ## Check the balances
 
 After you post all entries, check these balances:
@@ -219,14 +234,14 @@ After you post all entries, check these balances:
 - **Output GST:** zero, because you set it off in full.
 - **RCM Payable:** zero, because you paid it in full.
 - **Input GST:** only the unclaimed balance, which is ₹50 in this example.
-- **GST Cash Ledger:** matches the Electronic Cash Ledger on the GST Portal.
-- **GST Credit Ledger:** matches the Electronic Credit Ledger on the GST Portal.
+- **GST Cash Ledger:** zero in this example, after the deposit of ₹200. It matches the Electronic Cash Ledger on the GST Portal.
+- **GST Credit Ledger:** ₹50 in this example, the RCM credit. It matches the Electronic Credit Ledger on the GST Portal.
 
 ## Record the entries in ERPNext with India Compliance
 
-ERPNext posts steps 1 and 2 (purchase and sales GST) when you submit invoices.
+ERPNext posts steps 1 and 2 and the RCM purchase when you submit the invoices.
 
-You post steps 3 to 5 and the RCM entries yourself. Use a **Journal Entry** for each.
+You post steps 3 to 5, the RCM set-off and the RCM credit claim yourself. Use a **Journal Entry** for each.
 
 1. Open a new **Journal Entry**. In **Entry Type**, select **Journal Entry**.
 2. Add the accounts and amounts as shown above.

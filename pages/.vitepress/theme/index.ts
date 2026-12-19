@@ -65,6 +65,8 @@ const movedAnchors: Record<string, string> = {
   // GSTR-1's old export and upload headings, now one filing flow.
   '/docs/gst-reports/gstr1#compare-export-and-file': '/docs/gst-reports/gstr1#file-gstr-1',
   '/docs/gst-reports/gstr1#upload-gstr-1-data': '/docs/gst-reports/gstr1#file-gstr-1',
+  // A status stuck at Uploaded is now a case in the upload step of GSTR-1.
+  '/docs/gst-reports/troubleshooting#the-status-stays-at-uploaded': '/docs/gst-reports/gstr1#upload-gstr-1',
   // GST setup keeps the steps; what India Compliance creates moved to its own page.
   [`${setup}#gst-accounts`]: `${picks}#gst-accounts`,
   [`${setup}#tax-templates`]: `${picks}#tax-templates`,

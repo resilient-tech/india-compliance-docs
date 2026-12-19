@@ -132,7 +132,7 @@ If the portal does not let you enable your GSTIN, sync it first, as for [2300](#
 
 **Fix:** check the GSTIN on the address of the customer for a typing error. Then check its status on the GST Portal. If it is cancelled, ask your customer for their current GSTIN.
 
-### 3029: GSTIN is inactive or cancelled
+### 3029: GSTIN is inactive or cancelled, even after a retry {#_3029-gstin-is-inactive-or-cancelled}
 
 **Why:** on the e-Invoice portal, this GSTIN is not active. India Compliance asks the portal to get the latest status from the GST Portal, then tries again. You see this message only if the GSTIN is still not active.
 
@@ -197,7 +197,7 @@ If the portal does not let you enable your GSTIN, sync it first, as for [2300](#
 
 **Fix:** check that the **Posting Date** is correct. If your limit is different, change the setting. To stop this check, leave the setting empty.
 
-### Error generating e-Invoice
+### API Request Failed: Error generating e-Invoice {#error-generating-e-invoice}
 
 **Why:** the e-Invoice portal rejected the invoice. The error code and the reason are below the message.
 
@@ -265,7 +265,7 @@ For "e-Waybill auto-generation failed with error", do the same and click **e-Way
 
 ## Changing a submitted invoice
 
-To correct the address on a submitted invoice with no e-Invoice or e-Waybill, see [The address on a submitted invoice is wrong](../miscellaneous/transaction_validations#wrong-address-on-submitted-invoice).
+To correct the address on a submitted invoice with no e-Invoice or e-Waybill, see [Change the address on a submitted invoice](../miscellaneous/transaction_validations#wrong-address-on-submitted-invoice).
 
 ### Cannot change the Place of Supply or address after the e-Waybill or e-Invoice has been generated. Cancel it first.
 

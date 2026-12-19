@@ -108,14 +108,6 @@ If the message is about API credits or the connection to the GSP, see [Fix e-Inv
 
 ![Upload Errors tab with error RT028, GSTIN is invalid, on invoice SINV-26-00002](./assets/gstr1_stills_errors.png)
 
-### The status stays at Uploaded {#the-status-stays-at-uploaded .symptom}
-
-**Why:** the upload is complete, but India Compliance did not finish the comparison with the GST Portal.
-
-**Fix:** click **Proceed to File**.
-
-![GSTR-1 with the status Uploaded and the Proceed to File button](./assets/gstr1_stills_uploaded.png)
-
 ### Summary for the following categories has not matched. Please sync with GSTIN.
 
 **Why:** after the upload, some sections on the GST Portal are different from your books. The message lists these sections. This can happen after a change on the GST Portal.

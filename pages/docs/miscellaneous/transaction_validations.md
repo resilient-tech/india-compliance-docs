@@ -32,7 +32,7 @@ Orders, receipts and delivery notes show the same messages. For a message about 
 
 ## Item tax templates
 
-### The GST rate on the invoice is wrong {#wrong-gst-amount .symptom}
+### The GST rate of an item is too high or too low {#wrong-gst-amount .symptom}
 
 India Compliance shows no message for this. For example, Resilient Tech sells 100 event T-shirts for ₹40,000. The GST rate for T-shirts is 5%, so the correct GST is ₹2,000. The invoice has ₹7,200, which is 18%.
 
@@ -108,7 +108,7 @@ If the item is taxable, do not change the template. Select a taxable template in
 
 ## GST rows on the invoice
 
-### The invoice has no GST {#the-invoice-has-no-gst .symptom}
+### The invoice has no GST rows, so its grand total has no tax {#the-invoice-has-no-gst .symptom}
 
 **Why:** the taxes table is empty. India Compliance leaves it empty [when GST does not apply](../configuration/how_gst_is_applied#tax-templates), and when your tax template is disabled or deleted. You can still save the invoice, but GSTR-1 counts its taxable items as nil-rated.
 
@@ -218,7 +218,7 @@ If you [changed the address on a submitted invoice](#wrong-address-on-submitted-
 
 ## GSTIN and place of supply
 
-### The address on a submitted invoice is wrong {#wrong-address-on-submitted-invoice .symptom}
+### A submitted invoice has the address of the wrong office {#wrong-address-on-submitted-invoice .symptom}
 
 India Compliance shows no message for this. For example, Resilient Tech books a consulting bill of ₹20,000 from Vistaar Consulting Pvt Ltd, with IGST of ₹3,600. It books the bill against the Mumbai office, GSTIN 27AAECV0000K1ZO. But the bill came from the Bengaluru office, GSTIN 29AAECV0000K1ZK.
 

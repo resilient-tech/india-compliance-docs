@@ -44,7 +44,7 @@ Do these in order:
 
 ## What you can do {#key-features}
 
-### Invoices, e-Waybills and TDS
+### Sales
 
 | To do this | Read |
 | --- | --- |
@@ -52,25 +52,40 @@ Do these in order:
 | Get an e-Waybill when you move goods | [Generate an e-Waybill](../ewaybill-and-einvoice/generating_e_waybill) |
 | Update the vehicle number of an e-Waybill, extend it or cancel it | [Update, extend or print an e-Waybill](../ewaybill-and-einvoice/generating_e_waybill#change-an-e-waybill) |
 | Make a credit note or a debit note | [Credit notes and debit notes](../configuration/credit_and_debit_notes) |
-| Pay the GST on a bill under <Term k="rcm">reverse charge</Term> | [Reverse charge](../configuration/reverse_charge) |
 | Make an export invoice, or sell to an SEZ unit | [Export or sell to an SEZ unit](../configuration/exports_and_sez) |
+
+### Purchases
+
+| To do this | Read |
+| --- | --- |
+| Pay the GST on a bill under <Term k="rcm">reverse charge</Term> | [Reverse charge](../configuration/reverse_charge) |
 | Record an import of goods and its Bill of Entry | [Import goods with a Bill of Entry](../configuration/import_and_bill_of_entry) |
 | Deduct TDS on the bill of a supplier | [Deduct TDS on purchases](../configuration/tds_configuration) |
-| Fill in the name and address of a customer or supplier from the GSTIN | [GSTIN verification](../miscellaneous/gstin_verification) |
-| See which features use paid API credits | [India Compliance Account](./india_compliance_account) |
 
 ### Returns
 
 | To do this | Read |
 | --- | --- |
 | Prepare, upload and file GSTR-1 | [GSTR-1](../gst-reports/gstr1) |
-| Match your purchases with GSTR-2B before you claim <Term>ITC</Term> | [Reconcile purchases](../purchase-reconciliation/reconciling_purchase) |
-| Accept or reject your suppliers' invoices in IMS | [Invoice Management System](../gst-reports/gst_ims) |
 | Prepare GSTR-3B, then file it on the GST Portal | [GSTR-3B](../gst-reports/gstr3b) |
 | Fill GSTR-9 from your reports | [GSTR-9](../gst-reports/gstr9) |
-| Find a report, for example missing e-Invoices or GST balances | [Find the right GST report](../gst-reports/miscellaneous_reports) |
 
-### Fix an error
+### Reconciliation
+
+| To do this | Read |
+| --- | --- |
+| Match your purchases with GSTR-2B before you claim <Term>ITC</Term> | [Reconcile purchases](../purchase-reconciliation/reconciling_purchase) |
+| Accept or reject your suppliers' invoices in IMS | [Invoice Management System](../gst-reports/gst_ims) |
+
+### Reports and checks
+
+| To do this | Read |
+| --- | --- |
+| Find a report, for example missing e-Invoices or GST balances | [Find the right GST report](../gst-reports/miscellaneous_reports) |
+| Fill in the name and address of a customer or supplier from the GSTIN | [GSTIN verification](../miscellaneous/gstin_verification) |
+| See which features use paid API credits | [India Compliance Account](./india_compliance_account) |
+
+### Troubleshooting
 
 | If you see | Read |
 | --- | --- |
