@@ -73,7 +73,7 @@ export default defineConfig({
         const dates = gitDates(path.join(siteConfig.srcDir, pageData.filePath))
         if (dates && pageData.lastUpdated) pageData.lastUpdated = dates.updated
         // A page keeps its own head tags, such as the design system page's noindex; the tags docsPage makes are dropped first, as dev reruns this.
-        const own = (fm.head ?? []).filter(([tag, attrs]) => !(tag === 'link' && attrs?.rel === 'canonical')
+        const own = (fm.head ?? []).filter((entry) => entry !== WHATS_NEW_FEED).filter(([tag, attrs]) => !(tag === 'link' && attrs?.rel === 'canonical')
             && !(tag === 'script' && attrs?.type === 'application/ld+json')
             && !/^(og|twitter):/.test(attrs?.property ?? attrs?.name ?? ''))
         fm.head = [...own, ...docsPage(pageData, siteConfig.site, dates?.published)]
