@@ -20,7 +20,7 @@ Subcontracting, or job work, means that you send raw materials or semi-finished 
 
 ## ITC-04 reporting for subcontracting
 
-The principal must file Form GST ITC-04 every quarter. It must include the details of the challans for goods that are:
+The principal files Form GST ITC-04 every half-year if its turnover in the last financial year was more than ₹5 crore, and once a year if it was ₹5 crore or less. See [Job work and ITC-04](/docs/configuration/job_work) for the due dates. The return must include the details of the challans for goods that are:
 
 - sent to a job worker,
 - received from a job worker, or
@@ -131,21 +131,21 @@ To enable e-Waybill generation for subcontracting in ERPNext with India Complian
 
 ### Resend the finished good for rework
 
-If the finished goods come back from the supplier and need rework, send them back to the supplier. In ERPNext, use Subcontract Returns to document and track the items that you return to the subcontractor for changes.
+If the finished goods come back from the job worker and need rework, send them back to the job worker. In ERPNext, use Subcontract Returns to document and track the items that you return to the subcontractor for changes.
 
 - From the **Subcontracting Receipt**, generate **Subcontract Returns** for the finished goods that you send to the supplier.
   ITC-04 reporting includes this transaction in Table-4.
 
 ![Subcontract Return in the Create menu of a submitted Subcontracting Receipt](../assets/subcontracting_workflow_subcontract_return.png)
 
-- If you also need to send raw materials back to the supplier with the finished goods, create a stock entry return from the subcontracting order.
-- On the **Additional Costs** tab of the stock entry return, in **References**, link the stock entry that it returns. ITC-04 reporting uses this link as the Original Challan Reference in Table-4.
+- If the job worker also returns raw materials that it did not use, create a stock entry return from the subcontracting order.
+- On the **Additional Costs** tab of the stock entry return, in **References**, link the stock entry that it returns. ITC-04 reporting uses this link as the original challan in Table-5A.
 
 ![Original Document References of a stock entry return, linked to the stock entry it returns](../assets/subcontracting_workflow_stock_entry_references.png)
 
 - Receive the returned goods through the subcontracting receipt. This completes the cycle.
 - In **References** on the **Other Info** tab, link the stock entries and subcontracting returns of the subcontracting receipt.
-  ITC-04 reporting includes this transaction in Table-5.
+  ITC-04 reporting includes this transaction in Table-5A.
 
 ![Original Document References of a Subcontracting Receipt, linked to the subcontract return and the stock entry](../assets/subcontracting_workflow_receipt_references.png)
 
@@ -161,13 +161,13 @@ In ERPNext, the multilevel process has these stages:
   ITC-04 reporting includes this transaction in Table-4.
 
 - **Completion by Subcontractor-A:** When the job work is complete, Subcontractor-A creates a Subcontracting Receipt for **Warehouse-A** to **Warehouse-A**. This receives the first part of the finished goods.
-  ITC-04 reporting includes this transaction in Table-5.
+  ITC-04 reporting includes this transaction in Table-5A.
 
 - **Further Subcontracting:** Subcontractor-A creates a Purchase Order and a Subcontracting Order for subcontracting by **Subcontractor-B**. A stock entry transfers the goods from **Warehouse-A** to **Warehouse-B**.
-  ITC-04 reporting includes this transaction in Table-5.
+  India Compliance does not report this move. If you must report it, add the challan on the GST Portal yourself.
 
 - **Completion by Subcontractor-B:** When Subcontractor-B completes the work, **Company XYZ** creates a Subcontracting Receipt. It receives the goods from **Warehouse-B** to **Warehouse-X**.
-  ITC-04 reporting includes this transaction in Table-5.
+  India Compliance reports this transaction in Table-5A. On the GST Portal, it belongs in 5B, because the goods come back from a job worker that you did not send them to. Move it to 5B before you file.
 
 This completes the multilevel subcontracting workflow in ERPNext.
 
@@ -177,9 +177,9 @@ If the job worker does not use all the raw materials that you sent, the job work
 
 - The first steps for sending goods to the subcontractor stay the same.
 
-- Create a Stock Entry Return to receive the unused raw materials. Under **References**, link it to the original stock entry. ITC-04 reporting uses that stock entry as the original challan in Table-5.
+- Create a Stock Entry Return to receive the unused raw materials. Under **References**, link it to the original stock entry. ITC-04 reporting uses that stock entry as the original challan in Table-5A.
 
-- Receive the finished goods through the Subcontracting Receipt. This completes the cycle. ITC-04 reporting includes this transaction in Table-5.
+- Receive the finished goods through the Subcontracting Receipt. This completes the cycle. ITC-04 reporting includes this transaction in Table-5A.
 
 ::: info
 The principal manufacturer has a time limit to receive the goods:
