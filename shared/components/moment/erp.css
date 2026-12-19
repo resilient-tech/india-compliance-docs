@@ -15,8 +15,8 @@
   --erp-on-primary: #ffffff;
   --erp-pill-bg: #fff4d3;
   --erp-pill: #bb6f0c;
-  --erp-green-bg: #e4f5ec;
-  --erp-green: #137a49;
+  --erp-green-bg: #e4faeb;
+  --erp-green: #14804d;
   --erp-red-bg: #ffe7e7;
   --erp-red: #b41d1d;
   --erp-cell: #525252;
@@ -47,8 +47,8 @@
   --erp-on-primary: #171717;
   --erp-pill-bg: #452608;
   --erp-pill: #e9a144;
-  --erp-green-bg: #12301f;
-  --erp-green: #4cd48f;
+  --erp-green-bg: #0e3521;
+  --erp-green: #7dc5a2;
   --erp-red-bg: #592222;
   --erp-red: #ff7575;
   --erp-cell: #999999;
@@ -122,6 +122,7 @@
 
 /* A pill, a check's label and table cells are ERPNext's only text under 14px; on a screen drawn smaller they grow, so they never render under 12px. */
 .erp-pill {
+  position: relative;
   display: inline-flex;
   align-items: center;
   height: 20px;
@@ -248,7 +249,7 @@
   background: var(--erp-input-ro);
 }
 
-/* A read-only link, such as the customer on a submitted invoice, shows in bold ink. */
+/* A Link field, such as the customer on a submitted invoice, and a filled required field show in bold ink. */
 .erp-control.is-link {
   font-weight: 600;
   color: var(--erp-text);
@@ -277,6 +278,25 @@
 .erp-select-icon {
   margin: 0 1px 0 auto;
   opacity: 0.8;
+}
+
+/* A report's filters sit side by side, each as wide as its value, and wrap onto the next line when the screen is narrow. */
+.erp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 16px;
+}
+
+.erp-filters > * {
+  flex: none;
+}
+
+/* A page's labelled filters share the row in equal columns, 30px apart, as a form's fields do. */
+.erp-filters:has(.erp-label) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  column-gap: 30px;
 }
 
 .erp-check {
@@ -328,10 +348,20 @@
 }
 
 .erp-table-row {
+  position: relative;
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   height: 43px;
+}
+
+/* A report's group and total rows are bold, their amounts in ink. */
+.erp-table-row.is-bold {
+  font-weight: 600;
+}
+
+.erp-table-row.is-bold .erp-table-cell {
+  color: var(--erp-text);
 }
 
 .erp-table-row + .erp-table-row + .erp-table-row {
