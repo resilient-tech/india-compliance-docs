@@ -23,7 +23,7 @@ When you install India Compliance, it moves your GST data to the new fields. If 
 ## Upgrade and install
 
 1. Upgrade your ERPNext site from version 13 to version 14.
-2. [Install India Compliance with the Bench CLI](../getting-started/installation#manual). Use the `version-14` branch.
+2. [Install India Compliance with the Bench CLI](../getting-started/installation#on-your-own-server). Use the `version-14` branch.
 3. Do all the checks below.
 4. Upgrade to version 15 or 16. [Version 14 is no longer supported](../versions).
 
@@ -55,9 +55,9 @@ You need a row with the type **Sales Reverse Charge** only if you make sales und
 
 ![Accounts tab of GST Settings with a separate row for each account type](./assets/migrating_from_v13_accounts.webp)
 
-To see the net GST that you owe for each GSTIN, open the [GST Balance](../gst-reports/miscellaneous_reports#gst-balance-report) report and tick **Show Summary**.
+To see the net GST that you owe for each GSTIN, open the [GST Balance](../gst-reports/miscellaneous_reports#gst-balance) report and tick **Show Summary**.
 
-### If you use different accounts for each rate or state {#accounts-by-rate}
+### If you use different accounts for each rate or state
 
 In version 13, your GST accounts looked like this:
 
@@ -85,7 +85,7 @@ In the Address list, also filter for addresses that have a link to a Customer, S
 
 ## Check your exempted items
 
-In version 13, 1 tick box marked an item as nil-rated or exempted. India Compliance makes all these items **Nil-Rated**. If an item is exempted, [change its item tax template](../configuration/how_gst_is_applied#item-tax-templates) to **Exempted**.
+In version 13, 1 tick box marked an item as nil-rated or exempted. India Compliance makes all these items **Nil-Rated**. If an item is exempted, [change its item tax template](../configuration/how_gst_is_applied#the-gst-rate) to **Exempted**.
 
 ## Know the new fields in transactions
 

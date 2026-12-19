@@ -23,7 +23,7 @@ You must report a credit note in <Term>GSTR-1</Term> by 30 November after the en
 
 ![Credit note made from the invoice to Malnad Silkweave Pvt Ltd for a discount of ₹20,000 with IGST of ₹3,600, submitted, then its IRN](./assets/credit_and_debit_notes.webm "The example on this page: Resilient Tech, in Gujarat, gives Malnad Silkweave Pvt Ltd, in Karnataka, a discount of ₹20,000 on an invoice of ₹1,00,000.")
 
-## Give a credit note to a customer {#sales-credit-note}
+## Give a credit note to a customer
 
 :::: steps
 
@@ -46,7 +46,7 @@ Malnad Silkweave Pvt Ltd gets a discount of ₹20,000, so Resilient Tech enters 
 
 ### Submit the credit note
 
-Click **Save**, then click **Submit**. If [e-Invoicing applies to you](../ewaybill-and-einvoice/gst_settings#e-invoice-settings), India Compliance gets the <Term>IRN</Term> of the credit note.
+Click **Save**, then click **Submit**. If [e-Invoicing applies to you](../ewaybill-and-einvoice/gst_settings#turn-on-e-invoicing), India Compliance gets the <Term>IRN</Term> of the credit note.
 
 ![Submitted credit note to Malnad Silkweave Pvt Ltd with its IRN and the invoice in Return Against](./assets/credit_and_debit_notes_irn.webp)
 
@@ -56,7 +56,7 @@ Click **Save**, then click **Submit**. If [e-Invoicing applies to you](../ewaybi
 The credit note to Malnad Silkweave Pvt Ltd has a total of -₹23,600. Your output IGST is ₹3,600 lower.
 :::
 
-## Raise the price with a debit note {#sales-debit-note}
+## Raise the price with a debit note
 
 ::: example
 Resilient Tech billed Tanvi Agro Foods LLP ₹60,000 for annual support. The contract says ₹70,000.
@@ -70,7 +70,7 @@ Resilient Tech billed Tanvi Agro Foods LLP ₹60,000 for annual support. The con
 3. Add the item. Enter the difference in **Rate**: 10000. India Compliance adds CGST of ₹900 and SGST of ₹900.
 4. Click **Save**, then click **Submit**. The total of the debit note is ₹11,800. If e-Invoicing applies to you, India Compliance gets its IRN too.
 
-## Return goods to a supplier {#purchase-return}
+## Return goods to a supplier
 
 When you return goods, the supplier gives you a credit note. In ERPNext, you record it as a debit note: a Purchase Invoice with **Is Return (Debit Note)** ticked. Your <Term>ITC</Term> goes down by its GST.
 
@@ -88,7 +88,7 @@ Resilient Tech bought 10 wireless keyboards from Navrang Computers LLP for ₹15
 
 ## Record a credit note from a supplier {#supplier-credit-note}
 
-If a supplier gives you a discount after the bill, it sends you a credit note. Record it as you [return goods](#purchase-return), with 1 change: keep the quantity, and enter the discount in **Rate**.
+If a supplier gives you a discount after the bill, it sends you a credit note. Record it as you [return goods](#return-goods-to-a-supplier), with 1 change: keep the quantity, and enter the discount in **Rate**.
 
 ::: example
 Rangrez Design Studio Pvt Ltd billed Resilient Tech ₹12,000 for a brochure design. It delivered late, so it sends credit note RDS/CN/25-26/044 for ₹2,000. Resilient Tech enters 2000 in **Rate**. India Compliance calculates IGST of -₹360, and the total is -₹2,360.
@@ -98,7 +98,7 @@ The credit note shows in your <Term>IMS</Term> too. To accept it there, see [Acc
 
 If a supplier sends a debit note, record it as a new Purchase Invoice for the difference. Enter the number of the debit note in **Supplier Invoice No**.
 
-## In your returns {#gst-returns}
+## In your returns
 
 GSTR-1 and <Term>GSTR-3B</Term> include a note in the month of its **Posting Date**.
 

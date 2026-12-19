@@ -18,7 +18,7 @@ structured_data:
       "@id": "https://docs.indiacompliance.app/docs/gst-reports/gstr1"
 ---
 
-# Prepare and file GSTR-1 {#gstr-1-beta}
+# Prepare and file GSTR-1
 
 India Compliance prepares your <Term k="gstr-1">GSTR-1</Term> from your sales in ERPNext, uploads it to the GST Portal and files it.
 
@@ -38,7 +38,7 @@ If you file every month, the due date is the 11th of the next month. If you file
 
 If you do not have API access, [file with a JSON file](#file-with-json).
 
-## Generate, upload and file {#file-gstr-1}
+## Generate, upload and file
 
 :::: steps
 
@@ -138,7 +138,7 @@ The status changes to **Filed**.
 
 If GSTR-1 shows a message, find the message and its fix in [Fix GST returns errors](./troubleshooting#preparing-gstr-1).
 
-## Change GSTR-1 before you file {#reset-gstr-1}
+## Change GSTR-1 before you file
 
 - If you submit or cancel an invoice of the period after you generate GSTR-1, an orange message shows. Click **Generate**, then click **Upload** again.
 
@@ -164,7 +164,7 @@ If you file every quarter, you can file a nil GSTR-1 only for the last month of 
 
 If you do not have API access, file GSTR-1 on the GST Portal with a JSON file.
 
-1. Do [steps 1 to 4](#file-gstr-1). In step 1, select the **Filing Preference** too. India Compliance cannot get it without API access.
+1. Do [steps 1 to 4](#generate-upload-and-file). In step 1, select the **Filing Preference** too. India Compliance cannot get it without API access.
 2. Open the **File** tab. It shows the GSTR-1 that you will file.
 3. Click **Download JSON**. Keep all the sections ticked and click **Download**.
 

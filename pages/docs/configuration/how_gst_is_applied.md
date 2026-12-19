@@ -20,13 +20,13 @@ On each transaction, India Compliance picks 3 things for you:
 
 | What it picks | Where it comes from |
 | --- | --- |
-| [CGST and SGST, or IGST](#tax-templates) | The state of the seller and the place of supply |
-| [The GST rate](#item-tax-templates) | The item tax template of the item |
+| [CGST and SGST, or IGST](#cgst-and-sgst-or-igst) | The state of the seller and the place of supply |
+| [The GST rate](#the-gst-rate) | The item tax template of the item |
 | [The GST accounts](#gst-accounts) | The **Accounts** tab of **GST Settings** |
 
 India Compliance creates the accounts and the templates when you create a company. This page shows how it picks the GST, and how you can change that. For the steps before your first invoice, see [Set up GST](./gst_setup).
 
-## CGST and SGST, or IGST {#tax-templates}
+## CGST and SGST, or IGST
 
 India Compliance compares the state of the seller with the place of supply. Then it picks a tax template:
 
@@ -50,7 +50,7 @@ The template changes in 2 cases:
 - **Reverse charge:** if **Is Reverse Charge** is ticked on the transaction, India Compliance picks the reverse charge template. If **Reverse Charge Applicable** is ticked on the supplier, India Compliance ticks it on the purchase for you. See [Reverse charge](./reverse_charge).
 - **Tax Category:** if the transaction has a **Tax Category** from the customer or the supplier, India Compliance picks the template of that category.
 
-### Transactions without GST {#no-gst}
+### Transactions without GST
 
 India Compliance adds no GST to these transactions:
 
@@ -59,11 +59,11 @@ India Compliance adds no GST to these transactions:
 - A purchase from a composition supplier.
 - A purchase from a supplier without a GSTIN, if it is not under reverse charge.
 
-### Get a deleted template back {#create-tax-template}
+### Get a deleted template back
 
 If you delete a tax template or a GST account by mistake, open the company. Click **Manage**, then click **Create Tax Template**. India Compliance creates only what is missing.
 
-## The GST rate {#item-tax-templates}
+## The GST rate
 
 The rate comes from the item tax template of the item, or of its item group. If there is none, the item gets the rate of the tax template. That is the **Default GST Rate** that you select when you create the company. It is 18% if you do not change it.
 
@@ -95,7 +95,7 @@ The template also decides where the item goes in GSTR-1:
 
 ![GST HSN Code 998314 with GST 18% in the Taxes table](./assets/how_gst_is_applied_hsn_code.webp)
 
-### Mark an item without ITC {#ineligible-itc}
+### Mark an item without ITC
 
 If you cannot claim <Term>ITC</Term> on an item, tick **Is Ineligible for Input Tax Credit** on its **Tax** tab. When you buy the item, India Compliance takes its GST out of your input accounts. The GST goes to the cost of the item, or to the **Default GST Expense Account** of the company.
 
@@ -105,7 +105,7 @@ A new company has 4 rows on the **Accounts** tab of **GST Settings**:
 
 - **Input:** the GST that you pay on purchases.
 - **Output:** the GST that you charge on sales.
-- **Purchase Reverse Charge** and **Sales Reverse Charge:** the GST under [reverse charge](./reverse_charge#accounts).
+- **Purchase Reverse Charge** and **Sales Reverse Charge:** the GST under [reverse charge](./reverse_charge#how-india-compliance-books-it).
 
 ![Accounts tab of GST Settings with the Input, Output and reverse charge rows of Resilient Tech](./assets/how_gst_is_applied_accounts.webp)
 

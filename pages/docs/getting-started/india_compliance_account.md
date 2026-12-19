@@ -18,15 +18,15 @@ structured_data:
 
 The India Compliance app is free. API credits pay for the requests that it sends to the government portals, for example to generate an e-Invoice or to file a return.
 
-The first 10,000 credits cost ₹0.50 each plus GST. [Credits after that cost less](#pricing). You can start with a [free trial](#free-trial).
+The first 10,000 credits cost ₹0.50 each plus GST. [Credits after that cost less](#what-credits-cost). You can start with a [free trial](#free-trial).
 
 ::: tip If your site is on Frappe Cloud
-[Frappe Cloud](https://frappecloud.com/dashboard/signup?referrer=99df7a8f) includes API access, so you do not need an account or credits. Go to [e-Invoice and e-Waybill setup](../ewaybill-and-einvoice/gst_settings#gsp-credentials).
+[Frappe Cloud](https://frappecloud.com/dashboard/signup?referrer=99df7a8f) includes API access, so you do not need an account or credits. Go to [e-Invoice and e-Waybill setup](../ewaybill-and-einvoice/gst_settings#connect-to-the-portals).
 
 If your site is logged in to an India Compliance Account, [log out of it](#api-credits-exhausted). If you do not, your site uses the credits of that account.
 :::
 
-## Open your account {#account-creation}
+## Open your account
 
 You need the System Manager role. 1 account is enough for all the companies and GSTINs on your site.
 
@@ -59,10 +59,10 @@ The free trial gives you 500 credits for 3 months. It starts when you verify you
 
 Tick **Enable API Features** in **GST Settings** and save. Then add your login for each portal:
 
-- For e-Invoice and e-Waybill, [add your API user](../ewaybill-and-einvoice/gst_settings#gsp-credentials).
+- For e-Invoice and e-Waybill, [add your API user](../ewaybill-and-einvoice/gst_settings#connect-to-the-portals).
 - For returns, complete the [GST Returns API setup](../purchase-reconciliation/purchase_reconciliation_setup).
 
-## Buy credits {#purchase-credits}
+## Buy credits
 
 ![Resilient Tech checking its balance of 1,240 credits, then calculating the price of 20,000 more](./assets/india_compliance_account.webm "The example on this page is Resilient Tech's order of 20,000 credits.")
 
@@ -75,7 +75,7 @@ In **India Compliance Account**, click **Purchase Credits**. Enter the number of
 ![Calculator for 20,000 credits: net amount ₹9,000, GST ₹1,620 and amount payable ₹10,620](./assets/india_compliance_account_price.webp)
 
 - The smallest order is 1,000 credits, for ₹590 with GST. You can buy only in multiples of 1,000.
-- Credits are non-refundable. If you are not sure [how many you need](#estimate-credits), buy a small number first.
+- Credits are non-refundable. If you are not sure [how many you need](#how-many-credits-you-need), buy a small number first.
 
 ### Check the billing details
 
@@ -131,7 +131,7 @@ To see the requests of today, open the report tomorrow.
 
 **Fix:**
 
-- If your site is not on Frappe Cloud, [buy credits](#purchase-credits).
+- If your site is not on Frappe Cloud, [buy credits](#buy-credits).
 - If your site is on Frappe Cloud, open **India Compliance Account** and click **Logout** under **Actions**. Your site then uses the API access that Frappe Cloud includes.
 
 Then select the failed invoices in the Sales Invoice list and click **Actions > Enqueue Bulk e-Invoice Generation**.
@@ -146,7 +146,7 @@ Then select the failed invoices in the Sales Invoice list and click **Actions > 
 
 **Fix:** write to [api-support@indiacompliance.app](mailto:api-support@indiacompliance.app). For the next order, correct the GSTIN in **Billing Details** before you pay.
 
-## What credits cost {#pricing}
+## What credits cost
 
 The price has 3 steps. Each price applies only to the credits in its step. This is the price of 20,000 credits:
 
@@ -159,7 +159,7 @@ The price has 3 steps. Each price applies only to the credits in its step. This 
 | GST at 18% | | ₹1,620 |
 | **Amount payable** | | **₹10,620** |
 
-### How many credits you need {#estimate-credits}
+### How many credits you need
 
 1. Count your e-Invoices. If you generate 1,500 e-Invoices a month, you need 18,000 credits a year.
 2. Count your e-Waybills. If each of these e-Invoices has an e-Waybill, you need 36,000 credits a year in total. If you do not print e-Waybills from ERPNext, [you can halve this](#use-fewer-credits).
@@ -212,7 +212,7 @@ If **Refresh and Validate GSTIN Status in Transactions** is ticked, India Compli
 
 On the days that you select, [Auto Reconciliation](../purchase-reconciliation/auto_reconcile) downloads the months of GSTR-2A and GSTR-2B that you do not have yet. If you do not need it, untick **Enable Auto Reconciliation** on the **Purchase Reconciliation** tab.
 
-## How long credits last {#validity}
+## How long credits last
 
 Credits are valid for 12 months. If you buy again before they expire, India Compliance also extends the credits that you have left.
 

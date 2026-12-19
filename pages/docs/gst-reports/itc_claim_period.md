@@ -21,7 +21,7 @@ The **ITC Claim Period** of a bill is the month whose [GSTR-3B](./gstr3b) claims
 If your supplier is registered under GST, you can claim the ITC only after the bill shows in your <Term>GSTR-2B</Term>. The last date is 30 November after the end of the financial year of the bill. If you file the annual return of that year before this date, you cannot claim the ITC after you file it.
 <small>Source: [Circular 193/05/2023-GST](https://gstcouncil.gov.in/sites/default/files/2024-06/circular-cgst-193.pdf) and [Circular 237/31/2024-GST](https://cbic-gst.gov.in/pdf/circular-237-31-2024-GST.pdf), CBIC</small>
 
-## How India Compliance sets it {#how-india-compliance-sets-itc-claim-period}
+## How India Compliance sets it
 
 | When | ITC Claim Period |
 | --- | --- |
@@ -46,7 +46,7 @@ On a Purchase Invoice, open the **More Info** tab. Under **GST Details**, select
 
 To claim the ITC later, select **Deferred**. The bill then stays out of GSTR-3B.
 
-## Defer the ITC of a supplier that files every quarter {#quarterly-purchase-invoice-with-itc-deferred-to-next-month}
+## Defer the ITC of a supplier that files every quarter
 
 ::: example
 Anand Facility Services files GSTR-1 every quarter. Resilient Tech gets a bill for ₹10,000 from them in November, with CGST ₹900 and SGST ₹900. The bill shows only in the GSTR-2B of December, after Anand Facility Services files for October to December. So Resilient Tech cannot claim the ₹1,800 in November.
@@ -59,7 +59,7 @@ Anand Facility Services files GSTR-1 every quarter. Resilient Tech gets a bill f
 2. In January, download the GSTR-2B of December and [reconcile your bills](../purchase-reconciliation/reconciling_purchase). The match changes the claim period to `122026`.
 3. Generate the GSTR-3B of December. The ₹1,800 shows in 4(A)(5).
 
-## Claim the ITC on reverse charge in the next month {#rcm-purchase-invoice-with-itc-claimed-in-a-different-month}
+## Claim the ITC on reverse charge in the next month
 
 ::: example
 In November, Resilient Tech gets a bill from Cirrusfield Cloud Inc in the USA. The bill is for $500, or ₹45,000 at ₹90 to the dollar. It is under <Term k="rcm">reverse charge</Term>, with IGST ₹8,100. The GSTR-3B of November shows the ₹8,100 in 2 rows: 3.1(d) for the tax you owe, and 4(A)(2) for the ITC.
@@ -74,7 +74,7 @@ The tax stays in the month of the posting date:
 | November 2026 | ₹8,100 | Not included |
 | December 2026 | Not included | ₹8,100 |
 
-If **Filter By** in your [GSTR-3B](./gstr3b#where-each-figure-comes-from) is **Posting Date**, the tax and the ITC are both in November.
+If **Filter By** in your [GSTR-3B](./gstr3b#find-the-row-of-a-document) is **Posting Date**, the tax and the ITC are both in November.
 
 ## If something goes wrong
 

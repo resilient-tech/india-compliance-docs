@@ -25,7 +25,7 @@ structured_data:
 
 India Compliance is a free, open-source app that adds Indian GST and TDS to [ERPNext](https://github.com/frappe/erpnext). It puts the GST on your invoices and bills, and prepares your GST returns from the same books.
 
-## Start here {#where-to-go-next}
+## Start here
 
 Do these in order:
 
@@ -42,7 +42,7 @@ Do these in order:
 
 :::
 
-## What you can do {#key-features}
+## What you can do
 
 ### Sales
 
@@ -50,7 +50,7 @@ Do these in order:
 | --- | --- |
 | Generate or cancel an e-Invoice, with its <Term>IRN</Term> and QR code | [Generate an e-Invoice](../ewaybill-and-einvoice/generating_e_invoice) |
 | Get an e-Waybill when you move goods | [Generate an e-Waybill](../ewaybill-and-einvoice/generating_e_waybill) |
-| Update the vehicle number of an e-Waybill, extend it or cancel it | [Update, extend or print an e-Waybill](../ewaybill-and-einvoice/generating_e_waybill#change-an-e-waybill) |
+| Update the vehicle number of an e-Waybill, extend it or cancel it | [Update, extend or print an e-Waybill](../ewaybill-and-einvoice/generating_e_waybill#update-extend-or-print-an-e-waybill) |
 | Make a credit note or a debit note | [Credit notes and debit notes](../configuration/credit_and_debit_notes) |
 | Make an export invoice, or sell to an SEZ unit | [Export or sell to an SEZ unit](../configuration/exports_and_sez) |
 

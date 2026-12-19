@@ -7,7 +7,7 @@ description: Follow the subcontracting documents in ERPNext from Purchase Order 
 topics: [subcontracting]
 related_docs:
   - /docs/configuration/job_work
-  - /docs/gst-reports/miscellaneous_reports#gst-job-work-stock-movement-report
+  - /docs/gst-reports/miscellaneous_reports#gst-job-work-stock-movement
 ---
 
 The [ERPNext subcontracting guide](https://docs.erpnext.com/docs/user/manual/en/subcontracting) explains the complete process.
@@ -89,7 +89,7 @@ When Subcontractor-A sends the 50 chairs back, Table-5A has this row:
 </table>
 </div>
 
-To see how ERPNext reports ITC-04 with India Compliance, read the [GST Job Work Stock Movement report](/docs/gst-reports/miscellaneous_reports#gst-job-work-stock-movement-report).
+To see how ERPNext reports ITC-04 with India Compliance, read the [GST Job Work Stock Movement report](/docs/gst-reports/miscellaneous_reports#gst-job-work-stock-movement).
 
 ## Subcontracting workflow
 
@@ -125,7 +125,7 @@ Use a Subcontracting Receipt to receive items from your supplier. In **Supplier 
 
 In **References**, link the receipt with the **Stock Entries** and the **Subcontracting Returns**. This records all the information that ITC-04 reporting needs.
 
-To enable e-Waybill generation for subcontracting in ERPNext with India Compliance, read the [e-Waybill settings](/docs/ewaybill-and-einvoice/gst_settings#e-waybill-settings).
+To enable e-Waybill generation for subcontracting in ERPNext with India Compliance, read the [e-Waybill settings](/docs/ewaybill-and-einvoice/gst_settings#choose-the-documents-for-e-waybills).
 
 ## Subcontracting scenarios
 

@@ -40,7 +40,7 @@ India Compliance then makes 2 changes:
 - **Track Changes** stays on for [the documents in the audit trail](#documents). You cannot turn it off for these documents.
 - **Delete Accounting and Stock Ledger entries on deletion of transaction** in **Accounts Settings** stays off. You cannot delete a transaction that has accounting or stock entries.
 
-## See who changed a document {#audit-trail-report}
+## See who changed a document
 
 1. Open the **Audit Trail** report. You need the System Manager role.
 2. In **Report**, select what you want to see:

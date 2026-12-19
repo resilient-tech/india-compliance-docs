@@ -14,9 +14,9 @@ structured_data:
       "@id": "https://docs.indiacompliance.app/docs/configuration/other_transaction"
 ---
 
-# Reverse ITC {#reversal-of-input-tax-credit}
+# Reverse ITC
 
-Use a Journal Entry to give back <Term>ITC</Term> that you claimed on a purchase. If the law blocks ITC on an item, [mark the item](./purchase_transaction#configurations) in place of this. India Compliance then reverses the ITC on each Purchase Invoice.
+Use a Journal Entry to give back <Term>ITC</Term> that you claimed on a purchase. If the law blocks ITC on an item, [mark the item](./purchase_transaction#mark-the-item) in place of this. India Compliance then reverses the ITC on each Purchase Invoice.
 
 :::: steps
 

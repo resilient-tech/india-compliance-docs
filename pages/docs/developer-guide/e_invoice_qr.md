@@ -18,10 +18,10 @@ structured_data:
 
 You can print the e-Invoice QR code on your own Sales Invoice print format. The **e-Invoice** and **GST Tax Invoice** print formats already have it.
 
-- If **Custom Format** is ticked on your print format, [add the code to the HTML](#custom-print-format).
-- If you made your print format in the print format builder, [add it in the builder](#standard-print-format).
+- If **Custom Format** is ticked on your print format, [add the code to the HTML](#add-it-to-an-html-print-format).
+- If you made your print format in the print format builder, [add it in the builder](#add-it-in-the-print-format-builder).
 
-## Add it to an HTML print format {#custom-print-format}
+## Add it to an HTML print format
 
 In the **HTML** of the print format, paste this code where you want the QR code:
 
@@ -43,7 +43,7 @@ The QR code shows only on an invoice that has an <Term>IRN</Term>. If you used *
 
 `invoice_data` has the other details of the e-Invoice, for example `AckNo`. For a full example, see the [HTML of the e-Invoice print format](https://github.com/resilient-tech/india-compliance/blob/version-16/india_compliance/gst_india/print_format/e_invoice/e_invoice.html).
 
-## Add it in the print format builder {#standard-print-format}
+## Add it in the print format builder
 
 1. Open your print format and click **Edit Format**.
 2. Drag **Custom HTML** to the place where you want the QR code.

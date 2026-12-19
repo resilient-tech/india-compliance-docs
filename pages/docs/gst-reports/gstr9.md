@@ -35,7 +35,7 @@ The pictures on this page show the reports of Resilient Tech for 2026-27.
 
 The GST Portal fills in these tables from your GSTR-1 and GSTR-3B. Compare them with your books.
 
-Open the [GST Sales Register](./miscellaneous_reports#gst-sales-register-report). In **Summary By**, select **Overview**.
+Open the [GST Sales Register](./miscellaneous_reports#gst-sales-register). In **Summary By**, select **Overview**.
 
 ![GST Sales Register for a full year, with one row for each type of sale](./assets/gstr9_sales_register_overview.webp)
 
@@ -107,7 +107,7 @@ Enter credit notes in 4I and 5H without the minus sign. **B2C (Others)** already
 
 The GST Portal fills in 6A with the <Term>ITC</Term> that you claimed in GSTR-3B. Compare it with your books first.
 
-Open the [GST Purchase Register](./miscellaneous_reports#gst-purchase-register-report). In **Summary By**, select **Overview**. If **ITC Available** is different from 6A, find the bill or the claim period that changed after you filed GSTR-3B.
+Open the [GST Purchase Register](./miscellaneous_reports#gst-purchase-register). In **Summary By**, select **Overview**. If **ITC Available** is different from 6A, find the bill or the claim period that changed after you filed GSTR-3B.
 
 ![Overview of the GST Purchase Register for a full year, with ITC Available, ITC Reversed and Ineligible ITC](./assets/gstr9_purchase_register_overview.webp)
 
@@ -141,7 +141,7 @@ A bill with blocked ITC shows 2 times: in its ITC group, such as **All Other ITC
 
 If a bill is under reverse charge, use only its **Posting Date**. You pay this tax for the month of the **Posting Date**, and the year you pay it decides the row. For example, if you post a March 2025 bill in April 2025, it stays in 4G, and in 6C, 6D or 6F.
 
-### 6H: ITC you reversed and claimed again {#reclaimed}
+### 6H: ITC you reversed and claimed again
 
 In the **Overview** of the GST Purchase Register, find **Reclaim of ITC Reversal**. Enter this ITC in 6H.
 
@@ -175,7 +175,7 @@ Table 7 is for the ITC of 2025-26 that you reversed. Leave out the reversals of 
 | 7D | You used capital goods for exempt sales (Rule 43) |
 | 7H | Any other reason |
 
-## Fill 8C, 8H1, 12 and 13 from next year's ITC {#after-march}
+## Fill 8C, 8H1, 12 and 13 from next year's ITC
 
 These rows are for the ITC of 2025-26 that you claimed or reversed after 31 March 2026. The last GSTR-3B that counts is the one for October 2026, if you filed it by 30 November 2026.
 <small>Source: [Notification 13/2025-Central Tax, CBIC](https://taxinformation.cbic.gov.in/view-pdf/1010462/ENG/Notifications) and [FAQ on GSTR-9 and GSTR-9C for FY 2024-25, GSTN](https://tutorial.gst.gov.in/downloads/news/combined_faq_on_gstr_9_and_9c_17122025.pdf)</small>
@@ -199,20 +199,20 @@ A Journal Entry that claims ITC again shows 2 times: in **All Other ITC** and in
 
 If you reversed the ITC for an unpaid bill, or because the supplier did not file GSTR-3B, leave the reclaim out of 13. It goes in 6H of next year's GSTR-9.
 
-## Fill 8E, 8F and 8G {#table-8}
+## Fill 8E, 8F and 8G
 
 The GST Portal fills in 8A from your <Term>GSTR-2B</Term>, 8B from 6B and 8H from 6E.
 
 - **8E and 8F:** 8D is the difference between your GSTR-2B and the ITC that you claimed. Use the [Purchase Reconciliation Tool](../purchase-reconciliation/reconciling_purchase) to find the bills behind it. Enter the ITC that you did not claim in 8E. Enter the ITC that you cannot claim in 8F.
 - **8G:** Open **Bill of Entry Summary** and use the total of the IGST column. This report has no GSTIN filter. If your company has more than one GSTIN, open each Bill of Entry to find its GSTIN.
 
-## Compare table 9, then fill tables 10 and 11 {#tables-9-to-11}
+## Compare table 9, then fill tables 10 and 11
 
-The GST Portal fills in table 9 from your GSTR-3Bs. Compare it with your books in [GST Balance](./miscellaneous_reports#gst-balance-report).
+The GST Portal fills in table 9 from your GSTR-3Bs. Compare it with your books in [GST Balance](./miscellaneous_reports#gst-balance).
 
 For tables 10 and 11, use your [GSTR-1s](./gstr1) for April to October 2026. If you added a sale of 2025-26 or increased its value, enter it in 10. If you decreased its value, enter it in 11.
 
-## Fill tables 17 and 18 from the HSN reports {#hsn-wise-summary-of-outward-and-inward-supplies}
+## Fill tables 17 and 18 from the HSN reports
 
 **Table 17:** Open **HSN-wise-summary of outward supplies**. If your turnover in 2024-25 was up to ₹5 crore, only the B2B sales are compulsory. Tick **Bifurcate HSN Summary** and use the B2B rows.
 
@@ -230,7 +230,7 @@ If **UQC** is **NA**, the row is a service. GSTR-9 does not accept **NA**. Selec
 
 <small>Source: GSTR-9 for FY 2025-26, in Notifications [13/2025](https://taxinformation.cbic.gov.in/view-pdf/1010462/ENG/Notifications) and [05/2026-Central Tax](https://taxinformation.cbic.gov.in/view-pdf/1010782/ENG/Notifications)</small>
 
-## If your turnover is above ₹5 crore, fill GSTR-9C {#gst-account-wise-summary}
+## If your turnover is above ₹5 crore, fill GSTR-9C {#if-your-turnover-is-above-5-crore-fill-gstr-9c}
 
 You file GSTR-9C with GSTR-9.
 <small>Source: [Circular 246/03/2025-GST, CBIC](https://cbic-gst.gov.in/pdf/cir-cgst-246-03-2025.pdf)</small>

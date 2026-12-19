@@ -23,7 +23,7 @@ An export and a sale to a unit in a Special Economic Zone (SEZ) are zero-rated. 
 
 ## Before you begin
 
-- Tick **Enable SEZ / Overseas Transactions** in [GST Settings](./gst_setup#general-settings).
+- Tick **Enable SEZ / Overseas Transactions** in [GST Settings](./gst_setup#turn-on-the-gst-settings-that-you-need).
 - Add the customer [with its address](./gst_setup#customers-and-suppliers). For a customer abroad, select **Overseas** in **GST Category**.
 - To sell with no IGST, [file an LUT on the GST Portal](https://tutorial.gst.gov.in/userguide/refund/Furnishing_of_Letter_of_Undertaking_for_Export_of_Goods_or_Services.htm) for the financial year, before the first sale.
 

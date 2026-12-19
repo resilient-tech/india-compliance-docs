@@ -17,13 +17,13 @@ structured_data:
 
 # Fix GST errors on invoices
 
-If an invoice shows a GST error, copy the message below its title. Open the search at the top of the page and paste the message. If there is no message but the GST is wrong, start with [the GST rate](#wrong-gst-amount).
+If an invoice shows a GST error, copy the message below its title. Open the search at the top of the page and paste the message. If there is no message but the GST is wrong, start with [the GST rate](#the-gst-rate-of-an-item-is-too-high-or-too-low).
 
 | Section | Read it when |
 | --- | --- |
 | [Item tax templates](#item-tax-templates) | The GST rate is wrong, or the message names a template |
 | [GST rows on the invoice](#gst-rows-on-the-invoice) | The taxes table has no GST, or wrong amounts |
-| [GST accounts](#proper-gst-account) | A GST row has the wrong tax or account |
+| [GST accounts](#gst-accounts) | A GST row has the wrong tax or account |
 | [HSN/SAC codes](#hsn-code) | The HSN/SAC code is too short or missing |
 | [GSTIN and place of supply](#gstin-and-place-of-supply) | The message names a GSTIN, a GST category, an address or Bill No, or a submitted invoice has the wrong address |
 | [Invoice numbers](#invoice-numbers) | The invoice number is longer than 16 characters |
@@ -32,7 +32,7 @@ Orders, receipts and delivery notes show the same messages. For a message about 
 
 ## Item tax templates
 
-### The GST rate of an item is too high or too low {#wrong-gst-amount .symptom}
+### The GST rate of an item is too high or too low {.symptom}
 
 India Compliance shows no message for this. For example, Resilient Tech sells 100 event T-shirts for ₹40,000. The GST rate for T-shirts is 5%, so the correct GST is ₹2,000. The invoice has ₹7,200, which is 18%.
 
@@ -44,7 +44,7 @@ India Compliance shows no message for this. For example, Resilient Tech sells 10
 
 ![Row of the T-shirts with an empty Item Tax Template](./assets/gst_errors_row.webp)
 
-- If the field is empty, as for the T-shirts, no template of the item fits this invoice. [Find the reason](#template-not-picked).
+- If the field is empty, as for the T-shirts, no template of the item fits this invoice. [Find the reason](#erpnext-does-not-select-the-item-tax-template).
 - If the field has a template for another rate, correct the template under **Taxes** on the item. If the item has no rows there, correct its item group. Then save the invoice. ERPNext changes the template on the invoice.
 - If the field has the right template, [the template does not have all the GST accounts](#missing-gst-account).
 
@@ -52,7 +52,7 @@ If the rate for an HSN code changes, you can [update all the items with that cod
 
 If you already submitted the invoice, cancel it and amend it. Then correct the new draft. If its e-Invoice is [more than 24 hours old](../ewaybill-and-einvoice/troubleshooting#e-invoice-can-only-be-cancelled-upto-24-hours-after-it-is-generated), create a credit note and a new invoice.
 
-### ERPNext does not select the item tax template {#template-not-picked .symptom}
+### ERPNext does not select the item tax template {.symptom}
 
 **Why:** no template under **Taxes** fits the invoice. ERPNext looks on the item first, then on its item group, then on the groups above that group. If no template fits, the item gets the rate of the invoice's own tax template.
 
@@ -110,13 +110,13 @@ If the item is taxable, do not change the template. Select a taxable template in
 
 ### The invoice has no GST rows, so its grand total has no tax {#the-invoice-has-no-gst .symptom}
 
-**Why:** the taxes table is empty. India Compliance leaves it empty [when GST does not apply](../configuration/how_gst_is_applied#tax-templates), and when your tax template is disabled or deleted. You can still save the invoice, but GSTR-1 counts its taxable items as nil-rated.
+**Why:** the taxes table is empty. India Compliance leaves it empty [when GST does not apply](../configuration/how_gst_is_applied#cgst-and-sgst-or-igst), and when your tax template is disabled or deleted. You can still save the invoice, but GSTR-1 counts its taxable items as nil-rated.
 
 **Fix:** if GST applies, select the tax template:
 
 - If the state of the seller is the **Place of Supply**, select the in-state template.
 - If the **Place of Supply** is another state, select the out-state template.
-- If you cannot find the template, enable it or [create it again](../configuration/how_gst_is_applied#tax-templates).
+- If you cannot find the template, enable it or [create it again](../configuration/how_gst_is_applied#cgst-and-sgst-or-igst).
 
 ### GST is not charged on freight {#gst-is-not-charged-on-freight .symptom}
 
@@ -144,7 +144,7 @@ For example, the T-shirts have ₹1,000 of freight. GST is now 5% of ₹41,000, 
 
 **Fix:** in the GST row, select **On Net Total** in **Type** and enter the **Tax Rate**.
 
-## GST accounts {#proper-gst-account}
+## GST accounts
 
 ### Row #1: Cannot charge CGST/SGST for inter-state supplies
 
@@ -156,9 +156,9 @@ For example, the T-shirts have ₹1,000 of freight. GST is now 5% of ₹41,000, 
 - If the state of the customer or supplier is wrong, correct their address. Then clear the customer or supplier on the invoice, and select it again.
 - If your own state is wrong, select the address of your company in the right state. On a purchase, the **Place of Supply** comes from this address.
 
-If the invoice is a hotel bill from another state, set **Place of Supply** to the state of the hotel. India Compliance then adds the CGST and SGST, and [marks the ITC as restricted](../configuration/purchase_transaction#itc-ineligibility).
+If the invoice is a hotel bill from another state, set **Place of Supply** to the state of the hotel. India Compliance then adds the CGST and SGST, and [marks the ITC as restricted](../configuration/purchase_transaction#record-itc-that-you-cannot-claim).
 
-If you [changed the address on a submitted invoice](#wrong-address-on-submitted-invoice), the new address changes the tax. Cancel the invoice and amend it.
+If you [changed the address on a submitted invoice](#a-submitted-invoice-has-the-address-of-the-wrong-office), the new address changes the tax. Cancel the invoice and amend it.
 
 ### Row #1: Cannot charge IGST for intra-state supplies
 
@@ -166,7 +166,7 @@ If you [changed the address on a submitted invoice](#wrong-address-on-submitted-
 
 **Fix:** if your state and the state of the customer or supplier are right, select the in-state tax template. If one is wrong, [correct the address](#row-1-cannot-charge-cgst-sgst-for-inter-state-supplies).
 
-If you [changed the address on a submitted invoice](#wrong-address-on-submitted-invoice), the new address changes the tax. Cancel the invoice and amend it.
+If you [changed the address on a submitted invoice](#a-submitted-invoice-has-the-address-of-the-wrong-office), the new address changes the tax. Cancel the invoice and amend it.
 
 ### Row #1: Output Tax IGST - RT is not a valid GST account for this transaction
 
@@ -218,7 +218,7 @@ If you [changed the address on a submitted invoice](#wrong-address-on-submitted-
 
 ## GSTIN and place of supply
 
-### A submitted invoice has the address of the wrong office {#wrong-address-on-submitted-invoice .symptom}
+### A submitted invoice has the address of the wrong office {.symptom}
 
 India Compliance shows no message for this. For example, Resilient Tech books a consulting bill of ₹20,000 from Vistaar Consulting Pvt Ltd, with IGST of ₹3,600. It books the bill against the Mumbai office, GSTIN 27AAECV0000K1ZO. But the bill came from the Bengaluru office, GSTIN 29AAECV0000K1ZK.
 
@@ -241,7 +241,7 @@ After the change, if you generated the GSTR-1 of the month of a Sales Invoice, c
 
 **Why:** the invoice gets your GSTIN from the address of your company, but no address is selected. On a purchase, the message names the billing address.
 
-**Fix:** select the address of your company. If the list has no address, [add it with its GSTIN](../configuration/gst_setup#company-gstin-and-address).
+**Fix:** select the address of your company. If the list has no address, [add it with its GSTIN](../configuration/gst_setup#add-the-address-of-your-company).
 
 ### GST Category should be one of Unregistered or Overseas
 
@@ -269,7 +269,7 @@ After the change, if you generated the GSTR-1 of the month of a Sales Invoice, c
 
 ## Invoice numbers
 
-### Naming Series should not exceed 16 characters for GST {#document-name}
+### Naming Series should not exceed 16 characters for GST
 
 **Why:** an invoice number must have 16 characters or fewer. It can have only letters, digits, `-` and `/`.
 <small>Source: [Form GSTR-1 FAQs, GST Portal](https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm) and [Rule 46(b), CGST Rules 2017](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule46_v1.00.html)</small>

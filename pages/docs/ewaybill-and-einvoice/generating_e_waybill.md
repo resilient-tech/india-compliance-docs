@@ -23,13 +23,13 @@ structured_data:
 
 India Compliance gets the <Term>e-Waybill</Term> for your goods from the [e-Waybill portal](https://ewaybillgst.gov.in/). If you are not sure that you need one, see [When an e-Waybill is due](./gst_settings#when-an-e-waybill-is-due).
 
-## Before you begin {#prerequisites}
+## Before you begin
 
 - [Connect to the portals and choose your documents](./gst_settings) for e-Waybills.
 
-If you do not have API access, [use a JSON file](#e-waybill-json-genration).
+If you do not have API access, [use a JSON file](#generate-e-waybills-with-a-json-file).
 
-## Generate it when you submit {#e-waybill-generation-using-api}
+## Generate it when you submit
 
 ![Sales Invoice for 300 m of cotton to Bengaluru with a vehicle, submitted, then its e-Waybill number](./assets/generating_e_waybill.webm "Aarav Textiles Pvt Ltd sells 300 m of cotton fabric to Rangoli Apparels Pvt Ltd for ₹58,275. An e-Waybill is due.")
 
@@ -39,7 +39,7 @@ If you do not have API access, [use a JSON file](#e-waybill-json-genration).
 
 2. Submit the invoice. If an e-Waybill is due, India Compliance gets it. Its number shows in **e-Waybill No.** on the **Details** tab.
 
-## Generate it from the menu {#supported-doctypes-to-generate-e-waybill}
+## Generate it from the menu
 
 If the Sales Invoice has no e-Waybill after you submit it, generate the e-Waybill from the menu. Do the same for every other document: a Purchase Invoice, Delivery Note, Purchase Receipt, Stock Entry, Subcontracting Receipt or Asset Movement (version 16 onwards).
 
@@ -54,9 +54,9 @@ If the Sales Invoice has no e-Waybill after you submit it, generate the e-Waybil
 
 ![Generate e-Waybill dialog with Part A and Part B complete](./assets/generating_e_waybill_dialog.webp)
 
-If the button says **Generate (Part A)**, the details in Part B are not complete. With a **GST Transporter ID**, you can generate Part A now and [update the vehicle](#update-vehicle-information) later.
+If the button says **Generate (Part A)**, the details in Part B are not complete. With a **GST Transporter ID**, you can generate Part A now and [update the vehicle](#update-the-vehicle) later.
 
-## Update, extend or print an e-Waybill {#change-an-e-waybill}
+## Update, extend or print an e-Waybill
 
 These actions are in the **e-Waybill** menu of the document. You need API access for them.
 
@@ -64,7 +64,7 @@ These actions are in the **e-Waybill** menu of the document. You need API access
 
 If **Attach e-Waybill Print After Generation** is on in **GST Settings**, a new PDF replaces the old one when you update or extend an e-Waybill.
 
-### Update the transporter {#update-transporter-details}
+### Update the transporter
 
 If another transporter moves the goods, update the e-Waybill before it expires.
 
@@ -74,7 +74,7 @@ If another transporter moves the goods, update the e-Waybill before it expires.
 
 ![Update Transporter dialog with Sahyog Roadlines Pvt Ltd and its GST Transporter ID](./assets/e_waybill_menu_transporter.webp)
 
-### Update the vehicle {#update-vehicle-information}
+### Update the vehicle
 
 If the vehicle changes, or if the e-Waybill has only Part A, update the vehicle before the e-Waybill expires.
 
@@ -84,7 +84,7 @@ If the vehicle changes, or if the e-Waybill has only Part A, update the vehicle 
 
 ![Update Vehicle Information dialog with the new vehicle at Pune and the reason Due to Break Down](./assets/e_waybill_menu_vehicle.webp)
 
-### Extend the validity {#extend-e-waybill-validity}
+### Extend the validity
 
 You can extend an e-Waybill from 8 hours before it expires until 8 hours after it expires.
 
@@ -131,7 +131,7 @@ You can cancel an e-Waybill within 24 hours of generating it.
 
 If you do not have API access, cancel the e-Waybill on the e-Waybill portal. Then click **e-Waybill > Mark as Cancelled** to record it.
 
-## See the history of an e-Waybill {#e-waybill-logs}
+## See the history of an e-Waybill
 
 Open the **e-Waybill Log**. India Compliance creates one for each e-Waybill, with its validity and its cancellation.
 
@@ -141,7 +141,7 @@ Each later change is a comment on the log.
 
 ![Comment on an e-Waybill Log with the old and the new vehicle](./assets/e_waybill_menu_log_comment.webp)
 
-## Generate e-Waybills in bulk {#bulk-e-waybill-generation}
+## Generate e-Waybills in bulk
 
 If you have API access, generate the e-Waybills of many Sales Invoices together:
 
@@ -151,12 +151,12 @@ If you have API access, generate the e-Waybills of many Sales Invoices together:
 
 ![3 Sales Invoices selected, with the e-Waybill actions in the Actions menu](./assets/generating_e_waybill_bulk.webp)
 
-## Generate e-Waybills with a JSON file {#e-waybill-json-genration}
+## Generate e-Waybills with a JSON file
 
 If you do not have API access, generate the e-Waybills on the e-Waybill portal yourself.
 
 1. Open the submitted document and click **e-Waybill > Generate**.
-2. Enter the transport details, as in [steps 2 to 4](#supported-doctypes-to-generate-e-waybill). Then click **Download JSON**.
+2. Enter the transport details, as in [steps 2 to 4](#generate-it-from-the-menu). Then click **Download JSON**.
 3. Log in to the [e-Waybill portal](https://ewaybillgst.gov.in/) and open **e-Waybill > Generate Bulk**.
 4. Choose the JSON file and click **Upload**. Then click **Generate**.
 5. In ERPNext, open the document and click **e-Waybill > Mark as Generated**. Enter the number, the date and the validity of the e-Waybill, then click **Update**.
@@ -171,11 +171,11 @@ To download 1 JSON file for many Sales Invoices:
 
 If the document has no **e-Waybill** menu, **Enable API Features** is off in **GST Settings**. You can turn it on only if your site has API access. Until then, download the JSON file from the **Sales Invoice** list.
 
-## e-Waybill for job work {#e-waybill-for-subcontracting-inward}
+## e-Waybill for job work
 
 In job work, the goods move on a delivery challan, without a tax invoice. In ERPNext, the delivery challan is a **Stock Entry**. You can generate an e-Waybill from it when you send goods for job work, and when you are the job worker.
 
-First, tick **Enable e-Waybill Generation for Subcontracting and Material Transfer** in [GST Settings](./gst_settings#e-waybill-settings).
+First, tick **Enable e-Waybill Generation for Subcontracting and Material Transfer** in [GST Settings](./gst_settings#choose-the-documents-for-e-waybills).
 
 1. Create the Stock Entry with the purpose for your case:
 
@@ -188,9 +188,9 @@ First, tick **Enable e-Waybill Generation for Subcontracting and Material Transf
    If you are the job worker, create the Stock Entry from the **Subcontracting Inward Order**. India Compliance copies the **Bill From** address (your company) and the **Bill To** address (your customer) from the order. You can change them.
 
 2. Submit the Stock Entry.
-3. [Generate the e-Waybill from the menu](#supported-doctypes-to-generate-e-waybill). India Compliance sets the **Document Type** to **Delivery Challan**, and it sets the **Sub Supply Type** from the purpose. For a job worker, this is **Others** with the description "Job Work Delivery" or "Return Raw Material".
+3. [Generate the e-Waybill from the menu](#generate-it-from-the-menu). India Compliance sets the **Document Type** to **Delivery Challan**, and it sets the **Sub Supply Type** from the purpose. For a job worker, this is **Others** with the description "Job Work Delivery" or "Return Raw Material".
 
-### Value of the materials from your customer {#value-of-customer-provided-materials}
+### Value of the materials from your customer
 
 The raw materials from your customer are not in your stock value. But the delivery challan and the e-Waybill must show their value.
 <small>Source: [Rule 55 of the CGST Rules, CBIC](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule55_v1.00.html)</small>
@@ -201,7 +201,7 @@ India Compliance calculates this value from the materials that you received agai
 
 Version 16 onwards, you can generate an e-Waybill from an Asset Movement. Use it when you move a machine or other asset to another place, with no sale.
 
-First, tick **Enable e-Waybill Generation from Asset Movement** in [GST Settings](./gst_settings#e-waybill-settings). You need API access for it, even to download a JSON file.
+First, tick **Enable e-Waybill Generation from Asset Movement** in [GST Settings](./gst_settings#choose-the-documents-for-e-waybills). You need API access for it, even to download a JSON file.
 
 ![Asset Movement of a rapier loom to the weaving unit, then its e-Waybill number](./assets/e_waybill_asset_movement.webm "Aarav Textiles moves a rapier loom from its mill in Pandesara to its weaving unit in Sachin. Both are in Surat, with the same GSTIN.")
 
@@ -222,7 +222,7 @@ First, tick **Enable e-Waybill Generation from Asset Movement** in [GST Settings
    If the asset goes to another GSTIN, select the GST template in **Taxes and Charges Template** on the **Details** tab, as on a sale.
 
 3. Submit the Asset Movement. India Compliance does not generate the e-Waybill on submit.
-4. [Generate the e-Waybill from the menu](#supported-doctypes-to-generate-e-waybill). In **Sub Supply Type**, select why the asset moves. If both addresses have the same GSTIN, you can select **For Own Use**.
+4. [Generate the e-Waybill from the menu](#generate-it-from-the-menu). In **Sub Supply Type**, select why the asset moves. If both addresses have the same GSTIN, you can select **For Own Use**.
 
    ![Generate e-Waybill dialog for the Asset Movement with Delivery Challan and For Own Use](./assets/e_waybill_asset_movement_stills_dialog.webp)
 

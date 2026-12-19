@@ -23,7 +23,7 @@ India Compliance downloads <Term>GSTR-2A</Term> and <Term>GSTR-2B</Term> on the 
 
 - Complete the [GST Returns API setup](./purchase_reconciliation_setup).
 
-## Steps {#setup-auto-reconciliation}
+## Steps
 
 :::: steps
 
@@ -65,4 +65,4 @@ On the next day that you ticked, open **Purchase Reconciliation Tool** and click
 ## If auto reconciliation does not run
 
 - If **Use API in Sandbox Mode?** is ticked in **GST Settings**, untick it. Auto reconciliation does not run in sandbox mode.
-- If the API access period on the GST Portal is over, [turn on API access and select the GSP and the ASP again](./purchase_reconciliation_setup#configuration-on-gst-portal). Then do [step 2](#log-in-to-the-gst-portal-for-each-gstin) again.
+- If the API access period on the GST Portal is over, [turn on API access and select the GSP and the ASP again](./purchase_reconciliation_setup#turn-on-api-access-on-the-gst-portal). Then do [step 2](#log-in-to-the-gst-portal-for-each-gstin) again.

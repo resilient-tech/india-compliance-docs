@@ -18,14 +18,14 @@ structured_data:
 
 India Compliance gets the <Term>IRN</Term> and the QR code of a Sales Invoice from the [e-Invoice portal](https://einvoice1.gst.gov.in/).
 
-If [e-Invoicing applies to you](./gst_settings#e-invoice-settings), you must have an e-Invoice for each sale to a customer with a GSTIN, and for each export.
+If [e-Invoicing applies to you](./gst_settings#turn-on-e-invoicing), you must have an e-Invoice for each sale to a customer with a GSTIN, and for each export.
 <small>Source: [Steps for e-Invoicing, GST Portal](https://tutorial.gst.gov.in/downloads/news/pamphlet_e_invoice_overview_updated_on_17_08_2023_approved_final.pdf)</small>
 
-## Before you begin {#prerequisites}
+## Before you begin
 
 - [Connect to the portals and turn on e-Invoicing](./gst_settings).
 
-## Generate an e-Invoice {#generating-e-invoice}
+## Generate an e-Invoice
 
 Submit the Sales Invoice. India Compliance gets the IRN and the QR code from the portal, and the IRN shows on the invoice.
 
@@ -33,7 +33,7 @@ Submit the Sales Invoice. India Compliance gets the IRN and the QR code from the
 
 If an e-Waybill is due and the invoice has the transport details, India Compliance gets the e-Waybill at the same time. If some transport details are missing, [generate or update the e-Waybill](./generating_e_waybill) after the e-Invoice.
 
-### Generate it yourself {#manual-trigger}
+### Generate it yourself
 
 If the invoice has no IRN after you submit it, generate the e-Invoice from the menu. You need this when **Automatically Generate e-Invoice on Invoice Submission** is off, or when the e-Invoice failed.
 
@@ -50,7 +50,7 @@ You can still generate the e-Invoice. India Compliance then gets only the IRN, b
 
 For the next invoice, generate the e-Invoice first. India Compliance then gets the e-Waybill with it.
 
-## Cancel an e-Invoice {#cancelling-e-invoice}
+## Cancel an e-Invoice
 
 ::: warning
 You can cancel an e-Invoice within 24 hours of generating it.
@@ -82,7 +82,7 @@ The e-Invoice portal cancels an e-Invoice only within 24 hours. For an older e-I
 
 If **Automatically Cancel e-Invoice on Invoice Cancellation** is off, the list cancels only the invoices. Within 24 hours, open each cancelled invoice and click **e-Invoice > Cancel**.
 
-### After 24 hours {#cancel-after-24-hours}
+### After 24 hours
 
 An e-Invoice is a legal record, and you cannot cancel it after 24 hours. Keep the Sales Invoice, and make a [credit note or a debit note](../configuration/credit_and_debit_notes) for the difference.
 
@@ -115,14 +115,14 @@ India Compliance generates the e-Invoice from a Purchase Invoice if all of these
 - **Is Reverse Charge** is ticked.
 - The supplier has no GSTIN. This is an unregistered supplier, or an overseas supplier of services.
 - The invoice is not an opening entry.
-- The posting date is on or after both **e-Invoice Applicable From** and **e-Invoice from Purchase Invoice Applicable From** in [GST Settings](./gst_settings#e-invoice-settings).
+- The posting date is on or after both **e-Invoice Applicable From** and **e-Invoice from Purchase Invoice Applicable From** in [GST Settings](./gst_settings#turn-on-e-invoicing).
 
-### Before you submit {#before-you-start}
+### Before you submit
 
 - Set a naming series for these Purchase Invoices. The invoice number can have at most 16 characters: letters, digits, dash (-) and slash (/). For example, `RCM/26-27/0001` is valid, but `ACC-PINV-2026-00001` is too long. You cannot save a self-invoice with an invalid number.
 - Set the **Supplier Address**. If you import services, the e-Invoice shows the country of this address.
 
-### Generate and cancel it {#generating-and-cancelling}
+### Generate and cancel it
 
 Submit the Purchase Invoice. India Compliance gets the IRN, as it does for a Sales Invoice. The **e-Invoice** menu, the settings and the 24 hours to cancel are the same too.
 

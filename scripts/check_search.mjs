@@ -55,7 +55,7 @@ const sections = []
 const elsewhere = {
     '/docs/gst-reports/miscellaneous_reports#sales': 'one word, and the Sales group and its pages rank first',
     '/docs/gst-reports/miscellaneous_reports#job-work': 'the page "Job work and ITC-04" owns the topic',
-    '/docs/miscellaneous/transaction_validations#proper-gst-account': 'an error page ranks below "Check your GST accounts" on a docs page',
+    '/docs/miscellaneous/transaction_validations#gst-accounts': 'an error page ranks below "Check your GST accounts" on a docs page',
     '/docs/miscellaneous/transaction_validations#hsn-code': 'an error page ranks below "Add an HSN/SAC code to each item" on a docs page',
 }
 const words = (value) => value.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)

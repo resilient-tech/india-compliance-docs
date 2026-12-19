@@ -58,7 +58,7 @@ If the message is about API credits or the connection to the GSP, see [Fix e-Inv
 
 **Why:** API access is off for your GSTIN on the GST Portal, or its period is over. You also see this message if the **Returns** row in **GST Settings** has your e-Invoice username.
 
-**Fix:** [turn on API access and select the GSP and the ASP](../purchase-reconciliation/purchase_reconciliation_setup#configuration-on-gst-portal) again on the GST Portal. Then make sure that the **Returns** row has the username that you use to log in to the GST Portal. See [GST Returns API setup](../purchase-reconciliation/purchase_reconciliation_setup#configuration-on-gst-portal).
+**Fix:** [turn on API access and select the GSP and the ASP](../purchase-reconciliation/purchase_reconciliation_setup#turn-on-api-access-on-the-gst-portal) again on the GST Portal. Then make sure that the **Returns** row has the username that you use to log in to the GST Portal. See [GST Returns API setup](../purchase-reconciliation/purchase_reconciliation_setup#turn-on-api-access-on-the-gst-portal).
 
 ## Preparing GSTR-1
 
@@ -269,7 +269,7 @@ To see when to use each action, read [Invoice Management System](./gst_ims).
 
 ## GST Balance report
 
-To see what the report shows, read [GST Balance](./miscellaneous_reports#gst-balance-report).
+To see what the report shows, read [GST Balance](./miscellaneous_reports#gst-balance).
 
 ### Some transactions use GST accounts but have no Company GSTIN, so this report may be incorrect. Use Update GSTIN to fix them.
 

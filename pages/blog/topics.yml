@@ -12,7 +12,7 @@ accounting:
 tax-rates:
   label: Tax rates
   description: GST rates, nil-rated and exempt supplies, and rate changes on items.
-  docs: /docs/configuration/how_gst_is_applied#item-tax-templates
+  docs: /docs/configuration/how_gst_is_applied#the-gst-rate
 subcontracting:
   label: Subcontracting
   description: Job work, ITC-04, and the subcontracting documents in ERPNext.

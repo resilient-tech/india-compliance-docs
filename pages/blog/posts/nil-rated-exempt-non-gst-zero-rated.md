@@ -6,7 +6,7 @@ authors: [smit-vora]
 description: Tell nil-rated, exempt, non-GST and zero-rated supplies apart, and see how India Compliance shows each in e-Invoice and GSTR-1.
 topics: [tax-rates, returns]
 related_docs:
-  - /docs/configuration/how_gst_is_applied#no-gst
+  - /docs/configuration/how_gst_is_applied#transactions-without-gst
   - /docs/gst-reports/gstr1
 ---
 

@@ -27,11 +27,11 @@ Do this before the 14th of the next month. On that day, the GST Portal prepares 
 
 Complete the [GST Returns API setup](../purchase-reconciliation/purchase_reconciliation_setup).
 
-## Download, take action and upload {#review-transactions}
+## Download, take action and upload
 
 :::: steps
 
-### Download the list {#download-invoices-from-gstn}
+### Download the list
 
 Open **GST Invoice Management System** and select your **Company GSTIN**. In **GSTR-3B Period**, select the month of the <Term>GSTR-3B</Term> that you will file next. Then click **Download Invoices**.
 
@@ -73,7 +73,7 @@ Resilient Tech has 4 documents for July 2026:
 
 To accept every **Exact Match** together, tick **Exact Match** in the **Match Summary** tab. Then click **Actions > Accept**.
 
-### Upload your actions {#upload-to-gstn}
+### Upload your actions
 
 If you downloaded the list some days ago, click **Download Invoices** again. India Compliance adds the new documents and keeps your actions.
 
@@ -81,7 +81,7 @@ Click **Upload Invoices**. Wait for the message "Uploaded Invoices Successfully"
 
 ![2 documents Accepted, 1 Pending and 1 Rejected, with Upload Invoices at the top right](./assets/gst_ims_stills_upload.webp)
 
-- If you upload on or after the 14th, [regenerate GSTR-2B](./gstr3b#regenerate) to include your actions.
+- If you upload on or after the 14th, [regenerate GSTR-2B](./gstr3b#change-gstr-3b-before-you-file) to include your actions.
 - If the GSTR-3B of the month before is not filed, file it first. Then generate GSTR-2B in IMS on the GST Portal.
 
 ::::
@@ -99,7 +99,7 @@ If a document is yours but shows **Only in 2A/2B**, open it first:
 - If it is not in your books, click **Create**. Add the items and submit the Purchase Invoice.
 - If it is in your books, select the Purchase Invoice in **Document Name** and click **Link**.
 
-If an amount is different, [correct the mismatch](../purchase-reconciliation/reconciling_purchase#when-the-amounts-differ) before you accept. If only the **Bill No** or **Bill Date** is different, [copy it from the supplier](../purchase-reconciliation/reconciling_purchase#copy-details-from-gstr2a-2b).
+If an amount is different, [correct the mismatch](../purchase-reconciliation/reconciling_purchase#find-the-error-in-a-mismatch) before you accept. If only the **Bill No** or **Bill Date** is different, [copy it from the supplier](../purchase-reconciliation/reconciling_purchase#correct-the-bill-number-or-date).
 
 ## Reject an invoice that is not yours
 
