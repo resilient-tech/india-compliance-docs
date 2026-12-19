@@ -7,49 +7,12 @@
 // Run: node scripts/check_search.mjs [site or built folder]   (default https://docs.indiacompliance.app)
 // CI passes the built site, pages/.vitepress/dist, because the live site turns away GitHub's runners.
 
-import { existsSync, readFileSync } from 'node:fs'
+import { errorPages, headings, readPage, splitCode, text } from './error_headings.mjs'
 
 const site = (process.argv[2] ?? 'https://docs.indiacompliance.app').replace(/\/$/, '')
-const built = existsSync(site)
-const pages = [
-    '/docs/ewaybill-and-einvoice/troubleshooting',
-    '/docs/gst-reports/troubleshooting',
-    '/docs/miscellaneous/transaction_validations',
-]
 
 // The public search-only key from pages/.vitepress/config.mjs.
 const algolia = { appId: 'RFULW5EJJD', apiKey: '1037e3c97bcd3fc44e18ce6ddcac5965', index: 'indiacompliance' }
-
-const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
-
-function text(html) {
-    return html
-        .replace(/<a class="header-anchor"[\s\S]*?<\/a>/g, '')
-        .replace(/<[^>]+>/g, '')
-        .replace(/&(#x?[0-9a-f]+|\w+);/gi, (whole, name) => {
-            if (name[0] !== '#') return entities[name.toLowerCase()] ?? whole
-            return String.fromCodePoint(name[1].toLowerCase() === 'x' ? parseInt(name.slice(2), 16) : Number(name.slice(1)))
-        })
-        .replace(/[​­]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim()
-}
-
-async function headings(path) {
-    let html
-    if (built) html = readFileSync(`${site}${path}.html`, 'utf8')
-    else {
-        const response = await fetch(site + path)
-        if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`)
-        html = await response.text()
-    }
-    // The search filters by the page language, as VitePress does.
-    const lang = /<html[^>]*\slang="([^"]+)"/.exec(html)?.[1]
-    const found = [...html.matchAll(/<h3\b[^>]*?\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h3>/g)].map(([, id, inner]) => ({ path, id, title: text(inner) }))
-    // A page that moved, or markup the pattern no longer reads, would otherwise pass with nothing checked.
-    if (!found.length) throw new Error(`${path}: no ### headings found; check the page address and its markup`)
-    return { lang, found }
-}
 
 async function topHit(query, lang) {
     const response = await fetch(`https://${algolia.appId}-dsn.algolia.net/1/indexes/${algolia.index}/query`, {
@@ -65,13 +28,13 @@ async function topHit(query, lang) {
 }
 
 const checks = []
-for (const path of pages) {
-    const { lang, found } = await headings(path)
+for (const path of errorPages) {
+    const { lang, found } = await headings(site, path)
     for (const heading of found) {
         // "2150: Duplicate IRN" is searched as "2150" and as "Duplicate IRN".
-        const coded = /^(\d{3,5}):\s*(.+)$/.exec(heading.title)
-        if (coded) checks.push({ ...heading, lang, kind: 'code', query: coded[1] })
-        checks.push({ ...heading, lang, kind: 'message', query: coded ? coded[2] : heading.title })
+        const coded = splitCode(heading.title)
+        if (coded) checks.push({ ...heading, lang, kind: 'code', query: coded.code })
+        checks.push({ ...heading, lang, kind: 'message', query: coded ? coded.message : heading.title })
     }
 }
 
@@ -95,7 +58,7 @@ const failed = checks.filter((check) => !check.ok)
 console.log(`\n${checks.length - failed.length} of ${checks.length} searches land on their own heading.`)
 
 // Search shows each hit under its sidebar group, read at crawl time; a renamed group stays stale until the next crawl.
-const sidebar = built ? readFileSync(`${site}/docs/getting-started/introduction.html`, 'utf8') : await (await fetch(`${site}/docs/getting-started/introduction`)).text()
+const sidebar = await readPage(site, '/docs/getting-started/introduction')
 const groups = new Set([...sidebar.matchAll(/<h2 class="text"[^>]*><bdi[^>]*>([^<]+)</g)].map(([, name]) => text(name)).concat('Blog'))
 const indexed = new Set()
 for (let p = 0; ; p++) {
