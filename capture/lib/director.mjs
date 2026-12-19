@@ -12,6 +12,14 @@ const STILL_WIDTH = 960;
 // A phone still is the whole page at this width, 800 px at 2x, and tall enough that a stacked form never scrolls.
 const PHONE_WIDTH = 400;
 const PHONE_HEIGHT = 2400;
+// A phone page caps its title at 125 px, so a still would end a name in "...": the title takes the room it needs,
+// and when it is long the buttons move under it, on the right.
+const PHONE_HEAD = `
+  .page-head .es-breadcrumbs, .page-head .es-breadcrumbs__label { max-width: none !important }
+  .page-head .title-area { overflow: visible !important }
+  .page-head, .page-head .page-head-content { height: auto !important; flex-wrap: wrap !important; row-gap: 8px }
+  .page-head .standard-items-section { margin-left: auto }
+`;
 // The ring is docs green; a dark still takes the green VitePress uses on a dark page.
 const RING = { light: "#18794e", dark: "#3dd68c" };
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -419,7 +427,7 @@ function director(page, events, now, capture, still, crops, captureDark) {
           await sleep(900);
         }
         // A toast, and the bottom bar of the phone layout, would sit over the still.
-        const css = `.es-toast-container, #alert-container, .desk-mobile-nav { display: none !important }\n${phone.css ?? ""}`;
+        const css = [".es-toast-container, #alert-container, .desk-mobile-nav { display: none !important }", PHONE_HEAD, phone.css ?? ""].join("\n");
         await page.addStyleTag({ content: css }).then((h) => h.evaluate((el) => (el.id = "docs-phone-css")));
         // The desk gives a report table on a phone the screen's height, which on a page this tall leaves the totals far below,
         // so each table ends at its last row for the still. A table drawn shorter than its rows would draw none.
@@ -431,6 +439,17 @@ function director(page, events, now, capture, still, crops, captureDark) {
             return was;
           }),
         );
+        // A phone's tab bar scrolls sideways: it shows the active tab, and a tab the edge would cut is left out.
+        await page.evaluate(() => {
+          for (const bar of document.querySelectorAll(".form-tabs-list .form-tabs")) {
+            bar.querySelector(".nav-link.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+            const { left, right } = bar.getBoundingClientRect();
+            for (const tab of bar.querySelectorAll(".nav-item")) {
+              const r = tab.getBoundingClientRect();
+              if (r.width && (r.left < left - 1 || r.right > right + 1)) tab.dataset.docsCut = tab.style.visibility = "hidden";
+            }
+          }
+        });
         await phone.before?.();
         const cut = await frame(file, [].concat(phone.targets ?? targets), {
           pad: phone.pad ?? pad,
@@ -467,6 +486,10 @@ function director(page, events, now, capture, still, crops, captureDark) {
         await phone.after?.();
         await page.evaluate((tables) => {
           document.getElementById("docs-phone-css")?.remove();
+          document.querySelectorAll("[data-docs-cut]").forEach((tab) => {
+            tab.style.visibility = "";
+            delete tab.dataset.docsCut;
+          });
           document.getElementById("docs-ring")?.remove();
           document.querySelectorAll(".dt-scrollable").forEach((el, i) => el.style.setProperty("height", tables[i] ?? ""));
         }, tables);
