@@ -67,15 +67,10 @@ Do these in order:
 | To do this | Read |
 | --- | --- |
 | Prepare, upload and file GSTR-1 | [GSTR-1](../gst-reports/gstr1) |
-| Prepare GSTR-3B, then file it on the GST Portal | [GSTR-3B](../gst-reports/gstr3b) |
-| Fill GSTR-9 from your reports | [GSTR-9](../gst-reports/gstr9) |
-
-### Reconciliation
-
-| To do this | Read |
-| --- | --- |
 | Match your purchases with GSTR-2B before you claim <Term>ITC</Term> | [Reconcile purchases](../purchase-reconciliation/reconciling_purchase) |
 | Accept or reject your suppliers' invoices in IMS | [Invoice Management System](../gst-reports/gst_ims) |
+| Prepare GSTR-3B, then file it on the GST Portal | [GSTR-3B](../gst-reports/gstr3b) |
+| Fill GSTR-9 from your reports | [GSTR-9](../gst-reports/gstr9) |
 
 ### Reports and checks
 
