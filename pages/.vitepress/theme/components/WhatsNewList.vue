@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue'
-import entries from '../../whats-new.mjs'
+import entries, { anchor, KINDS as kinds } from '../../whats-new.mjs'
 import { formatDate } from '../../dates.mjs'
 
 const props = defineProps<{ limit?: number }>()
 
-const kinds: Record<string, string> = { law: 'GST rule', portal: 'Government portal', app: 'India Compliance' }
 const counts = Object.fromEntries(Object.keys(kinds).map((kind) => [kind, entries.filter((entry) => entry.kind === kind).length]))
 
 const monthOf = (iso: string) =>
@@ -63,7 +62,7 @@ const shown = computed(() => groups.value.reduce((sum, group) => sum + group.ent
   <template v-for="group in groups" :key="group.month">
     <h2 v-if="group.month" :id="group.month.toLowerCase().replace(' ', '-')" class="whats-new-month">{{ group.month }}</h2>
     <ol class="whats-new" :class="{ 'is-short': limit }">
-      <li v-for="entry in group.entries" :key="entry.date + entry.title" class="whats-new-entry">
+      <li v-for="entry in group.entries" :id="limit ? undefined : anchor(entry)" :key="entry.date + entry.title" class="whats-new-entry">
         <p class="whats-new-meta">
           <time :datetime="entry.date">{{ formatDate(entry.date, { year: !!limit }) }}</time>
           <span v-if="limit" class="whats-new-kind" :class="`is-${entry.kind}`">{{ kinds[entry.kind] }}</span>

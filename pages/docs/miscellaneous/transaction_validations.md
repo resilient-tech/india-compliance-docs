@@ -1,18 +1,7 @@
 ---
 pageClass: error-list
 outline: 2
-description: "Correct the GST on an invoice, and fix each GST error that shows when you save or submit one: item tax templates, GST accounts, HSN/SAC codes, GSTINs, place of supply and invoice numbers."
-og_title : Fix GST errors on invoices - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/miscellaneous/transaction_validations
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Fix GST errors on invoices - India Compliance Documentation"
-    description: "Correct the GST on an invoice, and fix each GST error that shows when you save or submit one: item tax templates, GST accounts, HSN/SAC codes, GSTINs, place of supply and invoice numbers."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/miscellaneous/transaction_validations"
+description: "Correct the GST on an invoice in ERPNext. Fix the GST errors that show when you save or submit it, for example in HSN/SAC codes, GSTINs or place of supply."
 ---
 
 # Fix GST errors on invoices

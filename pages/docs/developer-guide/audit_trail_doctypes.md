@@ -1,17 +1,5 @@
 ---
 description: Add the doctypes of your custom app to the India Compliance audit trail with the audit_trail_doctypes hook in hooks.py.
-
-og_title : Add your app's doctypes to the audit trail - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/developer-guide/audit_trail_doctypes
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Add your app's doctypes to the audit trail - India Compliance Documentation"
-    description: "Add the doctypes of your custom app to the India Compliance audit trail with the audit_trail_doctypes hook in hooks.py."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/developer-guide/audit_trail_doctypes"
 ---
 
 # Add your app's doctypes to the audit trail

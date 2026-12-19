@@ -1,0 +1,16 @@
+/* Shows /whats-new/feed.xml as a page to a person who opens it: the blog feed's look, with words for changes instead of posts. */
+@import url("/blog/feed.css");
+
+feed > author,
+entry > content {
+  display: none;
+}
+
+/* The feed's own title already names What's new. */
+feed > title::before {
+  content: none;
+}
+
+feed > link[rel="self"]::before {
+  content: "A feed tells a feed reader when What's new adds a change. Copy this address into your feed reader, such as Feedly, Inoreader or the Outlook RSS folder.";
+}

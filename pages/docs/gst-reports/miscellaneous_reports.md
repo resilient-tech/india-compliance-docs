@@ -1,21 +1,10 @@
 ---
+title: Find the right GST report in ERPNext
 description: Find the India Compliance report you need in ERPNext, from GSTR-1 totals and missing e-Invoices to ITC, GST balances and job work.
-
-og_title: Find the right GST report - India Compliance App
-og_url: https://docs.indiacompliance.app/docs/gst-reports/miscellaneous_reports
 
 changes:
   - v: 16
     text: The Beta versions of GST Sales Register and GST Purchase Register replace the older reports with the same names. The itemised registers are removed.
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Find the right GST report - India Compliance App"
-    description: "Find the India Compliance report you need in ERPNext, from GSTR-1 totals and missing e-Invoices to ITC, GST balances and job work."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/gst-reports/miscellaneous_reports"
 ---
 
 # Find the right GST report

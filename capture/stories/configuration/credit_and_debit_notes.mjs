@@ -98,7 +98,11 @@ export default {
       // --- Stills: the form is then exactly one still wide, and tall enough never to scroll. ---
       await page.setViewportSize({ width: 1008, height: 1100 });
       const settle = async () => {
-        await page.addStyleTag({ content: `${hideSandbox} #alert-container{display:none!important}` });
+        // Without the arrows and the doctype before the name, the header holds the customer's whole name.
+        await page.addStyleTag({
+          content: `${hideSandbox} #alert-container, .page-head .page-icon-group, .page-head .es-breadcrumbs li:not(:last-child),
+            .page-head .es-breadcrumbs li::before { display: none !important }`,
+        });
         await page.evaluate(() => cur_frm.sidebar.sidebar.parent().hide());
         await page.evaluate(() => {
           (document.querySelector(".main-section") || document.scrollingElement).scrollTop = 0;
@@ -129,9 +133,10 @@ export default {
         pad: 8,
         ring: text(itemRow),
         phone: {
+          width: 460,
           css: [
             d.only("items", "taxes"),
-            d.columns("items", { item_code: 170, qty: 70, rate: 100 }),
+            d.columns("items", { item_code: 195, qty: 80, rate: 115 }),
             d.columns("taxes", { account_head: 170, tax_amount: 120 }),
           ].join("\n"),
         },

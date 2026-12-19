@@ -1,0 +1,8 @@
+# Commits that changed no content: GitHub blame skips them, and the docs keep each page's last-updated date (pages/.vitepress/git-dates.mjs).
+
+# docs: rename 133 heading anchors to the words of their headings
+78297bd7120d09f393545218cd347b6379bf95c2
+# feat: convert every still to lossless WebP
+98bd2537e4fc8631b715d7e47b5badef550d5e0c
+# chore(seo): drop the hand-typed og_title, og_url and structured_data fields
+630226d1026873ff678febaf72a7f3353b39e10d

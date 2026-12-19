@@ -1,17 +1,5 @@
 ---
 description: Add the e-Invoice QR code to your own Sales Invoice print format in ERPNext, in an HTML print format or in the print format builder.
-
-og_title : Add the e-Invoice QR code to a print format - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/developer-guide/e_invoice_qr
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Add the e-Invoice QR code to a print format - India Compliance Documentation"
-    description: "Add the e-Invoice QR code to your own Sales Invoice print format in ERPNext, in an HTML print format or in the print format builder."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/developer-guide/e_invoice_qr"
 ---
 
 # Add the e-Invoice QR code to a print format

@@ -1,11 +1,15 @@
+import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { blocks } from './blocks.mjs'
 import { loadBlog } from './blog/data.mjs'
 import { blogMarkdown } from './blog/markdown.mjs'
-import { atomFeed, blogPage, writeFeed } from './blog/meta.mjs'
+import { atomFeed, blogLastmod, blogPage, writeFeed } from './blog/meta.mjs'
+import { gitDates } from './git-dates.mjs'
+import { docsPage } from './head.mjs'
 import { hasCopy, serveLlms, writeLlms } from './llms.mjs'
 import { keepTerms } from './terms.mjs'
+import { WHATS_NEW_FEED, whatsNewFeed, writeWhatsNewFeed } from './whats-new-feed.mjs'
 
 
 // Pages for writers: they show in `yarn docs:dev` and stay out of the published site.
@@ -24,23 +28,6 @@ export default defineConfig({
 
         ['meta', { name: 'viewport', content: 'width=device-width,initial-scale=1' }],
         ['meta', { name: 'author', content: 'Resilient Tech' }],
-        ['meta', { name: 'keywords', content: 'India Compliance, Resilient Tech, ERP, ERPNext, Frappe, GSTR2A/2B, Reconciliation Tool, e-Invoice, e-Waybill, GST, India' }],
-        ['meta', { name: 'robots', content: 'index, follow' }],
-        ['meta', { name: 'copyright', content: `Copyright © ${new Date().getFullYear()}, Resilient Tech` }],
-        ['meta', { name: 'revisit-after', content: '7 days' }],
-        
-        ['meta', { name: 'og:type', content: 'website' }],
-        ['meta', { name: 'og:image', property: 'og:image', content: 'https://docs.indiacompliance.app/logo.jpg' }],
-        ['meta', { name: 'og:image:alt', content: 'India Compliance Logo' }],
-        ['meta', { name: 'og:image:width', content: '1200' }],
-        ['meta', { name: 'og:image:height', content: '675' }],
-
-        ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-        ['meta', { name: 'twitter:image', content: 'https://docs.indiacompliance.app/logo.jpg' }],
-        ['meta', { name: 'twitter:image:alt', content: 'India Compliance Logo' }],
-        ['meta', { name: 'twitter:image:width', content: '1200' }],
-        ['meta', { name: 'twitter:image:height', content: '675' }],
-
         // A sidebar group opens and closes only with JavaScript; without it, every group stays open.
         ['noscript', {}, '<style>.VPSidebarItem.collapsed > .items { display: block !important } .VPSidebarItem > .item > .caret { display: none }</style>'],
 
@@ -50,8 +37,6 @@ export default defineConfig({
     // index page meta(head) tags
     title: "India Compliance",
     description: "Documentation and User Guide for India Compliance App",
-    og_title:"India Compliance",
-    og_url:"https://docs.indiacompliance.app/",
 
     lastUpdated: true,
     srcExclude: process.env.NODE_ENV === 'production' ? [...writerPages, ...blogNotes] : blogNotes,
@@ -80,50 +65,18 @@ export default defineConfig({
         }
 
         pageData.markdownCopy = hasCopy(siteConfig, pageData.relativePath, writerPages)
-        pageData.frontmatter.head = []
-        pageData.frontmatter.head.push(
-            ['meta',
-                {
-                    name: 'og:title',
-                    content: `${pageData?.frontmatter?.og_title ? pageData.frontmatter.og_title : "India Compliance"}`
-                }
-            ],
-            ['meta',
-                {
-                    name: 'og:description',
-                    content: `${pageData?.description ? pageData.description : "Documentation and User Guide for India Compliance App"}`
-                }
-            ],
-            ['meta',
-                {
-                    name: 'og:url',
-                    content: `${pageData?.frontmatter?.og_url ? pageData.frontmatter.og_url : "https://docs.indiacompliance.app/"}`
-                }
-            ],
-            ['meta',
-                {
-                    name: 'twitter:title',
-                    content: `${pageData?.frontmatter?.og_title ? pageData.frontmatter.og_title : "India Compliance"}`
-                }
-            ],
-            ['meta',
-                {
-                    name: 'twitter:description',
-                    content: `${pageData?.description ? pageData.description : "Documentation and User Guide for India Compliance App"}`
-                }
-            ],
-            ['meta',
-                {
-                    name: 'twitter:url',
-                    content: `${pageData?.frontmatter?.og_url ? pageData.frontmatter.og_url : "https://docs.indiacompliance.app/"}`
-                }
-            ],
-        )
+        // A commit that changed no content, such as a bulk rename, leaves the page's date alone.
+        const dates = gitDates(path.join(siteConfig.srcDir, pageData.filePath))
+        if (dates && pageData.lastUpdated) pageData.lastUpdated = dates.updated
+        fm.head = docsPage(pageData, siteConfig.site, dates?.published)
+        if (pageData.relativePath === 'whats-new.md') fm.head.push(WHATS_NEW_FEED)
     },
 
     sitemap: {
         hostname: 'https://docs.indiacompliance.app/',
-        lastmodDateOnly: false
+        lastmodDateOnly: false,
+        // Blog pages hide the git date, so their sitemap date comes from the posts.
+        transformItems: (items) => blogLastmod(items, loadBlog()),
     },
 
     markdown: {
@@ -199,6 +152,7 @@ export default defineConfig({
 
     buildEnd(siteConfig) {
         writeFeed(siteConfig.outDir, loadBlog())
+        writeWhatsNewFeed(siteConfig.outDir)
         writeLlms(siteConfig, writerPages)
     },
 
@@ -223,12 +177,16 @@ export default defineConfig({
             assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
         },
         plugins: [{
-            // The build writes the feed as a file; the dev server makes it on request.
-            name: 'blog-feed',
+            // The build writes the feeds as files; the dev server makes them on request.
+            name: 'feeds',
             configureServer(server) {
                 server.middlewares.use('/blog/feed.xml', (req, res) => {
                     res.setHeader('Content-Type', 'application/xml; charset=utf-8')
                     res.end(atomFeed(loadBlog()))
+                })
+                server.middlewares.use('/whats-new/feed.xml', (req, res) => {
+                    res.setHeader('Content-Type', 'application/xml; charset=utf-8')
+                    res.end(whatsNewFeed())
                 })
             },
         }, {
@@ -310,7 +268,6 @@ function sidebarDocs() {
             items: [
                 { text: "GSTR-1", link: "/docs/gst-reports/gstr1" },
                 { text: "Reconcile purchases", link: "/docs/purchase-reconciliation/reconciling_purchase" },
-                { text: "Auto reconcile", link: "/docs/purchase-reconciliation/auto_reconcile" },
                 { text: "Invoice Management System", link: "/docs/gst-reports/gst_ims" },
                 { text: "GSTR-3B", link: "/docs/gst-reports/gstr3b" },
                 { text: "GSTR-9", link: "/docs/gst-reports/gstr9" },

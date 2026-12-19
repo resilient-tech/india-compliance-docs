@@ -28,7 +28,8 @@ export default {
     await open("lower-deduction-certificate", "LDC-2627-0081");
     await d.shot("record", [field("tax_withholding_category"), field("certificate_limit"), head], {
       ring: [field("rate"), field("certificate_limit")],
-      phone: { css: d.only("supplier", "tax_withholding_category", "valid_from", "valid_upto", "rate", "certificate_limit") },
+      // A little wider, so the whole name of the category fits in its field.
+      phone: { width: 450, css: d.only("supplier", "tax_withholding_category", "valid_from", "valid_upto", "rate", "certificate_limit") },
     });
 
     await open("purchase-invoice", insideLimit, 1000);
@@ -38,7 +39,7 @@ export default {
         css: [
           d.only("items", "taxes"),
           d.columns("items", { item_code: 200, amount: 140 }),
-          d.columns("taxes", { account_head: 140, tax_amount: 90, total: 110 }),
+          d.columns("taxes", { account_head: 135, tax_amount: 100, total: 100 }),
         ].join("\n"),
       },
     });
@@ -47,12 +48,22 @@ export default {
     await page.evaluate(() => cur_frm.fields_dict.section_tax_withholding_entry.collapse(false));
     await d.wait(600);
     const entries = field("tax_withholding_entries").locator(".grid-body .grid-row");
+    // As a user drags the columns, the category and the amounts' headings show in full; the empty group and the bill go.
+    await page.evaluate(() => {
+      const { wrapper } = cur_frm.fields_dict.tax_withholding_entries.grid;
+      const widths = { tax_withholding_category: 350, taxable_amount: 160, tax_rate: 80, withholding_amount: 140, tax_withholding_group: 0, taxable_name: 0 };
+      for (const [name, width] of Object.entries(widths)) {
+        const css = width ? { width, flex: `0 0 ${width}px` } : { display: "none" };
+        wrapper.find(`.grid-static-col[data-fieldname="${name}"]`).css(css);
+      }
+    });
     await d.shot("split", [field("tax_withholding_entries"), head], {
       ring: [text(entries.nth(0)), text(entries.nth(1))],
       phone: {
+        width: 420,
         css: [
           d.only("tax_withholding_entries"),
-          d.columns("tax_withholding_entries", { tax_rate: 60, taxable_amount: 140, withholding_amount: 140 }),
+          d.columns("tax_withholding_entries", { taxable_amount: 150, tax_rate: 75, withholding_amount: 130 }),
         ].join("\n"),
       },
     });

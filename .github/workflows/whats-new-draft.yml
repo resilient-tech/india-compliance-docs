@@ -1,0 +1,99 @@
+name: What's new drafts from releases
+
+# Each night, open a draft pull request with a stub What's new entry for each India Compliance release
+# newer than the app entries, or add new releases to the open one. A person writes the entries and merges it.
+on:
+  schedule:
+    # 22:30 IST, after the day's releases.
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: whats-new-draft
+  cancel-in-progress: false
+
+env:
+  TITLE: "What's new: draft entries from India Compliance releases"
+
+jobs:
+  draft:
+    name: Draft What's new entries
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # Keeps the token, to push the draft branch.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Draft the entries
+        run: |
+          gh api --paginate 'repos/resilient-tech/india-compliance/releases?per_page=100' --jq '.[]' | jq -s . > "$RUNNER_TEMP/releases.json"
+          # Only drafts this workflow opened on a branch here count; anyone can open a pull request with the same title.
+          gh pr list --state all --limit 100 --search "in:title \"$TITLE\"" --json number,title,state,headRefName,isCrossRepository,author,body \
+            --jq 'map(select(.title == env.TITLE and .author.login == "app/github-actions" and (.isCrossRepository | not) and (.headRefName | test("^whats-new/draft-[0-9]+$"))))' \
+            > "$RUNNER_TEMP/drafts.json"
+          # Every release an earlier draft named, merged or closed, stays handled, so a closed draft does not come back.
+          handled=$(jq -r '[.[].body | capture("<!-- releases: (?<tags>[^>]*) -->").tags | scan("v[0-9]+\\.[0-9]+\\.[0-9]+")] | join(" ")' "$RUNNER_TEMP/drafts.json")
+          number=$(jq -r 'map(select(.state == "OPEN"))[0].number // empty' "$RUNNER_TEMP/drafts.json")
+          # Run the script from main, whatever the draft branch holds.
+          cp scripts/whats_new_draft.mjs "$RUNNER_TEMP/"
+
+          if [ -n "$number" ]; then
+            branch=$(jq -r "map(select(.number == $number))[0].headRefName" "$RUNNER_TEMP/drafts.json")
+            git fetch --depth 1 origin "refs/heads/$branch"
+            git checkout -B "$branch" FETCH_HEAD
+          else
+            branch="whats-new/draft-$GITHUB_RUN_ID"
+            git checkout -b "$branch"
+          fi
+
+          # shellcheck disable=SC2086 # one argument per tag
+          added=$(node "$RUNNER_TEMP/whats_new_draft.mjs" "$RUNNER_TEMP/releases.json" $handled)
+          if [ -z "$added" ]; then
+            echo "No release newer than What's new."
+            exit 0
+          fi
+          echo "New releases: $added"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "docs(whats-new): draft entries for $added"
+          git push origin "$branch"
+
+          if [ -n "$number" ]; then
+            tags=$(jq -r "map(select(.number == $number))[0].body | capture(\"<!-- releases: (?<tags>[^>]*) -->\").tags | [scan(\"v[0-9]+\\\\.[0-9]+\\\\.[0-9]+\")] | join(\" \")" "$RUNNER_TEMP/drafts.json")
+          fi
+          tags=$(echo "${tags:-} $added" | xargs -n1 | sort -uV | xargs)
+          links=$(for tag in $tags; do echo "- [$tag](https://github.com/resilient-tech/india-compliance/releases/tag/$tag)"; done)
+          cat > "$RUNNER_TEMP/body.md" <<BODY
+          Stub What's new entries for India Compliance releases newer than the app entries in What's new:
+
+          $links
+
+          Before you merge:
+
+          - Read each release. Keep only changes a user sees, and leave out fixes and internal work.
+          - Write one entry per change, with its title, summary and docs link, and delete the TODO lines.
+          - Delete a stub whose release has no such change. Close this pull request if none has; these releases are not proposed again.
+
+          Checks do not start on a pull request that a workflow opens. Push a commit, or close and reopen it, to run them.
+
+          <!-- releases: $tags -->
+          BODY
+
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --body-file "$RUNNER_TEMP/body.md"
+            echo "Updated pull request #$number."
+          else
+            gh pr create --draft --base main --head "$branch" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          fi

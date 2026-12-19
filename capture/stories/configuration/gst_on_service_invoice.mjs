@@ -46,12 +46,13 @@ export default {
         return { ...b, y: b.y + 6, height: b.height - 12 };
       },
     };
-    // Wide enough for the whole account name, as a user drags the column.
-    await page.evaluate(() =>
-      cur_frm.fields_dict.taxes.grid.wrapper
-        .find('.grid-static-col[data-fieldname="account_head"]')
-        .css({ width: 210, flex: "0 0 210px" }),
-    );
+    // Wide enough for the whole account name and every heading, as a user drags the columns.
+    await page.evaluate(() => {
+      const widths = { charge_type: 130, account_head: 185, rate: 80, net_amount: 135, tax_amount: 115, total: 115 };
+      for (const [name, width] of Object.entries(widths)) {
+        cur_frm.fields_dict.taxes.grid.wrapper.find(`.grid-static-col[data-fieldname="${name}"]`).css({ width, flex: `0 0 ${width}px` });
+      }
+    });
     // The small pad leaves out the row of fields above the template.
     await d.shot(
       "taxes",
@@ -63,7 +64,7 @@ export default {
       {
         pad: 8,
         ring: inRow,
-        phone: { css: [d.only("taxes_and_charges", "taxes", "total_taxes_and_charges"), d.columns("taxes", { account_head: 150, rate: 50, tax_amount: 100 })].join("\n") },
+        phone: { css: [d.only("taxes_and_charges", "taxes", "total_taxes_and_charges"), d.columns("taxes", { account_head: 168, rate: 70, tax_amount: 100 })].join("\n") },
       },
     );
     await tab("Address & Contact").click();

@@ -1,17 +1,6 @@
 ---
+title: Open an account and buy API credits
 description: Open an India Compliance Account, buy API credits and check your balance. See what credits cost, which actions use them and how long they are valid.
-
-og_title : Open an India Compliance Account and buy API credits
-og_url : https://docs.indiacompliance.app/docs/getting-started/india_compliance_account
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Open an India Compliance Account and buy API credits"
-    description: "Open an India Compliance Account, buy API credits and check your balance. See what credits cost, which actions use them and how long they are valid."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/getting-started/india_compliance_account"
 ---
 
 # Open an India Compliance Account and buy API credits {#india-compliance-account}
@@ -210,7 +199,7 @@ If **Refresh and Validate GSTIN Status in Transactions** is ticked, India Compli
 
 ### Turn off Auto Reconciliation
 
-On the days that you select, [Auto Reconciliation](../purchase-reconciliation/auto_reconcile) downloads the months of GSTR-2A and GSTR-2B that you do not have yet. If you do not need it, untick **Enable Auto Reconciliation** on the **Purchase Reconciliation** tab.
+On the days that you select, [Auto Reconciliation](../purchase-reconciliation/reconciling_purchase#reconcile-automatically-on-fixed-days) downloads the months of GSTR-2A and GSTR-2B that you do not have yet. If you do not need it, untick **Enable Auto Reconciliation** on the **Purchase Reconciliation** tab.
 
 ## How long credits last
 

@@ -1,0 +1,61 @@
+name: Weekly accessibility and speed
+
+# Every Tuesday, run axe and measure LCP and CLS on key pages of a build of main served on the runner,
+# and keep one issue listing what needs fixing. The live site turns away GitHub's runners.
+on:
+  schedule:
+    # 10:00 IST on Tuesday.
+    - cron: "30 4 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+# One run at a time, so two runs cannot both open the issue.
+concurrency:
+  group: a11y-weekly
+  cancel-in-progress: false
+
+env:
+  TITLE: "Docs: accessibility and speed"
+
+jobs:
+  check:
+    name: Check accessibility and speed
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The build reads page dates from git.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+
+      # Run the Yarn 1 that package.json pins; Yarn 4 rejects the lockfile.
+      - run: corepack enable
+
+      - run: yarn install --frozen-lockfile
+
+      - run: yarn docs:build
+
+      # The runner's own Google Chrome runs the pages; playwright-core downloads no browser.
+      - name: Serve the build and check it
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          yarn docs:serve --port 4173 > serve.log 2>&1 &
+          for _ in $(seq 1 30); do curl -sf -o /dev/null http://localhost:4173/ && break; sleep 1; done
+          node scripts/a11y_speed.mjs http://localhost:4173 report.md
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: scripts/update_issue.sh "$TITLE" report.md
