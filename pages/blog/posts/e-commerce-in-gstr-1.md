@@ -2,6 +2,7 @@
 date: 2024-05-27
 title: How to report e-commerce transactions in GSTR-1 using India Compliance
 authors: [priyansh-shah]
+updated: 2026-12-19
 description: Set up sales through e-commerce operators, and report them in Table 14 of GSTR-1 and in GSTR-3B.
 topics: [returns]
 related_docs:
@@ -27,15 +28,15 @@ Table 14 has 2 categories:
 
 To record sales through e-commerce operators, tick **Enable Sales through E-commerce Operators** in **GST Settings**.
 
-![GST Settings](../assets/e_commerce_gst_settings.png)
+![Enable Sales through E-commerce Operators ticked on the General tab of GST Settings](../assets/e_commerce_in_gstr_1_settings.png)
 
 ### Create transactions
 
 Create Sales Transactions as usual.
 
-In the GST Details section, select the E-commerce Operator. India Compliance then sets the E-commerce Supply Type by itself, based on reverse charge.
+On the **More Info** tab, in the **GST Details** section, enter the GSTIN of the e-commerce operator in **E-commerce GSTIN**. India Compliance then sets the **E-commerce Supply Type** by itself, based on reverse charge.
 
-![Ecommerce Supply Type set to Liable to collect tax u/s 52(TCS) in the GST Details of a Sales Invoice](../assets/ecommerce_supply_type.png)
+![E-commerce Supply Type set to Liable to collect tax u/s 52(TCS) in the GST Details of a Sales Invoice](../assets/e_commerce_in_gstr_1_supply_type.png)
 
 The E-commerce Supply Type is one of:
 
@@ -48,9 +49,9 @@ If you enabled e-Invoice, you do not usually generate an e-Invoice for e-commerc
 
 ### Report GSTR-1
 
-To see the summary of your e-commerce transactions, select **Supplies through E-commerce Operators** in the GSTR-1 report.
+To see the summary of your e-commerce transactions, generate **GSTR-1** for the month. They show on the **Books** tab under **Supplies made through E-commerce Operators**.
 
-![GSTR-1 Report](../assets/gstr1_report.png)
+![Books tab of GSTR-1 with the sales through an e-commerce operator under Supplies made through E-commerce Operators](../assets/e_commerce_in_gstr_1_gstr1.png)
 
 You can also download Excel and JSON files to fill in your GSTR-1 return.
 

@@ -1,4 +1,5 @@
 {
+  "blog/assets/subcontracting_workflow_subcontract_return.png": { "x": 1019, "y": 0, "w": 800, "h": 256, "badge": "tr" },
   "docs/configuration/assets/credit_and_debit_notes_stills_debit_note.png": { "x": 1256, "y": 0, "w": 640, "h": 765, "badge": "tl" },
   "docs/configuration/assets/exports_and_sez_customer.png": { "x": 20, "y": 0, "w": 950, "h": 754, "badge": "tr" },
   "docs/configuration/assets/exports_and_sez_goods_shipping_bill.png": { "x": 950, "y": 0, "w": 930, "h": 576, "badge": "tr" },

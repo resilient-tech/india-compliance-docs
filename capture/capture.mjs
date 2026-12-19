@@ -12,7 +12,10 @@ import { record } from "./lib/director.mjs";
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const LOCAL = path.join(ROOT, "local.json");
 const OUT = path.join(ROOT, "out");
-const DOCS = path.join(ROOT, "..", "pages", "docs");
+const PAGES = path.join(ROOT, "..", "pages");
+const DOCS = path.join(PAGES, "docs");
+// A story under stories/blog/ is for a blog post, whose pictures sit in pages/blog/assets/.
+const assetsOf = (section) => (section === "blog" ? "blog/assets" : `docs/${section}/assets`);
 const CROPS = path.join(ROOT, "..", "pages", ".vitepress", "phone-crops.json");
 
 const stop = (msg) => {
@@ -144,7 +147,7 @@ async function mp4All(args) {
 function publishCrops(section, files, cuts) {
   const crops = JSON.parse(fs.readFileSync(CROPS, "utf8"));
   for (const f of files.filter((f) => f.endsWith(".phone.png"))) {
-    const still = `docs/${section}/assets/${f.replace(/\.phone\.png$/, ".png")}`;
+    const still = `${assetsOf(section)}/${f.replace(/\.phone\.png$/, ".png")}`;
     if (cuts[f]) crops[still] = cuts[f];
     else delete crops[still];
   }
@@ -224,7 +227,7 @@ async function capture(args) {
     }
 
     if (args.includes("--publish")) {
-      const assets = path.join(DOCS, section, "assets");
+      const assets = path.join(PAGES, assetsOf(section));
       fs.mkdirSync(assets, { recursive: true });
       const files = fs
         .readdirSync(dir)
