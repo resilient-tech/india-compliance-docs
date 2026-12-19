@@ -226,6 +226,8 @@ const renamedAnchors: Record<string, Record<string, string>> = {
   '/docs/getting-started/introduction': {
     'where-to-go-next': 'start-here',
     'key-features': 'what-you-can-do',
+    // Reconciliation joined Returns, between GSTR-1 and GSTR-3B.
+    'reconciliation': 'returns',
   },
   '/docs/gst-reports/gst_ims': {
     'review-transactions': 'download-take-action-and-upload',
@@ -535,6 +537,8 @@ export default {
   }),
   setup() {
     const route = useRoute()
+    // index.css opens the current page's sidebar group until this point, when VitePress opens it.
+    onMounted(() => document.documentElement.classList.add('app-ready'))
     onMounted(() => {
       const to = movedAnchors[location.pathname + location.hash]
       if (to) location.replace(to)
