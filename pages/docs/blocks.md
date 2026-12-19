@@ -1,8 +1,5 @@
 ---
 description: The blocks a writer can use on an India Compliance docs page (steps, examples, callouts, source lines, figures, clips, accordions, tabs, cards, badges and glossary terms), with what to type for each block.
-
-og_title: Blocks for docs pages - India Compliance Documentation
-og_url: https://docs.indiacompliance.app/docs/blocks
 ---
 
 # Blocks for docs pages

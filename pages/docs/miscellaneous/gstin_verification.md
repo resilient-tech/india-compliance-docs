@@ -1,17 +1,5 @@
 ---
 description: Check the GSTIN or UIN of a new customer or supplier in ERPNext with India Compliance. You see its status, and India Compliance fills in the name and the address.
-
-og_title : Check the GSTIN of a new party - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/miscellaneous/gstin_verification
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Check the GSTIN of a new party - India Compliance Documentation"
-    description: "Check the GSTIN or UIN of a new customer or supplier in ERPNext with India Compliance. You see its status, and India Compliance fills in the name and the address."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/miscellaneous/gstin_verification"
 ---
 
 # Check the GSTIN of a new party

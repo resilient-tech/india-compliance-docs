@@ -1,17 +1,5 @@
 ---
 description: Use 1 India Compliance Account on many ERPNext sites. Log in on each site, or set the API secret once for all the sites on a bench.
-
-og_title : Use one India Compliance Account on many sites - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/developer-guide/multi-site-setup
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Use one India Compliance Account on many sites - India Compliance Documentation"
-    description: "Use 1 India Compliance Account on many ERPNext sites. Log in on each site, or set the API secret once for all the sites on a bench."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/developer-guide/multi-site-setup"
 ---
 
 # Use one India Compliance Account on many sites

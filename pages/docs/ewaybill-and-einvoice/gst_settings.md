@@ -1,21 +1,9 @@
 ---
 description: Set up e-Invoice and e-Waybill in ERPNext with India Compliance. Create an API user on the e-Waybill portal, add it in GST Settings, turn on e-Invoicing, and choose what happens when you submit or cancel an invoice.
 
-og_title : Set up e-Invoice and e-Waybill - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/ewaybill-and-einvoice/gst_settings
-
 changes:
   - v: 16
     text: New setting, Enable e-Waybill Generation from Asset Movement.
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Set up e-Invoice and e-Waybill - India Compliance Documentation"
-    description: "Set up e-Invoice and e-Waybill in ERPNext with India Compliance. Create an API user on the e-Waybill portal, add it in GST Settings, turn on e-Invoicing, and choose what happens when you submit or cancel an invoice."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/ewaybill-and-einvoice/gst_settings"
 ---
 
 # Set up e-Invoice and e-Waybill

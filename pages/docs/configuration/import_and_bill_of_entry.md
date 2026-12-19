@@ -1,17 +1,5 @@
 ---
 description: Record an import of goods in ERPNext with India Compliance. Create the Bill of Entry from the bill of the supplier, enter the customs duty, pay customs and claim the IGST in GSTR-3B.
-
-og_title : Import goods with a Bill of Entry - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/configuration/import_and_bill_of_entry
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Import goods with a Bill of Entry - India Compliance Documentation"
-    description: "Record an import of goods in ERPNext with India Compliance. Create the Bill of Entry from the bill of the supplier, enter the customs duty, pay customs and claim the IGST in GSTR-3B."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/configuration/import_and_bill_of_entry"
 ---
 
 # Import goods with a Bill of Entry

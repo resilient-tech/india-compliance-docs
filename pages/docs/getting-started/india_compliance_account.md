@@ -1,17 +1,5 @@
 ---
 description: Open an India Compliance Account, buy API credits and check your balance. See what credits cost, which actions use them and how long they are valid.
-
-og_title : Open an India Compliance Account and buy API credits
-og_url : https://docs.indiacompliance.app/docs/getting-started/india_compliance_account
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Open an India Compliance Account and buy API credits"
-    description: "Open an India Compliance Account, buy API credits and check your balance. See what credits cost, which actions use them and how long they are valid."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/getting-started/india_compliance_account"
 ---
 
 # Open an India Compliance Account and buy API credits {#india-compliance-account}

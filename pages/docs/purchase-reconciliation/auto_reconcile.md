@@ -1,18 +1,5 @@
 ---
 description: Download GSTR-2A and GSTR-2B and compare them with your purchase invoices in ERPNext automatically, on the days of the week that you select.
-
-og_title : Reconcile purchases automatically - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/purchase-reconciliation/auto_reconcile
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Reconcile purchases automatically - India Compliance Documentation"
-    description: "Download GSTR-2A and GSTR-2B and compare them with your purchase invoices in ERPNext automatically, on the days of the week that you select."
-
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/purchase-reconciliation/auto_reconcile"
 ---
 
 # Reconcile purchases automatically

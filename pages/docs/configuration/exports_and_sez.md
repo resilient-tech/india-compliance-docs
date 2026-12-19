@@ -1,17 +1,5 @@
 ---
 description: Bill an export or a sale to an SEZ unit in ERPNext with India Compliance, under an LUT or with IGST. Add the LUT number and the shipping bill, and see where each sale goes in the e-Invoice, GSTR-1 and GSTR-3B.
-
-og_title : Export or sell to an SEZ unit - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/configuration/exports_and_sez
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Export or sell to an SEZ unit - India Compliance Documentation"
-    description: "Bill an export or a sale to an SEZ unit in ERPNext with India Compliance, under an LUT or with IGST. Add the LUT number and the shipping bill, and see where each sale goes in the e-Invoice, GSTR-1 and GSTR-3B."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/configuration/exports_and_sez"
 ---
 
 # Export or sell to an SEZ unit

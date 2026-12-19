@@ -1,17 +1,5 @@
 ---
 description: Record a supplier's lower or nil TDS certificate in ERPNext. India Compliance deducts TDS at the rate of the certificate until its limit is used up, then at the normal rate.
-
-og_title : Use a lower deduction certificate - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/miscellaneous/lower_deduction_certificate
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Use a lower deduction certificate - India Compliance Documentation"
-    description: "Record a supplier's lower or nil TDS certificate in ERPNext. India Compliance deducts TDS at the rate of the certificate until its limit is used up, then at the normal rate."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/miscellaneous/lower_deduction_certificate"
 ---
 
 # Use a lower deduction certificate

@@ -1,17 +1,5 @@
 ---
 description: Test e-Invoice and e-Waybill in the India Compliance sandbox. Turn it on in GST Settings, and see what works and what does not.
-
-og_title : Test in the sandbox - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/developer-guide/sandbox
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Test in the sandbox - India Compliance Documentation"
-    description: "Test e-Invoice and e-Waybill in the India Compliance sandbox. Turn it on in GST Settings, and see what works and what does not."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/developer-guide/sandbox"
 ---
 
 # Test in the sandbox

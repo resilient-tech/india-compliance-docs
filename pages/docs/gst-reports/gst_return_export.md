@@ -1,17 +1,5 @@
 ---
 description: Download GSTR-2A or GSTR-2B from the GST Portal and export it to Excel in ERPNext with India Compliance, one month or a whole year, in the layout of the GST Portal's Excel file.
-
-og_title : Export GSTR-2A or GSTR-2B to Excel - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/gst-reports/gst_return_export
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Export GSTR-2A or GSTR-2B to Excel - India Compliance Documentation"
-    description: "Download GSTR-2A or GSTR-2B from the GST Portal and export it to Excel in ERPNext with India Compliance, one month or a whole year, in the layout of the GST Portal's Excel file."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/gst-reports/gst_return_export"
 ---
 
 # Export GSTR-2A or GSTR-2B to Excel

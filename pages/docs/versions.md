@@ -1,8 +1,5 @@
 ---
 description: The versions of India Compliance that these docs cover, and each feature that a version adds or removes.
-
-og_title: Versions - India Compliance Documentation
-og_url: https://docs.indiacompliance.app/docs/versions
 ---
 
 <script setup>

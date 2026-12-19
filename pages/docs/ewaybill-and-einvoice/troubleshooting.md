@@ -2,18 +2,6 @@
 pageClass: error-list
 outline: 2
 description: The messages India Compliance shows when an e-Invoice or e-Waybill fails, why each message shows, and how to fix it.
-
-og_title : Fix e-Invoice and e-Waybill errors - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/ewaybill-and-einvoice/troubleshooting
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Fix e-Invoice and e-Waybill errors - India Compliance Documentation"
-    description: "The messages India Compliance shows when an e-Invoice or e-Waybill fails, why each message shows, and how to fix it."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/ewaybill-and-einvoice/troubleshooting"
 ---
 
 # Fix e-Invoice and e-Waybill errors

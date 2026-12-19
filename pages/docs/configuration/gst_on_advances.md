@@ -1,17 +1,5 @@
 ---
 description: Pay GST on an advance from a customer in ERPNext. India Compliance puts the advance in GSTR-1 and GSTR-3B, and takes the GST off the advance when you bill the customer.
-
-og_title : GST on advances received - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/configuration/gst_on_advances
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "GST on advances received - India Compliance Documentation"
-    description: "Pay GST on an advance from a customer in ERPNext. India Compliance puts the advance in GSTR-1 and GSTR-3B, and takes the GST off the advance when you bill the customer."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/configuration/gst_on_advances"
 ---
 
 # GST on advances received

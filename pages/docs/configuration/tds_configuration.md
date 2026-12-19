@@ -1,21 +1,9 @@
 ---
 description: Deduct TDS in ERPNext with India Compliance. Select a Tax Withholding Category for each supplier, and India Compliance deducts the TDS when their bills cross the threshold.
 
-og_title : Deduct TDS on purchases - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/configuration/tds_configuration
-
 changes:
   - v: 16
     text: Tax Withholding Entries on a Purchase Invoice show the TDS of each bill.
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Deduct TDS on purchases - India Compliance Documentation"
-    description: "Deduct TDS in ERPNext with India Compliance. Select a Tax Withholding Category for each supplier, and India Compliance deducts the TDS when their bills cross the threshold."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/configuration/tds_configuration"
 ---
 
 # Deduct TDS on purchases
