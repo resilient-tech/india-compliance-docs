@@ -97,3 +97,10 @@ export default [
         release: '15.30.0 and 16.6.0',
     },
 ]
+
+export const KINDS = { law: 'GST rule', portal: 'Government portal', app: 'India Compliance' }
+
+// The id of an entry on /whats-new, which the feed links to. The date keeps two entries with one title apart.
+export function anchor(entry) {
+    return `${entry.date}-${entry.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
+}

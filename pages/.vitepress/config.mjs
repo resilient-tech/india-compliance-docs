@@ -9,6 +9,7 @@ import { gitDates } from './git-dates.mjs'
 import { docsPage } from './head.mjs'
 import { hasCopy, serveLlms, writeLlms } from './llms.mjs'
 import { keepTerms } from './terms.mjs'
+import { WHATS_NEW_FEED, whatsNewFeed, writeWhatsNewFeed } from './whats-new-feed.mjs'
 
 
 // Pages for writers: they show in `yarn docs:dev` and stay out of the published site.
@@ -68,6 +69,7 @@ export default defineConfig({
         const dates = gitDates(path.join(siteConfig.srcDir, pageData.filePath))
         if (dates && pageData.lastUpdated) pageData.lastUpdated = dates.updated
         fm.head = docsPage(pageData, siteConfig.site, dates?.published)
+        if (pageData.relativePath === 'whats-new.md') fm.head.push(WHATS_NEW_FEED)
     },
 
     sitemap: {
@@ -150,6 +152,7 @@ export default defineConfig({
 
     buildEnd(siteConfig) {
         writeFeed(siteConfig.outDir, loadBlog())
+        writeWhatsNewFeed(siteConfig.outDir)
         writeLlms(siteConfig, writerPages)
     },
 
@@ -170,12 +173,16 @@ export default defineConfig({
             assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
         },
         plugins: [{
-            // The build writes the feed as a file; the dev server makes it on request.
-            name: 'blog-feed',
+            // The build writes the feeds as files; the dev server makes them on request.
+            name: 'feeds',
             configureServer(server) {
                 server.middlewares.use('/blog/feed.xml', (req, res) => {
                     res.setHeader('Content-Type', 'application/xml; charset=utf-8')
                     res.end(atomFeed(loadBlog()))
+                })
+                server.middlewares.use('/whats-new/feed.xml', (req, res) => {
+                    res.setHeader('Content-Type', 'application/xml; charset=utf-8')
+                    res.end(whatsNewFeed())
                 })
             },
         }, {
