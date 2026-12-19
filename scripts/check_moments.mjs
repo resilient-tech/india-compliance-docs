@@ -2,7 +2,7 @@
 // Layout: loads each page at 375, 768, 1280 and 1440 wide, in light and dark, and checks every drawn ERPNext screen ([data-moment]):
 // no text in it wraps onto a second line, no value is cut off, and no text renders below 12px, measured from the rendered boxes
 // so a scaled screen counts as it shows. An animated moment is checked at the end of each of its steps.
-// With / in --pages it also checks the docs home: each stop's screen is a still moment, no player loads, and on paper every still shows.
+// With / in --pages it also checks the docs home: each stop's screen is a still moment, no player loads, and on paper every still shows and passes the same checks.
 // Behaviour: plays the moments on /design-system and checks the step player against the cases (a) to (i) below.
 // Exits 1 with one line per failure.
 import fs from 'node:fs'
@@ -166,8 +166,8 @@ async function layout() {
 
 // ---------- Home: each stop of the month shows a still moment ----------
 
-// Runs in the page: one line per stop whose screen is not a still, or per still that is hidden or under 12px.
-function homeStills(minText) {
+// Runs in the page: one line per stop whose screen is not a still, or per still that does not show.
+function homeStills() {
   const problems = []
   const screens = [...document.querySelectorAll('.month-stop .screen')]
   if (!screens.length) return ['no stop screens on the page']
@@ -179,15 +179,8 @@ function homeStills(minText) {
       continue
     }
     const box = still.querySelector('.ic-moment-screen')?.getBoundingClientRect()
-    if (!box?.width || !box.height || getComputedStyle(still).display === 'none') problems.push(`${stop}: the still does not show`)
-    for (const value of still.querySelectorAll('[data-value]')) {
-      if (!value.checkVisibility({ checkVisibilityCSS: true })) continue
-      // Zoom and transforms count, as in the layout check.
-      let el = value
-      while (el.parentElement && el.offsetWidth < 200) el = el.parentElement
-      const size = parseFloat(getComputedStyle(value).fontSize) * (el.offsetWidth ? el.getBoundingClientRect().width / el.offsetWidth : 1)
-      if (size < minText - 0.05) problems.push(`${stop}: "${value.textContent.trim().slice(0, 40)}" prints at ${size.toFixed(1)}px`)
-    }
+    // A hidden or see-through still keeps its box, so its box alone does not say it shows.
+    if (!box?.width || !box.height || !still.checkVisibility({ visibilityProperty: true, opacityProperty: true })) problems.push(`${stop}: the still does not show`)
   }
   if (document.querySelector('[data-moment][data-mode="animated"]')) problems.push('an animated moment is on the page')
   return problems
@@ -206,11 +199,12 @@ async function home() {
       continue
     }
     await page.evaluate(() => document.fonts.ready)
-    const problems = (await page.evaluate(homeStills, MIN_TEXT)).map((problem) => `home ${width}: ${problem}`)
+    const problems = (await page.evaluate(homeStills)).map((problem) => `home ${width}: ${problem}`)
     if (player.length) problems.push(`home ${width}: the step player loads`)
-    // Paper: the stills print, and their values stay readable.
+    // Paper: every still prints, and passes the screen's checks there too: no text wraps or is cut, none under 12px.
     await page.emulateMedia({ media: 'print' })
-    problems.push(...(await page.evaluate(homeStills, MIN_TEXT)).map((problem) => `home ${width} print: ${problem}`))
+    problems.push(...(await page.evaluate(homeStills)).map((problem) => `home ${width} print: ${problem}`))
+    problems.push(...(await page.evaluate(inspect, MIN_TEXT)).map((problem) => `home ${width} print: ${problem}`))
     problems.forEach(fail)
     if (!problems.length) pass(`home ${width}, screen and print`)
     await context.close()
