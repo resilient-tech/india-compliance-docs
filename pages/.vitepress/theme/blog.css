@@ -223,8 +223,19 @@
 }
 
 /* A long row label keeps a readable width on a phone; the amounts scroll beside it. */
-.blog-post-page .vp-doc .blog-table td.wide {
+.blog-post-page .vp-doc .blog-table .wide {
   min-width: 14em;
+}
+
+/* A row label is a header for screen readers but reads like the other cells. */
+.blog-post-page .vp-doc .blog-table tbody th {
+  font-weight: 400;
+  text-align: start;
+}
+
+.blog-post-page .vp-doc .blog-table:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
 }
 
 /* A grouped header names its columns, so it sits over them. */

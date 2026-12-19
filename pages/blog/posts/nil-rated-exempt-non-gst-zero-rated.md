@@ -20,7 +20,7 @@ This table summarises the GST treatments:
 | Nil-Rated | GST at 0% | Not available | Unpacked grains |
 | Exempt | No GST, by a notification under the GST Act | Not available | Education |
 | Non-GST | Outside the scope of GST | Not available | Petrol, alcohol for drinking |
-| Zero-Rated | Exports and supplies to an SEZ | Available | Any item that you export |
+| Zero-Rated | Exports, and supplies to an SEZ for authorised operations | Available | Any item that you export |
 | Taxable | GST at more than 0% | Available | Electronics, stationery |
 
 ### Nil-rated
@@ -37,7 +37,7 @@ Non-GST supplies are supplies that GST does not cover. You cannot claim input ta
 
 ### Zero-rated
 
-Supplies to an SEZ (Special Economic Zone) and supplies overseas are zero-rated supplies. The supplier can claim input tax credit on goods or services that they use to make zero-rated supplies. This applies whether the supply is taxable, exempt or nil-rated.
+Exports, and supplies to an SEZ (Special Economic Zone) for its authorised operations, are zero-rated supplies. The supplier can claim input tax credit on goods or services that they use to make zero-rated supplies. This applies whether the supply is taxable, exempt or nil-rated.
 
 ### Taxable
 
@@ -45,8 +45,8 @@ All other supplies, which GST taxes, are taxable supplies.
 
 ## Difference between nil-rated and exempt supplies
 
-- **Nil-Rated:** applies to a specific list of goods and services with a GST rate of 0%. The *Central Board of Direct Taxes* (CBDT) decides which goods and services are nil-rated, and notifies the changes in the rates.
-- **Exempt:** applies to goods and services that GST does not tax, in the public interest. The *government*, on the recommendation of CBDT, can exempt certain goods and services from GST. It can also exempt certain transactions or persons.
+- **Nil-Rated:** applies to a specific list of goods and services with a GST rate of 0%. The government sets GST rates on the recommendation of the GST Council, and notifies each change.
+- **Exempt:** applies to goods and services that GST does not tax, in the public interest. The government, on the recommendation of the GST Council, can exempt certain goods and services from GST. It can also exempt certain transactions or persons.
 
 ## How India Compliance handles these treatments
 
