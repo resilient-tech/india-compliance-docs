@@ -78,10 +78,10 @@ export default {
     await page.evaluate(() => cur_frm.save());
     try {
       await tab("Details").click();
-      // The form of a row scrolls in itself, so make the page tall enough for all of it. White behind it, so no word is cut.
+      // The form of a row scrolls in itself, so make the page tall enough for all of it. The page colour behind it, so no word is cut.
       await page.setViewportSize({ width: 1008, height: 2600 });
       await page.addStyleTag({
-        content: "#alert-container{display:none!important} #freeze{opacity:1!important;background:#fff!important}",
+        content: "#alert-container{display:none!important} #freeze{opacity:1!important;background:var(--bg-color)!important}",
       });
       await page.evaluate(() => {
         cur_frm.fields_dict.items.grid.grid_rows[0].toggle_view(true);
