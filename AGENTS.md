@@ -17,6 +17,9 @@ are accountants using ERPNext.
 - A moved or deleted page gets a line in `pages/public/_redirects` in the same
   pull request. `yarn docs:check` verifies it.
 - Pull request title: `docs(<section>): what changed`.
+- The website (indiacompliance.app): `website/`, static HTML served as it is.
+  Check a deploy with `python3 scripts/check_website.py check <url>`. Title:
+  `chore(website): what changed`.
 
 ## What the repo doesn't show
 

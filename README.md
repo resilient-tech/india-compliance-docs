@@ -1,13 +1,60 @@
 <div align="center">
 
-<h1><a href="https://docs.indiacompliance.app/">India Compliance Docs</a></h1>
+<h1>India Compliance Web</h1>
 
-Welcome to the India Compliance App documentation! It includes tutorials, guides, and reference material for using the app.
-<br><br><br>
+The [India Compliance](https://github.com/resilient-tech/india-compliance) website and docs, in one repo.
+<br><br>
 
 </div>
 
-## Folder Structure
+## What is where
+
+| Folder | What it is | Live at |
+| --- | --- | --- |
+| `website/` | The website: static HTML, served as it is | [indiacompliance.app](https://indiacompliance.app/) |
+| `pages/` | The docs and the blog, built with VitePress | [docs.indiacompliance.app](https://docs.indiacompliance.app/) |
+| `capture/` | The kit that records the docs' screenshots and videos | |
+| `scripts/` | Checks for pull requests and deploys | |
+
+## Run it on your computer
+
+Docs:
+
+```bash
+yarn install
+yarn docs:dev
+```
+
+Website: it has no build step. Serve the folder over HTTP, because the header and footer load with JavaScript:
+
+```bash
+python3 -m http.server 8080 --directory website
+```
+
+Then open http://localhost:8080.
+
+## Deploys
+
+Cloudflare Pages deploys both sites from `main`, each from its own project:
+
+| Project | Builds | Domain |
+| --- | --- | --- |
+| `india-compliance-website` | `website/`, as it is | indiacompliance.app (`www` redirects to it) |
+| `india-compliance-docs` | `pages/`, with `yarn docs:build` | docs.indiacompliance.app |
+
+- A pull request gets a preview of each site it changes. A change in `website/` builds only the website, and a change anywhere else builds only the docs.
+- Each project posts its own check and comment on the pull request, named after it: "Deploying india-compliance-website" has the website's preview link.
+- Check a website deploy, preview or live:
+
+  ```bash
+  python3 scripts/check_website.py check https://indiacompliance.app
+  ```
+
+- `.nvmrc` sets the Node version for Cloudflare, CI and your computer.
+
+## Add a docs page
+
+The docs are under `pages/`:
 
 ```md
 pages
@@ -24,8 +71,6 @@ pages
         └── assets/*.png, *.webm
 ```
 
-## Adding Documentation
-
 1. Create the page in the section it belongs to:
    `pages/docs/<section>/<page>.md`.
 2. Put its images and videos in that section's `assets/` folder.
@@ -41,10 +86,10 @@ pages
 
 For more help see the [VitePress documentation](https://vitepress.dev/).
 
-## Writing for the Blog
+## Write for the blog
 
 [`pages/blog/README.md`](pages/blog/README.md) explains how to add a post, an author or a topic. Start a post from [`pages/blog/_template.md`](pages/blog/_template.md).
 
 ## License
 
-The India Compliance Documentation is licensed under the [GNU General Public License v3.0](https://github.com/resilient-tech/india-compliance-web/blob/main/LICENSE).
+India Compliance Web is licensed under the [GNU General Public License v3.0](https://github.com/resilient-tech/india-compliance-web/blob/main/LICENSE).
