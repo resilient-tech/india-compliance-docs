@@ -20,9 +20,13 @@ are accountants using ERPNext.
   goes in `.git-blame-ignore-revs` after it merges, so each page keeps its
   last-updated date.
 - Pull request title: `docs(<section>): what changed`.
-- The website (indiacompliance.app): `website/`, static HTML served as it is.
-  Check a deploy with `python3 scripts/check_website.py check <url>`. Title:
-  `chore(website): what changed`.
+- The website (indiacompliance.app): `website/`, a VitePress site in
+  multi-page mode, so no Vue runtime ships; a page's only JavaScript is its
+  `<script client>` block. Its addresses live in `website/.vitepress/links.mjs`;
+  a moved page gets a line in `website/public/_redirects`, and a new page a
+  share card from `yarn brand`. Check a deploy with
+  `python3 scripts/check_website.py check <url>`. Title:
+  `feat(website): what changed`.
 
 ## What the repo doesn't show
 

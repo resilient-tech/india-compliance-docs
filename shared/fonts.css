@@ -5,7 +5,7 @@
   font-display: swap;
   font-weight: 100 900;
   src: url(./fonts/inter-latin.woff2) format('woff2');
-  unicode-range: U+0020-007E,U+00A0,U+00A3,U+00A9,U+00B7,U+200B,U+2011,U+2013,U+201C-201D,U+2026,U+2318;
+  unicode-range: U+0020-007E,U+00A0,U+00A3,U+00A9,U+00B7,U+200B,U+2011,U+2013-2014,U+2019,U+201C-201D,U+2026,U+2318;
 }
 
 @font-face {
@@ -41,7 +41,7 @@
   font-display: swap;
   font-weight: 100 800;
   src: url(./fonts/jetbrains-mono-latin.woff2) format('woff2');
-  unicode-range: U+0020-007E,U+00A0,U+00A3,U+00A9,U+00B7,U+2013,U+201C-201D,U+2026;
+  unicode-range: U+0020-007E,U+00A0,U+00A3,U+00A9,U+00B7,U+2013-2014,U+2019,U+201C-201D,U+2026;
 }
 
 /* Arial scaled to Inter's and Manrope's width and line box (width of one sentence at 100px, hhea ascent and descent over unitsPerEm), so the swap does not move the text. */

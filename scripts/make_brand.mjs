@@ -1,13 +1,14 @@
-// yarn brand: writes the favicon, app icon, social cards into pages/public/ and website/.
+// yarn brand: writes the favicon, app icon and social cards into pages/public/ and website/public/, and a share card for each website page into website/public/cards/.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import matter from 'gray-matter'
 import { chromium } from 'playwright-core'
 import core from 'playwright-core/lib/coreBundle'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const OUT = ['pages/public', 'website'].map((dir) => path.join(ROOT, dir))
+const OUT = ['pages/public', 'website/public'].map((dir) => path.join(ROOT, dir))
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8')
 const font = (name) => pathToFileURL(path.join(ROOT, 'shared/fonts', name)).href
 
@@ -21,10 +22,10 @@ const stamp = (fill) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="5.5 4.
 
 const SOCIAL = {
   'pages/public': 'India Compliance documentation',
-  website: 'Your GST, from invoice to return, inside ERPNext.',
+  'website/public': 'Your GST, from invoice to return, inside ERPNext.',
 }
 
-const card = (headline) => `<!doctype html>
+const card = (headline, address = headline.startsWith('India') ? 'docs.indiacompliance.app' : 'indiacompliance.app') => `<!doctype html>
 <html><head><meta charset="utf-8"><style>
   @font-face { font-family: Inter; font-weight: 100 900; src: url('${font('inter-latin.woff2')}') format('woff2'); }
   @font-face { font-family: Manrope; font-weight: 200 800; src: url('${font('manrope-latin.woff2')}') format('woff2'); }
@@ -39,7 +40,7 @@ const card = (headline) => `<!doctype html>
 </style></head><body>
   <span class="lock">${stamp('#1a1a19').replace('<svg ', '<svg fill="#1a1a19" ')}India Compliance</span>
   <h1>${headline}</h1>
-  <small>${headline.startsWith('India') ? 'docs.indiacompliance.app' : 'indiacompliance.app'}</small>
+  <small>${address}</small>
   <img class="tile" src="data:image/svg+xml;base64,${Buffer.from(TILE).toString('base64')}">
 </body></html>`
 
@@ -89,4 +90,20 @@ for (const dir of OUT) {
   fs.writeFileSync(path.join(dir, 'apple-touch-icon.png'), apple)
   fs.writeFileSync(path.join(dir, 'social.png'), await shoot(card(SOCIAL[rel]), { width: 1200, height: 630 }))
 }
+
+// A website page's card shows its title, or its cardTitle when the title is too long for the card, over its address.
+const CARDS = path.join(ROOT, 'website/public/cards')
+fs.mkdirSync(CARDS, { recursive: true })
+const pages = fs.globSync('website/**/*.md', { cwd: ROOT }).filter((file) => !/(^|\/)\.|^website\/(404|README)\.md$/.test(file))
+for (const file of pages.sort()) {
+  const { data } = matter(read(file))
+  const route = file.replace(/^website\//, '').replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+  const slug = route.replace(/\/$/, '').replaceAll('/', '-') || 'home'
+  fs.writeFileSync(path.join(CARDS, `${slug}.png`), await shoot(card(html(data.cardTitle ?? data.title), `indiacompliance.app/${route}`), { width: 1200, height: 630 }))
+  console.log(`website/public/cards/${slug}.png`)
+}
 await browser.close()
+
+function html(text) {
+  return String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+}

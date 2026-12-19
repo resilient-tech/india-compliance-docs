@@ -50,7 +50,7 @@ watch(() => route.path, () => nextTick(align))
     </div>
     <div class="site-footer-base">
       <p>© {{ year }} Resilient Tech. Open source under GPL-3.0.</p>
-      <p><a href="https://indiacompliance.app/terms">Terms</a><a href="https://indiacompliance.app/privacy">Privacy</a></p>
+      <p><a href="https://indiacompliance.app/legal/terms">Terms</a><a href="https://indiacompliance.app/legal/privacy">Privacy</a></p>
     </div>
   </footer>
 </template>

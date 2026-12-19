@@ -2,7 +2,7 @@
 // cut to Basic Latin plus the characters in scripts/font-chars.txt, so a page downloads only glyphs the site uses.
 // yarn fonts --check: writes nothing, and exits 1 when the built pages use a character the list lacks that the fonts have a glyph for,
 // or when a listed character is missing from the committed font file or unicode-range that should serve it.
-// yarn fonts --scan: first rebuilds font-chars.txt from the text of every page in pages/.vitepress/dist (run yarn docs:build before).
+// yarn fonts --scan: first rebuilds font-chars.txt from the text of every page of both sites (run yarn docs:build and yarn website:build before).
 import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
@@ -19,8 +19,11 @@ const fontsource = (pkg, file) => fs.readFileSync(path.join(packageDir(`@fontsou
 // Inter comes from the files VitePress ships, not fontsource's: they carry the optical size axis and the glyphs the site renders today.
 const vitepress = (file) => fs.readFileSync(path.join(packageDir('vitepress'), 'dist/client/theme-default/fonts', file))
 
+// Each site's build that exists: CI builds one site per job, and the two share the font files.
+const BUILDS = ['pages/.vitepress/dist', 'website/.vitepress/dist'].map((dir) => path.join(ROOT, dir)).filter((dir) => fs.existsSync(dir))
+
 // HTML, scripts and styles all count: a page's text is in its HTML, and in its script chunk when the reader navigates to it.
-function scan(dir) {
+function scan(dirs) {
   const found = new Set()
   const walk = (folder) => {
     for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
@@ -29,7 +32,7 @@ function scan(dir) {
       else if (/\.(html|js|css)$/.test(entry.name)) for (const char of fs.readFileSync(file, 'utf8')) if (char.codePointAt(0) > 126) found.add(char)
     }
   }
-  walk(dir)
+  dirs.forEach(walk)
   return [...found].sort((a, b) => a.codePointAt(0) - b.codePointAt(0)).join('')
 }
 
@@ -103,7 +106,7 @@ if (process.argv.includes('--check')) {
     for (const point of points) glyphs.add(point)
   }
   const code = (char) => `U+${char.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`
-  const missing = [...scan(path.join(ROOT, 'pages/.vitepress/dist'))].filter((char) => !listed.has(char) && glyphs.has(char.codePointAt(0)))
+  const missing = [...scan(BUILDS)].filter((char) => !listed.has(char) && glyphs.has(char.codePointAt(0)))
   for (const char of missing) console.log(`${code(char)} ${char} is on a page but not in scripts/font-chars.txt`)
   if (missing.length) console.log('Run yarn fonts --scan and commit the result, or the character falls back to a system font.')
 
@@ -130,7 +133,7 @@ if (process.argv.includes('--check')) {
   process.exit(missing.length || unshipped.length ? 1 : 0)
 }
 
-if (process.argv.includes('--scan')) fs.writeFileSync(CHARS, `${scan(path.join(ROOT, 'pages/.vitepress/dist'))}\n`)
+if (process.argv.includes('--scan')) fs.writeFileSync(CHARS, `${scan(BUILDS)}\n`)
 
 const wanted = new Set([...Array(0x7f - 0x20).keys()].map((i) => i + 0x20))
 for (const char of fs.readFileSync(CHARS, 'utf8').replace(/\n+$/, '')) wanted.add(char.codePointAt(0))

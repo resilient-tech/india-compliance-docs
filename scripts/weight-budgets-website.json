@@ -1,0 +1,7 @@
+{
+  "pages": [
+    { "path": "/", "total": 150, "js": 25, "fonts": 100, "videoRequests": 0, "cls": 0.05 },
+    { "path": "/legal/terms", "total": 150, "js": 25, "fonts": 100, "videoRequests": 0, "cls": 0.05 },
+    { "path": "/legal/privacy", "total": 150, "js": 25, "fonts": 100, "videoRequests": 0, "cls": 0.05 }
+  ]
+}

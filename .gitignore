@@ -5,9 +5,11 @@ package-lock.json
 # vitepress
 /dist
 pages/.vitepress/dist
+website/.vitepress/dist
 
 # vitepress cache
 pages/.vitepress/cache
+website/.vitepress/cache
 
 # capture kit renders and per-machine settings
 capture/out
