@@ -11,6 +11,12 @@ export default {
     await d.wait(800);
     d.end();
 
+    // The job work and asset movement pages turn these on; the setup page shows them off. Shown, never saved.
+    await page.evaluate(() => {
+      Object.assign(cur_frm.doc, { enable_e_waybill_for_sc: 0, enable_e_waybill_from_asset_movement: 0 });
+      cur_frm.refresh_fields();
+    });
+
     const documents = [
       "enable_e_waybill_from_dn",
       "enable_e_waybill_from_pi",

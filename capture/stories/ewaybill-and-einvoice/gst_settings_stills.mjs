@@ -12,9 +12,10 @@ export default {
 
     await page.addStyleTag({ content: ".scroll-to-top { display: none !important }" });
     // Sandbox is the demo site's plumbing; a reader's site has it off. Shown off, never saved.
+    // The e-Invoice page's prepare turns on auto cancel; the setup page shows the defaults. Shown, never saved.
     await page.evaluate(() => {
-      cur_frm.doc.sandbox_mode = 0;
-      cur_frm.refresh_field("sandbox_mode");
+      Object.assign(cur_frm.doc, { sandbox_mode: 0, auto_cancel_e_invoice: 0, reason_for_e_invoice_cancellation: "Data Entry Mistake" });
+      cur_frm.refresh_fields();
     });
 
     // The tabs stick under the header, so the Credentials tab shows beside Enable API Features.
