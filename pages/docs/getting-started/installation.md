@@ -1,4 +1,5 @@
 ---
+title: Install India Compliance on ERPNext
 description: "Install India Compliance on Frappe Cloud, on your own server with Bench, or in a Docker image."
 ---
 

@@ -1,5 +1,6 @@
 ---
-description: Compare your purchase invoices in ERPNext with GSTR-2B every month. Accept the bills that match, correct the ones that do not, and ask the supplier to report a missing bill.
+title: Reconcile GSTR-2B in ERPNext
+description: Compare your purchase invoices in ERPNext with GSTR-2B every month. Accept the bills that match, correct the rest, and ask suppliers to report missing bills.
 ---
 
 # Reconcile purchases with GSTR-2B

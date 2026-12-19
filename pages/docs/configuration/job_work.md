@@ -1,5 +1,6 @@
 ---
-description: Send goods to a job worker from ERPNext with India Compliance, get them back with the original challan, and file Form GST ITC-04 from the GST Job Work Stock Movement report.
+title: Job work and ITC-04 in ERPNext
+description: Send goods to a job worker from ERPNext and get them back with the original challan. Then file Form GST ITC-04 from the GST Job Work Stock Movement report.
 ---
 
 # Job work and ITC-04

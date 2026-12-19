@@ -1,5 +1,6 @@
 ---
-description: Generate the IRN and QR code of a Sales Invoice in ERPNext with India Compliance, cancel an e-Invoice within 24 hours, and generate e-Invoices for reverse charge self-invoices.
+title: Generate and cancel e-Invoices in ERPNext
+description: Generate the IRN and QR code of a Sales Invoice in ERPNext. Cancel an e-Invoice within 24 hours, and generate e-Invoices for reverse charge self-invoices.
 ---
 
 # Generate and cancel an e-Invoice {#e-invoice}

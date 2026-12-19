@@ -99,7 +99,7 @@ export default {
         phone: {
           css: [
             d.only("taxes_and_charges", "taxes", "total_taxes_and_charges"),
-            d.columns("taxes", { account_head: 160, rate: 60, tax_amount: 120 }),
+            d.columns("taxes", { account_head: 168, rate: 70, tax_amount: 100 }),
           ].join("\n"),
         },
       });

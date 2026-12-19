@@ -1,5 +1,6 @@
 ---
-description: Set up e-Invoice and e-Waybill in ERPNext with India Compliance. Create an API user on the e-Waybill portal, add it in GST Settings, turn on e-Invoicing, and choose what happens when you submit or cancel an invoice.
+title: Set up e-Invoice and e-Waybill in ERPNext
+description: Set up e-Invoice and e-Waybill in ERPNext. Create an API user on the e-Waybill portal, add it in GST Settings, and choose what happens on submit and cancel.
 
 changes:
   - v: 16

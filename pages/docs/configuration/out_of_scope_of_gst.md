@@ -1,5 +1,6 @@
 ---
-description: "Keep GST off a sale or a purchase that GST does not cover, with the Out of Scope of GST tick box in India Compliance. See when India Compliance ticks it for you, and what your GST returns show."
+title: Out of scope of GST in ERPNext
+description: "Keep GST off a sale or a purchase that GST does not cover, with the Out of Scope of GST tick box. See when India Compliance ticks it and what your returns show."
 
 unreleased: true
 ---

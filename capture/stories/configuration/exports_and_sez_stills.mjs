@@ -37,13 +37,14 @@ export default {
       await tab(name).click();
       await d.wait(700);
     };
-    // Wide enough for the whole account name, as a user drags the column.
+    // Wide enough for the whole account name and every heading, as a user drags the columns.
     const wideAccount = () =>
-      page.evaluate(() =>
-        cur_frm.fields_dict.taxes.grid.wrapper
-          .find('.grid-static-col[data-fieldname="account_head"]')
-          .css({ width: 210, flex: "0 0 210px" }),
-      );
+      page.evaluate(() => {
+        const widths = { charge_type: 130, account_head: 185, rate: 80, net_amount: 135, tax_amount: 115, total: 115 };
+        for (const [name, width] of Object.entries(widths)) {
+          cur_frm.fields_dict.taxes.grid.wrapper.find(`.grid-static-col[data-fieldname="${name}"]`).css({ width, flex: `0 0 ${width}px` });
+        }
+      });
     const currencySection = page
       .locator(".form-section:visible", { has: page.locator(".section-head", { hasText: "Currency and Price List" }) })
       .first();
@@ -186,6 +187,8 @@ export default {
         const cell = (label) => pane(".dt-cell", label);
         await d.shot("gstr1", [visible(".gst-return-tabs .form-tabs-list"), pane(".dt-header"), cell("Export Without Payment of Tax")], {
           pad: 8,
+          // The phone still keeps each section and its taxable value.
+          phone: { width: 460, css: d.reportColumns({ 1: 265, 3: 135 }) },
         });
       });
 
@@ -195,10 +198,12 @@ export default {
         await form.locator("table").first().waitFor();
         await d.wait(800);
         const row = (label) => form.locator("tr", { hasText: label }).first();
+        // Each heading of the form on 1 line, such as Integrated Tax.
+        await page.addStyleTag({ content: '[data-fieldname="gstr3b_form"] th { white-space: nowrap }' });
         await d.shot("gstr3b", [form.locator(".gstr3b-report > div").first(), form.locator("table").first()], {
           ring: text(row("(zero rated)")),
-          // Row (b) has no CGST, SGST or cess, so the phone still leaves those columns out.
-          phone: { css: '[data-fieldname="gstr3b_form"] :is(td, th):nth-child(n + 4) { display: none }' },
+          // The text names the taxable value of row (b), so the phone still leaves out the tax columns.
+          phone: { css: '[data-fieldname="gstr3b_form"] :is(td, th):nth-child(n + 3) { display: none }' },
         });
       });
     } finally {

@@ -139,9 +139,10 @@ export default {
       description: 404, no_of_records: 128, igst_amount: 126, cgst_amount: 112, sgst_amount: 118,
     }, { ring: () => row(9, 5), phone: { width: 500, cols: { 1: 300, 3: 135 }, ring: () => cells(9, 1, 3) } });
 
+    // The phone still keeps IGST, which imports carry, and CGST; SGST equals CGST.
     await report("itc_availed", "Summary of ITC Availed", { ...COMPANY, date_range: MAY, filter_by: "ITC Claim Period" }, {
       details: 480, igst_amount: 146, cgst_amount: 126, sgst_amount: 136,
-    }, { ring: () => row(3, 4), open: [0], phone: { width: 490, cols: { 1: 150, 3: 130, 4: 140 }, ring: () => cells(3, 1, 4) } });
+    }, { ring: () => row(3, 4), open: [0], phone: { width: 480, cols: { 1: 140, 2: 151, 3: 126 }, ring: () => cells(3, 1, 3) } });
 
     // No rate column: the report adds up the rates, so its total means nothing.
     await report("hsn_inward", "HSN-wise-summary of inward supplies", { ...COMPANY, ...GSTIN, ...between(MAY), filter_by: "ITC Claim Period" }, {

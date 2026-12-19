@@ -1,4 +1,5 @@
 ---
+title: Keep an audit trail in ERPNext
 description: Turn on the audit trail in ERPNext with India Compliance. It records who changed an accounting or stock document and when, and nobody can turn it off.
 ---
 

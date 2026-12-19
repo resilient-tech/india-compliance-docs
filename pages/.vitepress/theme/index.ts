@@ -365,16 +365,30 @@ function preparePrint() {
 // DocSearch scrolls back to where it opened when it closes, so a hit on the same page lands at the old place; go to the hit again.
 function keepSearchHit() {
   let openedAt = ''
+  let chosen = ''
+  // A hit to the address the reader is already on changes no URL, so neither the router nor hashchange sees it.
+  const choose = (event: Event) => {
+    const hit = event.type === 'click'
+      ? (event.target as Element).closest?.('.DocSearch-Hit a')
+      : (event as KeyboardEvent).key === 'Enter' && document.querySelector('.DocSearch-Hit[aria-selected="true"] a')
+    if (hit instanceof HTMLAnchorElement) chosen = new URL(hit.href, location.href).href
+  }
+  addEventListener('click', choose, true)
+  addEventListener('keydown', choose, true)
   new MutationObserver(() => {
     const open = document.body.classList.contains('DocSearch--active')
     if (open) {
       openedAt ||= location.href
+      chosen = ''
       return
     }
-    const moved = openedAt && openedAt !== location.href
+    const again = chosen && chosen === location.href
+    const moved = (openedAt && openedAt !== location.href) || again
     openedAt = ''
+    chosen = ''
     const target = moved && location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
     if (!target) return
+    if (again) markLanded()
     requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }))
     // VitePress then gives focus back to the button that opened the search; on a phone the nav bar's is at the top of the page, so the page goes there.
     // The hit keeps the focus, as a link to a heading does, and the page stays on it.

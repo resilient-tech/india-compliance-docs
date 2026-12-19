@@ -1,5 +1,6 @@
 ---
-description: Download the invoices and credit notes that your suppliers reported in IMS, compare them with your books in ERPNext, then accept, reject or keep each one pending and upload your actions to the GST Portal.
+title: Accept or reject IMS invoices in ERPNext
+description: Download the invoices that your suppliers reported in IMS and compare them with your books in ERPNext. Then accept, reject or keep each one pending.
 ---
 
 # Accept or reject supplier invoices in IMS

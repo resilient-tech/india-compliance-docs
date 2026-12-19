@@ -1,5 +1,6 @@
 ---
-description: "India Compliance adds Indian GST and TDS to ERPNext: GST on invoices, e-Invoices, e-Waybills, GST returns and matching purchases with GSTR-2B. Start here to install it and set it up."
+title: Get started with GST and TDS in ERPNext
+description: "India Compliance adds GST and TDS to ERPNext: GST on invoices, e-Invoices, e-Waybills, GST returns and purchase reconciliation. Start here to set it up."
 ---
 
 # Introduction
