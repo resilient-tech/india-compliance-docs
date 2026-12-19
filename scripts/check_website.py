@@ -73,8 +73,12 @@ def check_site(base, www=False):
     add("pages", not wrong, str(wrong))
     wrong = own_pages(p + ".html" for p in PAGES)
     add("old_html_urls", not wrong, str(wrong))
-    missing = {p: [w.decode() for w in words if w not in fetch(base + p)[2]] for p, words in IN_HTML.items()}
-    missing = {p: words for p, words in missing.items() if words}
+    missing = {}
+    for p, words in IN_HTML.items():
+        body = fetch(base + p)[2]
+        lost = [w.decode() for w in words if w not in body]
+        if lost:
+            missing[p] = lost
     add("in_html", not missing, str(missing))
     codes = status_of(MISSING)
     add("not_found", all(c == 404 for c in codes.values()), str(codes))
