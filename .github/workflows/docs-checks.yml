@@ -63,6 +63,16 @@ jobs:
           timeout 60 bash -c "until curl -sf http://localhost:4173/ > /dev/null; do sleep 1; done"
           node scripts/check_weight.mjs http://localhost:4173
 
+      # Every value on a drawn ERPNext screen stays on one line and readable; it reuses the weight step's server, or starts one if that step stopped early.
+      - name: Check product moments
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          if ! curl -sf http://localhost:4173/ > /dev/null; then
+            npx vitepress preview pages --port 4173 &
+            timeout 60 bash -c "until curl -sf http://localhost:4173/ > /dev/null; do sleep 1; done"
+          fi
+          node scripts/check_moments.mjs http://localhost:4173
+
       - name: Check URLs against the base branch
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         env:
