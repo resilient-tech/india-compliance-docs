@@ -9,7 +9,7 @@ titleTemplate: GST, e-Invoice and e-Waybill for ERPNext
 description: "India Compliance is a free, open-source app for ERPNext. It handles the GST on every invoice and bill, and prepares your GST returns from the same books."
 ---
 
-<div class="ic-home">
+<main class="ic-home">
 
 <div class="home-hero">
 
@@ -59,6 +59,6 @@ Not covered yet: TCS, Form 26Q and filing GSTR-6.
 
 </section>
 
-</div>
+</main>
 
 <HomeFooter />

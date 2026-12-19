@@ -56,6 +56,52 @@ function openClip(event: MouseEvent) {
   clipsInView.observe(clip)
 }
 
+// A table wider than the column scrolls, and a keyboard scrolls it only from a Tab stop, which needs a name to say what it holds.
+// VitePress makes every table a stop, which keeps wide tables reachable without JavaScript; here a table that fits loses it. A docs table scrolls itself and stays a table; a blog table scrolls in a wrapper, which becomes a region.
+const scrollBoxes = '.vp-doc table:not(.blog-table > table), .vp-doc .blog-table'
+let scrollWatch: ResizeObserver | undefined
+
+function nameScrollBox(box: HTMLElement) {
+  const wrapper = !(box instanceof HTMLTableElement)
+  if (box.scrollWidth <= box.clientWidth + 1) {
+    box.removeAttribute('tabindex')
+    box.removeAttribute('aria-label')
+    if (wrapper) box.removeAttribute('role')
+    return
+  }
+  // The table's caption, or else the heading it sits under, without the heading's # link.
+  let name = box.querySelector('caption')?.textContent?.trim() ?? ''
+  if (!name) {
+    const above = [...document.querySelectorAll('.vp-doc :is(h1, h2, h3, h4)')].filter((h) => h.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING).pop()
+    const heading = above?.cloneNode(true) as HTMLElement | undefined
+    heading?.querySelector('.header-anchor')?.remove()
+    name = heading?.textContent?.trim() ?? ''
+  }
+  box.tabIndex = 0
+  if (wrapper) box.setAttribute('role', 'region')
+  box.setAttribute('aria-label', wrapper || !name ? `Table${name && `: ${name}`}` : name)
+}
+
+// A box changes width with the screen, or from nothing when its answer opens; its rows widen when the fonts load.
+function watchScrollBoxes() {
+  scrollWatch ??= new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      const box = target.closest<HTMLElement>(scrollBoxes)
+      if (box) nameScrollBox(box)
+    }
+  })
+  scrollWatch.disconnect()
+  // A blog table scrolls in its wrapper, so the table itself is never the stop.
+  document.querySelectorAll('.vp-doc .blog-table > table[tabindex]').forEach((table) => table.removeAttribute('tabindex'))
+  const boxes = [...document.querySelectorAll<HTMLElement>(scrollBoxes)]
+  for (const box of boxes) {
+    scrollWatch.observe(box)
+    const rows = box.querySelector('tbody')
+    if (rows) scrollWatch.observe(rows)
+  }
+  document.fonts.ready.then(() => boxes.forEach(nameScrollBox))
+}
+
 // Paper is white, so a page in the dark theme prints in the light one, and every answer prints open.
 // A browser can send beforeprint twice before afterprint, so only the first one changes the page.
 let afterPrint: (() => void) | undefined
@@ -292,6 +338,7 @@ export default {
     })
     // Stop watching the last page's clips, so they can be freed.
     onContentUpdated(() => clipsInView?.disconnect())
+    onContentUpdated(watchScrollBoxes)
     onMounted(() => document.addEventListener('click', openClip))
     onMounted(() => {
       addEventListener('beforeprint', preparePrint)

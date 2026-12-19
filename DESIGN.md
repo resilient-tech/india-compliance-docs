@@ -16,6 +16,7 @@ colors:
   ink-hover: "#3a3a37"
   hairline: "#e6e6e2"
   border: "#d9d9d4"
+  control-border: "#86867f"
   neutral-soft: "#ededea"
 typography:
   display:
@@ -165,6 +166,7 @@ A warm paper and ink palette with a single teal for links and state.
 - **Ink hover** (#3a3a37 light, #d6d6d2 dark; `--ic-button-hover-bg`): the main button on hover.
 - **Hairline** (#e6e6e2 light, #2a2a28 dark; `--ic-divider`): dividers and card edges. `--ic-gutter` is the same in light and #0f0f0e in dark, for the line between the top bar and the page.
 - **Border** (#d9d9d4 light, #3a3a37 dark; `--ic-border`): inputs and the search box.
+- **Control border** (#86867f light, #6a6a64 dark; `--ic-control-border`): the edge of a control that has no label of its own, such as the appearance switch. It meets 3:1 on paper.
 - **Neutral soft** (#ededea light, #242422 dark; `--ic-neutral-soft`): inline code and neutral callouts.
 
 Callouts keep VitePress's tone colours: tip, note and check in teal, warning in amber, danger and caution in red, important in purple.
@@ -290,7 +292,7 @@ Each site keeps its own header. The docs keep VitePress's top bar, which carries
 
 ### Footer
 
-`shared/components/SiteFooter.vue`. Each site passes its own groups of links. Paper alt background, a hairline above, Inter 14px in ink muted, the name in Manrope 600 at 17px. Every link is at least 24px tall. On a phone the email addresses take a full row, so they never break.
+`shared/components/SiteFooter.vue`. Each site passes its own groups of links. Paper alt background, a hairline above, Inter 14px in ink muted, the name in Manrope 600 at 17px. Every link is at least 24px tall, and 8px apart. On a phone the email addresses take a full row, so they never break.
 
 ### Icons
 
