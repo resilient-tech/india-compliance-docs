@@ -101,7 +101,7 @@ In May, Malnad Silkweave Pvt Ltd paid an advance of â‚¹1,18,000, with IGST of â‚
 
 To see the advances of a past month, tick **Show For Period** and set **From Date**. If it is not ticked, the report shows only the advances that have an amount left today. **To Date** does not change this.
 
-To record an advance, see [GST on advance payments](../configuration/other_transaction#gst-on-advanced-payments).
+To record an advance, see [GST on advances received](../configuration/gst_on_advances).
 
 ## Purchases and ITC
 

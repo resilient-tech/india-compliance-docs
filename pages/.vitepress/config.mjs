@@ -278,6 +278,7 @@ function sidebarDocs() {
                 { text: "Generate an e-Invoice", link: "/docs/ewaybill-and-einvoice/generating_e_invoice" },
                 { text: "Generate an e-Waybill", link: "/docs/ewaybill-and-einvoice/generating_e_waybill" },
                 { text: "Credit notes and debit notes", link: "/docs/configuration/credit_and_debit_notes" },
+                { text: "GST on advances received", link: "/docs/configuration/gst_on_advances" },
                 { text: "Export or sell to an SEZ unit", link: "/docs/configuration/exports_and_sez" },
                 { text: "Out of scope of GST", link: "/docs/configuration/out_of_scope_of_gst" },
             ]
@@ -289,7 +290,7 @@ function sidebarDocs() {
                 { text: "Reverse charge", link: "/docs/configuration/reverse_charge" },
                 { text: "Import goods with a Bill of Entry", link: "/docs/configuration/import_and_bill_of_entry" },
                 { text: "ITC claim period", link: "/docs/gst-reports/itc_claim_period" },
-                { text: "Reverse ITC and GST on advances", link: "/docs/configuration/other_transaction" },
+                { text: "Reverse ITC", link: "/docs/configuration/other_transaction" },
                 { text: "Input service distribution", link: "/docs/configuration/input_service_distribution" },
                 { text: "Lower deduction certificate", link: "/docs/miscellaneous/lower_deduction_certificate" },
             ]

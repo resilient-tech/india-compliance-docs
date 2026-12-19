@@ -40,6 +40,8 @@ const setup = '/docs/configuration/gst_setup'
 const picks = '/docs/configuration/how_gst_is_applied'
 const eInvoice = '/docs/ewaybill-and-einvoice/generating_e_invoice'
 const eSettings = '/docs/ewaybill-and-einvoice/gst_settings'
+const reverseItc = '/docs/configuration/other_transaction'
+const advances = '/docs/configuration/gst_on_advances'
 const movedAnchors: Record<string, string> = {
   '/docs/gst-reports/gstr3b#gst-balance-report': `${reports}#gst-balance-report`,
   // The old GST Reports page held 3 reports; its redirect lands on GSTR-3B.
@@ -78,6 +80,13 @@ const movedAnchors: Record<string, string> = {
   [`${eInvoice}#can-we-generate-e-invoice-for-an-invoice-that-contains-only-nil-rated-or-exempted-items`]: `${eSettings}#nil-exempt-and-non-gst-items`,
   // Steps for a custom app's doctypes moved to the developer guide.
   '/docs/miscellaneous/audit_trail#adding-custom-doctypes': '/docs/developer-guide/audit_trail_doctypes#adding-custom-doctypes',
+  // GST on advances moved off the Reverse ITC page to its own page.
+  [`${reverseItc}#gst-on-advanced-payments`]: advances,
+  [`${reverseItc}#advance-payment-receipt`]: `${advances}#advance-payment-receipt`,
+  [`${reverseItc}#supply-of-services`]: `${advances}#supply-of-services`,
+  [`${reverseItc}#reversal-of-gst-on-advance-payment`]: `${advances}#supply-of-services`,
+  [`${reverseItc}#gstr-1-report`]: `${advances}#gstr-1-report`,
+  [`${reverseItc}#gst-advance-detail-report`]: `${advances}#gst-advance-detail-report`,
 }
 
 // An opened clip pauses off screen, so no part plays unseen; the reader plays it on from there.
