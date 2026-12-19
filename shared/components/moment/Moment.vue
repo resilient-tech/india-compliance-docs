@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, h, provide } from 'vue'
-import { ringTarget, type Action, type Step } from './types'
+import { openParts, ringTarget, type Action, type Step } from './types'
 import './erp.css'
 
 const props = withDefaults(
@@ -21,6 +21,20 @@ const isRing = (action: Action): action is Extract<Action, { do: 'ring' }> => ac
 provide(
   ringTarget,
   computed(() => props.script?.findLast(isRing)?.to),
+)
+// A menu or the dialog is open at the end when the script's last word on it opens it.
+provide(
+  openParts,
+  computed(() => {
+    const menus = new Set<string>()
+    let dialog = false
+    for (const action of props.script ?? []) {
+      if (action.do === 'open') menus.add(action.menu)
+      else if (action.do === 'close') menus.delete(action.menu)
+      else if (action.do === 'dialog') dialog = action.open
+    }
+    return { menus, dialog }
+  }),
 )
 // The player reads the script from the page; an escaped < keeps it from closing the script element.
 const json = computed(() => props.script && JSON.stringify(props.script).replace(/</g, '\\u003c'))

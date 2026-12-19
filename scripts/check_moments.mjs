@@ -1,7 +1,7 @@
 // node scripts/check_moments.mjs <baseURL> [--pages /design-system,/]
 // Loads each page at 375, 768, 1280 and 1440 wide, in light and dark, and checks every drawn ERPNext screen ([data-moment]):
-// no text in it wraps onto a second line, no value is cut off unless it is an identifier shortened with a middle ellipsis,
-// and no text renders below 12px, measured from the rendered boxes so a scaled screen counts as it shows.
+// no text in it wraps onto a second line, no value is cut off, and no text renders below 12px,
+// measured from the rendered boxes so a scaled screen counts as it shows.
 // Exits 1 with one line per failure.
 import fs from 'node:fs'
 import { chromium } from 'playwright-core'
@@ -81,18 +81,18 @@ function inspect(minText) {
       }
     }
 
+    // A value is never cut: an identifier too long for its field shows its short form, which always fits.
     for (const value of root.querySelectorAll('[data-value]')) {
       if (!visible(value)) continue
       const text = value.innerText
       if (lineCount(textRects(value)) > 1) problems.push(`${name(root, value, text)} value wraps`)
-      // An identifier may run out of room only when it shows its start and end around the ellipsis.
-      if (value.matches('[data-identifier]') && text.includes('…')) continue
       const box = value.getBoundingClientRect()
-      let cut = value.scrollWidth > value.clientWidth + 0.5 ? value : null
+      // Only a box that clips can cut its own text; one that lets it run out is cut by the first ancestor that clips.
+      let cut = getComputedStyle(value).overflowX !== 'visible' && value.scrollWidth > value.clientWidth + 0.5 ? value : null
       for (let el = value.parentElement; !cut && el && el !== root.parentElement; el = el.parentElement) {
         if (getComputedStyle(el).overflowX === 'visible') continue
         const clip = el.getBoundingClientRect()
-        if (box.right > clip.right + 0.5 || box.left < clip.left - 0.5) cut = el
+        if (box.right > clip.right + 0.5 || box.left < clip.left - 0.5 || box.bottom > clip.bottom + 0.5) cut = el
       }
       if (cut) problems.push(`${name(root, value, text)} is cut off${cut === value ? '' : ` by .${cut.classList[0] ?? cut.tagName.toLowerCase()}`}`)
     }

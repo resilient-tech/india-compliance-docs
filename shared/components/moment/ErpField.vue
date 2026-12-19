@@ -10,6 +10,8 @@ const props = withDefaults(
     kind?: 'data' | 'readonly' | 'select' | 'check'
     required?: boolean
     wide?: boolean
+    // Columns of the form's three it spans, when one is too narrow and the whole row too wide.
+    span?: number
     identifier?: boolean
     // A Link field: read only, ERPNext shows its value in bold ink.
     link?: boolean
@@ -17,6 +19,7 @@ const props = withDefaults(
   }>(),
   { value: '', kind: 'data' },
 )
+// The ring frames the control; data-part names the whole field, label and all, for a reveal.
 const ring = inject(ringTarget, undefined)
 const ringed = computed(() => (props.k && ring?.value === props.k ? '' : undefined))
 // An IRN keeps its first and last 12 characters; shorter identifiers, such as a GSTIN, always fit.
@@ -24,7 +27,7 @@ const short = computed(() => (props.identifier && props.value.length > 25 ? `${p
 </script>
 
 <template>
-  <div class="erp-field" :class="{ 'is-wide': wide }">
+  <div class="erp-field" :class="{ 'is-wide': wide, 'is-span': span }" :style="span ? { '--erp-span': span } : undefined" :data-part="k">
     <div v-if="kind === 'check'" class="erp-check" :data-k="k" :data-ring="ringed">
       <span class="erp-checkbox" :class="{ 'is-checked': value === '1' }">
         <svg v-if="value === '1'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>

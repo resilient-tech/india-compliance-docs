@@ -18,3 +18,6 @@ export type Action =
 
 // The data-k the ring ends on, so that part draws the ring in the markup itself.
 export const ringTarget: InjectionKey<Ref<string | undefined>> = Symbol('ring target')
+
+// The menus and the dialog the script leaves open, so the markup shows them open.
+export const openParts: InjectionKey<Ref<{ menus: Set<string>; dialog: boolean }>> = Symbol('open parts')

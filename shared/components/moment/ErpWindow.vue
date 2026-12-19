@@ -1,7 +1,12 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import './erp.css'
 
-defineProps<{ doctype: string; title: string; status?: { text: string; tone: 'yellow' | 'green' | 'grey' } }>()
+type Status = { text: string; tone: 'yellow' | 'green' | 'grey' | 'red' }
+
+// A list of statuses is one pill that swaps through them, named statusK for the script; the last is the end state.
+const props = defineProps<{ doctype: string; title: string; status?: Status | Status[]; statusK?: string }>()
+const statuses = computed(() => (props.status ? [props.status].flat() : []))
 </script>
 
 <template>
@@ -10,7 +15,10 @@ defineProps<{ doctype: string; title: string; status?: { text: string; tone: 'ye
       <div class="erp-title">
         <span class="erp-doctype">{{ doctype }}</span><span class="erp-sep"> / </span><span class="erp-name" data-value>{{ title }}</span>
       </div>
-      <span v-if="status" class="erp-pill" :data-tone="status.tone" data-value>{{ status.text }}</span>
+      <span v-if="statuses.length > 1" class="erp-swap" :data-k="statusK">
+        <span v-for="(each, i) in statuses" :key="i" class="erp-pill" :data-tone="each.tone" data-value>{{ each.text }}</span>
+      </span>
+      <span v-else-if="statuses.length" class="erp-pill" :data-tone="statuses[0].tone" data-value>{{ statuses[0].text }}</span>
       <div v-if="$slots.actions" class="erp-actions"><slot name="actions" /></div>
     </div>
     <slot name="tabs" />

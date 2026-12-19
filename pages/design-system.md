@@ -33,6 +33,9 @@ const ringOnEwaybill = [{ do: 'ring', to: 'ewb-no' }]
 const taxColumns = ['Type', 'Account Head', 'Tax Rate', 'Amount', 'Total']
 const taxRows = [['On Net Total', 'Output Tax IGST - ATPL', '5', '₹ 15,000.00', '₹ 3,15,000.00']]
 const frames = [1150, 1000, 930, 860]
+const menuItems = ['Update Vehicle Info', 'Update Transporter', 'Extend Validity', 'Print']
+const menuScript = [{ do: 'open', menu: 'ewb-menu', at: 'ewb-btn' }, { do: 'ring', to: 'ewb-menu-1' }]
+const dialogScript = [{ do: 'dialog', open: true }, { do: 'ring', to: 'ewb-generate' }]
 </script>
 
 <div class="ds vp-doc">
@@ -97,7 +100,7 @@ A column of amounts sits on the right, as in ERPNext.
 
 ### Menu and dialog
 
-In a moment, a menu and a dialog start closed and the player opens them. Each menu item takes the menu's name and its place: the first item of einv-menu is einv-menu-1.
+In a moment, a menu and a dialog are closed until the script opens them, and the screen shows those the script leaves open. Each menu item takes the menu's name and its place: the first item of einv-menu is einv-menu-1. Put a menu inside its dropdown button, and it opens under it.
 
 <div class="ds-pair">
 <div v-for="dark in [false, true]" :key="String(dark)" class="ds-sample" :class="{ dark }" data-moment>
@@ -122,13 +125,14 @@ In a moment, a menu and a dialog start closed and the player opens them. Each me
 
 ### Status
 
-A pill beside the document's name. This moment is drawn 520px wide, so it shows its crop below 447px.
+A pill beside the document's name, in ERPNext's colour for it: a draft is red, an unpaid invoice amber, a paid one green and a return grey. This moment is drawn 520px wide, so it shows its crop below 447px.
 
 <Moment id="status" mode="still" :width="520" :steps="[{ text: 'A pill beside the name shows where the document stands' }]">
 <div class="ds-stack">
-<ErpWindow doctype="Sales Invoice" title="Rathi Fashions Pvt Ltd" :status="{ text: 'Draft', tone: 'grey' }" />
+<ErpWindow doctype="Sales Invoice" title="Rathi Fashions Pvt Ltd" :status="{ text: 'Draft', tone: 'red' }" />
 <ErpWindow doctype="Sales Invoice" title="Rangoli Apparels Pvt Ltd" :status="{ text: 'Unpaid', tone: 'yellow' }" />
 <ErpWindow doctype="Purchase Invoice" title="Frappe Technologies Pvt Ltd" :status="{ text: 'Paid', tone: 'green' }" />
+<ErpWindow doctype="Sales Invoice" title="Rathi Fashions Pvt Ltd" :status="{ text: 'Return', tone: 'grey' }" />
 </div>
 </Moment>
 
@@ -152,7 +156,6 @@ A screen at ERPNext's real width of 1000px, with only the fields that matter. Th
 <ErpField label="Place of Supply" value="29-Karnataka" kind="readonly" data-crop />
 <ErpField label="Billing Address GSTIN" value="29AAFCR0000E1Z0" kind="readonly" identifier />
 <ErpField label="Grand Total" value="₹ 3,15,000.00" kind="readonly" data-crop />
-<ErpField label="e-Waybill Status" value="Generated" kind="select" />
 <ErpField label="IRN" :value="irn" kind="readonly" wide identifier data-crop />
 <ErpField label="e-Waybill No." value="231045218890" kind="readonly" k="ewb-no" data-crop />
 <ErpField label="Vehicle No" value="GJ05BX4821" kind="readonly" />
@@ -169,7 +172,7 @@ The moment fits with CSS alone. Its screen is a size container: from a 1150px co
 <div v-for="frame in frames" :key="frame" class="ds-frame" :style="{ width: `${frame}px` }">
 <p class="ds-caption">{{ frame }}px frame</p>
 <Moment :id="`zoom-${frame}`" mode="still" :steps="[{ text: 'Add the vehicle number' }]" :script="[{ do: 'ring', to: 'vehicle' }]">
-<ErpWindow doctype="Sales Invoice" title="Rangoli Apparels Pvt Ltd" :status="{ text: 'Draft', tone: 'grey' }">
+<ErpWindow doctype="Sales Invoice" title="Rangoli Apparels Pvt Ltd" :status="{ text: 'Draft', tone: 'red' }">
 <template #actions>
 <ErpButton label="Submit" primary />
 </template>
@@ -204,6 +207,86 @@ The part of the screen that matters, at real size, under a header of the documen
 Give each part the crop keeps the attribute data-crop. A part with data-crop set to only shows in the crop alone, such as the wide moment's tax table cut to two columns. Every other part of the form, the header buttons and the tabs leave the crop.
 
 An identifier, such as the IRN, shows whole in a full-width field of a wide moment, and as its start and end in a crop or a narrower field. Names, amounts, dates and document numbers never shorten: pick field widths and demo data that fit. The moment check in CI, scripts/check_moments.mjs, loads every moment at 375, 768, 1280 and 1440px, in light and dark.
+
+## Open menus and dialogs
+
+A still shows the menu or the dialog its script leaves open, wide and as a crop. The screen is always tall enough for its dialog, and the form behind it blurs.
+
+<div class="ds-moment">
+<Moment id="menu-open" mode="still" :steps="[{ text: 'Click e-Waybill, then Update Vehicle Info' }]" :script="menuScript">
+<ErpWindow doctype="Sales Invoice" title="Rangoli Apparels Pvt Ltd" :status="{ text: 'Unpaid', tone: 'yellow' }">
+<template #actions>
+<ErpButton label="e-Invoice" dropdown />
+<ErpButton label="e-Waybill" dropdown k="ewb-btn" data-crop><ErpMenu k="ewb-menu" :items="menuItems" /></ErpButton>
+<ErpButton label="Create" primary dropdown />
+</template>
+<ErpField label="IRN" :value="irn" kind="readonly" wide identifier data-crop />
+<ErpField label="e-Waybill No." value="231045218890" kind="readonly" data-crop />
+<ErpField label="Vehicle No" value="GJ05BX4821" data-crop />
+<ErpField label="Mode of Transport" value="Road" kind="select" data-crop />
+</ErpWindow>
+</Moment>
+</div>
+
+<div class="ds-pair ds-narrow-pair">
+<div class="ds-panel ds-narrow">
+<Moment id="menu-open-crop" mode="still" crop :steps="[{ text: 'Click e-Waybill, then Update Vehicle Info' }]" :script="menuScript">
+<ErpWindow doctype="Sales Invoice" title="Rangoli Apparels Pvt Ltd" :status="{ text: 'Unpaid', tone: 'yellow' }">
+<template #actions>
+<ErpButton label="e-Waybill" dropdown k="ewb-btn" data-crop><ErpMenu k="ewb-menu" :items="menuItems" /></ErpButton>
+</template>
+<ErpField label="IRN" :value="irn" kind="readonly" wide identifier data-crop />
+<ErpField label="e-Waybill No." value="231045218890" kind="readonly" data-crop />
+<ErpField label="Vehicle No" value="GJ05BX4821" data-crop />
+<ErpField label="Mode of Transport" value="Road" kind="select" data-crop />
+</ErpWindow>
+</Moment>
+</div>
+</div>
+
+<div class="ds-moment">
+<Moment id="dialog-open" mode="still" :steps="[{ text: 'Fill in the transport details, then click Generate' }]" :script="dialogScript">
+<ErpWindow doctype="Sales Invoice" title="Rangoli Apparels Pvt Ltd" :status="{ text: 'Unpaid', tone: 'yellow' }">
+<template #actions>
+<ErpButton label="e-Waybill" dropdown />
+</template>
+<ErpField label="Customer" value="Rangoli Apparels Pvt Ltd" kind="readonly" link required data-crop />
+<ErpField label="Place of Supply" value="29-Karnataka" kind="readonly" data-crop />
+<ErpField label="Grand Total" value="₹ 3,15,000.00" kind="readonly" data-crop />
+</ErpWindow>
+<ErpDialog title="Generate e-Waybill">
+<ErpField label="Transporter" value="Sahyog Roadlines Pvt Ltd" />
+<ErpField label="GST Transporter ID" value="24AABCS0000K1Z0" identifier />
+<ErpField label="Vehicle No" value="GJ05BX4821" />
+<ErpField label="Mode Of Transport" value="Road" kind="select" />
+<template #footer>
+<ErpButton label="Download JSON" />
+<ErpButton label="Generate" primary k="ewb-generate" />
+</template>
+</ErpDialog>
+</Moment>
+</div>
+
+<div class="ds-pair ds-narrow-pair">
+<div class="ds-panel ds-narrow">
+<Moment id="dialog-open-crop" mode="still" crop :steps="[{ text: 'Fill in the transport details, then click Generate' }]" :script="dialogScript">
+<ErpWindow doctype="Sales Invoice" title="Rangoli Apparels Pvt Ltd" :status="{ text: 'Unpaid', tone: 'yellow' }">
+<ErpField label="Customer" value="Rangoli Apparels Pvt Ltd" kind="readonly" link required data-crop />
+<ErpField label="Grand Total" value="₹ 3,15,000.00" kind="readonly" data-crop />
+</ErpWindow>
+<ErpDialog title="Generate e-Waybill">
+<ErpField label="Transporter" value="Sahyog Roadlines Pvt Ltd" />
+<ErpField label="GST Transporter ID" value="24AABCS0000K1Z0" identifier />
+<ErpField label="Vehicle No" value="GJ05BX4821" />
+<ErpField label="Mode Of Transport" value="Road" kind="select" />
+<template #footer>
+<ErpButton label="Download JSON" />
+<ErpButton label="Generate" primary k="ewb-generate" />
+</template>
+</ErpDialog>
+</Moment>
+</div>
+</div>
 
 </div>
 

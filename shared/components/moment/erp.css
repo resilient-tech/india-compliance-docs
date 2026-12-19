@@ -17,6 +17,8 @@
   --erp-pill: #bb6f0c;
   --erp-green-bg: #e4f5ec;
   --erp-green: #137a49;
+  --erp-red-bg: #ffe7e7;
+  --erp-red: #b41d1d;
   --erp-cell: #525252;
   --erp-table-head: #f3f3f3;
   --erp-check: #f5f5f5;
@@ -47,6 +49,8 @@
   --erp-pill: #e9a144;
   --erp-green-bg: #12301f;
   --erp-green: #4cd48f;
+  --erp-red-bg: #592222;
+  --erp-red: #ff7575;
   --erp-cell: #999999;
   --erp-table-head: #292929;
   --erp-check: #282828;
@@ -135,6 +139,11 @@
   background: var(--erp-green-bg);
 }
 
+.erp-pill[data-tone='red'] {
+  color: var(--erp-red);
+  background: var(--erp-red-bg);
+}
+
 .erp-pill[data-tone='grey'] {
   color: var(--erp-label);
   background: var(--erp-btn);
@@ -208,6 +217,10 @@
   grid-column: 1 / -1;
 }
 
+.erp-field.is-span {
+  grid-column: span var(--erp-span);
+}
+
 .erp-label {
   margin-bottom: 7px;
   white-space: nowrap;
@@ -242,31 +255,27 @@
 }
 
 .erp-value {
-  flex: 1;
+  flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
-}
-
-.erp-value[data-identifier] {
-  text-overflow: ellipsis;
 }
 
 .erp-id-short {
   display: none;
 }
 
-/* A long identifier in a field narrower than the form shows its start and end, around a middle ellipsis. */
-.erp-field:not(.is-wide) .erp-id-full {
+/* A long identifier in one column of the form shows its start and end, around a middle ellipsis. */
+.erp-field:not(.is-wide, .is-span) .erp-id-full {
   display: none;
 }
 
-.erp-field:not(.is-wide) .erp-id-short {
+.erp-field:not(.is-wide, .is-span) .erp-id-short {
   display: inline;
 }
 
 .erp-select-icon {
-  margin-right: 1px;
+  margin: 0 1px 0 auto;
   opacity: 0.8;
 }
 
@@ -371,6 +380,14 @@
   box-shadow: var(--erp-menu-shadow);
 }
 
+/* A menu inside its dropdown button opens under it, as in ERPNext. */
+.erp-btn > .erp-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 4;
+}
+
 .erp-menu-item {
   position: relative;
   padding: 5px 9px;
@@ -391,6 +408,7 @@
 }
 
 .erp-dialog {
+  position: relative;
   border-radius: 12px;
   background: var(--erp-modal);
   box-shadow: 0 0 0 1px var(--erp-div), 0 24px 64px rgb(0 0 0 / 0.22);
@@ -416,6 +434,12 @@
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px 30px;
   padding: 16px;
+}
+
+.erp-dialog-body > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .erp-dialog-foot {
@@ -474,9 +498,15 @@
 
 .ic-moment .ic-moment-steps small {
   display: block;
+  margin: 0;
   font-size: 13px;
   line-height: 20px;
   color: var(--ic-text-3);
+}
+
+/* A step's note is not a docs source line, so it has no rule above it. */
+.ic-moment .ic-moment-steps small::before {
+  content: none;
 }
 
 /* The screen's font size is the canvas width over 100, so the em breakpoints below are fractions of the real width. */
@@ -490,16 +520,22 @@
   font-size: 100px;
 }
 
+/* The window and its dialog share one grid cell, so the screen is tall enough for an open dialog, in a crop too. */
 .ic-moment-canvas {
   --erp-zoom: 1;
   position: relative;
+  display: grid;
   width: var(--moment-w);
   margin-inline: auto;
   font-size: 14px;
   zoom: var(--erp-zoom);
 }
 
-@container ic-moment (min-width: 86em) {
+.ic-moment-canvas > * {
+  grid-area: 1 / 1;
+}
+
+@container ic-moment (width >= 86em) {
   .ic-moment-canvas {
     --erp-zoom: 0.86;
   }
@@ -509,26 +545,26 @@
   }
 }
 
-@container ic-moment (min-width: 93em) {
+@container ic-moment (width >= 93em) {
   .ic-moment-canvas {
     --erp-zoom: 0.93;
   }
 }
 
-@container ic-moment (min-width: 100em) {
+@container ic-moment (width >= 100em) {
   .ic-moment-canvas {
     --erp-zoom: 1;
   }
 }
 
-@container ic-moment (min-width: 115em) {
+@container ic-moment (width >= 115em) {
   .ic-moment-canvas {
     --erp-zoom: 1.15;
   }
 }
 
 /* Too narrow for 0.86 of the real size: show the crop, the marked parts at real size under a two-line header. */
-@container ic-moment (max-width: 85.99em) {
+@container ic-moment (width < 86em) {
   .ic-moment-canvas {
     width: auto;
   }
@@ -551,7 +587,7 @@
   }
 
   .ic-moment-canvas .erp-sep,
-  .ic-moment-canvas .erp-actions,
+  .ic-moment-canvas .erp-actions > :not([data-crop]),
   .ic-moment-canvas .erp-tabs,
   .ic-moment-canvas .erp-body > :not([data-crop]) {
     display: none;
@@ -562,12 +598,22 @@
     padding: 16px 16px 20px;
   }
 
+  .ic-moment-canvas .erp-field.is-span {
+    grid-column: 1 / -1;
+  }
+
   .ic-moment-canvas .erp-id-full {
     display: none;
   }
 
   .ic-moment-canvas .erp-id-short {
     display: inline;
+  }
+
+  /* Header buttons sit at the right edge of a crop, so a menu opens leftwards to stay on the screen. */
+  .ic-moment-canvas .erp-actions .erp-btn > .erp-menu {
+    right: 0;
+    left: auto;
   }
 }
 
@@ -579,6 +625,115 @@
   border: 2px solid var(--ic-accent);
   border-radius: var(--ic-radius-md);
   pointer-events: none;
+}
+
+/* Inside a moment a menu and a dialog are closed until the script opens them; Moment.vue opens those it leaves open. */
+.ic-moment-canvas .erp-menu {
+  position: absolute;
+  z-index: 4;
+  transform-origin: top left;
+  transition: opacity 150ms var(--ic-ease-out), translate 150ms var(--ic-ease-out), scale 150ms var(--ic-ease-out), visibility 0s 150ms;
+}
+
+.ic-moment-canvas .erp-menu[data-open] {
+  transition: opacity var(--ic-dur-menu) var(--ic-ease-out), translate var(--ic-dur-menu) var(--ic-ease-out), scale var(--ic-dur-menu) var(--ic-ease-out), visibility 0s;
+}
+
+.ic-moment-canvas .erp-menu:not([data-open]) {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -4px;
+  scale: 0.98;
+}
+
+.ic-moment-canvas .erp-dialog-layer {
+  z-index: 6;
+  align-content: start;
+  padding-top: 56px;
+  transition: opacity var(--ic-dur-dialog-out) var(--ic-ease-out), visibility 0s var(--ic-dur-dialog-out);
+}
+
+.ic-moment-canvas .erp-dialog-layer[data-open] {
+  transition: opacity var(--ic-dur-dialog-in) var(--ic-ease-out), visibility 0s;
+}
+
+.ic-moment-canvas .erp-dialog-layer:not([data-open]) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.ic-moment-canvas .erp-dialog {
+  transition: translate var(--ic-dur-dialog-out) var(--ic-ease-out), scale var(--ic-dur-dialog-out) var(--ic-ease-out);
+}
+
+.ic-moment-canvas .erp-dialog-layer[data-open] .erp-dialog {
+  transition-duration: var(--ic-dur-dialog-in);
+}
+
+.ic-moment-canvas .erp-dialog-layer:not([data-open]) .erp-dialog {
+  translate: 0 14px;
+  scale: 0.985;
+}
+
+/* The form behind an open dialog blurs, so the eye goes to the dialog. */
+.ic-moment-canvas > .erp-window {
+  transition: filter var(--ic-dur-dialog-out) var(--ic-ease-out);
+}
+
+.ic-moment-canvas:has(> .erp-dialog-layer[data-open]) > .erp-window {
+  filter: blur(1.5px);
+  transition-duration: var(--ic-dur-dialog-in);
+}
+
+/* A crop is as narrow as a phone, so its dialog takes the whole width, as ERPNext's does there. */
+@container ic-moment (width < 86em) {
+  .ic-moment-canvas .erp-dialog-layer {
+    padding: 24px 0;
+  }
+}
+
+/* A part that swaps holds each of its looks in one cell; the markup shows the last, the end state. */
+.erp-swap {
+  display: inline-grid;
+  align-items: center;
+  justify-items: start;
+}
+
+.erp-swap > * {
+  grid-area: 1 / 1;
+  transition: opacity 200ms var(--ic-ease-out), translate 200ms var(--ic-ease-out), visibility 0s;
+}
+
+.erp-swap > :not(:last-child),
+.erp-swap > [data-swap='past'],
+.erp-swap > [data-swap='next'] {
+  visibility: hidden;
+  opacity: 0;
+  transition-delay: 0s, 0s, 200ms;
+}
+
+.erp-swap > [data-swap='past'] {
+  translate: 0 -4px;
+}
+
+.erp-swap > [data-swap='next'] {
+  translate: 0 4px;
+}
+
+.erp-swap > [data-swap='now'] {
+  visibility: visible;
+  opacity: 1;
+  translate: none;
+  transition-delay: 0s;
+}
+
+.erp-actions .erp-swap {
+  justify-items: end;
+}
+
+.erp-btns {
+  display: flex;
+  gap: 10px;
 }
 
 .ic-moment-ring {
@@ -605,26 +760,6 @@
   width: 100%;
   height: 100%;
   filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35));
-}
-
-/* Inside a moment a menu and a dialog start closed; the player opens them. */
-.ic-moment-canvas .erp-menu {
-  position: absolute;
-  z-index: 4;
-}
-
-.ic-moment-canvas .erp-dialog-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  align-content: start;
-  padding-top: 56px;
-}
-
-.ic-moment-canvas .erp-menu:not([data-open]),
-.ic-moment-canvas .erp-dialog-layer:not([data-open]) {
-  visibility: hidden;
-  opacity: 0;
 }
 
 .ic-moment-pause {
