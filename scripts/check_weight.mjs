@@ -8,7 +8,7 @@ import { chromium } from 'playwright-core'
 import core from 'playwright-core/lib/coreBundle'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const TYPES = { Document: 'html', Stylesheet: 'css', Script: 'js', Font: 'font', Media: 'video' }
+const TYPES = { document: 'html', stylesheet: 'css', script: 'js', font: 'font', media: 'video' }
 
 if (!fs.existsSync(core.registry.registry.findExecutable('chromium-headless-shell').executablePath())) {
   throw new Error('Chromium missing: run npx playwright-core install chromium')
@@ -23,20 +23,23 @@ if (!baseURL) throw new Error('Usage: node scripts/check_weight.mjs <baseURL> [-
 const { pages } = JSON.parse(fs.readFileSync(budgetsFile, 'utf8'))
 const kb = (bytes) => bytes / 1024
 
-// Bytes come from the network layer, so frames, workers and range requests all count.
+// Playwright reports every finished request of the context, so frames from other origins, workers and range requests all count.
 async function measure(browser, route) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   const page = await context.newPage()
-  const cdp = await context.newCDPSession(page)
-  await cdp.send('Network.enable')
 
-  const requests = new Map()
-  cdp.on('Network.requestWillBeSent', ({ requestId, request, type }) => requests.set(requestId, { url: request.url, type, bytes: 0 }))
-  cdp.on('Network.responseReceived', ({ requestId, type }) => {
-    if (requests.has(requestId)) requests.get(requestId).type = type
+  // A video the browser starts and then cancels is still a request, so it counts here and not only when it finishes.
+  let videoRequests = 0
+  context.on('request', (request) => {
+    if (request.resourceType() === 'media') videoRequests++
   })
-  cdp.on('Network.loadingFinished', ({ requestId, encodedDataLength }) => {
-    if (requests.has(requestId)) requests.get(requestId).bytes = encodedDataLength
+  const sizes = []
+  context.on('requestfinished', (request) => {
+    sizes.push(request.sizes().then(({ responseBodySize, responseHeadersSize }) => ({
+      url: request.url(),
+      type: request.resourceType(),
+      bytes: Math.max(0, responseBodySize) + Math.max(0, responseHeadersSize),
+    })).catch(() => null))
   })
 
   await page.addInitScript(() => {
@@ -46,19 +49,23 @@ async function measure(browser, route) {
     }).observe({ type: 'layout-shift', buffered: true })
   })
 
-  await page.goto(new URL(route, baseURL).href, { waitUntil: 'load' })
+  const response = await page.goto(new URL(route, baseURL).href, { waitUntil: 'load' })
+  // A mistyped path would otherwise be measured as the small 404 page and pass.
+  if (!response || response.status() >= 400) {
+    await context.close()
+    return { missing: response ? response.status() : 'no response' }
+  }
   await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {})
   const cls = await page.evaluate(() => window.__cls)
+  const requests = (await Promise.all(sizes)).filter(Boolean)
   await context.close()
 
   const sums = { html: 0, css: 0, js: 0, font: 0, video: 0, other: 0 }
   const images = []
-  let videoRequests = 0
-  for (const { url, type, bytes } of requests.values()) {
+  for (const { url, type, bytes } of requests) {
     if (url.startsWith('data:')) continue
-    if (type === 'Image') images.push({ url, bytes })
+    if (type === 'image') images.push({ url, bytes })
     else sums[TYPES[type] ?? 'other'] += bytes
-    if (type === 'Media') videoRequests++
   }
   const total = Object.values(sums).reduce((a, b) => a + b, 0)
   return { sums, images, videoRequests, cls, total }
@@ -67,7 +74,13 @@ async function measure(browser, route) {
 const browser = await chromium.launch()
 let failed = false
 for (const budget of pages) {
-  const { sums, images, videoRequests, cls, total } = await measure(browser, budget.path)
+  const result = await measure(browser, budget.path)
+  if (result.missing) {
+    failed = true
+    console.log(`FAIL ${budget.path}: the page answered ${result.missing}, so it was not measured`)
+    continue
+  }
+  const { sums, images, videoRequests, cls, total } = result
   const row = (name, value) => console.log(`  ${name.padEnd(8)} ${kb(value).toFixed(1).padStart(8)} KB`)
   console.log(budget.path)
   for (const [name, value] of Object.entries(sums)) row(name, value)

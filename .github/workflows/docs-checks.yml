@@ -49,6 +49,11 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: node scripts/push_search.mjs --check pages/.vitepress/dist
 
+      # A character on a page that the font files were not cut for would fall back to a system font without any error.
+      - name: Check the font characters
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: yarn check:fonts
+
       # Chromium measures what each page sends over the wire; the preview serves the build the way the site does.
       - name: Check page weight
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}

@@ -1,5 +1,6 @@
 // yarn fonts: writes shared/fonts/ and the unicode-range of each Inter and JetBrains Mono face in shared/fonts.css,
 // cut to Basic Latin plus the characters in scripts/font-chars.txt, so a page downloads only glyphs the site uses.
+// yarn fonts --check: writes nothing, and exits 1 when the built pages use a character the list lacks that the fonts have a glyph for.
 // yarn fonts --scan: first rebuilds font-chars.txt from the text of every page in pages/.vitepress/dist (run yarn docs:build before).
 import fs from 'node:fs'
 import path from 'node:path'
@@ -69,6 +70,18 @@ const unicodeRange = (points) => {
   }
   const hex = (n) => n.toString(16).toUpperCase().padStart(4, '0')
   return ranges.map(([from, to]) => (from === to ? `U+${hex(from)}` : `U+${hex(from)}-${hex(to)}`)).join(',')
+}
+
+if (process.argv.includes('--check')) {
+  const listed = new Set(fs.readFileSync(CHARS, 'utf8').replace(/\n+$/, ''))
+  const glyphs = new Set()
+  for (const source of [vitepress('inter-roman-latin.woff2'), vitepress('inter-roman-latin-ext.woff2'), vitepress('inter-roman-symbols.woff2'), fontsource('jetbrains-mono', 'jetbrains-mono-latin-wght-normal.woff2')]) {
+    for (const point of await covered(source)) glyphs.add(point)
+  }
+  const missing = [...scan(path.join(ROOT, 'pages/.vitepress/dist'))].filter((char) => !listed.has(char) && glyphs.has(char.codePointAt(0)))
+  for (const char of missing) console.log(`U+${char.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')} ${char} is on a page but not in scripts/font-chars.txt`)
+  if (missing.length) console.log('Run yarn fonts --scan and commit the result, or the character falls back to a system font.')
+  process.exit(missing.length ? 1 : 0)
 }
 
 if (process.argv.includes('--scan')) fs.writeFileSync(CHARS, `${scan(path.join(ROOT, 'pages/.vitepress/dist'))}\n`)
