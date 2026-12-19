@@ -209,7 +209,9 @@
 
 /* Figures and their captions follow the docs' own rules in blocks.css, edge included. */
 
+/* Relative, so a hidden label in a cell past the edge stays inside the scroll box and the page does not scroll sideways. */
 .blog-post-page .vp-doc .blog-table {
+  position: relative;
   margin: 20px 0;
   overflow-x: auto;
 }
@@ -220,12 +222,17 @@
   margin: 0;
 }
 
+/* A long row label keeps a readable width on a phone; the amounts scroll beside it. */
+.blog-post-page .vp-doc .blog-table td.wide {
+  min-width: 14em;
+}
+
 /* A grouped header names its columns, so it sits over them. */
 .blog-post-page .vp-doc .blog-table th[colspan] {
   text-align: center;
 }
 
-/* A cell the GST Portal greys out: that credit cannot pay that tax. */
+/* A cell the GST Portal greys out, such as a credit that cannot pay that tax. */
 .blog-post-page .vp-doc .blog-table td.blocked {
   background-image: repeating-linear-gradient(135deg, transparent 0 6px, var(--vp-c-divider) 6px 7px);
 }

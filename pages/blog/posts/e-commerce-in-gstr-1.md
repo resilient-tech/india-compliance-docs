@@ -56,8 +56,24 @@ You can also download Excel and JSON files to fill in your GSTR-1 return.
 
 ### Report GSTR-3B
 
-If you make a supply under section 9(5) with reverse charge, report it in GSTR-3B under **3.1.1 Supplies notified under section 9(5) of the CGST Act**.
+If you make a supply under section 9(5) with reverse charge, report it in GSTR-3B under **3.1.1 Supplies notified under section 9(5) of the CGST Act, 2017**.
 
 Report all other supplies under **3.1 Tax on outward and reverse charge inward supplies**.
 
-![GSTR-3B](../assets/gstr3b_3.1.1.png)
+In 3.1.1, row (i) is for the e-commerce operator. You report your sales in row (ii). Enter only the taxable value, because the e-commerce operator pays the tax.
+
+For example, a restaurant sells food worth ₹50,000 through a food delivery app. It reports the sale in GSTR-3B like this. A shaded cell is a cell that the GST Portal does not let you fill.
+
+<div class="blog-table">
+<table>
+<thead>
+<tr><th>Nature of Supplies</th><th class="end">Total Taxable Value (₹)</th><th class="end">Integrated Tax (₹)</th><th class="end">Central Tax (₹)</th><th class="end">State/UT Tax (₹)</th><th class="end">CESS (₹)</th></tr>
+</thead>
+<tbody>
+<tr><td class="wide">(i) Taxable supplies on which electronic commerce operator pays tax u/s 9(5)</td><td class="num end">0</td><td class="num end">0</td><td class="num end">0</td><td class="num end">0</td><td class="num end">0</td></tr>
+<tr><td class="wide">(ii) Taxable supplies made by registered person through electronic commerce operator, on which electronic commerce operator is required to pay tax u/s 9(5)</td><td class="num end">50,000</td><td class="blocked"><span class="visually-hidden">Not allowed</span></td><td class="blocked"><span class="visually-hidden">Not allowed</span></td><td class="blocked"><span class="visually-hidden">Not allowed</span></td><td class="blocked"><span class="visually-hidden">Not allowed</span></td></tr>
+</tbody>
+</table>
+</div>
+
+Do not include the ₹50,000 in 3.1 as well.
