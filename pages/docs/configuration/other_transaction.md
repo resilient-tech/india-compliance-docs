@@ -1,17 +1,6 @@
 ---
+title: Reverse ITC in ERPNext
 description: Reverse ITC with a Journal Entry in ERPNext. India Compliance puts the reversal in Table 4(B) of GSTR-3B.
-
-og_title : Reverse ITC - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/configuration/other_transaction
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Reverse ITC - India Compliance Documentation"
-    description: "Reverse ITC with a Journal Entry in ERPNext. India Compliance puts the reversal in Table 4(B) of GSTR-3B."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/configuration/other_transaction"
 ---
 
 # Reverse ITC

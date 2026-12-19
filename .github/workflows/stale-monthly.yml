@@ -1,0 +1,55 @@
+name: Monthly stale pages
+
+# On the 1st of each month, list docs pages unchanged for 6 months and blog posts not updated for 12 months
+# in one issue, as a checklist to review.
+on:
+  schedule:
+    # 10:00 IST on the 1st.
+    - cron: "30 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+# One run at a time, so two runs cannot both open the issue.
+concurrency:
+  group: stale-monthly
+  cancel-in-progress: false
+
+env:
+  TITLE: "Docs: pages to review"
+
+jobs:
+  stale:
+    name: List pages to review
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Each page's last change comes from git.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+
+      # Run the Yarn 1 that package.json pins; Yarn 4 rejects the lockfile.
+      - run: corepack enable
+
+      - run: yarn install --frozen-lockfile
+
+      - name: List the pages
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/stale_pages.mjs report.md
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: scripts/update_issue.sh "$TITLE" report.md

@@ -1,17 +1,5 @@
 ---
-description: "How India Compliance picks the GST on each transaction: CGST and SGST or IGST, the GST rate of each item, and your GST accounts. Change a rate, use your own accounts, or mark an item without ITC."
-
-og_title : How India Compliance picks GST - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/configuration/how_gst_is_applied
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "How India Compliance picks GST - India Compliance Documentation"
-    description: "How India Compliance picks the GST on each transaction: CGST and SGST or IGST, the GST rate of each item, and your GST accounts. Change a rate, use your own accounts, or mark an item without ITC."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/configuration/how_gst_is_applied"
+description: "India Compliance picks CGST and SGST or IGST, each item's GST rate and your GST accounts. Change a rate, use your own accounts, or mark an item without ITC."
 ---
 
 # How India Compliance picks GST

@@ -1,17 +1,6 @@
 ---
-description: Distribute ITC from an Input Service Distributor (ISD) to your branches in ERPNext. Record the bill on the ISD address, create an ISD Distribution Invoice for each branch, and get the ISD Recipient Invoice.
-
-og_title : Distribute ITC as an Input Service Distributor (ISD) - India Compliance Documentation
-og_url : https://docs.indiacompliance.app/docs/configuration/input_service_distribution
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Distribute ITC as an Input Service Distributor (ISD) - India Compliance Documentation"
-    description: "Distribute ITC from an Input Service Distributor (ISD) to your branches in ERPNext. Record the bill on the ISD address, create an ISD Distribution Invoice for each branch, and get the ISD Recipient Invoice."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/configuration/input_service_distribution"
+title: Distribute ITC as an ISD in ERPNext
+description: Distribute ITC from an Input Service Distributor (ISD) to your branches in ERPNext. Record the bill on the ISD address, then create an ISD Distribution Invoice.
 ---
 
 # Distribute ITC as an Input Service Distributor (ISD) {#input-service-distributor-isd}

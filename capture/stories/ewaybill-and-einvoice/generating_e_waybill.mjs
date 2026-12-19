@@ -109,7 +109,13 @@ export default {
     if (!(await field("vehicle_no").isVisible())) await transport.locator(".section-head").click();
     await page.evaluate(({ vehicle, distance }) => cur_frm.set_value({ vehicle_no: vehicle, distance }), data);
     await d.wait(500);
-    await d.shot("transport", [transport, page.locator(".form-tabs-list:visible").first()], { pad: 0, top: 96, ring: [field("vehicle_no"), field("distance")] });
+    // The phone page puts the tabs far above the section, so this still has no phone copy; its crop made by hand stays.
+    await d.shot("transport", [transport, page.locator(".form-tabs-list:visible").first()], {
+      pad: 0,
+      top: 96,
+      ring: [field("vehicle_no"), field("distance")],
+      phone: false,
+    });
 
     await page.setViewportSize({ width: 1008, height: 1100 });
 
@@ -136,6 +142,12 @@ export default {
     await close();
 
     await open(`sales-invoice?name=${encodeURIComponent(JSON.stringify(["in", data.pending]))}`);
+    // As a user drags the column wider, each customer's name shows in full; each filter is as wide as its text.
+    await page.addStyleTag({
+      content: `.list-row-col.list-subject { flex: 0 0 230px !important; max-width: none !important }
+        .standard-filter-section .frappe-control { flex: none !important; width: auto !important; max-width: none !important }
+        .standard-filter-section input { field-sizing: content; width: auto !important; min-width: 0 }`,
+    });
     for (const name of data.pending) await page.locator(`.list-row-checkbox[data-name="${name}"]`).first().check();
     const actions = page.locator(".page-head:visible .actions-btn-group button").first();
     await actions.click();

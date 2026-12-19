@@ -147,7 +147,14 @@ export default {
     await dialog.locator(".get-invoice").waitFor();
     await hidePage();
     await d.wait(800);
-    await d.shot("invoices", dialog, { ring: dialog.locator(".get-invoice") });
+    // At 400 px the history table wraps every cell, so the phone still leaves out the invoice number and is a little wider.
+    await d.shot("invoices", dialog, {
+      ring: dialog.locator(".get-invoice"),
+      phone: {
+        width: 500,
+        css: `.modal-dialog table :is(th, td):first-child { display: none } .modal-dialog table :is(th, td) { white-space: nowrap }`,
+      },
+    });
 
     site.get_api_secret = null;
     await page.goto(new URL("/desk/india-compliance-account", page.url()).href);
@@ -172,6 +179,8 @@ export default {
     await d.wait(1000);
     await d.shot("usage", [filter("from_date"), filter("report_by"), row("/commonapi"), row("/cancel")], {
       ring: inside(row("/auth")),
+      // Both columns, each heading and endpoint in full, need a page a little wider than 400 px.
+      phone: { width: 490, css: d.reportColumns({ 0: 30, 1: 245, 2: 175 }) },
     });
   },
 };

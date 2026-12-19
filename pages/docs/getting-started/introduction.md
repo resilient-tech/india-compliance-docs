@@ -1,24 +1,6 @@
 ---
-description: "India Compliance adds Indian GST and TDS to ERPNext: GST on invoices, e-Invoices, e-Waybills, GST returns and matching purchases with GSTR-2B. Start here to install it and set it up."
-og_title : Introduction to India Compliance
-og_url : https://docs.indiacompliance.app/docs/getting-started/introduction
-
-structured_data:
-  - "@context": "https://schema.org"
-    "@type": "WebPage"
-    name: "Introduction to India Compliance"
-    description: "India Compliance adds Indian GST and TDS to ERPNext: GST on invoices, e-Invoices, e-Waybills, GST returns and matching purchases with GSTR-2B. Start here to install it and set it up."
-    mainEntityOfPage:
-      "@type": "WebPage"
-      "@id": "https://docs.indiacompliance.app/docs/getting-started/introduction"
-  - "@context": "https://schema.org"
-    "@type": "SoftwareApplication"
-    applicationCategory: "Business"
-    name: "India Compliance"
-    description: "A free app for ERPNext that adds GST to invoices, generates e-Invoices and e-Waybills, and prepares GST returns."
-    url: "https://docs.indiacompliance.app"
-    operatingSystem: "Cross-Platform"
-    license: "https://opensource.org/licenses/GPL"
+title: Get started with GST and TDS in ERPNext
+description: "India Compliance adds GST and TDS to ERPNext: GST on invoices, e-Invoices, e-Waybills, GST returns and purchase reconciliation. Start here to set it up."
 ---
 
 # Introduction

@@ -9,6 +9,10 @@
   Cross-Origin-Opener-Policy: same-origin
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://docs.indiacompliance.app https://api.iconify.design; font-src 'self'; media-src 'self'; connect-src 'self' https://*.algolia.net https://*.algolianet.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests
 
+# The project's pages.dev address serves the same site; only docs.indiacompliance.app belongs in search results.
+https://india-compliance-docs.pages.dev/*
+  X-Robots-Tag: noindex
+
 # Every file in assets/ has a content hash in its name.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
@@ -16,4 +20,8 @@
 # The blog's Atom feed. feed.css shows it as a page in a browser.
 # A browser applies the stylesheet to application/xml; with the Atom type some download the file instead.
 /blog/feed.xml
+  Content-Type: application/xml; charset=utf-8
+
+# What's new has the same kind of feed, shown in a browser by whats-new/feed.css.
+/whats-new/feed.xml
   Content-Type: application/xml; charset=utf-8

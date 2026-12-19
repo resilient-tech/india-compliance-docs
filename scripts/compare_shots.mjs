@@ -87,7 +87,9 @@ const compare = async ({ base, head }) => {
 const shoot = async (context, url, page) => {
   const tab = await context.newPage()
   try {
-    await tab.goto(url, { waitUntil: 'networkidle' })
+    const response = await tab.goto(url, { waitUntil: 'networkidle' })
+    // Two builds that both serve the same error page would otherwise compare as identical.
+    if (!response || !response.ok()) throw new Error(`${url} did not load (${response ? response.status() : 'no response'})`)
     await tab.addStyleTag({
       content: `*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}${
         ignore ? `${ignore}{visibility:hidden!important}` : ''

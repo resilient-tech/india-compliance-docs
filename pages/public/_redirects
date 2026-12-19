@@ -60,6 +60,7 @@
 /docs/gst-reports/itc_04 /docs/configuration/job_work 301
 /docs/miscellaneous/gst_reports /docs/gst-reports/gstr3b 301
 /docs/miscellaneous/purchase_reconciliation_tool /docs/purchase-reconciliation/reconciling_purchase 301
+/docs/purchase-reconciliation/auto_reconcile /docs/purchase-reconciliation/reconciling_purchase#reconcile-automatically-on-fixed-days 301
 
 # Aliases and truncated paths
 /docs /docs/getting-started/introduction 301

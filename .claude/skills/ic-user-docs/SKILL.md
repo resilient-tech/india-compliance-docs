@@ -9,7 +9,8 @@ description: Write, trim or restructure an India Compliance user docs page. Use 
 sees the result, and finishes the task on this page.**
 
 `reference.md` has the page templates, the story, the voice and the word list.
-`pages/docs/blocks.md` shows every block and how to type it.
+`site.md` has the sidebar, links that keep working, What's new and the pull
+request. `pages/docs/blocks.md` shows every block and how to type it.
 
 ## Principles
 
@@ -53,10 +54,24 @@ sees the result, and finishes the task on this page.**
 12. **A gap in the app is an app issue.** Before you document a workaround,
     check the app's develop and hotfix branches for a fix. If there is none,
     draft an issue for the app and show it to the reviewer.
+13. **A page sits where the reader meets it in the month.** The sidebar groups
+    follow the GST month: Sales, Purchases, then Returns in filing order
+    (GSTR-1, reconcile, IMS, GSTR-3B, GSTR-9). Put a new page at its place in
+    that order, so the sidebar reads like the month on the home page.
+14. **An error heading is the message.** A plain `###` heading with the message
+    as the app shows it, then **Why** and **Fix**. A coded message is
+    `NNNN: message`. Readers paste the message or the code into search.
+15. **Old links keep working.** An anchor is the words of its heading. A
+    renamed anchor, a moved page or a folded page gets its redirect in the same
+    pull request (`site.md`): the app, search and old forum answers link to it.
+16. **What's new is what a user sees or must act on.** Law and portal changes,
+    features, behaviour changes and removals go in. Fixes and internal work
+    stay out. `site.md` has the full rule.
 
 ## Check
 
 In 30 seconds, reading only the headings and pictures, you know what to do, in
 order. Then read the page from the top as a new user: the first action is on
 the first screen, each sentence has 1 meaning, each step has 1 action, and the
-numbers add up. `yarn docs:lint` is clean.
+numbers add up. `yarn docs:lint` is clean. If the page looks different, its
+pull request shows a Before | After table of screenshots.
