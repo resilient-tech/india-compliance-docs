@@ -1,6 +1,7 @@
 // DocSearch shows nothing before the first word and only a sentence when nothing matches.
 // These lists give the reader a way on from both screens: the error pages first, as most readers search for a message.
-const errorPages = [
+// The 404 page lists the error pages too.
+export const errorPages = [
   { text: 'GST errors on invoices', link: '/docs/miscellaneous/transaction_validations' },
   { text: 'e-Invoice and e-Waybill errors', link: '/docs/ewaybill-and-einvoice/troubleshooting' },
   { text: 'GST returns errors', link: '/docs/gst-reports/troubleshooting' },
@@ -131,6 +132,9 @@ export function markLanded(frames = 30) {
   if (!target.matches('.vp-doc :is(h2, h3, h4, h5, h6)')) return
   // Only the heading the reader is on now.
   document.querySelectorAll('.vp-doc .is-landed').forEach((landed) => landed.classList.remove('is-landed'))
+  // The flash fades; an error entry keeps a rule beside it until the reader goes to another heading.
+  document.querySelectorAll('.vp-doc .is-target').forEach((old) => old.classList.remove('is-target'))
+  target.classList.add('is-target')
   // Read the layout, so the mark starts again when the reader lands on the same heading twice.
   void target.offsetWidth
   target.classList.add('is-landed')

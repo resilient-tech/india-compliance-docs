@@ -369,3 +369,17 @@ h4,
 .copy-markdown [role="status"] {
   color: var(--vp-c-text-2);
 }
+
+/* VitePress shows the skip link by growing it from 1px; it now waits above the screen at full size and slides in on focus, so nothing resizes. */
+.VPSkipLink.visually-hidden {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  transform: translateY(-200%);
+}
+
+.VPSkipLink.visually-hidden:focus {
+  transform: none;
+}

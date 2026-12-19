@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { useData } from 'vitepress'
 import SearchDocs from './SearchDocs.vue'
+import { errorPages } from '../search'
 
 const { theme } = useData()
 
@@ -34,7 +35,15 @@ const pages = [
     <h1 class="not-found-title">{{ theme.notFound?.title }}</h1>
     <p class="not-found-text">{{ theme.notFound?.quote }}</p>
     <SearchDocs :query="query" />
-    <ul class="not-found-pages">
+    <!-- A reader with an old link to an error often comes from a forum post, so the fixes come first. -->
+    <p id="not-found-errors" class="not-found-group">Fix an error</p>
+    <ul class="not-found-pages" aria-labelledby="not-found-errors">
+      <li v-for="page in errorPages" :key="page.link">
+        <a :href="page.link">{{ page.text }}</a>
+      </li>
+    </ul>
+    <p id="not-found-start" class="not-found-group">Start here</p>
+    <ul class="not-found-pages" aria-labelledby="not-found-start">
       <li v-for="page in pages" :key="page.link">
         <a :href="page.link">{{ page.text }}</a>
       </li>
@@ -78,8 +87,16 @@ const pages = [
   line-height: 28px;
 }
 
+.not-found-group {
+  margin: 32px 0 8px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
 .not-found-pages {
-  margin: 32px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--vp-c-divider);

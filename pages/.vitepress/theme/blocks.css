@@ -612,6 +612,8 @@ html.dark .vp-doc picture.shot-light {
   margin-bottom: 2px;
   color: var(--vp-c-brand-1);
   font-size: 15px;
+  /* 24px, so the title is a full target before the card around it counts. */
+  line-height: 24px;
   font-weight: 600;
   text-decoration: none;
 }
@@ -637,8 +639,10 @@ html.dark .vp-doc picture.shot-light {
   position: relative;
   max-width: 100%;
   /* The box reaches 24px: the margin takes back the padding above, so the line keeps its height and the underline stays put. */
-  margin-top: -4px;
-  padding: 4px 0 0;
+  --term-pad: max(4px, calc(24px - 1.3em));
+  margin-top: calc(-1 * var(--term-pad));
+  padding: var(--term-pad) 0 0;
+  min-width: 24px;
   border: 0;
   border-bottom: 1px dashed var(--vp-c-text-3);
   border-radius: 0;
@@ -656,6 +660,11 @@ html.dark .vp-doc picture.shot-light {
   content: "";
   position: absolute;
   inset: -4px -2px;
+}
+
+/* In a heading the dotted line read as a spelling mark. */
+:is(.vp-doc, .ic-home) :is(h1, h2, h3, h4, h5, h6) .term {
+  border-bottom-color: transparent;
 }
 
 :is(.vp-doc, .ic-home) .term:hover,
@@ -889,6 +898,13 @@ html.dark .vp-doc picture.shot-light {
   .vp-doc :is(div[style*="display:flex"], div[style*="display: flex"]) {
     flex-direction: column;
   }
+}
+
+/* On an error page, a link to an error code is only 4 digits wide; inline-block makes it as tall as its line, so it is at least 24px. */
+.error-list .vp-doc a[href^="#_"] {
+  display: inline-block;
+  min-width: 24px;
+  text-align: center;
 }
 
 /* ---------- Errors: a message quoted from the screen, then Why and Fix ----------

@@ -208,6 +208,17 @@
   opacity: 1;
 }
 
+/* The tint alone did not say why the date stands out. */
+.month-strip-due {
+  margin-left: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  /* No taller than the date, so the strip keeps its height. */
+  line-height: 0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 /* The rail stays in view while the month scrolls past it. */
 @media (min-width: 960px) {
   .month-rail {
@@ -1045,6 +1056,8 @@ button.whats-new-kind:hover {
 
 .vp-doc .whats-new-title a,
 .whats-new-title a {
+  /* As tall as the 26px line, so the link is a 24px target. */
+  display: inline-block;
   color: var(--vp-c-brand-1);
   font-weight: inherit;
   text-decoration: none;
