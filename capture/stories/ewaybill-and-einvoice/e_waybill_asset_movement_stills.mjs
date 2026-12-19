@@ -37,8 +37,8 @@ export default {
     });
 
     await page.setViewportSize({ width: 1008, height: 1100 });
-    // A still is wider than the dialog: a white backdrop keeps the cut words of the form out of it.
-    await page.addStyleTag({ content: ".modal-backdrop.show { opacity: 1 !important; background: #fff !important; }" });
+    // A still is wider than the dialog: a backdrop in the page colour keeps the cut words of the form out of it.
+    await page.addStyleTag({ content: ".modal-backdrop.show { opacity: 1 !important; background: var(--bg-color) !important; }" });
     await page.locator('.inner-group-button[data-label="e-Waybill"]:visible button').first().click();
     await page.getByRole("menuitem", { name: "Generate", exact: true }).first().click();
     await page.waitForFunction(() => window.cur_dialog?.display);
