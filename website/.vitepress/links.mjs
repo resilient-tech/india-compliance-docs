@@ -15,10 +15,11 @@ export const LINKS = {
   email: 'hello@indiacompliance.app',
 }
 
+// wide: only from 640px; on a phone the bar keeps one row, and the footer carries the rest.
 export const NAV = [
   { text: 'Docs', href: `${DOCS}/docs/getting-started/introduction` },
-  { text: 'Blog', href: LINKS.blog },
-  { text: 'GitHub', href: GITHUB },
+  { text: 'Blog', href: LINKS.blog, wide: true },
+  { text: 'GitHub', href: GITHUB, wide: true },
 ]
 
 export const FOOTER = [

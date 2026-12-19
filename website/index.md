@@ -6,6 +6,7 @@ description: India Compliance puts the right GST on every invoice and bill in ER
 
 <script setup>
 import EInvoiceOnSubmit from '../shared/moments/EInvoiceOnSubmit.vue'
+import Gstr1Still from '../shared/moments/Gstr1Still.vue'
 import CopyCode from './.vitepress/theme/CopyCode.vue'
 import { DOCS, GITHUB, LINKS } from './.vitepress/links.mjs'
 
@@ -15,23 +16,32 @@ const jobs = [
     title: 'Sales and purchases with the right GST',
     text: 'Every invoice and bill gets its tax from the party and the place of supply, for exports, SEZ and reverse charge too.',
     href: `${DOCS}/docs/configuration/how_gst_is_applied`,
+    link: 'How GST is applied',
   },
   {
     title: 'e‑Invoices and e‑Waybills on submit',
     text: 'Submit the invoice, and the IRN, the QR code and the e‑Waybill land on it. Cancel or update them from the same screen.',
     href: `${DOCS}/docs/ewaybill-and-einvoice/generating_e_invoice`,
+    link: 'Generate an e‑Invoice',
   },
   {
     title: 'GST returns from the same books',
     text: 'GSTR‑1, GSTR‑3B and GSTR‑9 come from the invoices and bills you posted. File GSTR‑1 without leaving ERPNext.',
     href: `${DOCS}/docs/gst-reports/gstr1`,
+    link: 'File GSTR‑1 from ERPNext',
   },
   {
     title: 'Purchase reconciliation and IMS',
     text: 'Match your bills with GSTR‑2B, see what a supplier left out, and act on IMS before you file GSTR‑3B.',
     href: `${DOCS}/docs/purchase-reconciliation/reconciling_purchase`,
+    link: 'Match bills with GSTR‑2B',
   },
 ]
+
+// The return shown is last month's, as of the build; each deploy moves it on.
+const built = new Date()
+const filed = new Date(Date.UTC(built.getUTCFullYear(), built.getUTCMonth() - 1, 1))
+const filedMonth = filed.toLocaleDateString('en-IN', { month: 'long', timeZone: 'UTC' })
 
 const install = [
   'bench get-app --branch version-16 https://github.com/resilient-tech/india-compliance.git',
@@ -55,15 +65,15 @@ startCopy()
 <a class="button" :href="LINKS.frappeCloud">Start on Frappe Cloud</a>
 <a class="link-arrow" href="#start">Install on your own server</a>
 </p>
+</div>
+<div class="hero-moment">
+<EInvoiceOnSubmit />
+</div>
 <ul class="facts" role="list">
 <li><a :href="`${GITHUB}/blob/develop/license.txt`">Free and open source, GPL-3.0</a></li>
 <li>For ERPNext version 15 and 16</li>
 <li>Made by <a href="https://www.resilient.tech/">Resilient Tech</a></li>
 </ul>
-</div>
-<div class="hero-moment">
-<EInvoiceOnSubmit />
-</div>
 </section>
 
 <section id="features" class="jobs wrap" aria-labelledby="jobs-title">
@@ -71,13 +81,18 @@ startCopy()
 <h2 id="jobs-title">The month's GST work, in the books you already keep</h2>
 <p>The work happens inside ERPNext, so the invoice, its e‑Invoice and the return all read the same entries. Nobody copies figures into a spreadsheet.</p>
 </div>
+<div class="jobs-body">
 <ul class="job-list" role="list">
 <li v-for="job in jobs" :key="job.title">
 <h3>{{ job.title }}</h3>
 <p>{{ job.text }}</p>
-<a class="link-arrow" :href="job.href">See how it works<span class="visually-hidden">: {{ job.title }}</span></a>
+<a class="link-arrow" :href="job.href">{{ job.link }}</a>
 </li>
 </ul>
+<div class="jobs-moment">
+<Gstr1Still id="gstr1-filed" :month="filedMonth" :year="filed.getUTCFullYear()" />
+</div>
+</div>
 <p class="job-rest">Also in the app: TDS, GSTIN checks on every party, GST reports and the audit trail. <a :href="`${DOCS}/docs/getting-started/introduction`">See everything it does</a></p>
 </section>
 
@@ -99,7 +114,7 @@ startCopy()
 </div>
 <div class="start-path">
 <h3>On your own server</h3>
-<p>Get the app with Bench, then install it on your site. Use the branch of your Frappe version: <code>version-16</code> or <code>version-15</code>.</p>
+<p>Get the app with Bench, then install it on your site. On version 15, change the branch to <code>version-15</code>.</p>
 <CopyCode :lines="install" label="In your bench folder" />
 <p class="start-note"><a :href="LINKS.install">Read the install guide</a></p>
 </div>

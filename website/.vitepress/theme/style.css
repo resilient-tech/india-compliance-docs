@@ -75,14 +75,14 @@ a:hover {
 }
 
 /* The Underline Rule: a link in running text is underlined, as teal alone is too close to ink. */
-:is(.lede, .section-head p, .cost-body p, .start-path p, .start-help, .job-rest, .legal-doc, .not-found p, .facts) a:not(.button, .link-arrow) {
+:where(.lede, .section-head p, .cost-body p, .start-path p, .start-help, .job-rest, .legal-doc, .not-found p, .facts) a:not(.button, .link-arrow) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
 }
 
-:is(.lede, .section-head p, .cost-body p, .start-path p, .start-help, .job-rest, .legal-doc, .not-found p, .facts) a:not(.button, .link-arrow):hover {
+:where(.lede, .section-head p, .cost-body p, .start-path p, .start-help, .job-rest, .legal-doc, .not-found p, .facts) a:not(.button, .link-arrow):hover {
   text-decoration-thickness: 2px;
 }
 
@@ -217,10 +217,16 @@ code {
 
 .site-header-inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0 24px;
-  min-height: 64px;
+  gap: 12px;
+  min-height: 60px;
+}
+
+@media (min-width: 640px) {
+  .site-header-inner {
+    gap: 24px;
+    min-height: 64px;
+  }
 }
 
 .site-brand {
@@ -235,26 +241,35 @@ code {
 }
 
 .site-brand .ic-mark-name {
-  font-size: 17px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .site-brand .ic-mark-name {
+    font-size: 17px;
+  }
 }
 
 .site-nav {
-  order: 3;
-  flex-basis: 100%;
-  margin-inline: -8px;
+  margin-left: auto;
 }
 
 .site-nav ul {
   display: flex;
   gap: 8px;
-  padding-bottom: 8px;
+}
+
+/* On a phone the bar keeps one row; Blog and GitHub are in the footer. */
+.site-nav .wide {
+  display: none;
 }
 
 .site-nav a {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
-  padding: 0 8px;
+  padding: 0 6px;
   font: 500 14px/20px var(--ic-font-body);
   color: var(--ic-text-2);
 }
@@ -265,25 +280,13 @@ code {
 
 .site-start {
   min-height: 36px;
-  margin-left: auto;
-  padding: 0 14px;
+  padding: 0 12px;
   font-size: 14px;
 }
 
-/* From 640px the links sit in the bar beside the name. */
 @media (min-width: 640px) {
-  .site-nav {
-    order: 0;
-    flex-basis: auto;
-    margin: 0 0 0 auto;
-  }
-
-  .site-nav ul {
-    padding: 0;
-  }
-
-  .site-start {
-    margin-left: 0;
+  .site-nav .wide {
+    display: list-item;
   }
 }
 
@@ -359,8 +362,8 @@ h3 {
 
 .layout-home .hero {
   display: grid;
-  gap: 48px;
-  padding-top: 56px;
+  gap: 40px;
+  padding-top: 40px;
 }
 
 @media (min-width: 960px) {
@@ -377,8 +380,8 @@ h3 {
 }
 
 .hero h1 {
-  font-size: 40px;
-  line-height: 46px;
+  font-size: 36px;
+  line-height: 42px;
   letter-spacing: -0.03em;
 }
 
@@ -419,12 +422,27 @@ h3 {
   color: inherit;
 }
 
-/* From 1100px the moment sits beside the copy, as its crop, so the whole task shows in the first screen. */
+/* From 1100px the moment sits beside the copy, as its crop, so the whole task shows in the first screen; the facts run along the foot. */
 @media (min-width: 1100px) {
   .layout-home .hero {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas: 'copy moment' 'facts facts';
     align-items: center;
     gap: 56px;
+  }
+
+  .hero-copy {
+    grid-area: copy;
+  }
+
+  .hero-moment {
+    grid-area: moment;
+  }
+
+  .hero .facts {
+    grid-area: facts;
+    padding-top: 24px;
+    border-top: 1px solid var(--ic-divider);
   }
 
   .hero h1 {
@@ -435,23 +453,28 @@ h3 {
   .hero-moment .ic-moment .ic-moment-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
 
-  /* Three notes do not fit beside the copy; a screen reader still reads them. */
-  .hero-moment .ic-moment .ic-moment-steps small {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
+/* The hero keeps the step labels short, so the screen reaches the first view on a phone too; a screen reader still reads each note. */
+.hero-moment .ic-moment .ic-moment-steps small {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* ---------- Home: jobs ---------- */
 
+.jobs-body {
+  display: grid;
+  gap: 48px;
+  margin-top: 48px;
+}
+
 .job-list {
   display: grid;
-  margin-top: 48px;
   border-top: 1px solid var(--ic-divider);
 }
 
@@ -459,6 +482,24 @@ h3 {
   .job-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 48px;
+  }
+}
+
+/* From 960px the jobs read down one column, with the filed return beside them as the proof. */
+@media (min-width: 960px) {
+  .jobs-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+
+  .job-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jobs-moment {
+    position: sticky;
+    top: 112px;
   }
 }
 
@@ -610,11 +651,16 @@ h3 {
 .closing {
   display: grid;
   gap: 28px;
-  justify-items: start;
+  justify-items: center;
+  text-align: center;
 }
 
 .closing h2 {
   max-width: 20ch;
+}
+
+.closing .actions {
+  justify-content: center;
 }
 
 @media (min-width: 960px) {
@@ -628,7 +674,7 @@ h3 {
 /* ---------- Legal pages ---------- */
 
 .legal {
-  max-width: 50rem;
+  max-width: 60rem;
   padding-block: 56px 96px;
 }
 
@@ -651,8 +697,35 @@ h3 {
 }
 
 .legal-doc {
-  max-width: 40rem;
+  max-width: 36rem;
   margin-top: 32px;
+}
+
+/* From 1100px the contents stay beside the text, so a reader deep in a section can jump to another. */
+@media (min-width: 1100px) {
+  .legal-doc {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 36rem);
+    column-gap: 64px;
+    max-width: none;
+  }
+
+  .legal-doc > * {
+    grid-column: 2;
+  }
+
+  .legal-doc > .legal-toc {
+    position: sticky;
+    top: 96px;
+    grid-column: 1;
+    grid-row: 1 / span 40;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .legal-doc > :nth-child(1 of :not(.legal-toc)) {
+    margin-top: 0;
+  }
 }
 
 .legal-doc > p,
