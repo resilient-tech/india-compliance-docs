@@ -61,7 +61,8 @@ html body:has(.DocSearch-Container) {
   margin-block-start: 1.5em;
 }
 
-.DocSearch-NoResults .DocSearch-Help {
+.DocSearch-NoResults .DocSearch-Help,
+.DocSearch-NoResults .ic-search-help {
   color: var(--vp-c-text-2);
   font-size: 14px;
   font-weight: 400;
@@ -69,7 +70,8 @@ html body:has(.DocSearch-Container) {
   user-select: auto;
 }
 
-.DocSearch-NoResults .DocSearch-Help a {
+.DocSearch-NoResults .DocSearch-Help a,
+.DocSearch-NoResults .ic-search-help a {
   color: var(--vp-c-brand-1);
   font-weight: 500;
   text-decoration-line: underline;
@@ -184,6 +186,10 @@ html body:has(.DocSearch-Container) {
   color: var(--vp-c-text-1);
   font-size: 15px;
   line-height: 22px;
+}
+
+.DocSearch-NoResults .ic-search-help {
+  margin: 16px 4px 0;
 }
 
 /* ---------- Landing on a heading (search.ts adds .is-landed for 2.4 seconds) ---------- */
