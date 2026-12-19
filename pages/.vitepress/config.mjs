@@ -57,9 +57,6 @@ export default defineConfig({
     srcExclude: process.env.NODE_ENV === 'production' ? [...writerPages, ...blogNotes] : blogNotes,
     cleanUrls: "without-subfolders",
 
-    // Prefetching the chunks of every visible link cost a first visit about 67 KB on a docs page; a page chunk is under 10 KB, so it loads on click.
-    router: { prefetchLinks: false },
-
     // for specific page  meta(head) tags
     transformPageData(pageData, { siteConfig }) {
         const fm = pageData.frontmatter

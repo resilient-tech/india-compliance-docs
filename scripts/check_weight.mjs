@@ -35,9 +35,11 @@ async function measure(browser, route) {
   })
   const sizes = []
   context.on('requestfinished', (request) => {
-    sizes.push(request.sizes().then(({ responseBodySize, responseHeadersSize }) => ({
+    // Chromium marks a <link rel="prefetch"> fetch with Sec-Purpose: prefetch; it is idle speculation, not the first load.
+    sizes.push(Promise.all([request.sizes(), request.allHeaders()]).then(([{ responseBodySize, responseHeadersSize }, headers]) => ({
       url: request.url(),
       type: request.resourceType(),
+      prefetch: /prefetch/.test(headers['sec-purpose'] ?? ''),
       bytes: Math.max(0, responseBodySize) + Math.max(0, responseHeadersSize),
     })).catch(() => null))
   })
@@ -62,13 +64,18 @@ async function measure(browser, route) {
 
   const sums = { html: 0, css: 0, js: 0, font: 0, video: 0, other: 0 }
   const images = []
-  for (const { url, type, bytes } of requests) {
+  let prefetch = 0
+  for (const { url, type, bytes, prefetch: speculative } of requests) {
     if (url.startsWith('data:')) continue
+    if (speculative) {
+      prefetch += bytes
+      continue
+    }
     if (type === 'image') images.push({ url, bytes })
     else sums[TYPES[type] ?? 'other'] += bytes
   }
   const total = Object.values(sums).reduce((a, b) => a + b, 0)
-  return { sums, images, videoRequests, cls, total }
+  return { sums, images, prefetch, videoRequests, cls, total }
 }
 
 const browser = await chromium.launch()
@@ -80,11 +87,12 @@ for (const budget of pages) {
     console.log(`FAIL ${budget.path}: the page answered ${result.missing}, so it was not measured`)
     continue
   }
-  const { sums, images, videoRequests, cls, total } = result
+  const { sums, images, prefetch, videoRequests, cls, total } = result
   const row = (name, value) => console.log(`  ${name.padEnd(8)} ${kb(value).toFixed(1).padStart(8)} KB`)
   console.log(budget.path)
   for (const [name, value] of Object.entries(sums)) row(name, value)
   row('total', total)
+  console.log(`  prefetch (not counted): ${kb(prefetch).toFixed(1)} KB`)
   console.log(`  images (not counted): ${images.length} files, ${kb(images.reduce((a, b) => a + b.bytes, 0)).toFixed(1)} KB`)
   console.log(`  video requests: ${videoRequests}   cls: ${cls.toFixed(4)}`)
 
