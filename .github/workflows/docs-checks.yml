@@ -49,6 +49,20 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: node scripts/push_search.mjs --check pages/.vitepress/dist
 
+      # A character on a page that the font files were not cut for would fall back to a system font without any error.
+      - name: Check the font characters
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: yarn check:fonts
+
+      # Chromium measures what each page sends over the wire; the preview serves the build the way the site does.
+      - name: Check page weight
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          npx playwright-core install --with-deps chromium
+          npx vitepress preview pages --port 4173 &
+          timeout 60 bash -c "until curl -sf http://localhost:4173/ > /dev/null; do sleep 1; done"
+          node scripts/check_weight.mjs http://localhost:4173
+
       - name: Check URLs against the base branch
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         env:

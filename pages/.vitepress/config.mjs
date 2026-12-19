@@ -24,7 +24,9 @@ export default defineConfig({
     // common meta(head) tags
     head: [
 
-        ['link', { rel: 'icon', href: 'https://docs.indiacompliance.app/favicon.ico' }],
+        ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
+        ['link', { rel: 'icon', href: '/favicon.ico', sizes: '48x48' }],
+        ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
 
         ['meta', { name: 'viewport', content: 'width=device-width,initial-scale=1' }],
         ['meta', { name: 'author', content: 'Resilient Tech' }],
@@ -70,6 +72,13 @@ export default defineConfig({
         if (dates && pageData.lastUpdated) pageData.lastUpdated = dates.updated
         fm.head = docsPage(pageData, siteConfig.site, dates?.published)
         if (pageData.relativePath === 'whats-new.md') fm.head.push(WHATS_NEW_FEED)
+    },
+
+    // The two files every page paints with start loading with the HTML, not after the CSS is read.
+    transformHead({ assets }) {
+        return assets
+            .filter((href) => /\/(inter|manrope)-latin\.[\w-]+\.woff2$/.test(href))
+            .map((href) => ['link', { rel: 'preload', as: 'font', type: 'font/woff2', href, crossorigin: '' }])
     },
 
     sitemap: {

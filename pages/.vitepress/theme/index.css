@@ -188,6 +188,12 @@ p > picture > img {
   color: var(--vp-c-brand-1);
 }
 
+/* The title row centres its items, so the stamp is moved up until its base bar sits on the name's baseline. */
+.VPNavBarTitle .nav-mark {
+  margin-inline-end: 8px;
+  transform: translateY(-1.5px);
+}
+
 /* ---------- Links: ink in running text, plain everywhere else ----------
    A link in text keeps the body colour, so the column reads calm, and a green underline marks it.
    A link outside running text sits where only links sit: a nav, a list of pages, a card. It has no underline and turns green on hover.
@@ -344,7 +350,7 @@ html:not(.app-ready) .VPSidebarItem.collapsed.level-0.has-active {
 }
 
 /* The tokens switch with the theme, so one block maps VitePress onto them in light and dark.
-   It beats VitePress's own .dark rules only by loading after them, so index.css stays imported after vitepress/theme. */
+   It beats VitePress's own .dark rules only by loading after them, so index.css stays imported after vitepress/theme-without-fonts. */
 :root {
   --vp-font-family-base: var(--ic-font-body);
   --vp-font-family-heading: var(--ic-font-heading);
