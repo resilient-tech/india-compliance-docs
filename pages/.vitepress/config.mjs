@@ -165,7 +165,7 @@ export default defineConfig({
             },
         ],
 
-        // On a phone the site menu button says "Menu", so the docs pages' list needs a name of its own.
+        // On a tablet the docs pages' list has its own button, apart from the site links in the top bar.
         sidebarMenuLabel: "Pages",
 
         nav: nav(),

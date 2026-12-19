@@ -12,6 +12,7 @@ import NotFound from './components/NotFound.vue'
 import SearchDocs from './components/SearchDocs.vue'
 import LocalNavSearch from './components/LocalNavSearch.vue'
 import SidebarTop from './components/SidebarTop.vue'
+import NavScreenPages from './components/NavScreenPages.vue'
 import HomeTimeline from './components/HomeTimeline.vue'
 import HomeFooter from './components/HomeFooter.vue'
 import SiteFooter from './components/SiteFooter.vue'
@@ -531,6 +532,7 @@ export default {
     'layout-bottom': () => h(SiteFooter),
     'layout-top': () => h(LocalNavSearch),
     'sidebar-nav-before': () => h(SidebarTop),
+    'nav-screen-content-after': () => h(NavScreenPages),
   }),
   setup() {
     const route = useRoute()

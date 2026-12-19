@@ -210,7 +210,7 @@ p > picture > img {
   white-space: nowrap;
 }
 
-/* The phone's site menu button says what it is, apart from the docs pages' own list below it. */
+/* The phone's one menu button says what it is. */
 .VPNavBar button.VPNavBarHamburger {
   gap: 8px;
   width: auto;

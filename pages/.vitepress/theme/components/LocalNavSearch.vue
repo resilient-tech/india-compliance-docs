@@ -2,7 +2,8 @@
 import { onMounted, onUnmounted, shallowRef } from 'vue'
 import SearchButton from './SearchButton.vue'
 
-// Below 60rem the nav bar and its search scroll away; the Pages bar stays, so search goes there.
+// From 48rem to 60rem the nav bar and its search scroll away; the Pages bar stays, so search goes there.
+// On a phone, NavScreenPages.vue keeps the nav bar on docs pages instead; other pages keep this search.
 // VitePress gives that bar no slot and draws it afresh on some pages, so the button follows the bar wherever it is now.
 const bar = shallowRef<Element | null>(null)
 let watcher: MutationObserver | undefined
