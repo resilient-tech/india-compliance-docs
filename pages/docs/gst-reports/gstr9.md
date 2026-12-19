@@ -70,7 +70,7 @@ Open **GST Tax Rate-wise Summary**. Run it once for each **Voucher Type** in thi
 | 5E | **Sales Invoice** | **Nil-Rated** |
 | 5F | **Sales Invoice** | **Non-GST** |
 
-![GST Tax Rate-wise Summary with Purchase Reverse Charge selected: a total of ₹40,000 with IGST ₹7,200](./assets/gstr9_reverse_charge.webp)
+![GST Tax Rate-wise Summary with Purchase Reverse Charge selected: a total of ₹45,000 with IGST ₹8,100](./assets/gstr9_reverse_charge.webp)
 
 4G includes the services that you import. The amounts for 5D, 5E and 5F are after credit and debit notes. GSTR-9 accepts this.
 

@@ -2,7 +2,8 @@
 export default {
   world: "resilient",
   url: "/desk/sales-invoice/new",
-  prepare: null,
+  // The last run's invoice goes first, so a year's reports keep their figures.
+  prepare: "e_invoice.take_back_setup_sales",
   async run(d) {
     const { field, cell, page } = d;
     const tab = (name) => page.getByRole("tab", { name, exact: true });
