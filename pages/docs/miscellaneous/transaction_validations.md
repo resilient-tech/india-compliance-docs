@@ -36,13 +36,13 @@ Orders, receipts and delivery notes show the same messages. For a message about 
 
 India Compliance shows no message for this. For example, Resilient Tech sells 100 event T-shirts for ₹40,000. The GST rate for T-shirts is 5%, so the correct GST is ₹2,000. The invoice has ₹7,200, which is 18%.
 
-![Sales Invoice for 100 T-shirts at ₹400, with SGST and CGST of ₹3,600 each](./assets/gst_errors_wrong_amount.png)
+![Sales Invoice for 100 T-shirts at ₹400, with SGST and CGST of ₹3,600 each](./assets/gst_errors_wrong_amount.webp)
 
 **Why:** the item row has no item tax template, or it has the wrong one.
 
 **Fix:** open the item row and look at **Item Tax Template**.
 
-![Row of the T-shirts with an empty Item Tax Template](./assets/gst_errors_row.png)
+![Row of the T-shirts with an empty Item Tax Template](./assets/gst_errors_row.webp)
 
 - If the field is empty, as for the T-shirts, no template of the item fits this invoice. [Find the reason](#template-not-picked).
 - If the field has a template for another rate, correct the template under **Taxes** on the item. If the item has no rows there, correct its item group. Then save the invoice. ERPNext changes the template on the invoice.
@@ -65,7 +65,7 @@ A template fits only when all of these are true:
 
 The template of the T-shirts has the **Tax Category** In-State, but the invoice has no tax category.
 
-![Taxes table of the T-shirt with the GST 5% template and the Tax Category In-State](./assets/gst_errors_item_taxes.png)
+![Taxes table of the T-shirt with the GST 5% template and the Tax Category In-State](./assets/gst_errors_item_taxes.webp)
 
 **Fix:**
 
@@ -82,7 +82,7 @@ You do not need a tax category to separate in-state and out-state supplies. Indi
 
 For example, this template for hoodies has only the IGST account. An invoice in Gujarat uses SGST and CGST, so it charges 18% on the hoodies.
 
-![Item tax template with only an IGST row, and the Fetch GST Accounts button](./assets/gst_errors_fetch_accounts.png)
+![Item tax template with only an IGST row, and the Fetch GST Accounts button](./assets/gst_errors_fetch_accounts.webp)
 
 **Fix:** open the item tax template and click **Fetch GST Accounts**. It adds each missing account at the right rate. Save the template. ERPNext corrects the invoice the next time you save or submit it.
 
@@ -130,7 +130,7 @@ If the item is taxable, do not change the template. Select a taxable template in
 
 For example, the T-shirts have ₹1,000 of freight. GST is now 5% of ₹41,000, so SGST and CGST are ₹1,025 each.
 
-![Taxes table with freight of ₹1,000 in row 1 and both GST rows set to On Previous Row Total](./assets/gst_errors_freight.png)
+![Taxes table with freight of ₹1,000 in row 1 and both GST rows set to On Previous Row Total](./assets/gst_errors_freight.webp)
 
 ### GST amounts do not match the calculated values based on tax rates for the following Item rows
 
@@ -231,7 +231,7 @@ India Compliance shows no message for this. For example, Resilient Tech books a 
 1. On the **Address & Contact** tab, select the address in **Customer Address** on a Sales Invoice, or in **Select Supplier Address** on a Purchase Invoice.
 2. Click **Update**.
 
-![Address & Contact tab of the bill with the Bengaluru office in Select Supplier Address and Supplier GSTIN 29AAECV0000K1ZK](./assets/change_submitted_invoice_address.png)
+![Address & Contact tab of the bill with the Bengaluru office in Select Supplier Address and Supplier GSTIN 29AAECV0000K1ZK](./assets/change_submitted_invoice_address.webp)
 
 The Bengaluru office is also outside Gujarat, so the bill keeps its IGST. If the new address changes the taxes, India Compliance shows [Cannot charge IGST for intra-state supplies](#row-1-cannot-charge-igst-for-intra-state-supplies) or [Cannot charge CGST/SGST for inter-state supplies](#row-1-cannot-charge-cgst-sgst-for-inter-state-supplies). Then cancel the invoice and amend it.
 
@@ -283,7 +283,7 @@ The first character needs to be a letter or a digit. For example:
 
 **Fix:** in **Document Naming Settings**, change the series so that each number has 14 characters or fewer. An amended invoice has 2 more characters, as in SINV-26-00012-1.
 
-![Document Naming Settings with the 16-character message above the series of the Sales Invoice](./assets/gst_errors_naming_series.png)
+![Document Naming Settings with the 16-character message above the series of the Sales Invoice](./assets/gst_errors_naming_series.webp)
 
 If you need all 16 characters, set **Default Amendment Naming** to **Default Naming**. An amended invoice then gets the next number in the series.
 

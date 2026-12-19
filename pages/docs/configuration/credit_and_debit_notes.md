@@ -31,7 +31,7 @@ You must report a credit note in <Term>GSTR-1</Term> by 30 November after the en
 
 Open the submitted Sales Invoice. Click **Create > Return / Credit Note**.
 
-![Create menu of the invoice to Malnad Silkweave Pvt Ltd with Return / Credit Note](./assets/credit_and_debit_notes_create.png)
+![Create menu of the invoice to Malnad Silkweave Pvt Ltd with Return / Credit Note](./assets/credit_and_debit_notes_create.webp)
 
 ### Enter the amount of the credit
 
@@ -41,14 +41,14 @@ Open the submitted Sales Invoice. Click **Create > Return / Credit Note**.
 ::: example
 Malnad Silkweave Pvt Ltd gets a discount of ₹20,000, so Resilient Tech enters 20000 in **Rate**. India Compliance calculates IGST of -₹3,600 on it.
 
-![Credit note with ERPNext Implementation at -1 and ₹20,000, and IGST of -₹3,600](./assets/credit_and_debit_notes_discount.png)
+![Credit note with ERPNext Implementation at -1 and ₹20,000, and IGST of -₹3,600](./assets/credit_and_debit_notes_discount.webp)
 :::
 
 ### Submit the credit note
 
 Click **Save**, then click **Submit**. If [e-Invoicing applies to you](../ewaybill-and-einvoice/gst_settings#e-invoice-settings), India Compliance gets the <Term>IRN</Term> of the credit note.
 
-![Submitted credit note to Malnad Silkweave Pvt Ltd with its IRN and the invoice in Return Against](./assets/credit_and_debit_notes_irn.png)
+![Submitted credit note to Malnad Silkweave Pvt Ltd with its IRN and the invoice in Return Against](./assets/credit_and_debit_notes_irn.webp)
 
 ::::
 
@@ -65,7 +65,7 @@ Resilient Tech billed Tanvi Agro Foods LLP ₹60,000 for annual support. The con
 1. On a new **Sales Invoice**, select the **Customer**.
 2. Tick **Is Rate Adjustment Entry (Debit Note)**. In **Return Against**, select the invoice.
 
-   ![Sales Invoice to Tanvi Agro Foods LLP with Is Rate Adjustment Entry (Debit Note) ticked and the invoice in Return Against](./assets/credit_and_debit_notes_stills_debit_note.png)
+   ![Sales Invoice to Tanvi Agro Foods LLP with Is Rate Adjustment Entry (Debit Note) ticked and the invoice in Return Against](./assets/credit_and_debit_notes_stills_debit_note.webp)
 
 3. Add the item. Enter the difference in **Rate**: 10000. India Compliance adds CGST of ₹900 and SGST of ₹900.
 4. Click **Save**, then click **Submit**. The total of the debit note is ₹11,800. If e-Invoicing applies to you, India Compliance gets its IRN too.
@@ -81,7 +81,7 @@ Resilient Tech bought 10 wireless keyboards from Navrang Computers LLP for ₹15
 1. Open the submitted Purchase Invoice. Click **Create > Return / Debit Note**.
 2. In **Supplier Invoice No**, replace the number of the bill with the number of the credit note. Enter its date in **Supplier Invoice Date**. India Compliance uses them to match the credit note with your <Term>GSTR-2B</Term>.
 
-   ![Debit note to Navrang Computers LLP with the credit note NCM/CN/2526/031 in Supplier Invoice No](./assets/credit_and_debit_notes_stills_purchase_return.png)
+   ![Debit note to Navrang Computers LLP with the credit note NCM/CN/2526/031 in Supplier Invoice No](./assets/credit_and_debit_notes_stills_purchase_return.webp)
 
 3. Keep the rows of the items that you return. In **Accepted Qty**, enter the quantity that you return, with a minus sign: -2. Delete the other rows. India Compliance calculates CGST of -₹270 and SGST of -₹270.
 4. Click **Save**, then click **Submit**. The total of the debit note is -₹3,540.

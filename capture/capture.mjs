@@ -8,6 +8,8 @@ import { createInterface } from "node:readline/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import core from "playwright-core/lib/coreBundle";
 import { record } from "./lib/director.mjs";
+import { webpTools } from "./lib/webp.mjs";
+import { rewriteReferences } from "../scripts/to_webp.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const LOCAL = path.join(ROOT, "local.json");
@@ -99,6 +101,8 @@ function preflight(local) {
   const font =
     process.env.CAPTION_FONT || path.join(os.homedir(), "Library/Fonts/Inter_600SemiBold.ttf");
   if (!exists(font)) stop(`caption font ${font} missing: install Inter or set CAPTION_FONT to Inter SemiBold .ttf`);
+  const webp = webpTools();
+  if (webp) stop(webp);
   return { python, font, ffmpeg: registry.findExecutable("ffmpeg").executablePath() };
 }
 
@@ -147,8 +151,10 @@ async function mp4All(args) {
 function publishCrops(section, files, cuts) {
   const crops = JSON.parse(fs.readFileSync(CROPS, "utf8"));
   // A dark phone crop has the place of its light one.
-  for (const f of files.filter((f) => f.endsWith(".phone.png") && !f.endsWith(".dark.phone.png"))) {
-    const still = `${assetsOf(section)}/${f.replace(/\.phone\.png$/, ".png")}`;
+  for (const f of files.filter((f) => f.endsWith(".phone.webp") && !f.endsWith(".dark.phone.webp"))) {
+    const still = `${assetsOf(section)}/${f.replace(/\.phone\.webp$/, ".webp")}`;
+    // The line of the still's PNG, from before it was a WebP.
+    delete crops[still.replace(/\.webp$/, ".png")];
     if (cuts[f]) crops[still] = cuts[f];
     else delete crops[still];
   }
@@ -214,7 +220,7 @@ async function capture(args) {
     // Once a story's stills have dark copies in the docs, every run takes them, so a new light still never sits beside an old dark one.
     const dark =
       args.includes("--dark") ||
-      (exists(assets) && fs.readdirSync(assets).some((f) => f.startsWith(`${name}_`) && f.endsWith(".dark.png")));
+      (exists(assets) && fs.readdirSync(assets).some((f) => f.startsWith(`${name}_`) && /\.dark\.(webp|png)$/.test(f)));
     await record({ base, sid, dir, name, story: s, data, dark });
 
     // --stills renders no video, so --publish leaves the published video as it is.
@@ -236,11 +242,14 @@ async function capture(args) {
       fs.mkdirSync(assets, { recursive: true });
       const files = fs
         .readdirSync(dir)
-        .filter((f) => [`${name}.webm`, `${name}.mp4`].includes(f) || (f.startsWith(`${name}_`) && f.endsWith(".png")));
+        .filter((f) => [`${name}.webm`, `${name}.mp4`].includes(f) || (f.startsWith(`${name}_`) && f.endsWith(".webp")));
       for (const f of files) {
         fs.copyFileSync(path.join(dir, f), path.join(assets, f));
+        // A PNG of the same still, from before stills were WebP, would sit beside it; the pages then name the WebP.
+        if (f.endsWith(".webp")) fs.rmSync(path.join(assets, f.replace(/\.webp$/, ".png")), { force: true });
         console.log(`published ${path.relative(process.cwd(), path.join(assets, f))}`);
       }
+      for (const page of rewriteReferences()) console.log(`updated pages/${page}`);
       if (renders.length && !files.includes(`${name}.mp4`)) fs.rmSync(path.join(assets, `${name}.mp4`), { force: true });
       publishCrops(section, files, JSON.parse(fs.readFileSync(path.join(dir, "crops.json"), "utf8")));
     }

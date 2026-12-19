@@ -38,7 +38,7 @@ For a purchase, [record the bill](./purchase_transaction#reverse-charge) as usua
 
 India Compliance books reverse charge in the accounts on the **Accounts** tab of **GST Settings**. A new company has them already.
 
-![Accounts tab of GST Settings with the Purchase Reverse Charge and Sales Reverse Charge rows](./assets/reverse_charge_stills_accounts.png)
+![Accounts tab of GST Settings with the Purchase Reverse Charge and Sales Reverse Charge rows](./assets/reverse_charge_stills_accounts.webp)
 
 - **Purchase Reverse Charge** holds the GST that you owe on purchases. The names of its accounts start with Input Tax, but they sit under **Duties and Taxes**, with your output GST.
 - **Sales Reverse Charge** holds the GST on your sales under reverse charge, which your customer pays.
@@ -50,7 +50,7 @@ When you submit a bill under reverse charge, India Compliance debits the GST to 
 ::: example
 On 5 Mar 2026, Meera Trivedi bills Resilient Tech ₹10,000 for legal services. India Compliance debits ₹1,800 of ITC to the input accounts and credits ₹1,800 to the RCM accounts. Meera Trivedi gets ₹10,000, with no GST.
 
-![General Ledger of the bill from Meera Trivedi, with ₹900 each credited to Input Tax CGST RCM and Input Tax SGST RCM](./assets/reverse_charge_stills_ledger.png)
+![General Ledger of the bill from Meera Trivedi, with ₹900 each credited to Input Tax CGST RCM and Input Tax SGST RCM](./assets/reverse_charge_stills_ledger.webp)
 :::
 
 ### A sale under reverse charge {#sale}
@@ -70,7 +70,7 @@ In the [GSTR-3B](../gst-reports/gstr3b#gstr-3b-report) of the month, row 3.1(d) 
 ::: example
 Resilient Tech owes ₹9,900 for March 2026: ₹1,800 on the bill from Meera Trivedi, and ₹8,100 on the bill of $500 from Cirrusfield Cloud Inc, at ₹90 to the dollar.
 
-![Table 3.1 of GSTR-3B for March 2026 with ₹55,000 and IGST ₹8,100, CGST ₹900, SGST ₹900 in row (d)](./assets/reverse_charge_stills_gstr3b_rcm.png)
+![Table 3.1 of GSTR-3B for March 2026 with ₹55,000 and IGST ₹8,100, CGST ₹900, SGST ₹900 in row (d)](./assets/reverse_charge_stills_gstr3b_rcm.webp)
 :::
 
 The GST Portal fills 3.1(d) from your <Term>GSTR-2B</Term>. A bill from a supplier without a GSTIN, or from abroad, is not in GSTR-2B, so [enter its tax in 3.1(d)](../gst-reports/gstr3b#check-before-you-file) yourself.
@@ -89,7 +89,7 @@ After you pay, record the payment in a **Journal Entry**: debit each RCM account
 
 <small>Source: [Form GSTR-3B FAQs, GST Portal](https://tutorial.gst.gov.in/userguide/returns/GSTR3B.htm)</small>
 
-![Table 4 of GSTR-3B for March 2026 with IGST ₹8,100 in 4(A)(2), and CGST and SGST of ₹900 each in 4(A)(3)](./assets/reverse_charge_stills_gstr3b_itc.png)
+![Table 4 of GSTR-3B for March 2026 with IGST ₹8,100 in 4(A)(2), and CGST and SGST of ₹900 each in 4(A)(3)](./assets/reverse_charge_stills_gstr3b_itc.webp)
 
 - By default, India Compliance claims the ITC in the month of the **Posting Date**, the same month as the tax. To claim it in the month after you pay, see [Claim the ITC on reverse charge in the next month](../gst-reports/itc_claim_period#rcm-purchase-invoice-with-itc-claimed-in-a-different-month).
 - GSTR-1 counts a bill in **Document Issued** only if its number has at most 16 characters, such as `RCM/25-26/0001`. Use a [naming series](../ewaybill-and-einvoice/generating_e_invoice#before-you-start) like this for these bills.

@@ -35,7 +35,7 @@ Open **GST Return Export** from the search bar. Select the **Company GSTIN** and
 ::: example
 Resilient Tech exports its GSTR-2B of September 2026. The [Purchase Reconciliation Tool](../purchase-reconciliation/reconciling_purchase) downloaded it already, so it is synced. It has 4 B2B invoices worth ₹1,10,000, with ITC of ₹19,800: IGST ₹10,800, CGST ₹4,500 and SGST ₹4,500.
 
-![Summary of the GSTR-2B of September 2026 with ITC Available of ₹19,800 and 4 B2B documents worth ₹1,10,000](./assets/gst_return_export_summary.png)
+![Summary of the GSTR-2B of September 2026 with ITC Available of ₹19,800 and 4 B2B documents worth ₹1,10,000](./assets/gst_return_export_summary.webp)
 :::
 
 ### Sync the months
@@ -44,13 +44,13 @@ If the form says that some months are not synced, click **Sync**. In the dialog,
 
 If India Compliance asks for an OTP, enter it. The GST Portal sends it to the registered mobile number and email of the GSTIN.
 
-![Sync from GST Portal dialog with 09-2026 and the time it was last synced](./assets/gst_return_export_sync.png)
+![Sync from GST Portal dialog with 09-2026 and the time it was last synced](./assets/gst_return_export_sync.webp)
 
 ### Export to Excel
 
 Click **Export to Excel**. If you selected more than 1 month, select in **One file** how many months go in each Excel file: all of them, or 1 month, quarter, half year or financial year. Then click **Export**.
 
-![Export to Excel dialog with All selected in One file](./assets/gst_return_export_split.png)
+![Export to Excel dialog with All selected in One file](./assets/gst_return_export_split.webp)
 
 The download starts when the file is ready.
 

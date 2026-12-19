@@ -39,7 +39,7 @@ Do this every month, after GSTR-2B comes on the 14th and before you file <Term k
 3. Click **Download Missing**. It downloads only the months that you do not have.
 4. Wait for the message **Successfully Imported**.
 
-![Download Data from GSTN dialog with GSTR 2B and 1 Sep to 30 Sep 2026 selected](./assets/reconciling_purchase_stills_download_2b.png "Resilient Tech has the GSTR-2B of September already, so no download is pending.")
+![Download Data from GSTN dialog with GSTR 2B and 1 Sep to 30 Sep 2026 selected](./assets/reconciling_purchase_stills_download_2b.webp "Resilient Tech has the GSTR-2B of September already, so no download is pending.")
 
 If you see **Upload 2A/2B** in place of **Download 2A/2B**, complete the [GST Returns API setup](./purchase_reconciliation_setup) first.
 
@@ -51,13 +51,13 @@ If you file every quarter, the GST Portal makes GSTR-2B once for the quarter. Se
 
 On the form, select **Custom** in **Period** and enter the same dates. Then click **Generate**. **Match Summary** shows how many documents are in each status.
 
-![Match Summary for September with 1 document in each of the 5 statuses](./assets/reconciling_purchase_stills_match_summary.png)
+![Match Summary for September with 1 document in each of the 5 statuses](./assets/reconciling_purchase_stills_match_summary.webp)
 
 ### Compare a bill with your purchase invoice
 
 Open **Document View** and click the eye icon on a row. The values in GSTR-2B and in your purchase invoice show side by side.
 
-![Detail View of Frappe's bill with the same bill number, IGST ₹4,500 and taxable value ₹25,000 on both sides](./assets/reconciling_purchase_stills_exact_match.png)
+![Detail View of Frappe's bill with the same bill number, IGST ₹4,500 and taxable value ₹25,000 on both sides](./assets/reconciling_purchase_stills_exact_match.webp)
 
 ### Decide by status
 
@@ -84,7 +84,7 @@ To download and compare on fixed days of the week, [turn on auto reconciliation]
 
 Frappe's purchase invoice now shows **2A/2B Status: Reconciled** under **Supplier Invoice No**.
 
-![Frappe's purchase invoice with 2A/2B Status Reconciled under its Supplier Invoice No](./assets/reconciling_purchase_stills_pi_status.png)
+![Frappe's purchase invoice with 2A/2B Status Reconciled under its Supplier Invoice No](./assets/reconciling_purchase_stills_pi_status.webp)
 
 For a **Suggested Match**, compare the 2 sides before you accept it.
 
@@ -103,7 +103,7 @@ Resilient Tech entered the bill number of Rangrez Design Studio as 318. GSTR-2B 
 3. Click **Copy**. India Compliance changes the value in your purchase invoice.
 4. Click **Accept**.
 
-![Detail View of Rangrez Design Studio's bill with Bill No ticked, and RDS/26-27/0318 in place of 318](./assets/reconciling_purchase_stills_copy.png)
+![Detail View of Rangrez Design Studio's bill with Bill No ticked, and RDS/26-27/0318 in place of 318](./assets/reconciling_purchase_stills_copy.webp)
 
 To correct many rows, tick them and click **Actions > Copy Data**. Then click **Apply**.
 
@@ -114,7 +114,7 @@ In **Document View**, click the eye icon on the row. India Compliance marks the 
 ::: example
 Atulya Spaces increased the office rent to ₹60,000 from September. Resilient Tech entered ₹60,000, with CGST ₹5,400 and SGST ₹5,400. The landlord reported the old rent of ₹50,000. GSTR-2B gives ₹9,000 of ITC, not ₹10,800.
 
-![Detail View of Atulya Spaces' rent bill, with CGST and SGST of ₹4,500 in GSTR-2B and ₹5,400 in the purchase invoice](./assets/reconciling_purchase_stills_mismatch.png)
+![Detail View of Atulya Spaces' rent bill, with CGST and SGST of ₹4,500 in GSTR-2B and ₹5,400 in the purchase invoice](./assets/reconciling_purchase_stills_mismatch.webp)
 :::
 
 - If the supplier's value is wrong, ask the supplier to amend the invoice in the next GSTR-1. Then click **Pending**. The amended bill comes in a later GSTR-2B and replaces this row. The match stays, so you can accept it then.
@@ -133,7 +133,7 @@ In September, this is the housekeeping bill of ₹18,000 from Rudra Facility Ser
 1. Open **Supplier View** and click the email icon on the supplier's row. India Compliance opens an email to the primary contact of the supplier, with an Excel file of the supplier's bills.
 2. Check the email and click **Send**.
 
-![Email to Rudra Facility Services about the September reconciliation, addressed to their billing contact](./assets/reconciling_purchase_stills_only_in_books_email.png)
+![Email to Rudra Facility Services about the September reconciliation, addressed to their billing contact](./assets/reconciling_purchase_stills_only_in_books_email.webp)
 
 Do not change your purchase invoice. After the supplier reports the bill, it comes in a later GSTR-2B. It matches the next time you click **Generate**.
 
@@ -158,7 +158,7 @@ In **Document View**, click the eye icon on the row. Then do 1 of these:
 - If you need time to check the bill, click **Pending**.
 - If the bill is not yours, click **Ignore**. Ask the supplier to correct the GSTIN on the bill, or reject the bill in the [Invoice Management System](../gst-reports/gst_ims).
 
-![Detail View of Ishaara Events' bill for ₹20,000 with IGST ₹3,600, with no purchase invoice and the buttons Create, Link, Pending and Ignore](./assets/reconciling_purchase_stills_only_in_2b.png)
+![Detail View of Ishaara Events' bill for ₹20,000 with IGST ₹3,600, with no purchase invoice and the buttons Create, Link, Pending and Ignore](./assets/reconciling_purchase_stills_only_in_2b.webp)
 
 After you create or link the purchase invoice, the status of the row is **Manual Match**. Click the eye icon on the row again. Then click **Accept**.
 

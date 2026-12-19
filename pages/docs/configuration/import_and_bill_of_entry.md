@@ -37,7 +37,7 @@ Customs charges the IGST on the value of the goods plus the customs duty. You ca
 
 [Record the bill](./purchase_transaction#purchase-invoice) as a Purchase Invoice, with the goods and their price. A supplier abroad does not charge GST, so India Compliance adds no taxes. When you save, India Compliance ticks **Is BOE Applicable**. Then submit the invoice.
 
-![Purchase Invoice from Lumenport Devices Pte Ltd with Is BOE Applicable ticked](./assets/import_and_bill_of_entry_stills_bill.png)
+![Purchase Invoice from Lumenport Devices Pte Ltd with Is BOE Applicable ticked](./assets/import_and_bill_of_entry_stills_bill.webp)
 
 ### Create the Bill of Entry
 
@@ -45,7 +45,7 @@ On the submitted Purchase Invoice, click **Create > Bill of Entry**. India Compl
 
 From the Bill of Entry that customs gives you, enter the number in **Bill of Entry No.** and the date in **Bill of Entry Date**. The [Purchase Reconciliation Tool](../purchase-reconciliation/reconciling_purchase) uses them to match the Bill of Entry with your <Term>GSTR-2B</Term>. Then set the **Posting Date**. The GSTR-3B of its month claims the IGST.
 
-![Bill of Entry with the Bill of Entry No. 4213876 and the Bill of Entry Date 12-01-2026](./assets/import_and_bill_of_entry_stills_header.png)
+![Bill of Entry with the Bill of Entry No. 4213876 and the Bill of Entry Date 12-01-2026](./assets/import_and_bill_of_entry_stills_header.webp)
 
 If the goods come in 2 shipments, customs gives a Bill of Entry for each shipment. On each Bill of Entry, change **Qty (Purchase Invoice)** and **Assessable Value** to the goods of that shipment. **Create > Bill of Entry** stays on the bill until all its goods have a Bill of Entry.
 
@@ -58,20 +58,20 @@ The **Assessable Value** is the value of the bill in rupees. If customs values t
 ::: example
 The bill for the 20 headsets is USD 600, which is ₹54,000 at ₹90 to the US dollar. Customs charges ₹10,800 of duty. The taxable value is ₹64,800, and the IGST at 18% is ₹11,664.
 
-![Items table with an Assessable Value of ₹54,000, Customs and Additional Charges of ₹10,800 and a Taxable Value of ₹64,800, above IGST of ₹11,664 at 18%](./assets/import_and_bill_of_entry_stills_duty.png)
+![Items table with an Assessable Value of ₹54,000, Customs and Additional Charges of ₹10,800 and a Taxable Value of ₹64,800, above IGST of ₹11,664 at 18%](./assets/import_and_bill_of_entry_stills_duty.webp)
 :::
 
 ### Submit the Bill of Entry
 
 Click **Save**, then click **Submit**. India Compliance books the customs duty in **Customs Duty Expense**, and the IGST in your input IGST account. The total of ₹22,464 stays in **Customs Duty Payable** until you pay customs. India Compliance creates these 2 accounts for each company.
 
-![Total Customs Duty of ₹10,800, Total Taxes and Charges of ₹11,664 and Total Amount Payable of ₹22,464](./assets/import_and_bill_of_entry_stills_totals.png)
+![Total Customs Duty of ₹10,800, Total Taxes and Charges of ₹11,664 and Total Amount Payable of ₹22,464](./assets/import_and_bill_of_entry_stills_totals.webp)
 
 ### Pay customs
 
 On the submitted Bill of Entry, click **Create > Journal Entry for Payment**. India Compliance fills a Bank Entry for the **Total Amount Payable**. The first row clears **Customs Duty Payable**. The second row has your default bank or cash account. Change it to the account that paid customs. Enter the reference of the payment in **Reference Number** and **Reference Date**. Then submit the Journal Entry.
 
-![Journal Entry with ₹22,464 debited to Customs Duty Payable and credited to Current Account](./assets/import_and_bill_of_entry_stills_payment.png)
+![Journal Entry with ₹22,464 debited to Customs Duty Payable and credited to Current Account](./assets/import_and_bill_of_entry_stills_payment.webp)
 
 If a courier or a customs broker pays customs for you, you owe the amount to the broker. In the second row, select your **Creditors** account. Then select **Supplier** in **Party Type** and the broker in **Party**.
 
@@ -96,7 +96,7 @@ Customs sends each Bill of Entry to the GST Portal. The GST Portal fills 4(A)(1)
 ::: example
 In January 2026, Resilient Tech has 2 Bills of Entry: IGST of ₹11,664 on the headsets, and ₹17,820 on the [label printers](#landed-cost-voucher). So 4(A)(1) of its GSTR-3B shows ₹29,484.
 
-![Table 4 of GSTR-3B for January 2026 with IGST of ₹29,484 in Import of goods](./assets/import_and_bill_of_entry_stills_gstr3b.png)
+![Table 4 of GSTR-3B for January 2026 with IGST of ₹29,484 in Import of goods](./assets/import_and_bill_of_entry_stills_gstr3b.webp)
 :::
 
 - India Compliance counts the IGST in the [ITC claim period](../gst-reports/itc_claim_period) of the Bill of Entry. If the Bill of Entry shows in a later GSTR-2B, the match with GSTR-2B moves it to that month.
@@ -124,7 +124,7 @@ If you keep the goods in stock, the customs duty is part of their cost. A Landed
 ::: example
 In January 2026, Resilient Tech also imports 10 label printers at USD 100 each, to sell to its clients. The bill of USD 1,000 is ₹90,000. Customs charges ₹9,000 of duty, and IGST of ₹17,820 on ₹99,000.
 
-![Landed Cost Voucher with 10 Label Printers of ₹90,000 and ₹9,000 of customs duty from Customs Duty Expense](./assets/import_and_bill_of_entry_stills_landed_cost.png)
+![Landed Cost Voucher with 10 Label Printers of ₹90,000 and ₹9,000 of customs duty from Customs Duty Expense](./assets/import_and_bill_of_entry_stills_landed_cost.webp)
 
 The voucher moves the ₹9,000 out of **Customs Duty Expense** and into the value of the stock. Each printer now costs ₹9,900.
 :::

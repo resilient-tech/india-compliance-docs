@@ -28,7 +28,7 @@ Press Ctrl+G, enter **Company**, and open your company. If **GSTIN / UIN** has y
 
 If the field is empty, enter your GSTIN. India Compliance fills in **PAN** and **GST Category**. Click **Save**.
 
-![Company with its GSTIN, and the PAN and GST Category from that GSTIN](./assets/gst_setup_company.png)
+![Company with its GSTIN, and the PAN and GST Category from that GSTIN](./assets/gst_setup_company.webp)
 
 ### Add the address of your company {#company-gstin-and-address}
 
@@ -38,7 +38,7 @@ In the **Address & Contact** section of the company, click **New Address**. Ente
 
 If the address is there already, check these 2 fields.
 
-![Address of Resilient Tech in Gujarat, with its GSTIN](./assets/gst_setup_company_address.png)
+![Address of Resilient Tech in Gujarat, with its GSTIN](./assets/gst_setup_company_address.webp)
 
 If you have more than one GSTIN, add an address for each GSTIN.
 
@@ -46,7 +46,7 @@ If you have more than one GSTIN, add an address for each GSTIN.
 
 Open the item. In **HSN/SAC**, enter the code or a word from its description. Select the code and click **Save**. India Compliance has more than 18,000 codes.
 
-![ERPNext Implementation item with SAC 998314](./assets/gst_setup_item.png)
+![ERPNext Implementation item with SAC 998314](./assets/gst_setup_item.webp)
 
 The code prints on the invoice, and GSTR-1 groups your sales by it. If many items have the same code, set it on their item group. An item without a code gets the code of its item group.
 
@@ -59,7 +59,7 @@ At this turnover, the law does not ask for a code on an invoice to a customer wi
 
 Enter the GSTIN on each customer and supplier. Enter it on their addresses too. The state on the address decides the GST: CGST and SGST in your state, or IGST in another state.
 
-![Address of Tanvi Agro Foods LLP in Gujarat, with its GSTIN](./assets/gst_setup_address.png)
+![Address of Tanvi Agro Foods LLP in Gujarat, with its GSTIN](./assets/gst_setup_address.webp)
 
 If a customer or a supplier has no GSTIN, leave **GSTIN / UIN** empty. The address still needs its state.
 
@@ -77,13 +77,13 @@ Open **GST Settings**. On the **General** tab, tick the settings for your busine
 | Want each GST amount in full rupees, on invoices in rupees | **Round Off GST Values** |
 | Pay reverse charge on bills from unregistered suppliers | **Enable Reverse Charge for Purchase from Unregistered Supplier** |
 
-![GST Settings General tab with Enable SEZ / Overseas Transactions ticked](./assets/gst_setup_settings.png "Resilient Tech has a customer in London, so it ticks Enable SEZ / Overseas Transactions.")
+![GST Settings General tab with Enable SEZ / Overseas Transactions ticked](./assets/gst_setup_settings.webp "Resilient Tech has a customer in London, so it ticks Enable SEZ / Overseas Transactions.")
 
 ### Check the GST on a Sales Invoice {#check}
 
 Open a new Sales Invoice. Select a customer in your state and an item.
 
-![Sales Invoice to Tanvi Agro Foods LLP for ERPNext Implementation, with CGST and SGST at 9%](./assets/gst_setup_invoice.png)
+![Sales Invoice to Tanvi Agro Foods LLP for ERPNext Implementation, with CGST and SGST at 9%](./assets/gst_setup_invoice.webp)
 
 :::
 
@@ -125,4 +125,4 @@ This is optional. The **GST Tax Invoice** print format prints what you add on th
 - To print your MSME, LLPIN or LUT number next to your GSTIN, add it in **Registration Details**.
 - To leave space for a signature, tick **Enable Physical Signature**. If it is not ticked, the invoice says that no signature is required.
 
-![Print Options tab of the company with Enable Physical Signature, Bank Details and Registration Details](./assets/gst_setup_print_options.png)
+![Print Options tab of the company with Enable Physical Signature, Bank Details and Registration Details](./assets/gst_setup_print_options.webp)

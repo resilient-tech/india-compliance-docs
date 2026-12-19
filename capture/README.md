@@ -16,13 +16,13 @@ Output lands in `capture/out/<section>/<name>/`:
 |---|---|
 | `<name>.webm` | The docs video |
 | `<name>.mp4` | The same video as H.264 at 720p, for phones that cannot play WebM |
-| `<name>_<shot>.png` | One still per `d.shot("<shot>", ...)` in the story |
-| `<name>_<shot>.phone.png` | The same still with the page 400 px wide, for phones, when the shot comes after `d.end()` |
-| `<name>_<shot>.dark.png`, `<name>_<shot>.dark.phone.png` | With `--dark`: the same stills in ERPNext's dark theme, which the docs show on a dark page |
+| `<name>_<shot>.webp` | One still per `d.shot("<shot>", ...)` in the story, lossless |
+| `<name>_<shot>.phone.webp` | The same still with the page 400 px wide, for phones, when the shot comes after `d.end()` |
+| `<name>_<shot>.dark.webp`, `<name>_<shot>.dark.phone.webp` | With `--dark`: the same stills in ERPNext's dark theme, which the docs show on a dark page |
 | `<name>_framed.webm` | With `--framed`: the video on a soft gradient, for the website hero or YouTube |
 | `frames/`, `timeline.json` | Raw recording; `capture/out/serve.log` holds the server log |
 
-**`--publish` copies `<name>.webm`, `<name>.mp4` and every `<name>_<shot>.png` and `<name>_<shot>.phone.png` into `pages/docs/<section>/assets/`.** A story in `stories/blog/` publishes into `pages/blog/assets/`. A phone still replaces a crop made by hand. `--stills` renders no video: use it to retake only the stills. The published video stays as it is, and `capture/out` keeps no video from the run. Embed the WebM in the page like an image. The words in square brackets say what it proves. The words in quotes show as its caption: write one only for a fact that the page's text and the picture do not give.
+**`--publish` copies `<name>.webm`, `<name>.mp4` and every `<name>_<shot>.webp` and `<name>_<shot>.phone.webp` into `pages/docs/<section>/assets/`.** A story in `stories/blog/` publishes into `pages/blog/assets/`. A phone still replaces a crop made by hand, and a still replaces its PNG from before stills were WebP: the pages then name the WebP. `--stills` renders no video: use it to retake only the stills. The published video stays as it is, and `capture/out` keeps no video from the run. Embed the WebM in the page like an image. The words in square brackets say what it proves. The words in quotes show as its caption: write one only for a fact that the page's text and the picture do not give.
 
 ```md
 ![IGST at 18% filling in on a Sales Invoice](./assets/<name>.webm "The buyer is in another state, so IGST fills in.")
@@ -43,7 +43,8 @@ The page plays it as a clip with controls, while it is on screen. A browser that
 
 2. Install [Inter](https://rsms.me/inter/) into `~/Library/Fonts`, or set `CAPTION_FONT` to the path of `Inter_600SemiBold.ttf`.
 3. Install an ffmpeg with libx264 for the MP4, for example `brew install ffmpeg`. Playwright's ffmpeg writes only WebM. Without it, `yarn capture` warns and writes no MP4; `yarn capture:mp4` writes the MP4 of every published clip that has none, and `--force` writes them all again.
-4. Create the site for a world (here `aarav`, the default):
+4. Install libwebp for the stills, for example `brew install webp`. Chromium captures PNG; the kit keeps each still as a lossless WebP with the same pixels, and checks that they match.
+5. Create the site for a world (here `aarav`, the default):
 
    ```bash
    yarn capture:setup aarav --bench ~/frappe-bench --site icdocs.localhost
@@ -84,7 +85,7 @@ The director `d` has these steps. A target is a CSS selector or a Playwright loc
 | `d.click(target)`, `d.move(target)` | Glides the cursor to the target, then clicks; `move` only glides. |
 | `d.type(text)`, `d.replace(text)` | Types like a person; `replace` selects the field's text first. |
 | `d.pick(text)` | Clicks the dropdown option holding the text. |
-| `d.shot(shot, targets, { ring, pad, top, phone })` | Saves `<name>_<shot>.png` around the targets, with a green ring around `ring`: one target, or several ringed together. `top` is where the first target lands, 150 px down by default: raise it to clear a message. After `d.end()` it also saves `<name>_<shot>.phone.png`: see [Phone stills](#phone-stills). |
+| `d.shot(shot, targets, { ring, pad, top, phone })` | Saves `<name>_<shot>.webp` around the targets, with a green ring around `ring`: one target, or several ringed together. `top` is where the first target lands, 150 px down by default: raise it to clear a message. After `d.end()` it also saves `<name>_<shot>.phone.webp`: see [Phone stills](#phone-stills). |
 | `d.end()` | Ends the video. Take stills after it. A story that starts with it saves stills only. |
 | `d.field(fieldname)`, `d.cell(table, row, fieldname)` | Finds a form field, or a child-table cell (rows count from 1). |
 | `d.caption(text)`, `d.zoom(target, max)`, `d.zoomOut()` | Caption or camera alone, without the waits `step` and `focus` add. |
@@ -133,7 +134,7 @@ A world is one company setup with its parties and items, on its own site: `captu
 |---|---|
 | Docs video | 1920×1080 WebM (VP8) at 30 fps, from a 1280×720 browser at 2x |
 | Phone copy of the docs video | 1280×720 MP4 (H.264), from the WebM |
-| Docs still | 1920 px wide (960 CSS px at 2x), height to fit, at most one green ring |
+| Docs still | Lossless WebP, 1920 px wide (960 CSS px at 2x), height to fit, at most one green ring |
 | Phone still | 800 px wide (400 CSS px at 2x), height to fit, the same ring |
 | Website hero, YouTube | `--framed`: 1920×1080, gradient, 7% padding, rounded corners, shadow |
 | LinkedIn, X, Reels | Borumi, reframed to 1:1, 4:5 or 9:16 |
