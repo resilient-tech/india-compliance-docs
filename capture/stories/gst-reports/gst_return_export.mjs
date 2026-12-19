@@ -50,8 +50,8 @@ export default {
       },
     });
 
-    // A still is wider than a dialog: a white backdrop keeps the cut words of the page out of it.
-    await page.addStyleTag({ content: ".modal-backdrop.show { opacity: 1 !important; background: #fff !important; }" });
+    // A still is wider than a dialog: a backdrop in the page colour keeps the cut words of the page out of it.
+    await page.addStyleTag({ content: ".modal-backdrop.show { opacity: 1 !important; background: var(--bg-color) !important; }" });
 
     // --- Still: the Sync dialog, opened and closed without a download ---
     const dialog = (title) => page.locator(".modal-dialog:visible .modal-content", { has: page.locator(".modal-title", { hasText: title }) }).first();
