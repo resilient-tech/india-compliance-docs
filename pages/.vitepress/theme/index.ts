@@ -17,6 +17,7 @@ import HomeFooter from './components/HomeFooter.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import WhatsNewList from './components/WhatsNewList.vue'
 import CopyMarkdown from './components/CopyMarkdown.vue'
+import EmailPage from './components/EmailPage.vue'
 import Term from './components/Term.vue'
 import VersionBanner from './components/VersionBanner.vue'
 import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
@@ -528,7 +529,7 @@ export default {
   extends: DefaultTheme,
   Layout: () => h(DefaultTheme.Layout, null, {
     'doc-before': () => h(VersionBanner),
-    'doc-footer-before': () => h(CopyMarkdown),
+    'doc-footer-before': () => [h(CopyMarkdown), h(EmailPage)],
     'not-found': () => h(NotFound),
     'layout-bottom': () => h(SiteFooter),
     'layout-top': () => h(LocalNavSearch),
