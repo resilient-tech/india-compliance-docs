@@ -31,7 +31,7 @@ You do not need an API user for the e-Waybill portal. The sandbox has its own.
 3. Tick **Use API in Sandbox Mode?**.
 4. Click **Save**.
 
-![API section of GST Settings with Enable API Features and Use API in Sandbox Mode? ticked](./assets/sandbox_on.png)
+![API section of GST Settings with Enable API Features and Use API in Sandbox Mode? ticked](./assets/sandbox_on.webp)
 
 After your tests, untick **Use API in Sandbox Mode?**. Your site then uses the live portals.
 

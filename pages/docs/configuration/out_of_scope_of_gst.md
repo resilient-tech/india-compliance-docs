@@ -35,7 +35,7 @@ Resilient Tech buys 10 barcode scanners from Lumenport Devices Pte Ltd in Singap
 2. Click **Save**. The reason, **Marked by User**, shows below the tick box.
 3. Do the same on the Purchase Invoice for the scanners.
 
-   ![Purchase Invoice from Lumenport Devices Pte Ltd with Out of Scope of GST ticked](./assets/out_of_scope_of_gst_purchase.png)
+   ![Purchase Invoice from Lumenport Devices Pte Ltd with Out of Scope of GST ticked](./assets/out_of_scope_of_gst_purchase.webp)
 
 ::: check
 The Sales Invoice has no IGST, so its total changes from £236 to £200, or ₹24,000. GSTR-1 does not show it as an export. The Purchase Invoice needs no Bill of Entry, and you claim no ITC on it.
@@ -48,7 +48,7 @@ India Compliance ticks it on these Sales Invoices and Purchase Invoices:
 - **Opening invoices:** **Is Opening Entry** is **Yes**. These invoices keep their GST.
 - **Invoices with your own GSTIN:** the customer or the supplier has the GSTIN of your company. An example is a branch with the same GSTIN.
 
-![Opening invoice to Tanvi Agro Foods LLP with Out of Scope of GST ticked, for the reason Opening Entry](./assets/out_of_scope_of_gst_opening.png)
+![Opening invoice to Tanvi Agro Foods LLP with Out of Scope of GST ticked, for the reason Opening Entry](./assets/out_of_scope_of_gst_opening.webp)
 
 ## In your GST returns {#gst-returns}
 
@@ -56,4 +56,4 @@ GSTR-1, GSTR-3B and the other GST reports do not include these transactions.
 
 You can still find the invoices in GSTR-1. On the **Books** tab, click **Document Issued**. The rows that start with **Excluded from Report** show them, for example **Excluded from Report (Out of Scope of GST)**. India Compliance does not send these rows to the GST Portal.
 
-![Document Issued in GSTR-1 for April with the rows of an opening invoice and an out of scope invoice](./assets/out_of_scope_of_gst_document_issued.png)
+![Document Issued in GSTR-1 for April with the rows of an opening invoice and an out of scope invoice](./assets/out_of_scope_of_gst_document_issued.webp)

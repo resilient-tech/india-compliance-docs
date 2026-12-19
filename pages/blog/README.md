@@ -7,7 +7,7 @@ The blog is for accountants who use ERPNext. Each post explains one GST task or 
 1. Copy `_template.md` to `posts/`. The file name is the URL of the post, such as `posts/record-gst-on-a-sales-return.md`.
 2. Fill in the fields at the top. The template says what each field takes.
 3. Write the post below the fields. Start with the first paragraph, not a title.
-4. Put the images in `assets/`. Write a caption as the image title: `![alt text](../assets/image.png "Caption")`.
+4. Put the images in `assets/`. Write a caption as the image title: `![alt text](../assets/image.webp "Caption")`. The capture kit writes WebP; for a PNG made another way, run `node scripts/to_webp.mjs`.
 5. Run `yarn blog:cards` to make the share image of the post. Commit the new PNG and `cards.json` in `pages/public/blog/cards/`. The script draws the card in Playwright's headless Chromium. The first time, run `npx playwright-core install chromium` to download it.
 6. Run `yarn docs:dev` and open `/blog/` to see the post.
 7. Run `yarn docs:build`. It stops with a message if a field is wrong or missing, or if a card is out of date.

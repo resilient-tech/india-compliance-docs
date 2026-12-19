@@ -37,7 +37,7 @@ The GST Portal fills in these tables from your GSTR-1 and GSTR-3B. Compare them 
 
 Open the [GST Sales Register](./miscellaneous_reports#gst-sales-register-report). In **Summary By**, select **Overview**.
 
-![GST Sales Register for a full year, with one row for each type of sale](./assets/gstr9_sales_register_overview.png)
+![GST Sales Register for a full year, with one row for each type of sale](./assets/gstr9_sales_register_overview.webp)
 
 | GSTR-9 | Row in the report |
 | --- | --- |
@@ -60,7 +60,7 @@ For 4K, 4L, 5J and 5K, use the amendments in your [GSTR-1s](./gstr1).
 3. Subtract **GST Allocated** from **GST Paid**. This is the tax for 4F.
 4. Divide this tax by the GST rate. This is the taxable value for 4F.
 
-![GST Advance Detail for a full year: an advance from Malnad Silkweave with GST Paid ₹18,000 and GST Allocated ₹9,000](./assets/gstr9_advance_detail.png)
+![GST Advance Detail for a full year: an advance from Malnad Silkweave with GST Paid ₹18,000 and GST Allocated ₹9,000](./assets/gstr9_advance_detail.webp)
 
 ::: example
 In the picture, the tax is ₹18,000 - ₹9,000 = ₹9,000. At 18%, the taxable value is ₹50,000.
@@ -81,7 +81,7 @@ Open **GST Tax Rate-wise Summary**. Run it once for each **Voucher Type** in thi
 | 5E | **Sales Invoice** | **Nil-Rated** |
 | 5F | **Sales Invoice** | **Non-GST** |
 
-![GST Tax Rate-wise Summary with Purchase Reverse Charge selected: a total of ₹40,000 with IGST ₹7,200](./assets/gstr9_reverse_charge.png)
+![GST Tax Rate-wise Summary with Purchase Reverse Charge selected: a total of ₹40,000 with IGST ₹7,200](./assets/gstr9_reverse_charge.webp)
 
 4G includes the services that you import. The amounts for 5D, 5E and 5F are after credit and debit notes. GSTR-9 accepts this.
 
@@ -92,7 +92,7 @@ Open **GST Tax Rate-wise Summary**. Run it once for each **Voucher Type** in thi
 3. For each note, use the first line that matches in the table below. **Invoice Type** is near the right end of the report. If the report has no **Is Reverse Charge** column, skip the first line.
 4. In **Invoice Category**, select **Credit/Debit Notes (Unregistered)** and do step 3 again. This category has the notes on exports and on large B2C sales.
 
-![GST Sales Register by item, with a credit note whose Invoice Type is Regular B2B](./assets/gstr9_note_type.png)
+![GST Sales Register by item, with a credit note whose Invoice Type is Regular B2B](./assets/gstr9_note_type.webp)
 
 | In the report | Credit note | Debit note |
 | --- | --- | --- |
@@ -109,13 +109,13 @@ The GST Portal fills in 6A with the <Term>ITC</Term> that you claimed in GSTR-3B
 
 Open the [GST Purchase Register](./miscellaneous_reports#gst-purchase-register-report). In **Summary By**, select **Overview**. If **ITC Available** is different from 6A, find the bill or the claim period that changed after you filed GSTR-3B.
 
-![Overview of the GST Purchase Register for a full year, with ITC Available, ITC Reversed and Ineligible ITC](./assets/gstr9_purchase_register_overview.png)
+![Overview of the GST Purchase Register for a full year, with ITC Available, ITC Reversed and Ineligible ITC](./assets/gstr9_purchase_register_overview.webp)
 
 ### 6B to 6G: ITC on this year's bills {#this-years-itc}
 
 Open **Summary of ITC Availed**. Enter row A in 6B, row B in 6C, and so on, to row F in 6G.
 
-![Summary of ITC Availed with rows A to F, and row A split into inputs, capital goods and input services](./assets/gstr9_summary_of_itc_availed.png)
+![Summary of ITC Availed with rows A to F, and row A split into inputs, capital goods and input services](./assets/gstr9_summary_of_itc_availed.webp)
 
 Enter **Capital Goods** separately. In 6B to 6D, you can add **Input Services** to **Inputs**.
 
@@ -135,7 +135,7 @@ If you claimed the ITC on a March 2025 bill in April 2025, 6A includes it. Enter
 2. Find the bills with a **Posting Date** before 1 April 2025.
 3. Find the bills that you posted late. In the Purchase Invoice list, filter for your **Company GSTIN**, a **Posting Date** from April to October 2025 and a **Supplier Invoice Date** before 1 April 2025. If these bills are in the report, include them too.
 
-![GST Purchase Register by invoice, with the oldest bill first](./assets/gstr9_by_invoice.png)
+![GST Purchase Register by invoice, with the oldest bill first](./assets/gstr9_by_invoice.webp)
 
 A bill with blocked ITC shows 2 times: in its ITC group, such as **All Other ITC**, and as a reversal. Count it only in its ITC group.
 
@@ -220,7 +220,7 @@ For tables 10 and 11, use your [GSTR-1s](./gstr1) for April to October 2026. If 
 
 If **UQC** is **NA**, the row is a service. GSTR-9 does not accept **NA**. Select **OTH-Others** in the form, and enter 0 as the quantity.
 
-![HSN-wise-summary of inward supplies for a full year, with NA as the UQC of a service](./assets/gstr9_hsn_inward.png)
+![HSN-wise-summary of inward supplies for a full year, with NA as the UQC of a service](./assets/gstr9_hsn_inward.webp)
 
 ## Fill the other rows {#other-rows}
 

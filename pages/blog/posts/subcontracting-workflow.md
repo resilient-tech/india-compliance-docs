@@ -136,18 +136,18 @@ If the finished goods come back from the job worker and need rework, send them b
 - From the **Subcontracting Receipt**, generate **Subcontract Returns** for the finished goods that you send to the supplier.
   ITC-04 reporting includes this transaction in Table-4.
 
-![Subcontract Return in the Create menu of a submitted Subcontracting Receipt](../assets/subcontracting_workflow_subcontract_return.png)
+![Subcontract Return in the Create menu of a submitted Subcontracting Receipt](../assets/subcontracting_workflow_subcontract_return.webp)
 
 - If the job worker also returns raw materials that it did not use, create a stock entry return from the subcontracting order.
 - On the **Additional Costs** tab of the stock entry return, in **References**, link the stock entry that it returns. ITC-04 reporting uses this link as the original challan in Table-5A.
 
-![Original Document References of a stock entry return, linked to the stock entry it returns](../assets/subcontracting_workflow_stock_entry_references.png)
+![Original Document References of a stock entry return, linked to the stock entry it returns](../assets/subcontracting_workflow_stock_entry_references.webp)
 
 - Receive the returned goods through the subcontracting receipt. This completes the cycle.
 - In **References** on the **Other Info** tab, link the stock entries and subcontracting returns of the subcontracting receipt.
   ITC-04 reporting includes this transaction in Table-5A.
 
-![Original Document References of a Subcontracting Receipt, linked to the subcontract return and the stock entry](../assets/subcontracting_workflow_receipt_references.png)
+![Original Document References of a Subcontracting Receipt, linked to the subcontract return and the stock entry](../assets/subcontracting_workflow_receipt_references.webp)
 
 ### Multilevel subcontracting process
 

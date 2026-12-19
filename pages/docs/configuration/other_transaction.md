@@ -31,7 +31,7 @@ On a new **Journal Entry**, select **Reversal Of ITC** in **Entry Type**. Then s
 
 <small>Source: [Circular 170/02/2022-GST, CBIC](https://cbic-gst.gov.in/pdf/Circular-170-02-2022-GST.pdf)</small>
 
-![New Journal Entry with the Entry Type Reversal Of ITC and the Reversal Type As per rules 42 & 43 of CGST Rules](./assets/other_transaction_reversal_type.png)
+![New Journal Entry with the Entry Type Reversal Of ITC and the Reversal Type As per rules 42 & 43 of CGST Rules](./assets/other_transaction_reversal_type.webp)
 
 ### Select the GSTIN
 
@@ -44,7 +44,7 @@ In **Accounting Entries**, credit the input GST accounts. Debit the account that
 ::: example
 10% of the sales of Resilient Tech are exempt. So it gives back 10% of the ₹9,000 of ITC on its office rent.
 
-![Accounting Entries with Input Tax CGST and Input Tax SGST credited ₹450 each and GST Expense debited ₹900](./assets/other_transaction_reversal_accounts.png)
+![Accounting Entries with Input Tax CGST and Input Tax SGST credited ₹450 each and GST Expense debited ₹900](./assets/other_transaction_reversal_accounts.webp)
 :::
 
 ### Save and submit

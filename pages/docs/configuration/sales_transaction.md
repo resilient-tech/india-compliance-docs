@@ -32,7 +32,7 @@ Select a customer and an item on a Sales Invoice. India Compliance then adds the
 
 On a new **Sales Invoice**, select the **Customer**. Then open the **Address & Contact** tab. Check the GSTIN of the customer and the **Place of Supply**.
 
-![Address & Contact tab with the GSTIN of Malnad Silkweave Pvt Ltd and the Place of Supply 29-Karnataka](./assets/gst_on_service_invoice_customer.png)
+![Address & Contact tab with the GSTIN of Malnad Silkweave Pvt Ltd and the Place of Supply 29-Karnataka](./assets/gst_on_service_invoice_customer.webp)
 
 If your company has more than one GSTIN, select the address of the right one in **Company Address Name**.
 
@@ -45,7 +45,7 @@ On the **Details** tab, select the item. Enter the quantity and the rate. India 
 | Your state | Output GST In-state | CGST ₹9,000 + SGST ₹9,000 |
 | Another state | Output GST Out-state | IGST ₹18,000 |
 
-![Sales Taxes and Charges with the template Output GST Out-state and IGST of ₹18,000 at 18%](./assets/gst_on_service_invoice_taxes.png)
+![Sales Taxes and Charges with the template Output GST Out-state and IGST of ₹18,000 at 18%](./assets/gst_on_service_invoice_taxes.webp)
 
 If the item has no HSN/SAC code, [add the code to the item](./gst_setup#hsn-codes).
 
@@ -67,7 +67,7 @@ If a message stops you, find it in [Fix GST errors on invoices](../miscellaneous
 2. In **Print Format**, select **GST Tax Invoice**.
 3. Click **Print**.
 
-![GST Tax Invoice from Resilient Tech to Malnad Silkweave Pvt Ltd with both GSTINs, the SAC 998314, IGST of ₹18,000 and the total in words](./assets/sales_transaction_stills_print.png)
+![GST Tax Invoice from Resilient Tech to Malnad Silkweave Pvt Ltd with both GSTINs, the SAC 998314, IGST of ₹18,000 and the total in words](./assets/sales_transaction_stills_print.webp)
 
 Your address prints in the letter head at the top. If it is missing, select a **Letter Head** in the print view. To add your bank details or a UPI QR code, [fill in the print options](./gst_setup#print-format).
 
@@ -75,7 +75,7 @@ Your address prints in the letter head at the top. If it is missing, select a **
 
 Save the invoice, then open the row of the item. The **GST Details** section shows the rate and the amount of each type of GST.
 
-![GST Details section of ERPNext Implementation with IGST of ₹18,000 at 18%](./assets/gst_on_service_invoice_item.png)
+![GST Details section of ERPNext Implementation with IGST of ₹18,000 at 18%](./assets/gst_on_service_invoice_item.webp)
 
 ## Other kinds of sale {#e-commerce-sales-transaction-through-e-commerce-operators}
 
