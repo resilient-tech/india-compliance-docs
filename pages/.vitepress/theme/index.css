@@ -224,6 +224,13 @@ a:hover,
   text-decoration-line: underline;
 }
 
+/* A nav link draws its line on the words inside it, and a line's thickness and colour do not pass down, so they are set there too. */
+a:hover *,
+.vp-doc .cards > :is(ul, ol) > li:hover > a:first-child {
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   a,
   .vp-doc a,
