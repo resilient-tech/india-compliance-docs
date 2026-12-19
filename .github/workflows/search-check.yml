@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      CRAWLER_AUTH: ${{ secrets.ALGOLIA_CRAWLER_USER_ID }}:${{ secrets.ALGOLIA_CRAWLER_API_KEY }}
+      CRAWLER_AUTH: ${{ secrets.CRAWLER_USER_ID }}:${{ secrets.CRAWLER_API_KEY }}
       FORCE: ${{ inputs.reindex || false }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -38,7 +38,7 @@ jobs:
         id: decide
         run: |
           if [ "$CRAWLER_AUTH" = ":" ]; then
-            echo "::error::Add the ALGOLIA_CRAWLER_USER_ID and ALGOLIA_CRAWLER_API_KEY secrets."
+            echo "::error::Add the CRAWLER_USER_ID and CRAWLER_API_KEY secrets from the Algolia crawler settings."
             exit 1
           fi
           changed=$(git log -1 --format=%ct -- pages)
