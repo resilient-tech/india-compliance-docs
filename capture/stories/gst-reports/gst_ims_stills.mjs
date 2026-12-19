@@ -85,8 +85,8 @@ export default {
     await act("Sonchafa", "Pending");
     await settle();
 
-    // As wide as a still holds, so the table wraps less.
-    await page.addStyleTag({ content: ".modal-xl { max-width: 900px }" });
+    // As wide as a still holds, so each name, heading and amount fits on 1 line.
+    await page.addStyleTag({ content: ".modal-xl { max-width: 900px } .modal.show table :is(th, td) { white-space: nowrap }" });
     await row("Rangrez").locator("input[type=checkbox]").click();
     await button(page, "Actions").click();
     await page.getByRole("menuitem", { name: "Accept", exact: true }).first().click();
@@ -95,13 +95,10 @@ export default {
     await input("igst").fill("1080");
     await input("remarks").fill("Claimed only ₹1,080");
     await d.wait(600);
-    // Only IGST differs here, so the phone still leaves out the CGST, SGST and cess columns, and is a little wider so the remark shows in full.
+    // Only IGST differs here, so the phone still keeps the supplier and the declared IGST, a little wider so each fits on 1 line.
     await d.shot("credit_note", [head, dialog], {
       ring: inside(input("igst").locator("xpath=..")),
-      phone: {
-        width: 440,
-        css: ".modal.show table :is(td, th):is(:nth-child(3), :nth-child(4), :nth-child(5)) { display: none }\n.modal.show input[data-fieldname=remarks] { min-width: 160px }",
-      },
+      phone: { width: 420, css: ".modal.show table :is(td, th):nth-child(n + 3) { display: none }" },
     });
     await button(dialog, "Confirm & Apply").click();
     await settle().catch(() => {});

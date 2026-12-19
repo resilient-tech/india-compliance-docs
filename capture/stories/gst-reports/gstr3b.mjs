@@ -83,7 +83,7 @@ export default {
     await d.shot("details", [header(0), header(7), total(7)], {
       pad: 8,
       ring: [total(1), total(7)],
-      phone: { width: 440, css: d.reportColumns({ 2: 155, 4: 105, 7: 150 }), targets: [header(2), header(7), total(7)], ring: [total(2), total(7)] },
+      phone: { width: 470, css: d.reportColumns({ 2: 155, 4: 130, 7: 150 }), targets: [header(2), header(7), total(7)], ring: [total(2), total(7)] },
     });
   },
 };
