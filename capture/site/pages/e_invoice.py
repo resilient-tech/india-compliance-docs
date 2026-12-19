@@ -48,6 +48,29 @@ def documents():
     return {"waiting": waiting, "generated": generated}
 
 
+def take_back_setup_sales():
+    """Remove the invoices the e-Invoice setup video submits, dated the day it runs; documents() keeps its own pair."""
+    keep = json.loads(frappe.db.get_default(LAST_RUN) or "[]")
+    names = frappe.get_all(
+        "Sales Invoice",
+        {
+            "company": COMPANY, "customer": "Malnad Silkweave Pvt Ltd", "docstatus": 1, "is_return": 0,
+            "grand_total": 118000, "po_no": ("is", "not set"), "posting_date": (">=", "2026-12-17"),
+            "name": ("not in", keep or [""]),
+        },
+        pluck="name",
+    )
+    with patch.object(e_invoice, "run_after_response_or_enqueue", lambda *args, **kwargs: None):
+        for name in names:
+            take_back(frappe.get_doc("Sales Invoice", name))
+    return {"taken_back": names}
+
+
+def tidy_year():
+    """GSTR-9 reads the whole year, so the e-Invoice videos' own documents go first."""
+    return {**take_back_self_invoices(), **{"sales": take_back_setup_sales()["taken_back"]}}
+
+
 def take_back(doc):
     if doc.docstatus == 1:
         doc.cancel()
