@@ -32,9 +32,22 @@ export default {
       },
     });
     const taxRow = (n) => text(field("taxes").locator(`.grid-row[data-idx="${n}"]`).first());
+    // Set the width of a table's columns, as a user drags them, so no name or heading is cut; 0 hides a column.
+    const columns = (table, widths) =>
+      page.evaluate(
+        ([table, widths]) => {
+          const { wrapper } = cur_frm.fields_dict[table].grid;
+          for (const [name, width] of Object.entries(widths)) {
+            const css = width ? { width, flex: `0 0 ${width}px` } : { display: "none" };
+            wrapper.find(`.grid-static-col[data-fieldname="${name}"]`).css(css);
+          }
+        },
+        [table, widths],
+      );
 
     // The T-shirts are billed at 18% because their row has no item tax template.
     await open("sales-invoice", invoice);
+    await columns("taxes", { charge_type: 130, account_head: 200, rate: 75, net_amount: 130, tax_amount: 110, total: 105 });
     await d.shot("wrong_amount", [field("items"), field("taxes")], {
       ring: [taxRow(1), taxRow(2)],
       top: 120,
@@ -42,7 +55,7 @@ export default {
         css: [
           d.only("items", "taxes"),
           d.columns("items", { item_code: 150, qty: 70, rate: 100 }),
-          d.columns("taxes", { account_head: 160, rate: 60, tax_amount: 100 }),
+          d.columns("taxes", { account_head: 168, rate: 70, tax_amount: 100 }),
         ].join("\n"),
       },
     });
@@ -83,18 +96,22 @@ export default {
       cur_frm.cscript.calculate_taxes_and_totals();
     });
     await page.waitForFunction("cur_frm.doc.grand_total === 43050");
+    // The freight account and On Previous Row Total in full; the text names the ₹41,000 the GST is on, not the running total.
+    await columns("taxes", { charge_type: 165, account_head: 270, rate: 80, net_amount: 130, tax_amount: 110, total: 0 });
     await d.wait(800);
     await d.shot("freight", field("taxes"), {
       ring: [taxRow(2), taxRow(3)],
-      // A little wider, so On Previous Row Total shows in full.
-      phone: { width: 440, css: d.columns("taxes", { charge_type: 175, account_head: 120, tax_amount: 90 }) },
+      // The type and the freight account in full need a wider page, and the amounts would make it too wide to read.
+      phone: { width: 500, css: d.columns("taxes", { charge_type: 165, account_head: 270 }) },
     });
 
     await open("item", "Event T-Shirt");
     await page.getByRole("tab", { name: "Tax", exact: true }).click();
     await d.wait(600);
+    await columns("taxes", { minimum_net_rate: 155, maximum_net_rate: 155 });
     await d.shot("item_taxes", [field("is_ineligible_for_itc"), field("taxes")], {
       ring: text(cell("taxes", 1, "tax_category")),
+      phone: { css: [d.only("is_ineligible_for_itc", "taxes"), d.columns("taxes", { item_tax_template: 160, tax_category: 125 })].join("\n") },
     });
 
     // This 5% template has no CGST or SGST account.
@@ -102,6 +119,14 @@ export default {
     await open("item-tax-template", "GST 5% Apparel - RT");
     await d.shot("fetch_accounts", [visible(".page-head"), field("fetch_gst_accounts"), field("taxes")], {
       ring: field("fetch_gst_accounts").locator("button"),
+      // The phone page puts the template's links above its fields, so they go with every field but the button and the table.
+      phone: {
+        css: [
+          ".form-dashboard { display: none !important }",
+          d.only("fetch_gst_accounts", "taxes"),
+          d.columns("taxes", { tax_type: 220, tax_rate: 90 }),
+        ].join("\n"),
+      },
     });
 
     await open("document-naming-settings");
