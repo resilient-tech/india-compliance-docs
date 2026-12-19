@@ -139,7 +139,7 @@
 .month-strip ol {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 
 /* The dates keep room for the dot under them, so the month lifts by the same amount to share their line. */
@@ -206,12 +206,12 @@
 
 /* The tint alone did not say why the date stands out. */
 .month-strip-due {
-  margin-left: 4px;
-  font-size: 10px;
-  font-weight: 700;
+  margin-left: 3px;
+  font-size: 12px;
+  font-weight: 600;
   /* No taller than the date, so the strip keeps its height. */
   line-height: 0;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
@@ -313,8 +313,10 @@
   line-height: 16px;
 }
 
-/* A date a day from today says so on its own line, in today's colour, so no today tick crowds it. */
+/* A date a day from today says so on its own line, in today's colour, so no today tick crowds it.
+   It comes after the date in the link's name and before it on the rail. */
 .month-tick-today {
+  order: -1;
   color: var(--vp-c-brand-1);
   font-size: 12px;
   font-weight: 600;

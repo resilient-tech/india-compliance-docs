@@ -385,7 +385,7 @@
   border-radius: 3px;
   background-color: rgb(0 0 0 / 0.72);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 16px;
@@ -909,6 +909,15 @@ html.dark .vp-doc picture.shot-light {
   display: inline-block;
   min-width: 24px;
   text-align: center;
+}
+
+/* In the list of codes the links wrap onto lines that touched; a 24px link on a 32px line leaves 8px between rows. */
+.error-list .vp-doc p:has(> a[href^="#_"] ~ a[href^="#_"] ~ a[href^="#_"]) {
+  line-height: 32px;
+}
+
+.error-list .vp-doc p:has(> a[href^="#_"] ~ a[href^="#_"] ~ a[href^="#_"]) > a[href^="#_"] {
+  line-height: 24px;
 }
 
 /* ---------- Errors: a message quoted from the screen, then Why and Fix ----------

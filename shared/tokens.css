@@ -16,6 +16,8 @@
   --ic-text-3: #6e6e66;
   --ic-divider: #e6e6e2;
   --ic-border: #d9d9d4;
+  /* The edge of a control with no label of its own, such as the appearance switch: 3:1 against the page. */
+  --ic-control-border: #86867f;
   --ic-gutter: #e6e6e2;
   --ic-neutral-soft: #ededea;
 
@@ -54,6 +56,7 @@
   --ic-text-3: #8e8e88;
   --ic-divider: #2a2a28;
   --ic-border: #3a3a37;
+  --ic-control-border: #6a6a64;
   --ic-gutter: #0f0f0e;
   --ic-neutral-soft: #242422;
 

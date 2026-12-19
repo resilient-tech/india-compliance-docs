@@ -64,11 +64,12 @@ export function startMoments(root = document) {
   }
   if (debug) window.__momentDebug = debug
 
-  // One moment plays: the one most in view, unless its reader paused it; a moment the reader pressed play on comes first.
+  // One moment plays: the one most in view that its reader has not paused; a moment the reader pressed play on comes first.
   function choose() {
     let best = null
     if (document.visibilityState !== 'hidden') {
       for (const m of moments) {
+        if (m.userPaused) continue
         if (m.pinned && m.score > 0) {
           best = m
           break
@@ -76,7 +77,6 @@ export function startMoments(root = document) {
         if (m.score >= IN_VIEW && (!best || m.score > best.score)) best = m
       }
     }
-    if (best?.userPaused) best = null
     const current = moments.find(isPlaying)
     if (current === best) return
     if (current) halt(current)
@@ -85,14 +85,14 @@ export function startMoments(root = document) {
 
   function togglePause(m) {
     if (isPlaying(m)) {
-      // A paused moment gives up its claim, so another in view can play.
+      // A paused moment gives up its claim, so another in view plays at once.
       m.userPaused = true
       m.pinned = false
       halt(m)
-      return
+    } else {
+      m.userPaused = false
+      moments.forEach((each) => (each.pinned = each === m))
     }
-    m.userPaused = false
-    moments.forEach((each) => (each.pinned = each === m))
     choose()
   }
 
@@ -106,6 +106,7 @@ export function startMoments(root = document) {
     m.canvas.removeAttribute('data-fade')
     m.resume = stepEnd(m, n)
     setPlaying(m, false)
+    choose()
   }
 
   async function play(m) {
@@ -135,6 +136,8 @@ export function startMoments(root = document) {
 
   // With less motion: each step's end state in turn; the form stays, the parts that change fade, and the ring moves only while hidden.
   async function playGently(m, token) {
+    // A frozen frame fades on to the values it was heading for, so the ring hides before it moves.
+    thaw(m)
     let n = stepAt(m, m.resume)
     // Play pressed on a step's end state goes on to the next step.
     if (m.resume === m.shown && stepEnd(m, n) === m.shown) n = n >= m.steps ? 1 : n + 1
@@ -160,10 +163,10 @@ export function startMoments(root = document) {
     m.canvas.removeAttribute('data-fade')
   }
 
-  // Stops a moment on the state it shows, the action in flight finished at once, so nothing moves on after it.
+  // Stops a moment on the frame it shows; play fades from that frame to the start of its step and plays the step again.
   function halt(m) {
     cancel(m)
-    jump(m, m.shown ?? m.at + 1)
+    freeze(m)
     m.canvas.removeAttribute('data-fade')
     m.resume = m.starts[m.step - 1] ?? 0
     setPlaying(m, false)
@@ -212,6 +215,7 @@ function prepare(el) {
     starts: [],
     typed: new Map(),
     swaps: new Map(),
+    frozen: new Map(),
     timers: new Set(),
     run: 0,
     step: 1,
@@ -337,8 +341,9 @@ function cursorAway(m) {
 
 function remeasure(m) {
   if (!m || !m.el.hasAttribute('data-playing')) return
-  if (m.ringOn) placeRing(m, m.ringOn, true)
-  if (m.cursorOn) {
+  // A frozen ring or cursor stays where the reader paused it.
+  if (m.ringOn && !m.frozen.has(m.ring)) placeRing(m, m.ringOn, true)
+  if (m.cursorOn && !m.frozen.has(m.cursor)) {
     const point = cursorPoint(m, m.cursorOn)
     if (point) placeCursor(m, point, true)
   }
@@ -361,8 +366,34 @@ function placeMenu(m, menu, at) {
   menu.style.top = `${b.y + b.h + 6}px`
 }
 
+// Pause keeps the frame as drawn: each change in flight holds its current value inline until thaw.
+function freeze(m) {
+  const held = m.el
+    .getAnimations({ subtree: true })
+    // The canvas fades only between loops, so a pause then shows the frame at full strength.
+    .filter((animation) => animation.transitionProperty && animation.effect?.target !== m.canvas && !animation.effect?.pseudoElement)
+    .map(({ effect, transitionProperty }) => [effect.target, transitionProperty, getComputedStyle(effect.target).getPropertyValue(transitionProperty)])
+  for (const [el, property, value] of held) {
+    if (!m.frozen.has(el)) m.frozen.set(el, { transition: el.style.getPropertyValue('transition') })
+    const saved = m.frozen.get(el)
+    if (!(property in saved)) saved[property] = el.style.getPropertyValue(property)
+    // Important, to win over the reduced-motion rule in erp.css, which is too.
+    el.style.setProperty('transition', 'none', 'important')
+    el.style.setProperty(property, value)
+  }
+  m.canvas.querySelectorAll('[data-typing]').forEach((el) => el.removeAttribute('data-typing'))
+  if (held.length) m.shown = null
+}
+
+// Puts back the inline styles freeze replaced, so the moment's own rules apply again.
+function thaw(m) {
+  for (const [el, saved] of m.frozen) for (const [property, value] of Object.entries(saved)) el.style.setProperty(property, value)
+  m.frozen.clear()
+}
+
 // The start state, from the script: what it reveals is hidden, what it types is empty, what it swaps shows its first look.
 function reset(m) {
+  thaw(m)
   m.swaps.clear()
   for (const action of m.script) {
     if (action.do === 'reveal') whole(m, action.k)?.setAttribute('data-reveal', 'out')

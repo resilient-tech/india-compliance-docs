@@ -19,7 +19,9 @@ const href = computed(() => {
 </template>
 
 <style scoped>
+/* 8px from the copy button above and the edit link below, so a thumb picks one of the three. */
 .email-page {
+  margin: 8px 0;
   font-size: 0.875rem;
   line-height: 2.2857;
 }

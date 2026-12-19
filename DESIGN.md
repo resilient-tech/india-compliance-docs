@@ -16,6 +16,7 @@ colors:
   ink-hover: "#3a3a37"
   hairline: "#e6e6e2"
   border: "#d9d9d4"
+  control-border: "#86867f"
   neutral-soft: "#ededea"
 typography:
   display:
@@ -165,6 +166,7 @@ A warm paper and ink palette with a single teal for links and state.
 - **Ink hover** (#3a3a37 light, #d6d6d2 dark; `--ic-button-hover-bg`): the main button on hover.
 - **Hairline** (#e6e6e2 light, #2a2a28 dark; `--ic-divider`): dividers and card edges. `--ic-gutter` is the same in light and #0f0f0e in dark, for the line between the top bar and the page.
 - **Border** (#d9d9d4 light, #3a3a37 dark; `--ic-border`): inputs and the search box.
+- **Control border** (#86867f light, #6a6a64 dark; `--ic-control-border`): the edge of a control that has no label of its own, such as the appearance switch. It meets 3:1 on paper.
 - **Neutral soft** (#ededea light, #242422 dark; `--ic-neutral-soft`): inline code and neutral callouts.
 
 Callouts keep VitePress's tone colours: tip, note and check in teal, warning in amber, danger and caution in red, important in purple.
@@ -290,7 +292,7 @@ Each site keeps its own header. The docs keep VitePress's top bar, which carries
 
 ### Footer
 
-`shared/components/SiteFooter.vue`. Each site passes its own groups of links. Paper alt background, a hairline above, Inter 14px in ink muted, the name in Manrope 600 at 17px. Every link is at least 24px tall. On a phone the email addresses take a full row, so they never break.
+`shared/components/SiteFooter.vue`. Each site passes its own groups of links. Paper alt background, a hairline above, Inter 14px in ink muted, the name in Manrope 600 at 17px. Every link is at least 24px tall, and 8px apart. On a phone the email addresses take a full row, so they never break.
 
 ### Icons
 
@@ -335,7 +337,7 @@ A month of GST work down a sticky date rail. The rail marks the 11th, 14th, 20th
 - **Do** design light and dark together, from the same tokens.
 - **Do** show the product with drawn ERPNext screens at real size, or a crop of one.
 - **Do** use `--ic-ease-out` and the `--ic-dur-*` durations for motion, and honour reduced motion.
-- **Do** keep a website page's first load at or under 150 KB compressed, fonts included: at most 100 KB of fonts and 25 KB of JavaScript, and at most 10 KB more for each moment. Aim for a Lighthouse mobile performance score of 95 or more, and a largest contentful paint under 2 seconds on a mid-range phone over 4G.
+- **Do** keep a website page's first load at or under 150 KB compressed, fonts included: at most 100 KB of fonts and 25 KB of JavaScript. Moments count inside the 150 KB, and each moment is at most 10 KB. Aim for a Lighthouse mobile performance score of 95 or more, and a largest contentful paint under 2 seconds on a mid-range phone over 4G.
 - **Do** keep a docs page's first load at or under 300 KB compressed above the fold, with at most 100 KB of fonts and 100 KB of JavaScript. Screenshots load lazily, stay WebP, and carry their width and height.
 - **Do** preload the two fonts a page needs first, and give fallback fonts size adjustments so text does not jump when the web font arrives.
 
