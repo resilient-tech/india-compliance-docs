@@ -2,7 +2,8 @@
 export default {
   world: "resilient",
   url: "/desk/query-report/GST Tax Rate-wise Summary",
-  prepare: null,
+  // The reverse charge self-invoice story leaves a bill dated today; the year keeps only the world's own.
+  prepare: "e_invoice.take_back_self_invoices",
   async run(d) {
     const { page } = d;
     d.end();

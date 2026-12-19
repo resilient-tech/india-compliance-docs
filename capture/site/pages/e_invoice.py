@@ -1,5 +1,6 @@
 """ewaybill-and-einvoice/generating_e_invoice: Resilient Tech bills Malnad Silkweave. Every run makes new invoices, dated today."""
 
+import json
 from unittest.mock import patch
 
 import frappe
@@ -30,13 +31,27 @@ def sale():
     return doc.name
 
 
+# The last run's 2 invoices, kept on the site so the next run takes them back: GSTR-9's year shows only 1 pair.
+LAST_RUN = "docs_e_invoice_documents"
+
+
 def documents():
-    """One invoice that waits for its e-Invoice, and one that has it, from the sandbox."""
+    """One invoice that waits for its e-Invoice, and one that has it, from the sandbox. The last run's pair goes first."""
     # bench execute has no response to run a portal call after, and the demo bench no worker.
     with patch.object(e_invoice, "run_after_response_or_enqueue", lambda *args, **kwargs: None):
+        for name in json.loads(frappe.db.get_default(LAST_RUN) or "[]"):
+            if frappe.db.exists("Sales Invoice", name):
+                take_back(frappe.get_doc("Sales Invoice", name))
         waiting, generated = sale(), sale()
         e_invoice.generate_e_invoice(generated)
+    frappe.db.set_default(LAST_RUN, json.dumps([waiting, generated]))
     return {"waiting": waiting, "generated": generated}
+
+
+def take_back(doc):
+    if doc.docstatus == 1:
+        doc.cancel()
+    frappe.delete_doc(doc.doctype, doc.name, force=True)
 
 
 # --- e-Invoice for reverse charge self-invoices: Resilient Tech buys cloud storage from Cirrusfield Cloud Inc. ---
@@ -60,6 +75,7 @@ def self_invoice():
             "taxes": [{"item_tax_template": f"GST 18% - {ABBR}"}],
         },
     )
+    take_back_self_invoices()
     # ERPNext refuses a bill number twice for one supplier, and every run submits one.
     count = frappe.db.count("Purchase Invoice", {"supplier": supplier})
     doc = frappe.get_doc(
@@ -82,6 +98,17 @@ def self_invoice():
     )
     doc.insert()
     return {"draft": doc.name}
+
+
+def take_back_self_invoices():
+    """Remove the bills earlier runs made, so a year's reports show only the world's own Cirrusfield bill."""
+    names = frappe.get_all(
+        "Purchase Invoice", {"supplier": "Cirrusfield Cloud Inc", "bill_no": ("like", "CF-904%")}, pluck="name"
+    )
+    with patch.object(e_invoice, "run_after_response_or_enqueue", lambda *args, **kwargs: None):
+        for name in names:
+            take_back(frappe.get_doc("Purchase Invoice", name))
+    return {"taken_back": names}
 
 
 # --- Cancel many e-Invoices from the list: 2 invoices to Malnad Silkweave, raised a second time by mistake. ---
