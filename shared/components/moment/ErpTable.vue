@@ -21,13 +21,13 @@ const ringed = (k?: string) => (k && ring?.value === k ? '' : undefined)
 const rowK = (r: number) => (props.k ? `${props.k}-${r + 1}` : undefined)
 const isTotal = (r: number) => props.total && r === props.rows.length - 1
 const cols = computed(() => props.columns.map((column) => (typeof column === 'string' ? { label: column } : column)))
-// ERPNext right-aligns a column of amounts, quantities and rates; an amount always fits, and text columns share the rest.
+// ERPNext right-aligns a column of amounts, quantities and rates; an amount always fits, and text columns share the rest but never shrink below their text.
 const numeric = computed(() => cols.value.map((_, i) => props.rows.every((row) => /^[-–]?\s*₹?\s*[\d,]+(\.\d+)?\s*%?$/.test(row[i]))))
 // A crop under 380px drops the wide columns, so it gets its own set of tracks.
 const tracks = (narrow: boolean) =>
   [
     ...(props.numbers && !(narrow && props.numbers === 'wide') ? ['minmax(34px, max-content)'] : []),
-    ...cols.value.flatMap((column, i) => (narrow && column.wide ? [] : [numeric.value[i] ? 'minmax(max-content, 1fr)' : 'minmax(0, 2fr)'])),
+    ...cols.value.flatMap((column, i) => (narrow && column.wide ? [] : [numeric.value[i] ? 'minmax(max-content, 1fr)' : 'minmax(min-content, 2fr)'])),
   ].join(' ')
 const style = computed(() => ({ '--erp-table-cols': tracks(false), '--erp-table-cols-narrow': tracks(true) }))
 const numberCrop = computed(() => (props.numbers === 'wide' ? 'wide' : undefined))
