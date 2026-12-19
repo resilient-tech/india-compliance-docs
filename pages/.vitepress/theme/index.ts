@@ -359,7 +359,8 @@ export default {
     // A link inside the site changes the page without a reload, so onMounted never sees it.
     router.onBeforeRouteChange = (href) => {
       const to = movedAnchors[href]
-      if (!to) return
+      // The first load must render the page the server sent, or hydration wipes it; onMounted then reloads at the new address.
+      if (!to || !router.route.component) return
       router.go(to)
       return false
     }
